@@ -25,7 +25,7 @@ relationships:
   - { type: prerequisite, targetId: recursion, note: 最自然的寫法就是遞迴 }
   - { type: prerequisite, label: 圖 Graph, note: 以節點與邊描述連接關係 }
   - { type: alternative, targetId: bfs, note: 一層層往外走，能找到無權重最短路徑 }
-  - { type: used-by, label: Tarjan 強連通元件 Tarjan's SCC, note: 在一次 DFS 中找出所有強連通元件 }
+  - { type: used-by, targetId: tarjan-scc, note: 在一次 DFS 中找出所有強連通元件 }
   - { type: application, label: 拓撲排序 Topological Sort, note: 完成順序反轉就是拓撲順序 }
 references:
   - { title: Depth-First Search and Linear Graph Algorithms, authors: Robert Tarjan, year: 1972, source: 'SIAM Journal on Computing 1(2), 146–160', url: 'https://doi.org/10.1137/0201010', verified: true }
@@ -331,7 +331,7 @@ print(has_cycle(graph))   # False
 
 - **反覆加深 DFS**：限制深度並逐步放寬，兼具 DFS 的低記憶體與 BFS 的最短步數性質。
 - **回溯法**：離開節點時還原狀態，用來列舉組合。
-- **Tarjan 演算法**：記錄可回溯到的最早節點，以線性時間找出強連通元件。
+- **[[tarjan-scc|Tarjan 演算法]]**：記錄可回溯到的最早節點，以線性時間找出強連通元件。
 
 ## 接下來可以讀什麼？
 

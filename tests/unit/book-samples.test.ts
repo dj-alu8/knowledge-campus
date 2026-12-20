@@ -85,6 +85,30 @@ describe('書中的 JavaScript 範例', () => {
     }
   })
 
+  it('Tarjan 強連通元件：與兩兩互達的定義一致，且依反向拓撲順序輸出', () => {
+    const { tarjanScc, tarjanSccIterative } = load('tarjan-scc', ['tarjanScc', 'tarjanSccIterative'])
+    expect(tarjanScc({ A: ['B', 'E'], B: ['C', 'D'], C: ['A'], D: ['E'], E: ['D'], F: ['A', 'E'] })).toEqual([['E', 'D'], ['C', 'B', 'A'], ['F']])
+    for (let i = 0; i < ROUNDS; i++) {
+      const n = rand(0, 8)
+      const sparsity = rand(2, 7)
+      const g: Record<string, string[]> = {}
+      for (let u = 0; u < n; u++) g[u] = Array.from({ length: n }, (_, v) => String(v)).filter(() => rand(0, sparsity) === 0)
+      const reach = Array.from({ length: n }, (_, x) => Array.from({ length: n }, (_, y) => x === y || g[x].includes(String(y))))
+      for (let k = 0; k < n; k++) for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) reach[x][y] ||= reach[x][k] && reach[k][y]
+      const components: string[][] = tarjanScc(g)
+      expect(tarjanSccIterative(g)).toEqual(components)
+      expect(components.flat().sort()).toEqual(Object.keys(g))
+      const at = new Map(components.flatMap((c, order) => c.map((v) => [Number(v), order] as const)))
+      for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) {
+        expect(at.get(x) === at.get(y)).toBe(reach[x][y] && reach[y][x])
+        if (reach[x][y]) expect(at.get(y)!).toBeLessThanOrEqual(at.get(x)!)
+      }
+    }
+    // 長鏈會讓遞迴版本溢位，非遞迴版本必須能完成
+    const chain = Object.fromEntries(Array.from({ length: 200_000 }, (_, v) => [v, v + 1 < 200_000 ? [String(v + 1)] : []]))
+    expect(tarjanSccIterative(chain)).toHaveLength(200_000)
+  })
+
   it('最短路徑：三種演算法結果一致，並能偵測負環', () => {
     const { dijkstra } = load('dijkstra', ['dijkstra'])
     const { bellmanFord } = load('bellman-ford', ['bellmanFord'])
