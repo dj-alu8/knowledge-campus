@@ -1,0 +1,80 @@
+import type { RelationType, Relationship } from './schema.ts'
+
+interface Node { id: string; relationships: Relationship[] }
+
+export const RELATION_LABELS: Record<RelationType, { out: string; in: string }> = {
+  prerequisite: { out: '先備知識', in: '後續學習' },
+  related: { out: '相關知識', in: '相關知識' },
+  alternative: { out: '替代方案', in: '替代方案' },
+  variant: { out: '變體', in: '變體來源' },
+  improvement: { out: '改良版本', in: '改良自' },
+  application: { out: '應用', in: '應用到的知識' },
+  'derived-from': { out: '源自', in: '衍生出' },
+  'used-by': { out: '被用於', in: '使用了' },
+}
+
+/** 只檢查 prerequisite 是否形成環；其他關聯允許一般圖。回傳環上的 ID（首尾相同）或 null。 */
+export function findPrerequisiteCycle(nodes: Iterable<Node>): string[] | null {
+  const graph = new Map<string, string[]>()
+  for (const n of nodes) {
+    graph.set(n.id, n.relationships.filter((r) => r.type === 'prerequisite' && r.targetId).map((r) => r.targetId!))
+  }
+  const state = new Map<string, 'open' | 'done'>()
+  for (const root of graph.keys()) {
+    if (state.has(root)) continue
+    const path = [root]
+    const iters = [graph.get(root)![Symbol.iterator]()]
+    state.set(root, 'open')
+    while (path.length) {
+      const next = iters[iters.length - 1].next()
+      if (next.done) {
+        state.set(path.pop()!, 'done')
+        iters.pop()
+        continue
+      }
+      const to = next.value
+      if (!graph.has(to)) continue
+      if (state.get(to) === 'open') return [...path.slice(path.indexOf(to)), to]
+      if (!state.has(to)) {
+        state.set(to, 'open')
+        path.push(to)
+        iters.push(graph.get(to)![Symbol.iterator]())
+      }
+    }
+  }
+  return null
+}
+
+export interface RelatedLink<T> {
+  type: RelationType
+  direction: 'out' | 'in'
+  label: string
+  note?: string
+  book?: T
+  /** 尚未收錄的知識名稱 */
+  placeholder?: string
+}
+
+/** 出向 + 入向關聯；同一本書只留一筆（出向優先） */
+export function collectRelated<T extends Node>(id: string, all: T[]): RelatedLink<T>[] {
+  const byId = new Map(all.map((b) => [b.id, b]))
+  const self = byId.get(id)
+  if (!self) return []
+  const links: RelatedLink<T>[] = []
+  const seen = new Set<string>()
+  for (const r of self.relationships) {
+    const book = r.targetId ? byId.get(r.targetId) : undefined
+    const base = { type: r.type, direction: 'out' as const, label: RELATION_LABELS[r.type].out, note: r.note }
+    if (!book) links.push({ ...base, placeholder: r.label ?? r.targetId })
+    else if (!seen.has(book.id)) {
+      seen.add(book.id)
+      links.push({ ...base, book })
+    }
+  }
+  for (const b of all) {
+    if (b.id === id || seen.has(b.id)) continue
+    const r = b.relationships.find((x) => x.targetId === id)
+    if (r) links.push({ type: r.type, direction: 'in', label: RELATION_LABELS[r.type].in, note: r.note, book: b })
+  }
+  return links
+}

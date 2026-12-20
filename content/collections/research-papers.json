@@ -1,0 +1,24 @@
+{
+  "id": "research-papers",
+  "name": "研究論文",
+  "englishName": "Research Papers",
+  "icon": "📜",
+  "description": "值得細讀與反覆回顧的論文。",
+  "color": "#6b6f45",
+  "domain": "研究",
+  "order": 80,
+  "shelves": [
+    {
+      "id": "research-papers/classics",
+      "name": "經典論文",
+      "englishName": "Classics",
+      "description": ""
+    },
+    {
+      "id": "research-papers/reading-list",
+      "name": "閱讀清單",
+      "englishName": "Reading List",
+      "description": ""
+    }
+  ]
+}

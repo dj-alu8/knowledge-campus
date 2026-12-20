@@ -1,0 +1,61 @@
+import { useEffect, useId, useState } from 'react'
+import { useIsDark } from '@/app/settings'
+
+export function Mermaid({ code }: { code: string }) {
+  const id = useId().replace(/[^a-z0-9]/gi, '')
+  const dark = useIsDark()
+  const [state, setState] = useState<{ svg?: string; error?: string }>({})
+  useEffect(() => {
+    let alive = true
+    void (async () => {
+      try {
+        const { default: mermaid } = await import('mermaid')
+        // strict：標籤文字會被跳脫，並停用點擊事件
+        mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: dark ? 'dark' : 'neutral', fontFamily: 'inherit' })
+        const { svg } = await mermaid.render(`m${id}`, code)
+        if (alive) setState({ svg })
+      } catch (e) {
+        document.getElementById(`dm${id}`)?.remove()
+        if (alive) setState({ error: e instanceof Error ? e.message : String(e) })
+      }
+    })()
+    return () => {
+      alive = false
+    }
+  }, [code, dark, id])
+  if (state.error) return <div className="rounded-xl bg-coral-soft p-4 text-sm text-coral-ink"><p className="font-semibold">圖表語法有誤</p><pre className="mt-2 overflow-auto font-mono text-xs">{state.error}</pre></div>
+  if (!state.svg) return <div className="panel p-6 text-center text-sm text-ink-3">繪製圖表中…</div>
+  return <div role="img" aria-label="圖表" className="panel overflow-x-auto p-4 [&>svg]:mx-auto [&>svg]:max-w-full" dangerouslySetInnerHTML={{ __html: state.svg }} />
+}
+
+const CELL: Record<string, string> = {
+  '*': 'border-brass bg-brass-soft font-bold text-brass-ink',
+  '~': 'border-dashed border-line text-ink-3',
+  '+': 'border-moss bg-moss-soft text-moss-ink',
+}
+
+/**
+ * ```diagram-array```：每行以空白分隔一格。
+ * *x* 正在處理、~x~ 已排除、+x+ 已完成；` | ` 之後為說明。
+ */
+export function ArrayDiagram({ code }: { code: string }) {
+  const rows = code.split('\n').filter((l) => l.trim()).map((l) => {
+    const [cells, note] = l.split(/\s\|\s/, 2)
+    return { cells: cells.trim().split(/\s+/), note }
+  })
+  return (
+    <div className="panel space-y-2.5 overflow-x-auto p-4">
+      {rows.map((r, i) => (
+        <div key={i} className="flex min-w-max items-center gap-4">
+          <div className="flex gap-1">
+            {r.cells.map((raw, j) => {
+              const m = /^([*~+])(.+)\1$/.exec(raw)
+              return <span key={j} className={`grid h-9 min-w-9 place-items-center rounded-md border px-1.5 font-mono text-sm ${m ? CELL[m[1]] : 'border-line bg-surface'}`}>{m?.[2] ?? raw}</span>
+            })}
+          </div>
+          {r.note && <span className="text-sm text-ink-2">{r.note}</span>}
+        </div>
+      ))}
+    </div>
+  )
+}

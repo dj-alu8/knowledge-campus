@@ -1,0 +1,35 @@
+import { expect, playViz, quickAdd, test } from './helpers'
+
+test('11. 手機：從校園點進圖書館並開始閱讀', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('[data-label=library]').tap()
+  await page.getByRole('button', { name: '進入中央圖書館' }).tap()
+  await page.getByRole('button', { name: /^二分搜尋/ }).first().tap()
+  await page.getByRole('button', { name: /開始閱讀/ }).tap()
+  await expect(page.getByRole('heading', { level: 1, name: '二分搜尋' })).toBeVisible()
+  await page.getByRole('button', { name: '目錄與筆記' }).tap()
+  await page.getByRole('tab', { name: /筆記/ }).tap()
+  const panel = page.getByRole('dialog')
+  await panel.getByPlaceholder('寫下你的理解或疑問…').fill('手機筆記')
+  await panel.getByRole('button', { name: '儲存筆記' }).tap()
+  await expect(panel.getByText('手機筆記')).toBeVisible()
+})
+
+test('11b. 手機：各頁面沒有水平溢出', async ({ page }) => {
+  for (const path of ['/', '/library', '/library/algorithm', '/book/dijkstra', '/study', '/studio', '/studio/new', '/studio/import', '/studio/collections', '/studio/tags', '/studio/trash', '/studio/data', '/studio/edit/dijkstra']) {
+    await page.goto(`/#${path}`)
+    await expect(page.getByRole('heading').first()).toBeAttached()
+    if (path.startsWith('/book')) await page.getByRole('button', { name: '展開全部' }).tap()
+    await page.waitForLoadState('networkidle')
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    expect(over, path).toBeLessThanOrEqual(0)
+  }
+})
+
+test('11c. 手機：操作動畫', async ({ page }) => {
+  await playViz(page, 'dijkstra')
+})
+
+test('11d. 手機：新增書籍', async ({ page }) => {
+  await quickAdd(page, { title: '手機新增', english: 'Phone Book', idea: '隨手記下', collection: '演算法', shelf: '排序' })
+})

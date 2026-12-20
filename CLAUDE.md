@@ -1,0 +1,49 @@
+# Knowledge Campus 開發指引
+
+純前端的個人知識庫：React 19、TypeScript、Vite、Tailwind 4、Dexie、Zod。介面文字使用繁體中文，英文為輔。
+
+開始前先讀 `IMPLEMENTATION_PLAN.md` 了解進度；完成一個階段後更新它。
+
+## 新增一本書（例如「新增 Tarjan's Algorithm」）
+
+1. 讀 `CONTENT_GUIDE.md`，並參考 `content/books/binary-search/book.md`。
+2. 建立 `content/books/<id>/book.md`；資料夾名稱必須等於 `id`。不需要修改任何程式碼或註冊清單。
+3. 補上與既有書籍的關聯；若既有書籍用 `label` 提到這個主題，改成 `targetId`。
+4. 實際執行書中的程式碼，再執行 `npm run validate`。
+
+**禁止捏造論文、引用來源或演算法性質。** 沒有親自查證的參考資料一律 `verified: false`，介面會標示「待確認」；不確定的內文直接寫明待確認。
+
+## 三層架構
+
+| 層 | 位置 | 責任 |
+| --- | --- | --- |
+| 校園 | `src/campus/` | 場景、鏡頭、`buildings.ts` 建築登記處。只認識路由，不碰內容格式 |
+| 應用 | `src/library`、`reader`、`studio`、`study`、`search` | 透過 `useStore()` 與 repository 介面存取資料 |
+| 資料 | `src/core`、`src/data`、`content/`、`build/` | schema、遷移、內建內容、IndexedDB |
+
+`src/data/repository.ts` 是資料層的契約。換成後端時只需提供新的實作，UI 不應直接 import Dexie。
+
+## 不可破壞的規則
+
+- Knowledge ID 永久且唯一。改名只改 `title` 或 `slug`，收藏、筆記與關聯都以 `id` 參照。
+- 一本書只存一份。放進多個書架＝多個 `categoryIds`。
+- 使用者資料優先：內建內容更新不得覆蓋自建書籍、覆寫版本、筆記或進度。
+- 只有 `prerequisite` 關聯做循環檢查。
+- 書籍可以不完整。缺章節、缺複雜度、沒有動畫都必須能正常閱讀。
+- 匯入與 Markdown 皆視為不可信：先經 `parseBook`，渲染時先 sanitize 再交給 KaTeX，不允許原始 HTML。
+- 校園的變化只來自真實資料；不加入打卡、體力或解鎖機制。
+
+## 修改 schema
+
+改 `src/core/schema.ts` → 需要時遞增 `schemaVersion` 並在 `src/core/migrate.ts` 加入遷移 → `npm run schema` → 補測試。單元測試會檢查 `content/schema/` 是否同步。
+
+## 擴充點
+
+- **建築**：`models.tsx` 加模型，`buildings.ts` 加一筆。footprint 不可重疊，深度排序依賴它。
+- **館藏**：`content/collections/<id>.json`。
+- **動畫**：`src/viz/plugins/<id>.ts` 以 `definePlugin` 匯出，會自動載入；書籍以 `visualization: {pluginId, chapterId}` 引用。演算法必須真的執行並用 recorder 留下步驟，不可寫死。新的畫面型態才需要動 `renderers/`。
+- **封面圖樣**：`src/covers/generate.ts` 的 `MOTIFS`，只能使用傳入的亂數，結果必須固定。
+
+## 完成前
+
+`npm run check`，再執行 `npm run e2e`。同一專案已有 `vite preview` 在執行時，e2e 的伺服器無法啟動，請先關閉。`tests/e2e` 中檔名含 `mobile` 的測試以手機環境執行。

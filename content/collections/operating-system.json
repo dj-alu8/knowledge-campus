@@ -1,0 +1,24 @@
+{
+  "id": "operating-system",
+  "name": "作業系統",
+  "englishName": "Operating System",
+  "icon": "⚙️",
+  "description": "行程、記憶體、檔案系統與排程。",
+  "color": "#4f6d8f",
+  "domain": "系統",
+  "order": 30,
+  "shelves": [
+    {
+      "id": "operating-system/process",
+      "name": "行程與排程",
+      "englishName": "Process & Scheduling",
+      "description": ""
+    },
+    {
+      "id": "operating-system/memory",
+      "name": "記憶體管理",
+      "englishName": "Memory",
+      "description": ""
+    }
+  ]
+}

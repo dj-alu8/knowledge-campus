@@ -1,0 +1,30 @@
+{
+  "id": "data-structure",
+  "name": "資料結構",
+  "englishName": "Data Structure",
+  "icon": "🧱",
+  "description": "組織資料的方式，決定了操作的代價。",
+  "color": "#b5762a",
+  "domain": "電腦科學",
+  "order": 20,
+  "shelves": [
+    {
+      "id": "data-structure/linear",
+      "name": "線性結構",
+      "englishName": "Linear",
+      "description": ""
+    },
+    {
+      "id": "data-structure/tree",
+      "name": "樹",
+      "englishName": "Trees",
+      "description": ""
+    },
+    {
+      "id": "data-structure/hashing",
+      "name": "雜湊",
+      "englishName": "Hashing",
+      "description": ""
+    }
+  ]
+}

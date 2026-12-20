@@ -1,0 +1,87 @@
+import { z } from 'zod'
+import { parseBook } from '@/core/migrate'
+import { collectionSchema, ID_PATTERN, type KnowledgeBook } from '@/core/schema'
+import type { CampusDB } from './db'
+import type { Backup, BackupService } from './repository'
+
+const id = z.string().regex(ID_PATTERN)
+const str = z.string().max(500)
+const book = z.unknown().transform((raw, ctx): KnowledgeBook => {
+  const r = parseBook(raw)
+  if (r.ok) return r.book
+  ctx.addIssue({ code: 'custom', message: r.errors.slice(0, 3).join('；') })
+  return z.NEVER
+})
+
+/** 備份檔來自外部，所有欄位都重新驗證並剔除未知欄位 */
+const backupSchema = z.object({
+  format: z.literal('knowledge-campus-backup'),
+  version: z.literal(1),
+  exportedAt: str,
+  customBooks: z.array(book),
+  overrides: z.array(z.object({ id, book, baseUpdatedAt: str })),
+  collections: z.array(collectionSchema),
+  deleted: z.array(z.object({ id, deletedAt: str })),
+  // 草稿可能尚未填完（例如標題空白），略過無效者而不是拒絕整份備份
+  drafts: z.array(z.object({ id, book: z.unknown(), updatedAt: str })).transform((list) =>
+    list.flatMap((d) => {
+      const r = parseBook(d.book)
+      return r.ok ? [{ ...d, book: r.book }] : []
+    }),
+  ),
+  userData: z.object({
+    favorites: z.array(z.object({ bookId: id, createdAt: str })),
+    progress: z.array(z.object({
+      bookId: id, readChapterIds: z.array(str), lastChapterId: str.optional(), startedAt: str, updatedAt: str, completedAt: str.optional(),
+    })),
+    bookmarks: z.array(z.object({ id: str, bookId: id, chapterId: str, label: str, createdAt: str })),
+    notes: z.array(z.object({ id: str, bookId: id, chapterId: str.optional(), content: z.string().max(500_000), createdAt: str, updatedAt: str })),
+  }),
+})
+
+export function parseBackup(raw: unknown): Backup {
+  const r = backupSchema.safeParse(raw)
+  if (!r.success) {
+    const detail = r.error.issues.slice(0, 8).map((i) => `${i.path.join('.')}：${i.message}`).join('\n')
+    throw new Error(`備份檔驗證失敗：\n${detail}`)
+  }
+  return r.data
+}
+
+export class DexieBackupService implements BackupService {
+  constructor(private readonly db: CampusDB) {}
+
+  async exportBackup(): Promise<Backup> {
+    const { db } = this
+    return db.transaction('r', db.tables, async () => ({
+      format: 'knowledge-campus-backup' as const,
+      version: 1 as const,
+      exportedAt: new Date().toISOString(),
+      customBooks: await db.books.toArray(),
+      overrides: await db.overrides.toArray(),
+      collections: await db.collections.toArray(),
+      deleted: await db.deleted.toArray(),
+      drafts: await db.drafts.toArray(),
+      userData: {
+        favorites: await db.favorites.toArray(),
+        progress: await db.progress.toArray(),
+        bookmarks: await db.bookmarks.toArray(),
+        notes: await db.notes.toArray(),
+      },
+    }))
+  }
+
+  async restoreBackup(backup: Backup, mode: 'merge' | 'replace') {
+    const { db } = this
+    const data = parseBackup(backup)
+    await db.transaction('rw', db.tables, async () => {
+      if (mode === 'replace') await Promise.all(db.tables.map((t) => t.clear()))
+      await Promise.all([
+        db.books.bulkPut(data.customBooks), db.overrides.bulkPut(data.overrides), db.collections.bulkPut(data.collections),
+        db.deleted.bulkPut(data.deleted), db.drafts.bulkPut(data.drafts),
+        db.favorites.bulkPut(data.userData.favorites), db.progress.bulkPut(data.userData.progress),
+        db.bookmarks.bulkPut(data.userData.bookmarks), db.notes.bulkPut(data.userData.notes),
+      ])
+    })
+  }
+}

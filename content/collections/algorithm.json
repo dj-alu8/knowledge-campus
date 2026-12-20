@@ -1,0 +1,108 @@
+{
+  "id": "algorithm",
+  "name": "演算法",
+  "englishName": "Algorithm",
+  "icon": "🧭",
+  "description": "解決問題的步驟與思維：從搜尋、排序到圖論與動態規劃。",
+  "color": "#3f7058",
+  "domain": "電腦科學",
+  "order": 10,
+  "shelves": [
+    {
+      "id": "algorithm/fundamentals",
+      "name": "基礎概念",
+      "englishName": "Fundamentals",
+      "description": "分析與思考演算法的共同語言"
+    },
+    {
+      "id": "algorithm/searching",
+      "name": "搜尋",
+      "englishName": "Searching",
+      "description": "在資料中找到目標"
+    },
+    {
+      "id": "algorithm/sorting",
+      "name": "排序",
+      "englishName": "Sorting",
+      "description": "讓資料變得有次序"
+    },
+    {
+      "id": "algorithm/divide-and-conquer",
+      "name": "分治法",
+      "englishName": "Divide and Conquer",
+      "description": "拆小、解決、合併"
+    },
+    {
+      "id": "algorithm/two-pointers",
+      "name": "雙指標",
+      "englishName": "Two Pointers",
+      "description": "兩個位置協力掃描"
+    },
+    {
+      "id": "algorithm/sliding-window",
+      "name": "滑動視窗",
+      "englishName": "Sliding Window",
+      "description": "維護一段連續區間"
+    },
+    {
+      "id": "algorithm/greedy",
+      "name": "貪心法",
+      "englishName": "Greedy",
+      "description": "每一步都選當下最好"
+    },
+    {
+      "id": "algorithm/dynamic-programming",
+      "name": "動態規劃",
+      "englishName": "Dynamic Programming",
+      "description": "記住子問題的答案"
+    },
+    {
+      "id": "algorithm/graph-theory",
+      "name": "圖論",
+      "englishName": "Graph Theory",
+      "description": "節點與連線的世界"
+    },
+    {
+      "id": "algorithm/shortest-path",
+      "name": "最短路徑",
+      "englishName": "Shortest Path",
+      "description": "找到代價最低的路"
+    },
+    {
+      "id": "algorithm/minimum-spanning-tree",
+      "name": "最小生成樹",
+      "englishName": "Minimum Spanning Tree",
+      "description": "用最低成本連通所有點"
+    },
+    {
+      "id": "algorithm/string-matching",
+      "name": "字串匹配",
+      "englishName": "String Matching",
+      "description": "在文字中尋找樣式"
+    },
+    {
+      "id": "algorithm/backtracking",
+      "name": "回溯法",
+      "englishName": "Backtracking",
+      "description": "嘗試、撤回、再嘗試"
+    },
+    {
+      "id": "algorithm/computational-geometry",
+      "name": "計算幾何",
+      "englishName": "Computational Geometry",
+      "description": "點、線與多邊形"
+    },
+    {
+      "id": "algorithm/numerical-algorithms",
+      "name": "數值演算法",
+      "englishName": "Numerical Algorithms",
+      "description": "逼近與數值穩定"
+    },
+    {
+      "id": "algorithm/advanced-algorithms",
+      "name": "進階演算法",
+      "englishName": "Advanced Algorithms",
+      "description": "更深的設計技巧"
+    }
+  ]
+}

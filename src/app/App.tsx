@@ -1,0 +1,69 @@
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { Navigate, Route, Routes, useLocation } from 'react-router'
+import { SearchPalette } from './SearchPalette'
+import { Shell } from './Shell'
+import { Feedback, Loading } from './ui'
+
+const CampusPage = lazy(() => import('@/campus/CampusPage'))
+const LibraryPage = lazy(() => import('@/library/LibraryPage'))
+const ReaderPage = lazy(() => import('@/reader/ReaderPage'))
+const StudyPage = lazy(() => import('@/study/StudyPage'))
+const StudioPage = lazy(() => import('@/studio/StudioPage'))
+const NewBookPage = lazy(() => import('@/studio/NewBookPage'))
+const EditorPage = lazy(() => import('@/studio/EditorPage'))
+const ImportPage = lazy(() => import('@/studio/ImportPage'))
+const CollectionsPage = lazy(() => import('@/studio/CollectionsPage'))
+const TagsPage = lazy(() => import('@/studio/TagsPage'))
+const TrashPage = lazy(() => import('@/studio/TrashPage'))
+const DataPage = lazy(() => import('@/studio/DataPage'))
+
+const currentPath = () => window.location.hash.split('?')[0]
+
+export function App() {
+  /** 搜尋面板開啟時所在的網址；null 表示未開啟 */
+  const [searching, setSearching] = useState<string | null>(null)
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setSearching((s) => (s === null ? currentPath() : null))
+      }
+    }
+    addEventListener('keydown', onKey)
+    return () => removeEventListener('keydown', onKey)
+  }, [])
+  useEffect(() => {
+    // 頁面載入途中就開啟的面板屬於新頁，載入完成時不應被關閉
+    setSearching((s) => (s === currentPath() ? s : null))
+    window.scrollTo(0, 0)
+  }, [pathname])
+
+  const openSearch = () => setSearching(currentPath())
+  return (
+    <>
+      <Suspense fallback={<Loading />}>
+        <Routes>
+          <Route index element={<CampusPage onSearch={openSearch} />} />
+          <Route element={<Shell onSearch={openSearch} />}>
+            <Route path="library/:collectionId?" element={<LibraryPage />} />
+            <Route path="book/:bookKey" element={<ReaderPage />} />
+            <Route path="study" element={<StudyPage />} />
+            <Route path="studio" element={<StudioPage />} />
+            <Route path="studio/new" element={<NewBookPage />} />
+            <Route path="studio/edit/:id" element={<EditorPage />} />
+            <Route path="studio/import" element={<ImportPage />} />
+            <Route path="studio/collections" element={<CollectionsPage />} />
+            <Route path="studio/tags" element={<TagsPage />} />
+            <Route path="studio/trash" element={<TrashPage />} />
+            <Route path="studio/data" element={<DataPage />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
+      {searching !== null && <SearchPalette onClose={() => setSearching(null)} />}
+      <Feedback />
+    </>
+  )
+}

@@ -1,0 +1,610 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "englishTitle": {
+      "default": "",
+      "type": "string",
+      "maxLength": 200
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "algorithm",
+        "concept",
+        "data-structure",
+        "theory",
+        "system-mechanism",
+        "mathematical-formula",
+        "research-paper",
+        "technical-note"
+      ]
+    },
+    "collectionIds": {
+      "default": [],
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+      }
+    },
+    "categoryIds": {
+      "default": [],
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,95}\\/[a-z0-9][a-z0-9-]{0,95}$"
+      }
+    },
+    "tags": {
+      "default": [],
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60
+      }
+    },
+    "difficulty": {
+      "default": "beginner",
+      "type": "string",
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "expert"
+      ]
+    },
+    "summary": {
+      "default": "",
+      "type": "string",
+      "maxLength": 2000
+    },
+    "coreIdea": {
+      "default": "",
+      "type": "string",
+      "maxLength": 1000
+    },
+    "cover": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "motif": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "palette": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 3000000,
+          "pattern": "^(data:image\\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+|https:\\/\\/\\S+|\\.\\/assets\\/[\\w.-]+)$"
+        }
+      }
+    },
+    "chapters": {
+      "default": [],
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "content": {
+            "default": "",
+            "type": "string",
+            "maxLength": 500000
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ]
+      }
+    },
+    "metadata": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "relationships": {
+      "default": [],
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "prerequisite",
+              "related",
+              "alternative",
+              "variant",
+              "improvement",
+              "application",
+              "derived-from",
+              "used-by"
+            ]
+          },
+          "targetId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "type"
+        ]
+      }
+    },
+    "references": {
+      "default": [],
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "authors": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 2200
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2048,
+            "pattern": "^https?:\\/\\/"
+          },
+          "verified": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    "visualization": {
+      "type": "object",
+      "properties": {
+        "pluginId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+        },
+        "chapterId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+        }
+      },
+      "required": [
+        "pluginId"
+      ]
+    },
+    "status": {
+      "default": "published",
+      "type": "string",
+      "enum": [
+        "draft",
+        "published"
+      ]
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    }
+  },
+  "required": [
+    "id",
+    "slug",
+    "title",
+    "type",
+    "createdAt",
+    "updatedAt",
+    "schemaVersion"
+  ],
+  "title": "Knowledge Campus Book",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "algorithm"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "timeComplexity": {
+                "type": "object",
+                "properties": {
+                  "best": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "average": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "worst": {
+                    "type": "string",
+                    "maxLength": 120
+                  }
+                }
+              },
+              "spaceComplexity": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "complexityAssumptions": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "input": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "output": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "constraints": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "designParadigm": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "pseudocode": {
+                "type": "string",
+                "maxLength": 20000
+              },
+              "implementations": {
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 40
+                }
+              },
+              "applications": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "concept"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "definition": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "applications": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "data-structure"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "operations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "time": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "time"
+                  ]
+                }
+              },
+              "spaceComplexity": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "invariants": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "applications": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "theory"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "statement": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "assumptions": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "system-mechanism"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "platform": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "components": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "mathematical-formula"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "formula": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "variables": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "conditions": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "research-paper"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "authors": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "year": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "venue": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "doi": {
+                "type": "string",
+                "maxLength": 4000
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "technical-note"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "environment": {
+                "type": "string",
+                "maxLength": 4000
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "performance-engineering",
+  "name": "效能工程",
+  "englishName": "Performance Engineering",
+  "icon": "⏱️",
+  "description": "量測、分析與改善軟體效能。",
+  "color": "#bf5a45",
+  "domain": "系統",
+  "order": 50,
+  "shelves": [
+    {
+      "id": "performance-engineering/measurement",
+      "name": "量測與分析",
+      "englishName": "Measurement",
+      "description": ""
+    },
+    {
+      "id": "performance-engineering/optimization",
+      "name": "最佳化",
+      "englishName": "Optimization",
+      "description": ""
+    }
+  ]
+}

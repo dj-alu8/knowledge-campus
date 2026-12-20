@@ -1,0 +1,58 @@
+import { ArrowRight, ExternalLink, Plus } from 'lucide-react'
+import { Link } from 'react-router'
+import { BookCover } from '@/covers/BookCover'
+import { collectRelated, type RelatedLink } from '@/core/relationships'
+import type { BookSummary, KnowledgeBook } from '@/core/schema'
+import { useStore } from '@/data/store'
+
+export function RelatedBooks({ book }: { book: KnowledgeBook }) {
+  const { published } = useStore()
+  const groups = new Map<string, RelatedLink<BookSummary>[]>()
+  for (const l of collectRelated(book.id, published)) groups.set(l.label, [...(groups.get(l.label) ?? []), l])
+  if (!groups.size) return null
+  return (
+    <section aria-labelledby="related-title" className="mt-14">
+      <h2 id="related-title" className="text-2xl">接著可以讀</h2>
+      {[...groups].map(([label, links]) => (
+        <div key={label} className="mt-5">
+          <h3 className="text-base text-ink-2">{label}</h3>
+          <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+            {links.map((l, i) => (
+              <li key={i}>
+                {l.book ? (
+                  <Link to={`/book/${l.book.slug}`} className="group flex h-full items-center gap-3 rounded-xl border border-line bg-surface p-3 hover:shadow-lift">
+                    <span className="w-12 shrink-0 overflow-hidden rounded-sm shadow-soft"><BookCover book={l.book} /></span>
+                    <span className="min-w-0 flex-1"><span className="block font-semibold">{l.book.title}</span><span className="line-clamp-2 text-sm text-ink-2">{l.note ?? l.book.coreIdea}</span></span>
+                    <ArrowRight size={16} className="shrink-0 text-ink-3 transition-transform group-hover:translate-x-1" aria-hidden />
+                  </Link>
+                ) : (
+                  <Link to={`/studio/new?title=${encodeURIComponent(l.placeholder ?? '')}`} className="flex h-full items-center gap-3 rounded-xl border border-dashed border-line p-3 text-ink-2 hover:bg-sunken">
+                    <span className="min-w-0 flex-1"><span className="block font-medium">{l.placeholder}</span><span className="text-sm">{l.note ?? '尚未收錄，點此新增這本書'}</span></span><Plus size={16} aria-hidden />
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  )
+}
+
+export function References({ book }: { book: KnowledgeBook }) {
+  if (!book.references.length) return null
+  return (
+    <section aria-labelledby="refs-title" className="mt-14">
+      <h2 id="refs-title" className="text-2xl">參考資料</h2>
+      <ol className="mt-3 list-decimal space-y-2 pl-5 text-[0.95rem]">
+        {book.references.map((r, i) => (
+          <li key={i}>
+            {r.authors && `${r.authors}. `}{r.url ? <a href={r.url} target="_blank" rel="noreferrer noopener" className="font-medium underline underline-offset-4">{r.title}<ExternalLink size={13} className="ml-1 inline" aria-label="（另開視窗）" /></a> : <span className="font-medium">{r.title}</span>}
+            {(r.source || r.year) && <span className="text-ink-2">. {[r.source, r.year].filter(Boolean).join(', ')}</span>}
+            {!r.verified && <span className="chip ml-2 bg-brass-soft text-brass-ink" title="這筆書目資料尚未查證">待確認</span>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}

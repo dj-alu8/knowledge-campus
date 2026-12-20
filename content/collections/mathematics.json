@@ -1,0 +1,24 @@
+{
+  "id": "mathematics",
+  "name": "數學",
+  "englishName": "Mathematics",
+  "icon": "📐",
+  "description": "支撐所有領域的語言與工具。",
+  "color": "#3d7f8c",
+  "domain": "數學",
+  "order": 60,
+  "shelves": [
+    {
+      "id": "mathematics/discrete",
+      "name": "離散數學",
+      "englishName": "Discrete Mathematics",
+      "description": ""
+    },
+    {
+      "id": "mathematics/probability",
+      "name": "機率與統計",
+      "englishName": "Probability & Statistics",
+      "description": ""
+    }
+  ]
+}

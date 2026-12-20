@@ -1,0 +1,24 @@
+{
+  "id": "artificial-intelligence",
+  "name": "人工智慧",
+  "englishName": "Artificial Intelligence",
+  "icon": "🧠",
+  "description": "機器學習、深度學習與推理。",
+  "color": "#a34f6f",
+  "domain": "人工智慧",
+  "order": 70,
+  "shelves": [
+    {
+      "id": "artificial-intelligence/machine-learning",
+      "name": "機器學習",
+      "englishName": "Machine Learning",
+      "description": ""
+    },
+    {
+      "id": "artificial-intelligence/deep-learning",
+      "name": "深度學習",
+      "englishName": "Deep Learning",
+      "description": ""
+    }
+  ]
+}

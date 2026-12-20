@@ -1,0 +1,24 @@
+{
+  "id": "computer-architecture",
+  "name": "計算機結構",
+  "englishName": "Computer Architecture",
+  "icon": "🖥️",
+  "description": "指令、管線、快取與處理器設計。",
+  "color": "#7a5c8e",
+  "domain": "系統",
+  "order": 40,
+  "shelves": [
+    {
+      "id": "computer-architecture/processor",
+      "name": "處理器",
+      "englishName": "Processor",
+      "description": ""
+    },
+    {
+      "id": "computer-architecture/memory-hierarchy",
+      "name": "記憶體階層",
+      "englishName": "Memory Hierarchy",
+      "description": ""
+    }
+  ]
+}
