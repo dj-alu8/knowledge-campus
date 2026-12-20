@@ -1,3 +1,4 @@
+import { tr } from '@/core/i18n'
 import { ArrowRight, ExternalLink, Plus } from 'lucide-react'
 import { Link } from 'react-router'
 import { BookCover } from '@/covers/BookCover'
@@ -12,7 +13,7 @@ export function RelatedBooks({ book }: { book: KnowledgeBook }) {
   if (!groups.size) return null
   return (
     <section aria-labelledby="related-title" className="mt-14">
-      <h2 id="related-title" className="text-2xl">接著可以讀</h2>
+      <h2 id="related-title" className="text-2xl">{tr('接著可以讀', 'Read next')}</h2>
       {[...groups].map(([label, links]) => (
         <div key={label} className="mt-5">
           <h3 className="text-base text-ink-2">{label}</h3>
@@ -27,7 +28,7 @@ export function RelatedBooks({ book }: { book: KnowledgeBook }) {
                   </Link>
                 ) : (
                   <Link to={`/studio/new?title=${encodeURIComponent(l.placeholder ?? '')}`} className="flex h-full items-center gap-3 rounded-xl border border-dashed border-line p-3 text-ink-2 hover:bg-sunken">
-                    <span className="min-w-0 flex-1"><span className="block font-medium">{l.placeholder}</span><span className="text-sm">{l.note ?? '尚未收錄，點此新增這本書'}</span></span><Plus size={16} aria-hidden />
+                    <span className="min-w-0 flex-1"><span className="block font-medium">{l.placeholder}</span><span className="text-sm">{l.note ?? tr('尚未收錄，點此新增這本書', 'Not in the library yet. Select to add this book')}</span></span><Plus size={16} aria-hidden />
                   </Link>
                 )}
               </li>
@@ -43,13 +44,13 @@ export function References({ book }: { book: KnowledgeBook }) {
   if (!book.references.length) return null
   return (
     <section aria-labelledby="refs-title" className="mt-14">
-      <h2 id="refs-title" className="text-2xl">參考資料</h2>
+      <h2 id="refs-title" className="text-2xl">{tr('參考資料', 'References')}</h2>
       <ol className="mt-3 list-decimal space-y-2 pl-5 text-[0.95rem]">
         {book.references.map((r, i) => (
           <li key={i}>
-            {r.authors && `${r.authors}. `}{r.url ? <a href={r.url} target="_blank" rel="noreferrer noopener" className="font-medium underline underline-offset-4">{r.title}<ExternalLink size={13} className="ml-1 inline" aria-label="（另開視窗）" /></a> : <span className="font-medium">{r.title}</span>}
+            {r.authors && `${r.authors}. `}{r.url ? <a href={r.url} target="_blank" rel="noreferrer noopener" className="font-medium underline underline-offset-4">{r.title}<ExternalLink size={13} className="ml-1 inline" aria-label={tr('（另開視窗）', ' (opens in a new window)')} /></a> : <span className="font-medium">{r.title}</span>}
             {(r.source || r.year) && <span className="text-ink-2">. {[r.source, r.year].filter(Boolean).join(', ')}</span>}
-            {!r.verified && <span className="chip ml-2 bg-brass-soft text-brass-ink" title="這筆書目資料尚未查證">待確認</span>}
+            {!r.verified && <span className="chip ml-2 bg-brass-soft text-brass-ink" title={tr('這筆書目資料尚未查證', 'This citation has not been verified yet')}>{tr('待確認', 'Unverified')}</span>}
           </li>
         ))}
       </ol>

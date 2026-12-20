@@ -1,4 +1,5 @@
 /** KnowledgeRepository 的 IndexedDB 實作：內建館藏 + Local Override + 自建內容。 */
+import { tr, plural } from '@/core/i18n'
 import { createUserId, slugify, uniqueId } from '@/core/ids'
 import { plainText } from '@/core/markdown-book'
 import { parseBook } from '@/core/migrate'
@@ -28,7 +29,7 @@ export class DexieKnowledgeRepository implements KnowledgeRepository {
   /** 舊版本地資料在讀取時遷移；無法遷移者略過，而不是讓整個網站壞掉 */
   private read(raw: KnowledgeBook): KnowledgeBook | null {
     const r = parseBook(raw)
-    if (!r.ok) console.warn(`略過無法讀取的書籍 ${raw?.id}`, r.errors)
+    if (!r.ok) console.warn(tr(`略過無法讀取的書籍 ${raw?.id}`, `Skipped an unreadable book ${raw?.id}`), r.errors)
     return r.ok ? r.book : null
   }
 
@@ -71,11 +72,11 @@ export class DexieKnowledgeRepository implements KnowledgeRepository {
   /** 跨書籍檢查：slug 唯一、先備知識無循環 */
   private async checkConsistency(book: KnowledgeBook): Promise<void> {
     const others = (await this.listAll(true)).filter((b) => b.id !== book.id)
-    if (others.some((b) => b.slug === book.slug)) throw new Error(`網址代稱「${book.slug}」已被其他書籍使用`)
+    if (others.some((b) => b.slug === book.slug)) throw new Error(tr(`網址代稱「${book.slug}」已被其他書籍使用`, `The URL slug “${book.slug}” is already used by another book`))
     const cycle = findPrerequisiteCycle([...others, book])
     if (cycle) {
       const title = new Map([...others, book].map((b) => [b.id, b.title]))
-      throw new Error(`先備知識不可形成循環：${cycle.map((id) => title.get(id) ?? id).join(' → ')}`)
+      throw new Error(tr(`先備知識不可形成循環：${cycle.map((id) => title.get(id) ?? id).join(' → ')}`, `Prerequisites cannot form a cycle: ${cycle.map((id) => title.get(id) ?? id).join(' → ')}`))
     }
   }
 
@@ -104,7 +105,7 @@ export class DexieKnowledgeRepository implements KnowledgeRepository {
 
   async update(id: string, patch: Partial<KnowledgeBook>): Promise<KnowledgeBook> {
     const current = await this.load(id)
-    if (!current) throw new Error('找不到這本書')
+    if (!current) throw new Error(tr('找不到這本書', 'Book not found'))
     const book = validated({ ...current, ...patch, id, createdAt: current.createdAt, updatedAt: now() })
     await this.checkConsistency(book)
     await this.persist(book)
@@ -114,12 +115,12 @@ export class DexieKnowledgeRepository implements KnowledgeRepository {
 
   async duplicate(id: string): Promise<KnowledgeBook> {
     const book = await this.getById(id)
-    if (!book) throw new Error('找不到這本書')
-    return this.create({ ...book, slug: `${book.slug}-copy`, title: `${book.title}（副本）` })
+    if (!book) throw new Error(tr('找不到這本書', 'Book not found'))
+    return this.create({ ...book, slug: `${book.slug}-copy`, title: tr(`${book.title}（副本）`, `${book.title} (copy)`) })
   }
 
   async delete(id: string) {
-    if (!(await this.load(id))) throw new Error('找不到這本書')
+    if (!(await this.load(id))) throw new Error(tr('找不到這本書', 'Book not found'))
     await this.db.deleted.put({ id, deletedAt: now() })
     this.engine = null
   }
@@ -130,7 +131,7 @@ export class DexieKnowledgeRepository implements KnowledgeRepository {
   }
 
   async purge(id: string) {
-    if (this.builtinById.has(id)) throw new Error('內建書籍無法永久刪除，只能隱藏')
+    if (this.builtinById.has(id)) throw new Error(tr('內建書籍無法永久刪除，只能隱藏', 'Built-in books cannot be deleted permanently, only hidden'))
     const { db } = this
     await db.transaction('rw', db.tables, async () => {
       await Promise.all([db.books, db.deleted, db.drafts, db.favorites, db.progress].map((t) => t.delete(id)))
@@ -199,7 +200,7 @@ export class DexieKnowledgeRepository implements KnowledgeRepository {
     const merged = new Map<string, Pick<KnowledgeBook, 'id' | 'relationships'>>(existing)
     for (const b of resolved) merged.set(b.id, b)
     const cycle = findPrerequisiteCycle(merged.values())
-    if (cycle) throw new Error(`匯入內容的先備知識形成循環：${cycle.join(' → ')}`)
+    if (cycle) throw new Error(tr(`匯入內容的先備知識形成循環：${cycle.join(' → ')}`, `Prerequisites in the import form a cycle: ${cycle.join(' → ')}`))
 
     await this.db.transaction('rw', this.db.knowledgeTables, async () => {
       const known = new Set([...this.builtin.collections.map((c) => c.id), ...(await this.db.collections.toCollection().primaryKeys())])
@@ -248,7 +249,7 @@ export class DexieKnowledgeRepository implements KnowledgeRepository {
   async removeCollection(id: string) {
     if (!this.builtin.collections.some((c) => c.id === id)) {
       const used = (await this.listAll(true)).filter((b) => b.collectionIds.includes(id)).length
-      if (used) throw new Error(`仍有 ${used} 本書（含回收桶）在此館藏中，請先移動或永久刪除`)
+      if (used) throw new Error(tr(`仍有 ${used} 本書（含回收桶）在此館藏中，請先移動或永久刪除`, `This collection still holds ${plural(used, 'book')}, including the trash. Move or permanently delete them first`))
     }
     await this.db.collections.delete(id)
   }

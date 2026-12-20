@@ -1,3 +1,4 @@
+import { tr } from '@/core/i18n'
 import '@fontsource/lxgw-wenkai-tc/700.css'
 import './styles.css'
 import { Component, StrictMode, type ReactNode } from 'react'
@@ -15,7 +16,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | 
   render() {
     const { error } = this.state
     if (!error) return this.props.children
-    return <Fatal title="這個畫面發生錯誤" detail={error.message} />
+    return <Fatal title={tr('這個畫面發生錯誤', 'Something went wrong on this screen')} detail={error.message} />
   }
 }
 
@@ -23,11 +24,11 @@ function Fatal({ title, detail }: { title: string; detail: string }) {
   return (
     <main className="mx-auto max-w-lg px-6 py-24">
       <h1 className="text-2xl">{title}</h1>
-      <p className="mt-3 text-ink-2">你儲存在瀏覽器的資料不受影響。可以重新整理，或先回到校園。</p>
+      <p className="mt-3 text-ink-2">{tr('你儲存在瀏覽器的資料不受影響。可以重新整理，或先回到校園。', 'The data saved in your browser is not affected. Reload the page, or go back to the campus first.')}</p>
       <pre className="mt-4 overflow-auto rounded-lg bg-sunken p-3 text-sm">{detail}</pre>
       <div className="mt-5 flex gap-2">
-        <button type="button" className="btn btn-primary" onClick={() => location.reload()}>重新整理</button>
-        <button type="button" className="btn" onClick={() => { location.hash = '#/'; location.reload() }}>回到校園</button>
+        <button type="button" className="btn btn-primary" onClick={() => location.reload()}>{tr('重新整理', 'Reload')}</button>
+        <button type="button" className="btn" onClick={() => { location.hash = '#/'; location.reload() }}>{tr('回到校園', 'Back to campus')}</button>
       </div>
     </main>
   )
@@ -45,5 +46,5 @@ createServices().then(
         </ErrorBoundary>
       </StrictMode>,
     ),
-  (e: unknown) => root.render(<Fatal title="無法開啟本機資料庫" detail={`${String(e)}\n請確認瀏覽器允許此網站使用 IndexedDB。`} />),
+  (e: unknown) => root.render(<Fatal title={tr('無法開啟本機資料庫', 'Could not open the local database')} detail={tr(`${String(e)}\n請確認瀏覽器允許此網站使用 IndexedDB。`, `${String(e)}\nPlease check that the browser allows this site to use IndexedDB.`)} />),
 )

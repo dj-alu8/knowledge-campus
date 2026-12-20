@@ -1,3 +1,4 @@
+import { tr } from '@/core/i18n'
 import { memo, useMemo } from 'react'
 import { resolveAsset } from '@/data/assets'
 import { generateCover, type CoverModel, type CoverSource, type Shape } from './generate'
@@ -31,7 +32,7 @@ function Titles({ m, y, color, anchor = 'start' }: { m: CoverModel; y: number; c
 export const BookCover = memo(function BookCover({ book, className = '' }: { book: CoverSource; className?: string }) {
   const image = resolveAsset(book.cover.image, book.id)
   const m = useMemo(() => (image ? null : generateCover(book)), [book, image])
-  const label = `《${book.title}》封面`
+  const label = tr(`《${book.title}》封面`, `Cover of ${book.title}`)
   if (!m) return <img src={image} alt={label} loading="lazy" className={`block aspect-[3/4] w-full object-cover ${className}`} />
   const { palette: p, layout } = m
   const extra = (m.title.length - 1) * m.titleSize * 1.14

@@ -79,6 +79,29 @@ content/books/<id>/
 
 不支援原始 HTML。
 
+## 英文版
+
+`content/books/<id>/book.en.md` 是同一本書的英文文字，格式與 `book.md` 相同，但 front matter 只能有這些欄位：
+
+```yaml
+id: kruskal            # 必須與 book.md 相同
+title: Kruskal         # 選填，預設使用 englishTitle
+summary: ...
+coreIdea: ...
+tags: [graph theory]
+metadata:              # 只寫含有文字、需要翻譯的欄位；複雜度沿用 book.md
+  input: ...
+relationships:         # key 是 targetId；尚未收錄的主題用 book.md 中的 label
+  prim: { note: ... }
+  某個中文 label: { label: English name }
+```
+
+- 章節的 id、層次與順序必須與 `book.md` 完全相同，程式碼與圖表區塊也要對應；英文版的 JavaScript 範例同樣會被測試執行。
+- 參考資料、難度、分類、日期與關聯目標只寫在 `book.md`，兩種語言共用。
+- 修改 `book.md` 的內容時要同步修改 `book.en.md`。工具只檢查結構與殘留中文，不會發現兩邊意思不同。
+- 沒有英文版也能上架：英文介面會顯示中文內容並註明。`npm run validate` 會提出警告，單元測試則要求內建書籍都有英文版。
+- 館藏的英文說明放在 `content/collections/<id>.en.json`（`description`、`domain`、`shelves`）；名稱使用 `englishName`。
+
 ## 完成檢查
 
 1. `npm run validate` 沒有錯誤與警告。

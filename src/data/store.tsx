@@ -1,3 +1,4 @@
+import { tr } from '@/core/i18n'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { BookSummary, KnowledgeBook } from '@/core/schema'
 import type { Services } from './index'
@@ -62,7 +63,7 @@ export function StoreProvider({ services, children }: { services: Services; chil
 
 export function useStore(): Store {
   const store = useContext(StoreContext)
-  if (!store) throw new Error('useStore 必須在 StoreProvider 內使用')
+  if (!store) throw new Error(tr('useStore 必須在 StoreProvider 內使用', 'useStore must be used inside StoreProvider'))
   return store
 }
 

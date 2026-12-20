@@ -1,24 +1,26 @@
+import { language, tr } from '@/core/i18n'
 import { Armchair, ChevronRight, Library, Map, Monitor, Moon, PenLine, Search, Sun } from 'lucide-react'
 import { Fragment, Suspense, type ReactNode } from 'react'
 import { Link, NavLink, Outlet, useOutletContext } from 'react-router'
 import { useStore } from '@/data/store'
+import { LanguageButton } from './LanguageButton'
 import { updateSettings, useSettings } from './settings'
 import { Loading } from './ui'
 
 const NAV = [
-  { to: '/', label: '校園', en: 'Campus', icon: Map },
-  { to: '/library', label: '圖書館', en: 'Library', icon: Library },
-  { to: '/study', label: '書房', en: 'Study', icon: Armchair },
-  { to: '/studio', label: '工作室', en: 'Studio', icon: PenLine },
+  { to: '/', label: tr('校園', 'Campus'), en: 'Campus', icon: Map },
+  { to: '/library', label: tr('圖書館', 'Library'), en: 'Library', icon: Library },
+  { to: '/study', label: tr('書房', 'Study'), en: 'Study', icon: Armchair },
+  { to: '/studio', label: tr('工作室', 'Studio'), en: 'Studio', icon: PenLine },
 ]
 
 export function ThemeButton({ className = '' }: { className?: string }) {
   const { theme } = useSettings()
   const next = theme === 'system' ? 'light' : theme === 'light' ? 'dark' : 'system'
-  const names = { system: '跟隨系統', light: '日間', dark: '夜間' }
+  const names = { system: tr('跟隨系統', 'System'), light: tr('日間', 'Light'), dark: tr('夜間', 'Dark') }
   const Icon = { system: Monitor, light: Sun, dark: Moon }[theme]
   return (
-    <button type="button" className={`btn btn-ghost btn-icon ${className}`} onClick={() => updateSettings({ theme: next })} aria-label={`主題：${names[theme]}，切換為${names[next]}`} title={`主題：${names[theme]}`}>
+    <button type="button" className={`btn btn-ghost btn-icon ${className}`} onClick={() => updateSettings({ theme: next })} aria-label={tr(`主題：${names[theme]}，切換為${names[next]}`, `Theme: ${names[theme]}. Switch to ${names[next]}`)} title={tr(`主題：${names[theme]}`, `Theme: ${names[theme]}`)}>
       <Icon size={18} />
     </button>
   )
@@ -30,21 +32,21 @@ export function Shell({ onSearch }: { onSearch: () => void }) {
   for (const b of published) for (const c of b.collectionIds) counts.set(c, (counts.get(c) ?? 0) + 1)
   return (
     <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
-      <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }} className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2">跳到主要內容</a>
+      <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }} className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2">{tr('跳到主要內容', 'Skip to main content')}</a>
       <aside className="no-print sticky top-0 hidden h-dvh flex-col border-r border-line bg-surface lg:flex">
         <Link to="/" className="px-5 pb-4 pt-5">
-          <span className="block font-display text-xl font-bold leading-tight">知識校園</span>
-          <span className="text-xs text-ink-3">Knowledge Campus</span>
+          <span className="block font-display text-xl font-bold leading-tight">{tr('知識校園', 'Knowledge Campus')}</span>
+          {language === 'zh' && <span className="text-xs text-ink-3">Knowledge Campus</span>}
         </Link>
-        <nav aria-label="主要導覽" className="px-3">
+        <nav aria-label={tr('主要導覽', 'Main navigation')} className="px-3">
           {NAV.map(({ to, label, icon: Icon }) => (
             <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `flex min-h-10 items-center gap-3 rounded-lg px-3 text-[0.95rem] ${isActive ? 'bg-moss-soft font-semibold text-moss-ink' : 'text-ink-2 hover:bg-sunken hover:text-ink'}`}>
               <Icon size={18} aria-hidden />{label}
             </NavLink>
           ))}
         </nav>
-        <nav aria-label="館藏" className="mt-5 min-h-0 flex-1 overflow-y-auto border-t border-line px-3 py-4">
-          <p className="px-3 pb-1 text-sm font-semibold text-ink-2">館藏</p>
+        <nav aria-label={tr('館藏', 'Collections')} className="mt-5 min-h-0 flex-1 overflow-y-auto border-t border-line px-3 py-4">
+          <p className="px-3 pb-1 text-sm font-semibold text-ink-2">{tr('館藏', 'Collections')}</p>
           {collections.map((c) => (
             <NavLink key={c.id} to={`/library/${c.id}`} className={({ isActive }) => `flex min-h-9 items-center gap-2.5 rounded-lg px-3 text-sm ${isActive ? 'bg-sunken font-semibold text-ink' : 'text-ink-2 hover:bg-sunken hover:text-ink'}`}>
               <span aria-hidden className="w-5 text-center">{c.icon}</span>
@@ -55,13 +57,14 @@ export function Shell({ onSearch }: { onSearch: () => void }) {
         </nav>
         <div className="flex items-center gap-2 border-t border-line p-3">
           <SearchButton onClick={onSearch} className="flex-1" />
+          <LanguageButton />
           <ThemeButton />
         </div>
       </aside>
       <main id="main" tabIndex={-1} className="min-w-0 pb-20 outline-none lg:pb-0">
         <Suspense fallback={<Loading />}><Outlet context={onSearch} /></Suspense>
       </main>
-      <nav aria-label="行動版導覽" className="no-print fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden">
+      <nav aria-label={tr('行動版導覽', 'Mobile navigation')} className="no-print fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden">
         {NAV.map(({ to, label, icon: Icon }) => (
           <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `flex flex-col items-center gap-0.5 py-2 text-xs ${isActive ? 'font-semibold text-moss-ink' : 'text-ink-2'}`}>
             <Icon size={20} aria-hidden />{label}
@@ -75,7 +78,7 @@ export function Shell({ onSearch }: { onSearch: () => void }) {
 export function SearchButton({ onClick, className = '' }: { onClick: () => void; className?: string }) {
   return (
     <button type="button" onClick={onClick} className={`btn justify-start text-ink-2 ${className}`}>
-      <Search size={16} aria-hidden /><span>搜尋</span><kbd className="ml-auto hidden pl-3 font-sans text-xs text-ink-3 sm:inline">Ctrl K</kbd>
+      <Search size={16} aria-hidden /><span>{tr('搜尋', 'Search')}</span><kbd className="ml-auto hidden pl-3 font-sans text-xs text-ink-3 sm:inline">Ctrl K</kbd>
     </button>
   )
 }
@@ -87,18 +90,19 @@ export function TopBar({ crumbs, children }: { crumbs: Crumb[]; children?: React
   const onSearch = useOutletContext<() => void>()
   return (
     <header className="no-print sticky top-0 z-20 flex min-h-14 items-center gap-2 border-b border-line bg-paper px-4 sm:px-6">
-      <nav aria-label="麵包屑" className="flex min-w-0 flex-1 items-center gap-1 text-sm text-ink-2">
+      <nav aria-label={tr('麵包屑', 'Breadcrumb')} className="flex min-w-0 flex-1 items-center gap-1 overflow-hidden text-sm text-ink-2">
         {crumbs.map((c, i) => (
           <Fragment key={i}>
             {i > 0 && <ChevronRight size={14} className={`shrink-0 text-ink-3 ${i < crumbs.length - 1 ? 'hidden sm:block' : ''}`} aria-hidden />}
             {c.to
-              ? <Link to={c.to} className={`truncate rounded px-1 py-1 hover:text-ink hover:underline ${i < crumbs.length - 2 ? 'hidden sm:block' : 'shrink-0'}`}>{c.label}</Link>
+              ? <Link to={c.to} className={`truncate rounded px-1 py-1 hover:text-ink hover:underline ${i < crumbs.length - 2 ? 'hidden sm:block' : 'max-w-full shrink-0'}`}>{c.label}</Link>
               : <span aria-current="page" className="truncate px-1 font-medium text-ink">{c.label}</span>}
           </Fragment>
         ))}
       </nav>
       {children}
-      <button type="button" className="btn btn-ghost btn-icon lg:hidden" onClick={onSearch} aria-label="搜尋"><Search size={18} /></button>
+      <button type="button" className="btn btn-ghost btn-icon lg:hidden" onClick={onSearch} aria-label={tr('搜尋', 'Search')}><Search size={18} /></button>
+      <LanguageButton className="lg:hidden" />
       <ThemeButton className="lg:hidden" />
     </header>
   )

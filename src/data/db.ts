@@ -1,3 +1,4 @@
+import { tr } from '@/core/i18n'
 import Dexie, { liveQuery, type Table } from 'dexie'
 import type { Collection, KnowledgeBook } from '@/core/schema'
 import type { Bookmark, Draft, Favorite, Note, Progress } from './repository'
@@ -40,7 +41,7 @@ export function watchTables(tables: Table[], listener: () => void): () => void {
       if (first) first = false
       else listener()
     },
-    error: (e) => console.error('資料監看失敗', e),
+    error: (e) => console.error(tr('資料監看失敗', 'Failed to watch the data'), e),
   })
   return () => sub.unsubscribe()
 }

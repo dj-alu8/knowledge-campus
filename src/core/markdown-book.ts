@@ -2,6 +2,7 @@
  * 一書一檔的 Markdown 格式：YAML Front Matter + 章節。
  * 章節以 `# 標題 {#chapter-id level=3}` 切分；完全沒有標記時退回一般 H1 切分，方便匯入現成筆記。
  */
+import { tr } from './i18n.ts'
 import { parse as parseYaml, stringify as stringifyYaml } from 'yaml'
 import { slugify, uniqueId } from './ids.ts'
 import type { Chapter, KnowledgeBook } from './schema.ts'
@@ -38,16 +39,16 @@ export function parseChapters(body: string): Chapter[] {
   }
   const chapters: Chapter[] = sections.map(({ lines: l, ...rest }) => ({ ...rest, content: l.join('\n').trim() }))
   const intro = preamble.join('\n').trim()
-  if (intro) chapters.unshift({ id: uniqueId('intro', chapters.map((c) => c.id)), title: '內容', content: intro })
+  if (intro) chapters.unshift({ id: uniqueId('intro', chapters.map((c) => c.id)), title: tr('內容', 'Content'), content: intro })
   return chapters
 }
 
 export function parseMarkdownBook(source: string): Record<string, unknown> {
   const text = source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n')
   const m = /^---\n([\s\S]*?)\n---(?:\n|$)/.exec(text)
-  if (!m) throw new Error('找不到 Front Matter（檔案需以 --- 開頭）')
+  if (!m) throw new Error(tr('找不到 Front Matter（檔案需以 --- 開頭）', 'No front matter found (the file must start with ---)'))
   const meta = parseYaml(m[1], { maxAliasCount: 50 }) as unknown
-  if (typeof meta !== 'object' || meta === null || Array.isArray(meta)) throw new Error('Front Matter 必須是 YAML 物件')
+  if (typeof meta !== 'object' || meta === null || Array.isArray(meta)) throw new Error(tr('Front Matter 必須是 YAML 物件', 'Front matter must be a YAML object'))
   return { ...(meta as Record<string, unknown>), chapters: parseChapters(text.slice(m[0].length)) }
 }
 

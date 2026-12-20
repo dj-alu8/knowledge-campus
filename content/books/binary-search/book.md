@@ -30,7 +30,7 @@ relationships:
 references:
   - { title: Programming pearls, authors: Jon Bentley, year: 1984, source: 'Communications of the ACM 27(9), 865–873', url: 'https://doi.org/10.1145/358234.381162', verified: true }
   - { title: 'Extra, Extra - Read All About It: Nearly All Binary Searches and Mergesorts are Broken', authors: Joshua Bloch, year: 2006, source: Google Research Blog, url: 'https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/', verified: false }
-  - { title: 'The Art of Computer Programming, Volume 3: Sorting and Searching（6.2.1 節）', authors: Donald E. Knuth, source: Addison-Wesley, verified: false }
+  - { title: 'The Art of Computer Programming, Volume 3: Sorting and Searching (§6.2.1)', authors: Donald E. Knuth, source: Addison-Wesley, verified: false }
 visualization: { pluginId: binary-search, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20

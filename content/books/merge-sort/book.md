@@ -29,8 +29,8 @@ relationships:
   - { type: related, targetId: insertion-sort, note: 子區間很短時常改用它 }
   - { type: related, label: 快取區域性 Cache Locality, note: 合併時循序讀寫，對快取友善 }
 references:
-  - { title: 'The Art of Computer Programming, Volume 3: Sorting and Searching（5.2.4 節）', authors: Donald E. Knuth, source: Addison-Wesley, verified: false }
-  - { title: Introduction to Algorithms（Merge sort 章節）, authors: 'Cormen, Leiserson, Rivest, Stein', source: MIT Press, verified: false }
+  - { title: 'The Art of Computer Programming, Volume 3: Sorting and Searching (§5.2.4)', authors: Donald E. Knuth, source: Addison-Wesley, verified: false }
+  - { title: Introduction to Algorithms (chapter “Merge sort”), authors: 'Cormen, Leiserson, Rivest, Stein', source: MIT Press, verified: false }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

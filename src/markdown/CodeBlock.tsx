@@ -1,9 +1,10 @@
+import { tr } from '@/core/i18n'
 import { Check, Copy } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { toast } from '@/app/ui'
 import { highlight } from './highlight'
 
-const NAMES: Record<string, string> = { cpp: 'C++', 'c++': 'C++', python: 'Python', py: 'Python', javascript: 'JavaScript', js: 'JavaScript', typescript: 'TypeScript', ts: 'TypeScript', text: '文字', '': '文字', pseudocode: '虛擬碼' }
+const NAMES: Record<string, string> = { cpp: 'C++', 'c++': 'C++', python: 'Python', py: 'Python', javascript: 'JavaScript', js: 'JavaScript', typescript: 'TypeScript', ts: 'TypeScript', text: tr('文字', 'Text'), '': tr('文字', 'Text'), pseudocode: tr('虛擬碼', 'Pseudocode') }
 const nameOf = (lang: string) => NAMES[lang] ?? lang
 
 function CopyButton({ code }: { code: string }) {
@@ -14,10 +15,10 @@ function CopyButton({ code }: { code: string }) {
       className="btn btn-ghost min-h-8 px-2 text-xs"
       onClick={() => navigator.clipboard.writeText(code).then(
         () => { setDone(true); setTimeout(() => setDone(false), 1600) },
-        () => toast('瀏覽器不允許存取剪貼簿，請手動選取複製', { tone: 'error' }),
+        () => toast(tr('瀏覽器不允許存取剪貼簿，請手動選取複製', 'The browser blocked clipboard access. Please select and copy the code by hand'), { tone: 'error' }),
       )}
     >
-      {done ? <Check size={14} /> : <Copy size={14} />}{done ? '已複製' : '複製'}
+      {done ? <Check size={14} /> : <Copy size={14} />}{done ? tr('已複製', 'Copied') : tr('複製', 'Copy')}
     </button>
   )
 }
@@ -48,7 +49,7 @@ export function CodeBlock({ items }: { items: { lang: string; code: string }[] }
     <div className="overflow-hidden rounded-xl border border-line bg-surface">
       <div className="flex items-center justify-between gap-2 border-b border-line bg-sunken/60 px-2 py-1">
         {items.length > 1 ? (
-          <div role="tablist" aria-label="程式語言" className="flex gap-1">
+          <div role="tablist" aria-label={tr('程式語言', 'Programming language')} className="flex gap-1">
             {items.map((i) => (
               <button key={i.lang} type="button" role="tab" aria-selected={i === item} onClick={() => { preferred = i.lang; setLang(i.lang) }} className={`min-h-8 rounded-md px-3 text-sm ${i === item ? 'bg-surface font-semibold text-moss-ink shadow-soft' : 'text-ink-2 hover:text-ink'}`}>{nameOf(i.lang)}</button>
             ))}

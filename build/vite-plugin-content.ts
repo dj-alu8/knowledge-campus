@@ -7,9 +7,10 @@ import { loadContent, type LoadedContent } from './content-loader.ts'
 const PREFIX = '\0virtual:kc/'
 
 /**
- * virtual:kc/index      書目摘要 + 每本書的 lazy loader
- * virtual:kc/book/<id>  單一書籍全文（各自成為一個 chunk）
- * virtual:kc/fulltext   全文搜尋索引，第一次搜尋時才載入
+ * virtual:kc/assets            書籍圖片的網址
+ * virtual:kc/<zh|en>/index     書目摘要 + 每本書的 lazy loader
+ * virtual:kc/<zh|en>/book/<id> 單一書籍全文（各自成為一個 chunk）
+ * virtual:kc/<zh|en>/fulltext  全文搜尋索引，第一次搜尋時才載入
  */
 export function knowledgeContent(): Plugin {
   let root = process.cwd()
@@ -33,19 +34,29 @@ export function knowledgeContent(): Plugin {
     },
     load(id) {
       if (!id.startsWith(PREFIX)) return
-      const { books, collections, assets } = content ?? load()
-      const key = id.slice(PREFIX.length)
-      if (key === 'index') {
-        const loaders = books.map((b) => `${JSON.stringify(b.id)}: () => import('virtual:kc/book/${b.id}')`)
+      const loaded = content ?? load()
+      const [lang, ...rest] = id.slice(PREFIX.length).split('/')
+      const key = rest.join('/')
+      const { books, collections } = lang === 'en' ? loaded.en : loaded
+      const { assets } = loaded
+      if (lang === 'assets') {
         const files = books.flatMap((b) => (assets[b.id] ?? []).map((f) => ({ id: b.id, f })))
         return `${files.map(({ id, f }, i) => `import a${i} from '/content/books/${id}/assets/${f}?url'`).join('\n')}
-export const assets = [${files.map(({ id, f }, i) => `{ bookId: ${JSON.stringify(id)}, path: ${JSON.stringify(`./assets/${f}`)}, url: a${i} }`).join(', ')}]
-export const collections = ${JSON.stringify(collections)}
+export const assets = [${files.map(({ id, f }, i) => `{ bookId: ${JSON.stringify(id)}, path: ${JSON.stringify(`./assets/${f}`)}, url: a${i} }`).join(', ')}]`
+      }
+      if (key === 'index') {
+        const loaders = books.map((b) => `${JSON.stringify(b.id)}: () => import('virtual:kc/${lang}/book/${b.id}')`)
+        return `export const collections = ${JSON.stringify(collections)}
 export const books = ${JSON.stringify(books.map((b) => toSummary(b)))}
 export const loaders = { ${loaders.join(',\n')} }`
       }
       if (key === 'fulltext') {
-        const entries = books.map((b) => [b.id, plainText(b.chapters.map((c) => `${c.title}\n${c.content}`).join('\n'))])
+        const entries = books.map((b, i) => {
+          const text = plainText(b.chapters.map((c) => `${c.title}\n${c.content}`).join('\n'))
+          // 英文介面仍可用中文書名與標籤找到書
+          const zh = loaded.books[i]
+          return [b.id, lang === 'en' && loaded.en.translated.includes(b.id) ? `${text} ${zh.title} ${zh.tags.join(' ')}` : text]
+        })
         return `export default ${JSON.stringify(Object.fromEntries(entries))}`
       }
       const book = books.find((b) => `book/${b.id}` === key)

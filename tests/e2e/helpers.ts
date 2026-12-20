@@ -58,3 +58,21 @@ export async function playViz(page: Page, slug: string) {
   await expect(viz.getByRole('button', { name: '下一步' })).toBeDisabled()
   return viz
 }
+
+export async function switchToEnglish(page: Page) {
+  await page.getByRole('button', { name: 'Switch to English' }).first().click()
+  await expect(page.getByRole('button', { name: '切換為中文' }).first()).toBeVisible()
+}
+
+export async function playVizEnglish(page: Page, slug: string) {
+  await page.goto(`/#/book/${slug}`)
+  await page.getByRole('button', { name: 'Interactive demo' }).click()
+  const viz = page.getByTestId('viz')
+  const counter = viz.getByTestId('viz-counter')
+  const start = await counter.innerText()
+  await viz.getByRole('button', { name: 'Next step' }).click()
+  await expect(counter).not.toHaveText(start)
+  await viz.getByRole('slider', { name: 'Timeline' }).press('End')
+  await expect(viz.getByRole('button', { name: 'Next step' })).toBeDisabled()
+  expect(await viz.innerText()).not.toMatch(/[\u3400-\u9fff]/)
+}

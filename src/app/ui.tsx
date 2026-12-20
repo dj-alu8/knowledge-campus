@@ -1,3 +1,4 @@
+import { locale, tr } from '@/core/i18n'
 import { X } from 'lucide-react'
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { DIFFICULTY_LABELS } from '@/core/labels'
@@ -31,7 +32,7 @@ export function DialogHeader({ title, onClose }: { title: string; onClose: () =>
   return (
     <div className="flex items-center justify-between gap-4 px-5 pt-4">
       <h2 className="text-xl">{title}</h2>
-      <button type="button" className="btn btn-ghost btn-icon" onClick={onClose} aria-label="關閉"><X size={18} /></button>
+      <button type="button" className="btn btn-ghost btn-icon" onClick={onClose} aria-label={tr('關閉', 'Close')}><X size={18} /></button>
     </div>
   )
 }
@@ -77,7 +78,7 @@ export function Feedback() {
             <h2 className="text-xl">{ask.title}</h2>
             <p className="mt-2 whitespace-pre-line text-ink-2">{ask.body}</p>
             <div className="mt-6 flex justify-end gap-2">
-              <button type="button" className="btn" onClick={() => answer(false)}>取消</button>
+              <button type="button" className="btn" onClick={() => answer(false)}>{tr('取消', 'Cancel')}</button>
               <button type="button" className={`btn ${ask.danger ? 'btn-danger' : 'btn-primary'}`} onClick={() => answer(true)}>{ask.action}</button>
             </div>
           </div>
@@ -103,7 +104,7 @@ export function DifficultyMark({ value }: { value: Difficulty }) {
 export function ProgressBar({ value, className = '' }: { value: number; className?: string }) {
   const pct = Math.round(value * 100)
   return (
-    <div role="progressbar" aria-label="閱讀進度" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className={`h-1.5 overflow-hidden rounded-full bg-sunken ${className}`}>
+    <div role="progressbar" aria-label={tr('閱讀進度', 'Reading progress')} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className={`h-1.5 overflow-hidden rounded-full bg-sunken ${className}`}>
       <div className="h-full rounded-full bg-moss transition-[width]" style={{ width: `${pct}%` }} />
     </div>
   )
@@ -118,7 +119,7 @@ export function Empty({ title, children }: { title: string; children?: ReactNode
   )
 }
 
-export function Loading({ label = '載入中…' }: { label?: string }) {
+export function Loading({ label = tr('載入中…', 'Loading…') }: { label?: string }) {
   return <div role="status" className="grid min-h-[40vh] place-items-center text-ink-3">{label}</div>
 }
 
@@ -133,8 +134,8 @@ export function useDebounced<T>(value: T, ms: number): T {
 
 export function useTitle(title: string) {
   useEffect(() => {
-    document.title = title ? `${title} — 知識校園` : 'Knowledge Campus — 知識校園'
+    document.title = title ? tr(`${title} — 知識校園`, `${title} — Knowledge Campus`) : tr('Knowledge Campus — 知識校園', 'Knowledge Campus')
   }, [title])
 }
 
-export const formatDate = (iso: string) => new Date(iso).toLocaleDateString('zh-TW', { year: 'numeric', month: 'short', day: 'numeric' })
+export const formatDate = (iso: string) => new Date(iso).toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric' })

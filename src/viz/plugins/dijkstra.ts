@@ -1,3 +1,4 @@
+import { tr } from '@/core/i18n'
 import { randomInt } from '../parse'
 import { StepRecorder } from '../recorder'
 import { definePlugin, type Mark } from '../types'
@@ -8,11 +9,11 @@ const show = (d: number) => (d === Infinity ? '∞' : String(d))
 
 export default definePlugin<Input>({
   id: 'dijkstra',
-  title: 'Dijkstra 最短路徑',
+  title: tr('Dijkstra 最短路徑', 'Dijkstra’s Shortest Paths'),
   code: [
     { text: 'dist[v] ← ∞;  dist[s] ← 0', label: 'init' },
     { text: 'PQ ← {(0, s)}', label: 'init' },
-    { text: 'while PQ 不是空的:', label: 'loop' },
+    { text: tr('while PQ 不是空的:', 'while PQ is not empty:'), label: 'loop' },
     { text: '    (d, u) ← PQ.extract_min()', label: 'pop' },
     { text: '    if d > dist[u]: continue', label: 'stale' },
     { text: '    for each edge (u, v, w):', label: 'edge' },
@@ -22,9 +23,9 @@ export default definePlugin<Input>({
     { text: 'return dist, prev', label: 'end' },
   ],
   fields: [
-    { key: 'edges', label: '邊與權重', hint: '格式 A-B:4，以逗號分隔；最多 8 個節點、16 條邊', multiline: true },
-    { key: 'source', label: '起點' },
-    { key: 'directed', label: '圖的類型', options: [{ value: 'no', label: '無向圖' }, { value: 'yes', label: '有向圖' }] },
+    { key: 'edges', label: tr('邊與權重', 'Edges and weights'), hint: tr('格式 A-B:4，以逗號分隔；最多 8 個節點、16 條邊', 'Format A-B:4, separated by commas. Up to 8 nodes and 16 edges'), multiline: true },
+    { key: 'source', label: tr('起點', 'Source') },
+    { key: 'directed', label: tr('圖的類型', 'Graph type'), options: [{ value: 'no', label: tr('無向圖', 'Undirected') }, { value: 'yes', label: tr('有向圖', 'Directed') }] },
   ],
   defaultInput: { edges: 'A-B:4, A-C:2, C-B:1, B-D:5, C-D:8, C-E:10, D-E:2, D-F:6, E-F:3', source: 'A', directed: 'no' },
   randomInput(random = Math.random) {
@@ -43,27 +44,27 @@ export default definePlugin<Input>({
     const seen = new Set<string>()
     const edges = raw.edges.split(/[,，;\n]+/).map((s) => s.trim()).filter(Boolean).map((s) => {
       const m = /^([\p{L}\p{N}]{1,3})\s*(?:->|-|–)\s*([\p{L}\p{N}]{1,3})\s*[:：]\s*(-?\d+)$/u.exec(s)
-      if (!m) throw new Error(`看不懂「${s}」，請使用像 A-B:4 的格式`)
+      if (!m) throw new Error(tr(`看不懂「${s}」，請使用像 A-B:4 的格式`, `Cannot read “${s}”. Use a format like A-B:4`))
       const [, from, to, w] = m
       const weight = Number(w)
-      if (weight < 0) throw new Error(`「${s}」是負權重。Dijkstra 不能處理負權邊，請改用 Bellman-Ford`)
-      if (weight > 999) throw new Error('權重請不要超過 999')
-      if (from === to) throw new Error(`「${s}」連到自己，不會影響最短路徑，請移除`)
+      if (weight < 0) throw new Error(tr(`「${s}」是負權重。Dijkstra 不能處理負權邊，請改用 Bellman-Ford`, `“${s}” has a negative weight. Dijkstra cannot handle negative edges; use Bellman-Ford instead`))
+      if (weight > 999) throw new Error(tr('權重請不要超過 999', 'Weights cannot exceed 999'))
+      if (from === to) throw new Error(tr(`「${s}」連到自己，不會影響最短路徑，請移除`, `“${s}” is a self-loop. It never affects shortest paths, so please remove it`))
       const key = directed ? `${from}>${to}` : [from, to].sort().join('>')
-      if (seen.has(key)) throw new Error(`${from} 與 ${to} 之間的邊重複了`)
+      if (seen.has(key)) throw new Error(tr(`${from} 與 ${to} 之間的邊重複了`, `The edge between ${from} and ${to} is repeated`))
       seen.add(key)
       return { from, to, weight }
     })
     const nodes = [...new Set(edges.flatMap((e) => [e.from, e.to]))].sort()
     const source = raw.source.trim()
-    if (!edges.length) throw new Error('至少需要一條邊')
-    if (nodes.length > 8) throw new Error('最多 8 個節點，畫面才看得清楚')
-    if (edges.length > 16) throw new Error('最多 16 條邊，畫面才看得清楚')
-    if (!nodes.includes(source)) throw new Error(`圖中沒有起點「${source}」`)
+    if (!edges.length) throw new Error(tr('至少需要一條邊', 'At least one edge is required'))
+    if (nodes.length > 8) throw new Error(tr('最多 8 個節點，畫面才看得清楚', 'At most 8 nodes, so the picture stays readable'))
+    if (edges.length > 16) throw new Error(tr('最多 16 條邊，畫面才看得清楚', 'At most 16 edges, so the picture stays readable'))
+    if (!nodes.includes(source)) throw new Error(tr(`圖中沒有起點「${source}」`, `The source “${source}” is not in the graph`))
     return { nodes, edges, source, directed }
   },
   run({ nodes, edges, source, directed }) {
-    const rec = new StepRecorder(['取出節點', '檢查邊', '更新距離'])
+    const rec = new StepRecorder([tr('取出節點', 'Nodes popped'), tr('檢查邊', 'Edges checked'), tr('更新距離', 'Distance updates')])
     const dist = new Map(nodes.map((n) => [n, Infinity]))
     const prev = new Map<string, string>()
     const settled = new Set<string>()
@@ -81,7 +82,7 @@ export default definePlugin<Input>({
         edges: edges.map((e) => ({ ...e, mark: at.edge?.[0] === e ? at.edge[1] : inTree(e) ? 'done' : at.final ? 'excluded' : undefined })),
       },
       variables: { u: at.u ?? '—', ...Object.fromEntries(nodes.map((n) => [`dist[${n}]`, show(dist.get(n)!) + (prev.has(n) ? ` ← ${prev.get(n)}` : '')])) },
-      aside: { title: 'Priority Queue（小的先出）', items: pq.map((x) => `(${x.d}, ${x.v})`) },
+      aside: { title: tr('Priority Queue（小的先出）', 'Priority queue (smallest first)'), items: pq.map((x) => `(${x.d}, ${x.v})`) },
     })
     const push = (d: number, v: string) => {
       pq.push({ d, v })
@@ -89,34 +90,34 @@ export default definePlugin<Input>({
     }
     dist.set(source, 0)
     push(0, source)
-    snap('init', `起點 ${source} 的距離是 0，其他節點還不知道怎麼去，先記為 ∞。`, '把起點放進 Priority Queue，接下來永遠先處理目前最近的節點。', { node: [source, 'changed'] })
+    snap('init', tr(`起點 ${source} 的距離是 0，其他節點還不知道怎麼去，先記為 ∞。`, `The source ${source} has distance 0. No route to the other nodes is known yet, so they start at ∞.`), tr('把起點放進 Priority Queue，接下來永遠先處理目前最近的節點。', 'Put the source in the priority queue. From here on, always process the nearest node.'), { node: [source, 'changed'] })
     while (pq.length) {
       const { d, v: u } = pq.shift()!
-      rec.count('取出節點')
+      rec.count(tr('取出節點', 'Nodes popped'))
       if (d > dist.get(u)!) {
-        snap('stale', `取出 (${d}, ${u})，但 ${u} 已經有更短的距離 ${dist.get(u)}，直接略過。`, '這是稍早留下的過期紀錄。略過它，比在佇列中尋找並修改舊紀錄更簡單。', { u })
+        snap('stale', tr(`取出 (${d}, ${u})，但 ${u} 已經有更短的距離 ${dist.get(u)}，直接略過。`, `Pop (${d}, ${u}), but ${u} already has a shorter distance ${dist.get(u)}. Skip it.`), tr('這是稍早留下的過期紀錄。略過它，比在佇列中尋找並修改舊紀錄更簡單。', 'This is a stale entry left earlier. Skipping it is simpler than finding and changing old entries in the queue.'), { u })
         continue
       }
       settled.add(u)
-      snap('pop', `取出目前最近的節點 ${u}，距離 ${d} 就此確定。`, u === source ? '所有權重都不是負的，到起點自己的距離不可能小於 0。' : `其他還沒確定的節點距離都不小於 ${d}，而權重不是負的，繞路不會更近。`, { u })
+      snap('pop', tr(`取出目前最近的節點 ${u}，距離 ${d} 就此確定。`, `Pop the nearest node ${u}. Its distance ${d} is now final.`), u === source ? tr('所有權重都不是負的，到起點自己的距離不可能小於 0。', 'No weight is negative, so the distance from the source to itself cannot be below 0.') : tr(`其他還沒確定的節點距離都不小於 ${d}，而權重不是負的，繞路不會更近。`, `Every unsettled node is at distance ${d} or more, and no weight is negative, so a detour cannot be shorter.`), { u })
       for (const e of edges) {
         const v = e.from === u ? e.to : !directed && e.to === u ? e.from : undefined
         if (v === undefined || settled.has(v)) continue
-        rec.count('檢查邊')
+        rec.count(tr('檢查邊', 'Edges checked'))
         const candidate = d + e.weight
         const old = dist.get(v)!
         const better = candidate < old
-        snap('edge', `檢查 ${u} → ${v}：${d} + ${e.weight} = ${candidate}，目前 dist[${v}] = ${show(old)}。`, better ? '新路線比較短，需要更新。' : '沒有比較短，保留原本的路線。', { u, node: [v, 'active'], edge: [e, 'active'] })
+        snap('edge', tr(`檢查 ${u} → ${v}：${d} + ${e.weight} = ${candidate}，目前 dist[${v}] = ${show(old)}。`, `Check ${u} → ${v}: ${d} + ${e.weight} = ${candidate}; currently dist[${v}] = ${show(old)}.`), better ? tr('新路線比較短，需要更新。', 'The new route is shorter, so an update is needed.') : tr('沒有比較短，保留原本的路線。', 'It is not shorter, so keep the existing route.'), { u, node: [v, 'active'], edge: [e, 'active'] })
         if (!better) continue
         dist.set(v, candidate)
         prev.set(v, u)
-        rec.count('更新距離')
+        rec.count(tr('更新距離', 'Distance updates'))
         push(candidate, v)
-        snap('relax', `把 dist[${v}] 更新為 ${candidate}，並記住是從 ${u} 過來的。`, '這個動作稱為鬆弛（relaxation）。', { u, node: [v, 'changed'], edge: [e, 'changed'] })
+        snap('relax', tr(`把 dist[${v}] 更新為 ${candidate}，並記住是從 ${u} 過來的。`, `Update dist[${v}] to ${candidate} and remember that we came from ${u}.`), tr('這個動作稱為鬆弛（relaxation）。', 'This operation is called relaxation.'), { u, node: [v, 'changed'], edge: [e, 'changed'] })
       }
     }
     const lost = nodes.filter((n) => dist.get(n) === Infinity)
-    snap('end', `Priority Queue 空了，從 ${source} 出發的所有最短距離都已確定。${lost.length ? `無法到達的節點：${lost.join('、')}。` : ''}`, '標示的邊組成最短路徑樹，沿著 prev 往回走就能還原每一條路線。', { final: true })
+    snap('end', tr(`Priority Queue 空了，從 ${source} 出發的所有最短距離都已確定。${lost.length ? `無法到達的節點：${lost.join('、')}。` : ''}`, `The priority queue is empty. All shortest distances from ${source} are final.${lost.length ? ` Unreachable nodes: ${lost.join(', ')}.` : ''}`), tr('標示的邊組成最短路徑樹，沿著 prev 往回走就能還原每一條路線。', 'The highlighted edges form a shortest-path tree. Follow prev backwards to recover each route.'), { final: true })
     return rec.steps
   },
 })

@@ -27,7 +27,7 @@ relationships:
   - { type: alternative, targetId: insertion-sort, note: 對接近排序的資料快得多 }
   - { type: alternative, targetId: bubble-sort, note: 穩定，但交換次數較多 }
 references:
-  - { title: 'The Art of Computer Programming, Volume 3: Sorting and Searching（5.2.3 節）', authors: Donald E. Knuth, source: Addison-Wesley, verified: false }
+  - { title: 'The Art of Computer Programming, Volume 3: Sorting and Searching (§5.2.3)', authors: Donald E. Knuth, source: Addison-Wesley, verified: false }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

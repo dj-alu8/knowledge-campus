@@ -1,3 +1,4 @@
+import { tr } from '@/core/i18n'
 import { FileText, FileUp, LayoutTemplate, Zap } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
@@ -10,9 +11,9 @@ import { Field, ShelfPicker } from './fields'
 import { StudioLayout } from './StudioLayout'
 
 const MODES = [
-  { id: 'quick', label: '快速新增', hint: '名稱、分類與一句核心想法，立刻上架', icon: Zap },
-  { id: 'template', label: '使用模板', hint: '依知識類型建立完整章節，再慢慢填寫', icon: LayoutTemplate },
-  { id: 'blank', label: '空白書籍', hint: '從零開始安排自己的章節', icon: FileText },
+  { id: 'quick', label: tr('快速新增', 'Quick add'), hint: tr('名稱、分類與一句核心想法，立刻上架', 'A name, a category and one core idea, straight onto the shelf'), icon: Zap },
+  { id: 'template', label: tr('使用模板', 'Use a template'), hint: tr('依知識類型建立完整章節，再慢慢填寫', 'Start with the full set of chapters for a knowledge type and fill them in over time'), icon: LayoutTemplate },
+  { id: 'blank', label: tr('空白書籍', 'Blank book'), hint: tr('從零開始安排自己的章節', 'Arrange your own chapters from scratch'), icon: FileText },
 ] as const
 type Mode = (typeof MODES)[number]['id']
 
@@ -37,11 +38,11 @@ export default function NewBookPage() {
     try {
       const book = await knowledge.create({
         title: title.trim(), englishTitle: englishTitle.trim(), coreIdea: coreIdea.trim(), type, ...place,
-        chapters: mode === 'blank' ? [{ id: 'chapter-1', title: '第一章', content: '' }] : chaptersFor(type),
+        chapters: mode === 'blank' ? [{ id: 'chapter-1', title: tr('第一章', 'Chapter one'), content: '' }] : chaptersFor(type),
         status: mode === 'quick' ? 'published' : 'draft',
       })
       if (mode === 'quick') {
-        toast(`《${book.title}》已上架`, { action: { label: '繼續撰寫', run: () => navigate(`/studio/edit/${book.id}`) } })
+        toast(tr(`《${book.title}》已上架`, `“${book.title}” is on the shelf`), { action: { label: tr('繼續撰寫', 'Keep writing'), run: () => navigate(`/studio/edit/${book.id}`) } })
         navigate(`/book/${book.slug}`)
       } else navigate(`/studio/edit/${book.id}`)
     } catch (e) {
@@ -50,25 +51,26 @@ export default function NewBookPage() {
     }
   }
   return (
-    <StudioLayout title="新增書籍" intro="先留下一個念頭就好，內容永遠可以之後再補。">
-      <div role="radiogroup" aria-label="建立方式" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <StudioLayout title={tr('新增書籍', 'New book')} intro={tr('先留下一個念頭就好，內容永遠可以之後再補。', 'Just catch the thought. The content can always come later.')}>
+      <span hidden data-unsaved={!!(title.trim() || englishTitle.trim() || coreIdea.trim())} />
+      <div role="radiogroup" aria-label={tr('建立方式', 'How to create it')} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {MODES.map(({ id, label, hint, icon: Icon }) => (
           <button key={id} type="button" role="radio" aria-checked={mode === id} onClick={() => setMode(id)} className={`flex flex-col rounded-xl border p-4 text-left ${mode === id ? 'border-moss bg-moss-soft' : 'border-line bg-surface hover:border-ink-3'}`}>
             <span className="flex items-center gap-2 font-semibold"><Icon size={17} aria-hidden />{label}</span><span className="mt-1 block text-sm text-ink-2">{hint}</span>
           </button>
         ))}
-        <Link to="/studio/import" className="rounded-xl border border-line bg-surface p-4 hover:border-ink-3"><span className="flex items-center gap-2 font-semibold"><FileUp size={17} aria-hidden />匯入檔案</span><span className="mt-1 block text-sm text-ink-2">Markdown 或 JSON，可一次匯入多份</span></Link>
+        <Link to="/studio/import" className="rounded-xl border border-line bg-surface p-4 hover:border-ink-3"><span className="flex items-center gap-2 font-semibold"><FileUp size={17} aria-hidden />{tr('匯入檔案', 'Import files')}</span><span className="mt-1 block text-sm text-ink-2">{tr('Markdown 或 JSON，可一次匯入多份', 'Markdown or JSON, several at once')}</span></Link>
       </div>
       <form className="mt-7 grid gap-x-8 gap-y-5 lg:grid-cols-2" onSubmit={(e) => { e.preventDefault(); void create() }}>
         <div className="space-y-5">
-          <Field label="名稱（必填）"><input className="input" required maxLength={200} autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder="例如：Tarjan 演算法" /></Field>
-          <Field label="英文名稱" hint="會用來產生網址；可以留空"><input className="input" maxLength={200} value={englishTitle} onChange={(e) => setEnglish(e.target.value)} placeholder="Tarjan's Algorithm" /></Field>
-          <Field label="一句話核心想法"><textarea className="input min-h-20" maxLength={1000} value={coreIdea} onChange={(e) => setCore(e.target.value)} placeholder="如果只能記住一件事，會是什麼？" /></Field>
-          <Field label="知識類型"><select className="input" value={type} onChange={(e) => setType(e.target.value as KnowledgeType)}>{KNOWLEDGE_TYPES.map((t) => <option key={t} value={t}>{TYPE_LABELS[t]}</option>)}</select></Field>
-          {mode === 'template' && <div className="rounded-xl bg-sunken p-4 text-sm"><p className="font-semibold">將建立這些章節（可自由增刪）</p><ol className="mt-1 list-decimal pl-5 text-ink-2">{chaptersFor(type).map((c) => <li key={c.id}>{c.title}</li>)}</ol></div>}
+          <Field label={tr('名稱（必填）', 'Name (required)')}><input className="input" required maxLength={200} autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder={tr('例如：Tarjan 演算法', 'For example: Tarjan’s algorithm')} /></Field>
+          <Field label={tr('英文名稱', 'English name')} hint={tr('會用來產生網址；可以留空', 'Used for the URL. May be left empty')}><input className="input" maxLength={200} value={englishTitle} onChange={(e) => setEnglish(e.target.value)} placeholder="Tarjan's Algorithm" /></Field>
+          <Field label={tr('一句話核心想法', 'Core idea in one sentence')}><textarea className="input min-h-20" maxLength={1000} value={coreIdea} onChange={(e) => setCore(e.target.value)} placeholder={tr('如果只能記住一件事，會是什麼？', 'If you could remember only one thing, what would it be?')} /></Field>
+          <Field label={tr('知識類型', 'Knowledge type')}><select className="input" value={type} onChange={(e) => setType(e.target.value as KnowledgeType)}>{KNOWLEDGE_TYPES.map((t) => <option key={t} value={t}>{TYPE_LABELS[t]}</option>)}</select></Field>
+          {mode === 'template' && <div className="rounded-xl bg-sunken p-4 text-sm"><p className="font-semibold">{tr('將建立這些章節（可自由增刪）', 'These chapters will be created (add or remove freely)')}</p><ol className="mt-1 list-decimal pl-5 text-ink-2">{chaptersFor(type).map((c) => <li key={c.id}>{c.title}</li>)}</ol></div>}
         </div>
-        <div><span className="label">放在哪些書架？（可複選）</span><ShelfPicker {...place} onChange={setPlace} /><p className="mt-2 text-sm text-ink-3">找不到合適的分類？<Link className="underline" to="/studio/collections">建立新的館藏或書架</Link></p></div>
-        <div className="lg:col-span-2"><button className="btn btn-primary px-6" disabled={busy || !title.trim()}>{mode === 'quick' ? '建立並上架' : '建立並開始撰寫'}</button></div>
+        <div><span className="label">{tr('放在哪些書架？（可複選）', 'Which shelves? (choose any number)')}</span><ShelfPicker {...place} onChange={setPlace} /><p className="mt-2 text-sm text-ink-3">{tr('找不到合適的分類？', 'No suitable category? ')}<Link className="underline" to="/studio/collections">{tr('建立新的館藏或書架', 'Create a collection or shelf')}</Link></p></div>
+        <div className="lg:col-span-2"><button className="btn btn-primary px-6" disabled={busy || !title.trim()}>{mode === 'quick' ? tr('建立並上架', 'Create and shelve') : tr('建立並開始撰寫', 'Create and start writing')}</button></div>
       </form>
     </StudioLayout>
   )

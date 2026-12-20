@@ -4,11 +4,14 @@ import { join } from 'node:path'
 import { parseMarkdownBook } from '../src/core/markdown-book.ts'
 import { parseBook } from '../src/core/migrate.ts'
 import { collectionSchema, formatIssues, type Collection, type KnowledgeBook } from '../src/core/schema.ts'
+import { checkTranslation, collectionTranslationSchema, localizeBook, localizeCollection, type BookTranslation, type CollectionTranslation } from '../src/core/translation.ts'
 import { validateLibrary, type Issue } from '../src/core/validate.ts'
 
 export interface LoadedContent {
   books: KnowledgeBook[]
   collections: Collection[]
+  /** 英文版；沒有 book.en.md 的書保留中文內容，只換成英文書名 */
+  en: { books: KnowledgeBook[]; collections: Collection[]; translated: string[] }
   issues: Issue[]
   /** bookId → assets 目錄內的檔名 */
   assets: Record<string, string[]>
@@ -18,13 +21,26 @@ export function loadContent(root: string): LoadedContent {
   const issues: Issue[] = []
   const error = (code: string, where: string, message: string) => issues.push({ severity: 'error', code, where, message })
 
+  const warn = (where: string, message: string) => issues.push({ severity: 'warning', code: 'translation', where, message })
+
   const collections: Collection[] = []
+  const collectionText = new Map<string, CollectionTranslation>()
   const collectionDir = join(root, 'content/collections')
-  for (const file of readdirSync(collectionDir).filter((f) => f.endsWith('.json')).sort()) {
+  for (const file of readdirSync(collectionDir).filter((f) => f.endsWith('.json') && !f.endsWith('.en.json')).sort()) {
     try {
       const r = collectionSchema.safeParse(JSON.parse(readFileSync(join(collectionDir, file), 'utf8')))
-      if (r.success) collections.push(r.data)
-      else formatIssues(r.error).forEach((m) => error('schema', `collections/${file}`, m))
+      if (r.success) {
+        collections.push(r.data)
+        const en = file.replace(/\.json$/, '.en.json')
+        if (existsSync(join(collectionDir, en))) {
+          const t = collectionTranslationSchema.safeParse(JSON.parse(readFileSync(join(collectionDir, en), 'utf8')))
+          if (!t.success) formatIssues(t.error).forEach((m) => error('translation', `collections/${en}`, m))
+          else {
+            collectionText.set(r.data.id, t.data)
+            for (const k of Object.keys(t.data.shelves)) if (!r.data.shelves.some((s) => s.id === k)) error('translation', `collections/${en}`, `書架不存在：${k}`)
+          }
+        } else warn(`collections/${file}`, '沒有英文版（.en.json）')
+      } else formatIssues(r.error).forEach((m) => error('schema', `collections/${file}`, m))
     } catch (e) {
       error('schema', `collections/${file}`, String(e))
     }
@@ -32,6 +48,7 @@ export function loadContent(root: string): LoadedContent {
   collections.sort((a, b) => a.order - b.order)
 
   const books: KnowledgeBook[] = []
+  const bookText = new Map<string, BookTranslation>()
   const assets: Record<string, string[]> = {}
   const booksDir = join(root, 'content/books')
   for (const entry of readdirSync(booksDir, { withFileTypes: true }).filter((e) => e.isDirectory())) {
@@ -64,11 +81,36 @@ export function loadContent(root: string): LoadedContent {
       if (!files.includes(m[1])) error('broken-reference', where, `找不到 assets/${m[1]}`)
     }
     books.push(r.book)
+
+    const enFile = join(dir, 'book.en.md')
+    if (existsSync(enFile)) {
+      try {
+        const t = checkTranslation(r.book, parseMarkdownBook(readFileSync(enFile, 'utf8')))
+        t.errors.forEach((m) => error('translation', `${where}/book.en.md`, m))
+        t.warnings.forEach((m) => warn(`${where}/book.en.md`, m))
+        if (t.translation && !t.errors.length) bookText.set(r.book.id, t.translation)
+      } catch (e) {
+        error('translation', `${where}/book.en.md`, e instanceof Error ? e.message : String(e))
+      }
+    }
   }
 
   const pluginIds = new Set(
     readdirSync(join(root, 'src/viz/plugins')).filter((f) => f.endsWith('.ts')).map((f) => f.slice(0, -3)),
   )
   issues.push(...validateLibrary(books, collections, pluginIds))
-  return { books, collections, issues, assets }
+  const en = {
+    books: books.map((b) => localizeBook(b, bookText.get(b.id))),
+    collections: collections.map((c) => localizeCollection(c, collectionText.get(c.id))),
+    translated: [...bookText.keys()],
+  }
+  // 英文版另外檢查 schema、內部連結與圖片；與中文版相同的訊息不重複列出
+  const known = new Set(issues.map((i) => `${i.where}|${i.message}`))
+  for (const b of en.books.filter((x) => bookText.has(x.id))) {
+    const r = parseBook(b)
+    if (!r.ok) r.errors.forEach((m) => error('translation', `books/${b.id}/book.en.md`, m))
+    for (const m of b.chapters.map((c) => c.content).join('\n').matchAll(/\.\/assets\/([\w.-]+)/g)) if (!assets[b.id].includes(m[1])) error('broken-reference', `books/${b.id}/book.en.md`, `找不到 assets/${m[1]}`)
+  }
+  for (const i of validateLibrary(en.books, en.collections, pluginIds)) if (!known.has(`${i.where}|${i.message}`)) issues.push({ ...i, where: `${i.where}（英文版）` })
+  return { books, collections, en, issues, assets }
 }

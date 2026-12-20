@@ -1,3 +1,4 @@
+import { tr } from '@/core/i18n'
 import { useId } from 'react'
 import type { GraphView } from '../types'
 import { MARKS } from './marks'
@@ -8,7 +9,7 @@ export function GraphRenderer({ view }: { view: GraphView }) {
   const uid = useId().replace(/[^\w-]/g, '')
   const at = new Map(view.nodes.map((n) => [n.id, n]))
   return (
-    <svg viewBox="30 0 540 350" className="mx-auto block w-full max-w-2xl" role="img" aria-label={`圖：${view.nodes.map((n) => `${n.id} 距離 ${n.note}`).join('、')}`}>
+    <svg viewBox="30 0 540 350" className="mx-auto block w-full max-w-2xl" role="img" aria-label={tr(`圖：${view.nodes.map((n) => `${n.id} 距離 ${n.note}`).join('、')}`, `Graph: ${view.nodes.map((n) => `${n.id} distance ${n.note}`).join(', ')}`)}>
       <defs>{(Object.keys(MARKS) as (keyof typeof MARKS)[]).map((k) => <marker key={k} id={`${uid}-${k}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill={MARKS[k].stroke} /></marker>)}</defs>
       {view.edges.map((e) => {
         const a = at.get(e.from)!

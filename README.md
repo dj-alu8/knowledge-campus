@@ -28,7 +28,7 @@ npm run dev
 ## 新增內容
 
 - 在網站上：內容工作室 → 新增書籍，或匯入 Markdown／JSON。
-- 在專案裡：新增 `content/books/<id>/book.md`，不必修改任何程式碼。格式見 [CONTENT_GUIDE.md](CONTENT_GUIDE.md)。
+- 在專案裡：新增 `content/books/<id>/book.md`（英文版為同資料夾的 `book.en.md`），不必修改任何程式碼。格式見 [CONTENT_GUIDE.md](CONTENT_GUIDE.md)。
 
 ## 部署到 GitHub Pages
 

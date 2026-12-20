@@ -1,3 +1,4 @@
+import { tr } from '@/core/i18n'
 import 'katex/dist/katex.min.css'
 import type { Element } from 'hast'
 import { memo, useMemo, type ReactNode } from 'react'
@@ -27,7 +28,7 @@ function KnowledgeLink({ slug, children }: { slug: string; children?: ReactNode 
   const { books } = useStore()
   const book = books.find((b) => b.slug === slug || b.id === slug)
   const hasLabel = Array.isArray(children) ? children.length > 0 : !!children
-  if (!book) return <span className="rounded border border-dashed border-line px-1 text-ink-2" title="這個知識尚未收錄">{hasLabel ? children : slug}</span>
+  if (!book) return <span className="rounded border border-dashed border-line px-1 text-ink-2" title={tr('這個知識尚未收錄', 'This topic is not in the library yet')}>{hasLabel ? children : slug}</span>
   return <Link to={`/book/${book.slug}`} title={book.coreIdea}>{hasLabel ? children : book.title}</Link>
 }
 

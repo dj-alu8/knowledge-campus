@@ -27,7 +27,7 @@ relationships:
   - { type: alternative, targetId: dfs, note: 一路走到底再回頭，適合探索結構 }
   - { type: used-by, targetId: dijkstra, note: 把同樣的擴張概念推廣到非負權重 }
 references:
-  - { title: Introduction to Algorithms（Breadth-first search 章節）, authors: 'Cormen, Leiserson, Rivest, Stein', source: MIT Press, verified: false }
+  - { title: Introduction to Algorithms (chapter “Breadth-first search”), authors: 'Cormen, Leiserson, Rivest, Stein', source: MIT Press, verified: false }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

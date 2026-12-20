@@ -1,16 +1,17 @@
+import { tr } from './i18n.ts'
 import type { RelationType, Relationship } from './schema.ts'
 
 interface Node { id: string; relationships: Relationship[] }
 
 export const RELATION_LABELS: Record<RelationType, { out: string; in: string }> = {
-  prerequisite: { out: '先備知識', in: '後續學習' },
-  related: { out: '相關知識', in: '相關知識' },
-  alternative: { out: '替代方案', in: '替代方案' },
-  variant: { out: '變體', in: '變體來源' },
-  improvement: { out: '改良版本', in: '改良自' },
-  application: { out: '應用', in: '應用到的知識' },
-  'derived-from': { out: '源自', in: '衍生出' },
-  'used-by': { out: '被用於', in: '使用了' },
+  prerequisite: { out: tr('先備知識', 'Prerequisites'), in: tr('後續學習', 'Read next') },
+  related: { out: tr('相關知識', 'Related'), in: tr('相關知識', 'Related') },
+  alternative: { out: tr('替代方案', 'Alternatives'), in: tr('替代方案', 'Alternatives') },
+  variant: { out: tr('變體', 'Variants'), in: tr('變體來源', 'Variant of') },
+  improvement: { out: tr('改良版本', 'Improved versions'), in: tr('改良自', 'Improves on') },
+  application: { out: tr('應用', 'Applications'), in: tr('應用到的知識', 'Uses these ideas') },
+  'derived-from': { out: tr('源自', 'Derived from'), in: tr('衍生出', 'Led to') },
+  'used-by': { out: tr('被用於', 'Used by'), in: tr('使用了', 'Uses') },
 }
 
 /** 只檢查 prerequisite 是否形成環；其他關聯允許一般圖。回傳環上的 ID（首尾相同）或 null。 */

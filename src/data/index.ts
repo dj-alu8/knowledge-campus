@@ -12,7 +12,7 @@ export async function createServices(): Promise<Services> {
   const db = new CampusDB()
   await db.open()
   return {
-    knowledge: new DexieKnowledgeRepository(db, staticSource()),
+    knowledge: new DexieKnowledgeRepository(db, await staticSource()),
     user: new DexieUserDataRepository(db),
     backup: new DexieBackupService(db),
   }

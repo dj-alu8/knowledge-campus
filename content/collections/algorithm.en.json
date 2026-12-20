@@ -1,0 +1,22 @@
+{
+  "description": "Steps and ways of thinking for solving problems, from searching and sorting to graphs and dynamic programming.",
+  "domain": "Computer Science",
+  "shelves": {
+    "algorithm/fundamentals": "A shared language for analyzing and thinking about algorithms",
+    "algorithm/searching": "Finding a target in data",
+    "algorithm/sorting": "Putting data in order",
+    "algorithm/divide-and-conquer": "Split, solve, combine",
+    "algorithm/two-pointers": "Two positions scanning together",
+    "algorithm/sliding-window": "Maintaining one contiguous range",
+    "algorithm/greedy": "Taking the best choice at every step",
+    "algorithm/dynamic-programming": "Remembering the answers to subproblems",
+    "algorithm/graph-theory": "A world of nodes and connections",
+    "algorithm/shortest-path": "Finding the route with the lowest cost",
+    "algorithm/minimum-spanning-tree": "Connecting every point at the lowest cost",
+    "algorithm/string-matching": "Finding patterns in text",
+    "algorithm/backtracking": "Try, undo, try again",
+    "algorithm/computational-geometry": "Points, lines and polygons",
+    "algorithm/numerical-algorithms": "Approximation and numerical stability",
+    "algorithm/advanced-algorithms": "Deeper design techniques"
+  }
+}

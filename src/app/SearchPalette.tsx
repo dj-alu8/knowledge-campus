@@ -1,7 +1,8 @@
+import { locale, subtitle, tr } from '@/core/i18n'
 import { Search, SlidersHorizontal } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
-import { COMPLEXITY_CLASSES, DIFFICULTY_LABELS, headlineTime, type ComplexityClass } from '@/core/labels'
+import { COMPLEXITY_CLASSES, complexityLabel, DIFFICULTY_LABELS, headlineTime, type ComplexityClass } from '@/core/labels'
 import { DIFFICULTIES, type Difficulty } from '@/core/schema'
 import { BookCover } from '@/covers/BookCover'
 import { useStore } from '@/data/store'
@@ -9,7 +10,7 @@ import type { SearchHit } from '@/search/engine'
 import { Dialog, useDebounced } from './ui'
 
 type Scope = 'all' | 'new' | 'recent' | 'favorite'
-const SCOPES: [Scope, string][] = [['all', '全部'], ['new', '最近新增'], ['recent', '最近閱讀'], ['favorite', '我的收藏']]
+const SCOPES: [Scope, string][] = [['all', tr('全部', 'All')], ['new', tr('最近新增', 'Recently added')], ['recent', tr('最近閱讀', 'Recently read')], ['favorite', tr('我的收藏', 'Favorites')]]
 
 export function SearchPalette({ onClose }: { onClose: () => void }) {
   const { knowledge, books, published, collections, userData, favoriteIds } = useStore()
@@ -63,11 +64,11 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
     onClose()
     void navigate(`/book/${hit.book.slug}`)
   }
-  const tags = useMemo(() => [...new Set(published.flatMap((b) => b.tags))].sort((a, b) => a.localeCompare(b, 'zh-Hant')), [published])
+  const tags = useMemo(() => [...new Set(published.flatMap((b) => b.tags))].sort((a, b) => a.localeCompare(b, locale)), [published])
   const shelves = collections.find((c) => c.id === collectionId)?.shelves ?? []
 
   return (
-    <Dialog label="搜尋全部館藏" onClose={onClose} className="mt-[8dvh] w-[min(94vw,42rem)]">
+    <Dialog label={tr('搜尋全部館藏', 'Search all collections')} onClose={onClose} className="mt-[8dvh] w-[min(94vw,42rem)]">
       <div
         className="flex max-h-[80dvh] flex-col"
         onKeyDown={(e) => {
@@ -85,39 +86,39 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
       >
         <div className="flex items-center gap-3 border-b border-line px-4">
           <Search size={20} className="shrink-0 text-ink-3" aria-hidden />
-          <input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder="書名、標籤或內文，中英文皆可" aria-label="搜尋知識" role="combobox" aria-expanded aria-controls="search-results" aria-activedescendant={hits[active] ? `hit-${hits[active].book.id}` : undefined} className="h-14 min-w-0 flex-1 bg-transparent text-lg outline-none placeholder:text-ink-3" />
-          <button type="button" className="btn btn-ghost btn-icon" aria-label="篩選條件" aria-pressed={showFilters} onClick={() => setShowFilters((s) => !s)}><SlidersHorizontal size={18} /></button>
+          <input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder={tr('書名、標籤或內文，中英文皆可', 'Title, tag or full text')} aria-label={tr('搜尋知識', 'Search knowledge')} role="combobox" aria-expanded aria-controls="search-results" aria-activedescendant={hits[active] ? `hit-${hits[active].book.id}` : undefined} className="h-14 min-w-0 flex-1 bg-transparent text-lg outline-none placeholder:text-ink-3" />
+          <button type="button" className="btn btn-ghost btn-icon" aria-label={tr('篩選條件', 'Filters')} aria-pressed={showFilters} onClick={() => setShowFilters((s) => !s)}><SlidersHorizontal size={18} /></button>
         </div>
-        <div className="flex flex-wrap gap-1 px-3 py-2" role="group" aria-label="範圍">
+        <div className="flex flex-wrap gap-1 px-3 py-2" role="group" aria-label={tr('範圍', 'Scope')}>
           {SCOPES.map(([id, label]) => (
             <button key={id} type="button" aria-pressed={scope === id} onClick={() => setScope(id)} className="btn btn-ghost min-h-9 px-3">{label}</button>
           ))}
         </div>
         {showFilters && (
           <div className="grid grid-cols-2 gap-2 border-t border-line px-4 py-3 sm:grid-cols-3">
-            <select className="input" aria-label="館藏" value={collectionId} onChange={(e) => { setCollection(e.target.value); setShelf('') }}>
-              <option value="">所有館藏</option>{collections.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+            <select className="input" aria-label={tr('館藏', 'Collection')} value={collectionId} onChange={(e) => { setCollection(e.target.value); setShelf('') }}>
+              <option value="">{tr('所有館藏', 'All collections')}</option>{collections.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
-            <select className="input" aria-label="書架" value={shelfId} disabled={!collectionId} onChange={(e) => setShelf(e.target.value)}>
-              <option value="">所有書架</option>{shelves.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+            <select className="input" aria-label={tr('書架', 'Shelf')} value={shelfId} disabled={!collectionId} onChange={(e) => setShelf(e.target.value)}>
+              <option value="">{tr('所有書架', 'All shelves')}</option>{shelves.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
             </select>
-            <select className="input" aria-label="標籤" value={tag} onChange={(e) => setTag(e.target.value)}>
-              <option value="">所有標籤</option>{tags.map((t) => <option key={t}>{t}</option>)}
+            <select className="input" aria-label={tr('標籤', 'Tag')} value={tag} onChange={(e) => setTag(e.target.value)}>
+              <option value="">{tr('所有標籤', 'All tags')}</option>{tags.map((t) => <option key={t}>{t}</option>)}
             </select>
-            <select className="input" aria-label="難度" value={difficulty} onChange={(e) => setDifficulty(e.target.value as Difficulty | '')}>
-              <option value="">所有難度</option>{DIFFICULTIES.map((d) => <option key={d} value={d}>{DIFFICULTY_LABELS[d]}</option>)}
+            <select className="input" aria-label={tr('難度', 'Difficulty')} value={difficulty} onChange={(e) => setDifficulty(e.target.value as Difficulty | '')}>
+              <option value="">{tr('所有難度', 'All difficulties')}</option>{DIFFICULTIES.map((d) => <option key={d} value={d}>{DIFFICULTY_LABELS[d]}</option>)}
             </select>
-            <select className="input" aria-label="時間複雜度" value={complexity} onChange={(e) => setComplexity(e.target.value as ComplexityClass | '')}>
-              <option value="">所有複雜度</option>{COMPLEXITY_CLASSES.map((c) => <option key={c}>{c}</option>)}
+            <select className="input" aria-label={tr('時間複雜度', 'Time complexity')} value={complexity} onChange={(e) => setComplexity(e.target.value as ComplexityClass | '')}>
+              <option value="">{tr('所有複雜度', 'All complexities')}</option>{COMPLEXITY_CLASSES.map((c) => <option key={c} value={c}>{complexityLabel(c)}</option>)}
             </select>
           </div>
         )}
-        <ul ref={list} id="search-results" role="listbox" aria-label="搜尋結果" className="min-h-40 flex-1 overflow-y-auto border-t border-line p-2">
+        <ul ref={list} id="search-results" role="listbox" aria-label={tr('搜尋結果', 'Search results')} className="min-h-40 flex-1 overflow-y-auto border-t border-line p-2">
           {hits.map((h, i) => (
             <li key={h.book.id} id={`hit-${h.book.id}`} role="option" aria-selected={i === active} onPointerMove={() => i !== active && setActive(i)} onClick={() => open(h)} className={`flex cursor-pointer items-center gap-3 rounded-lg p-2 ${i === active ? 'bg-moss-soft' : ''}`}>
               <div className="w-9 shrink-0 overflow-hidden rounded-sm"><BookCover book={h.book} /></div>
               <div className="min-w-0 flex-1">
-                <p className="truncate font-semibold">{h.book.title} <span className="text-sm font-normal text-ink-2">{h.book.englishTitle}</span></p>
+                <p className="truncate font-semibold">{h.book.title} <span className="text-sm font-normal text-ink-2">{subtitle(h.book.title, h.book.englishTitle)}</span></p>
                 <p className="truncate text-sm text-ink-2">
                   {h.snippet && query ? <>{h.snippet.before}<mark className="rounded bg-brass-soft px-0.5 text-brass-ink">{h.snippet.match}</mark>{h.snippet.after}</> : h.book.coreIdea}
                 </p>
@@ -127,8 +128,8 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
           ))}
           {result && !hits.length && (
             <li className="px-4 py-10 text-center text-ink-2">
-              {query ? `沒有找到「${query}」` : '這個範圍還沒有書'}
-              {query && <button type="button" className="btn mx-auto mt-4" onClick={() => { onClose(); void navigate(`/studio/new?title=${encodeURIComponent(query)}`) }}>新增一本「{query}」</button>}
+              {query ? tr(`沒有找到「${query}」`, `No results for “${query}”`) : tr('這個範圍還沒有書', 'No books in this scope yet')}
+              {query && <button type="button" className="btn mx-auto mt-4" onClick={() => { onClose(); void navigate(`/studio/new?title=${encodeURIComponent(query)}`) }}>{tr('新增一本「', 'Add a book called “')}{query}{tr('」', '”')}</button>}
             </li>
           )}
         </ul>

@@ -1,3 +1,4 @@
+import { tr } from '@/core/i18n'
 import { z } from 'zod'
 import { parseBook } from '@/core/migrate'
 import { collectionSchema, ID_PATTERN, type KnowledgeBook } from '@/core/schema'
@@ -9,7 +10,7 @@ const str = z.string().max(500)
 const book = z.unknown().transform((raw, ctx): KnowledgeBook => {
   const r = parseBook(raw)
   if (r.ok) return r.book
-  ctx.addIssue({ code: 'custom', message: r.errors.slice(0, 3).join('；') })
+  ctx.addIssue({ code: 'custom', message: r.errors.slice(0, 3).join(tr('；', '; ')) })
   return z.NEVER
 })
 
@@ -42,8 +43,8 @@ const backupSchema = z.object({
 export function parseBackup(raw: unknown): Backup {
   const r = backupSchema.safeParse(raw)
   if (!r.success) {
-    const detail = r.error.issues.slice(0, 8).map((i) => `${i.path.join('.')}：${i.message}`).join('\n')
-    throw new Error(`備份檔驗證失敗：\n${detail}`)
+    const detail = r.error.issues.slice(0, 8).map((i) => tr(`${i.path.join('.')}：${i.message}`, `${i.path.join('.')}: ${i.message}`)).join('\n')
+    throw new Error(tr(`備份檔驗證失敗：\n${detail}`, `The backup file failed validation:\n${detail}`))
   }
   return r.data
 }

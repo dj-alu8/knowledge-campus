@@ -1,3 +1,4 @@
+import { tr } from '@/core/i18n'
 import { useEffect, useId, useState } from 'react'
 import { useIsDark } from '@/app/settings'
 
@@ -23,9 +24,9 @@ export function Mermaid({ code }: { code: string }) {
       alive = false
     }
   }, [code, dark, id])
-  if (state.error) return <div className="rounded-xl bg-coral-soft p-4 text-sm text-coral-ink"><p className="font-semibold">圖表語法有誤</p><pre className="mt-2 overflow-auto font-mono text-xs">{state.error}</pre></div>
-  if (!state.svg) return <div className="panel p-6 text-center text-sm text-ink-3">繪製圖表中…</div>
-  return <div role="img" aria-label="圖表" className="panel overflow-x-auto p-4 [&>svg]:mx-auto [&>svg]:max-w-full" dangerouslySetInnerHTML={{ __html: state.svg }} />
+  if (state.error) return <div className="rounded-xl bg-coral-soft p-4 text-sm text-coral-ink"><p className="font-semibold">{tr('圖表語法有誤', 'The diagram has a syntax error')}</p><pre className="mt-2 overflow-auto font-mono text-xs">{state.error}</pre></div>
+  if (!state.svg) return <div className="panel p-6 text-center text-sm text-ink-3">{tr('繪製圖表中…', 'Drawing the diagram…')}</div>
+  return <div role="img" aria-label={tr('圖表', 'Diagram')} className="panel overflow-x-auto p-4 [&>svg]:mx-auto [&>svg]:max-w-full" dangerouslySetInnerHTML={{ __html: state.svg }} />
 }
 
 const CELL: Record<string, string> = {

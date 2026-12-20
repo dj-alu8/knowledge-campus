@@ -2,6 +2,7 @@
  * Deterministic 封面產生器：同一個 Knowledge ID 永遠得到同一張封面。
  * 純函式，輸出與框架無關的圖元，由 BookCover.tsx 繪製。新增 motif 只需在 MOTIFS 加一個函式。
  */
+import { subtitle, tr } from '@/core/i18n'
 import type { BookSummary, KnowledgeType } from '../core/schema.ts'
 
 export type Shape =
@@ -12,16 +13,16 @@ export type Shape =
 
 export interface Palette { name: string; bg: string; ink: string; main: string; pop: string; soft: string }
 export const PALETTES: Record<string, Palette> = {
-  moss: { name: '苔綠', bg: '#2f5a48', ink: '#f3f1e2', main: '#8fc3a0', pop: '#f0b84f', soft: '#447561' },
-  cream: { name: '奶油', bg: '#f3e9d2', ink: '#3a3226', main: '#4f7f69', pop: '#d4694d', soft: '#e2d2ae' },
-  dusk: { name: '暮藍', bg: '#27405a', ink: '#f2eee0', main: '#8fb9cf', pop: '#f2a65e', soft: '#3a5875' },
-  terracotta: { name: '陶土', bg: '#b9553b', ink: '#fdf1e1', main: '#f3c49a', pop: '#ffe08a', soft: '#cf7052' },
-  sky: { name: '晴空', bg: '#cfe4ea', ink: '#1f3d48', main: '#3f8194', pop: '#e0704c', soft: '#b1d1da' },
-  plum: { name: '梅紫', bg: '#5a3c5c', ink: '#f8ecee', main: '#d3a5c4', pop: '#f4c66a', soft: '#735075' },
-  mustard: { name: '芥黃', bg: '#e3b04b', ink: '#33290f', main: '#7a4f1d', pop: '#b23f2c', soft: '#eec676' },
-  sage: { name: '灰綠', bg: '#c9d6c0', ink: '#26382d', main: '#4c735a', pop: '#b9553b', soft: '#b1c3a6' },
-  night: { name: '夜幕', bg: '#1f2b33', ink: '#e8ecea', main: '#6fa8a3', pop: '#f0c05a', soft: '#31424c' },
-  rose: { name: '豆沙', bg: '#ecd0c6', ink: '#47272a', main: '#a5535a', pop: '#33695f', soft: '#dfb7aa' },
+  moss: { name: tr('苔綠', 'Moss'), bg: '#2f5a48', ink: '#f3f1e2', main: '#8fc3a0', pop: '#f0b84f', soft: '#447561' },
+  cream: { name: tr('奶油', 'Cream'), bg: '#f3e9d2', ink: '#3a3226', main: '#4f7f69', pop: '#d4694d', soft: '#e2d2ae' },
+  dusk: { name: tr('暮藍', 'Dusk blue'), bg: '#27405a', ink: '#f2eee0', main: '#8fb9cf', pop: '#f2a65e', soft: '#3a5875' },
+  terracotta: { name: tr('陶土', 'Terracotta'), bg: '#b9553b', ink: '#fdf1e1', main: '#f3c49a', pop: '#ffe08a', soft: '#cf7052' },
+  sky: { name: tr('晴空', 'Clear sky'), bg: '#cfe4ea', ink: '#1f3d48', main: '#3f8194', pop: '#e0704c', soft: '#b1d1da' },
+  plum: { name: tr('梅紫', 'Plum'), bg: '#5a3c5c', ink: '#f8ecee', main: '#d3a5c4', pop: '#f4c66a', soft: '#735075' },
+  mustard: { name: tr('芥黃', 'Mustard'), bg: '#e3b04b', ink: '#33290f', main: '#7a4f1d', pop: '#b23f2c', soft: '#eec676' },
+  sage: { name: tr('灰綠', 'Sage'), bg: '#c9d6c0', ink: '#26382d', main: '#4c735a', pop: '#b9553b', soft: '#b1c3a6' },
+  night: { name: tr('夜幕', 'Nightfall'), bg: '#1f2b33', ink: '#e8ecea', main: '#6fa8a3', pop: '#f0c05a', soft: '#31424c' },
+  rose: { name: tr('豆沙', 'Dusty rose'), bg: '#ecd0c6', ink: '#47272a', main: '#a5535a', pop: '#33695f', soft: '#dfb7aa' },
 }
 
 type Rand = () => number
@@ -91,11 +92,11 @@ const matrix = (r: Rand, p: Palette, n: number, hot: (i: number, j: number) => n
 
 export const MOTIFS: Record<string, Motif> = {
   'sorting/bars': {
-    label: '排序長條',
+    label: tr('排序長條', 'Sorting bars'),
     draw: (r, p) => heights(r, 9).map((v, i) => bar(i, 9, v, v > 0.85 ? p.pop : p.main)),
   },
   'sorting/bubble': {
-    label: '相鄰交換',
+    label: tr('相鄰交換', 'Adjacent swaps'),
     draw: (r, p) => {
       const at = int(r, 1, 3)
       const hs = [...heights(r, 5), 1.02, 1.12]
@@ -108,7 +109,7 @@ export const MOTIFS: Record<string, Motif> = {
     },
   },
   'sorting/selection': {
-    label: '選出最小',
+    label: tr('選出最小', 'Pick the smallest'),
     draw: (r, p) => {
       const rest = shuffle(r, [0.55, 0.7, 0.85, 1])
       const hs = [0.05, 0.18, 0.3, ...rest, 0.42]
@@ -121,7 +122,7 @@ export const MOTIFS: Record<string, Motif> = {
     },
   },
   'sorting/insertion': {
-    label: '插入手牌',
+    label: tr('插入手牌', 'Insert a card'),
     draw: (r, p) => {
       const tilt = (r() - 0.5) * 8
       return [
@@ -132,7 +133,7 @@ export const MOTIFS: Record<string, Motif> = {
     },
   },
   'sorting/merge': {
-    label: '兩路合併',
+    label: tr('兩路合併', 'Two-way merge'),
     draw: (r, p) => {
       const k = int(r, 0, 1)
       const row = (n: number, x: number, y: number, w: number, fill: string): Shape[] =>
@@ -147,7 +148,7 @@ export const MOTIFS: Record<string, Motif> = {
     },
   },
   'sorting/quick': {
-    label: '基準分割',
+    label: tr('基準分割', 'Pivot partition'),
     draw: (r, p) => {
       const lo = shuffle(r, [0.08, 0.18, 0.28, 0.4])
       const hi = shuffle(r, [0.68, 0.8, 0.9, 1])
@@ -159,7 +160,7 @@ export const MOTIFS: Record<string, Motif> = {
     },
   },
   'sorting/heap': {
-    label: '堆積樹',
+    label: tr('堆積樹', 'Heap tree'),
     draw: (r, p) => {
       const pts: Pt[] = [[130, 24], [68, 88], [192, 88], [36, 154], [100, 154], [160, 154], [224, 154]]
       const a = shuffle(r, [71, 84])
@@ -172,7 +173,7 @@ export const MOTIFS: Record<string, Motif> = {
     },
   },
   'searching/linear': {
-    label: '逐一查看',
+    label: tr('逐一查看', 'One by one'),
     draw: (r, p) => {
       const at = int(r, 8, 15)
       return range(24).map((k): Shape => {
@@ -183,7 +184,7 @@ export const MOTIFS: Record<string, Motif> = {
     },
   },
   'searching/bisect': {
-    label: '搜尋區間',
+    label: tr('搜尋區間', 'Search interval'),
     draw: (r, p) => {
       const out: Shape[] = []
       let lo = 0
@@ -200,9 +201,9 @@ export const MOTIFS: Record<string, Motif> = {
       return out
     },
   },
-  'graph/network': { label: '圖論節點', draw: (r, p) => network(r, p, [[1, 3], [3, 5]]) },
+  'graph/network': { label: tr('圖論節點', 'Graph nodes'), draw: (r, p) => network(r, p, [[1, 3], [3, 5]]) },
   'graph/bfs': {
-    label: '層層擴散',
+    label: tr('層層擴散', 'Spreading layers'),
     draw: (r, p) => {
       const turn = r() * 6
       const ring = (n: number, rad: number, phase: number): Pt[] => range(n).map((i) => [130 + Math.cos(turn + phase + (i * 2 * Math.PI) / n) * rad, 115 + Math.sin(turn + phase + (i * 2 * Math.PI) / n) * rad])
@@ -219,7 +220,7 @@ export const MOTIFS: Record<string, Motif> = {
     },
   },
   'graph/dfs': {
-    label: '一路深入',
+    label: tr('一路深入', 'All the way down'),
     draw: (r, p) => {
       const pts: Pt[] = [[130, 14], [70 + r() * 20, 60], [110, 106], [58, 150], [96 + r() * 20, 212]]
       const side: [Pt, Pt][] = [[pts[0], [204, 56]], [pts[1], [24, 104]], [pts[2], [172, 150]], [[204, 56], [240, 110]], [pts[3], [20, 202]], [[172, 150], [198, 206]]]
@@ -232,11 +233,11 @@ export const MOTIFS: Record<string, Motif> = {
     },
   },
   'shortest-path/dijkstra': {
-    label: '最短路徑',
+    label: tr('最短路徑', 'Shortest path'),
     draw: (r, p) => network(r, p, r() < 0.5 ? [[0, 1], [1, 3], [3, 5], [5, 6]] : [[0, 2], [2, 3], [3, 4], [4, 6]], 13),
   },
   'shortest-path/relax': {
-    label: '逐輪鬆弛',
+    label: tr('逐輪鬆弛', 'Rounds of relaxation'),
     draw: (r, p) => range(4).flatMap((row) => {
       const y = 32 + row * 58
       const reach = row + 1
@@ -250,7 +251,7 @@ export const MOTIFS: Record<string, Motif> = {
     }),
   },
   'shortest-path/matrix': {
-    label: '距離矩陣',
+    label: tr('距離矩陣', 'Distance matrix'),
     draw: (r, p) => {
       const k = int(r, 1, 4)
       const c = (k + 0.5) * (H / 6)
@@ -258,7 +259,7 @@ export const MOTIFS: Record<string, Motif> = {
     },
   },
   'mst/forest': {
-    label: '森林合併',
+    label: tr('森林合併', 'Merging forests'),
     draw: (r, p) => {
       const n = jitter(r)
       const groups = [p.pop, p.main, p.ink]
@@ -272,7 +273,7 @@ export const MOTIFS: Record<string, Motif> = {
     },
   },
   'mst/grow': {
-    label: '樹的生長',
+    label: tr('樹的生長', 'Growing tree'),
     draw: (r, p) => {
       const n = jitter(r)
       const inTree = [0, 1, 2, 3].map((i) => n[i])
@@ -286,7 +287,7 @@ export const MOTIFS: Record<string, Motif> = {
     },
   },
   'dp/matrix': {
-    label: '動態規劃表',
+    label: tr('動態規劃表', 'DP table'),
     draw: (r, p) => {
       const path = new Set(['0,0'])
       for (let i = 0, j = 0; i < 6 || j < 6; path.add(`${i},${j}`)) {
@@ -297,7 +298,7 @@ export const MOTIFS: Record<string, Motif> = {
     },
   },
   'dp/fibonacci': {
-    label: '費氏螺旋',
+    label: tr('費氏螺旋', 'Fibonacci spiral'),
     draw: (r, p) => {
       const u = 12
       const x0 = 4
@@ -313,7 +314,7 @@ export const MOTIFS: Record<string, Motif> = {
     },
   },
   'dp/subarray': {
-    label: '最大區段',
+    label: tr('最大區段', 'Maximum segment'),
     draw: (r, p) => {
       const inside = (i: number) => i >= 3 && i <= 7
       const v = range(11).map((i) => (i === 5 ? -18 : inside(i) ? 34 + r() * 60 : -(22 + r() * 56)))
@@ -326,7 +327,7 @@ export const MOTIFS: Record<string, Motif> = {
     },
   },
   recursion: {
-    label: '遞迴樹',
+    label: tr('遞迴樹', 'Recursion tree'),
     draw: (r, p) => {
       const out: Shape[] = []
       const lean = 0.42 + r() * 0.12
@@ -342,7 +343,7 @@ export const MOTIFS: Record<string, Motif> = {
     },
   },
   'string/match': {
-    label: '字串比對',
+    label: tr('字串比對', 'String matching'),
     draw: (_r, p) => [
       ...cells('ABABABC'.split(''), 16, 37, p, (i) => i >= 2 && i < 4),
       ...cells('ABABC'.split(''), 92, 37, p, (i) => i < 4),
@@ -351,7 +352,7 @@ export const MOTIFS: Record<string, Motif> = {
     ],
   },
   'math/growth': {
-    label: '成長曲線',
+    label: tr('成長曲線', 'Growth curves'),
     draw: (r, p) => {
       const k = 0.9 + r() * 0.25
       const curve = (f: (t: number) => number) => `M${range(27).map((i) => `${(8 + i * 9.4).toFixed(1)} ${(218 - Math.min(212, f(i / 26) * 210)).toFixed(1)}`).join('L')}`
@@ -365,7 +366,7 @@ export const MOTIFS: Record<string, Motif> = {
     },
   },
   concept: {
-    label: '概念構成',
+    label: tr('概念構成', 'Concept composition'),
     draw: (r, p) => [
       dot(int(r, 60, 90), 100, 78, p.main),
       { t: 'rect', x: 104, y: 66, w: 136, h: 136, rx: 10, fill: p.soft, o: 0.92, rot: int(r, -14, 14) },
@@ -374,7 +375,7 @@ export const MOTIFS: Record<string, Motif> = {
     ],
   },
   structure: {
-    label: '節點串接',
+    label: tr('節點串接', 'Linked nodes'),
     draw: (r, p) => {
       const hot = int(r, 0, 5)
       return range(6).flatMap((i): Shape[] => {
@@ -389,7 +390,7 @@ export const MOTIFS: Record<string, Motif> = {
     },
   },
   paper: {
-    label: '論文版面',
+    label: tr('論文版面', 'Paper layout'),
     draw: (r, p) => [
       { t: 'rect', x: 40, y: 2, w: 180, h: 226, rx: 5, fill: p.ink, rot: int(r, -5, 5) },
       ...range(8).map((i): Shape => ({ t: 'rect', x: 62, y: 30 + i * 22, w: i === 0 ? 104 : i === 3 || i === 4 ? 60 : 110 + r() * 26, h: i === 0 ? 12 : 7, rx: 2, fill: i === 0 ? p.pop : p.main })),
@@ -397,7 +398,7 @@ export const MOTIFS: Record<string, Motif> = {
     ],
   },
   gears: {
-    label: '系統齒輪',
+    label: tr('系統齒輪', 'System gears'),
     draw: (r, p) => {
       const gear = (x: number, y: number, rad: number, n: number, fill: string): Shape[] => {
         const t = r() * 60
@@ -452,5 +453,5 @@ export function generateCover(b: CoverSource): CoverModel {
   const layout = LAYOUTS[int(r, 0, LAYOUTS.length - 1)]
   const palette = PALETTES[b.cover.palette && Object.hasOwn(PALETTES, b.cover.palette) ? b.cover.palette : auto]
   const { lines, size } = wrapTitle(b.title)
-  return { palette, layout, art: MOTIFS[motifFor(b)].draw(r, palette), title: lines, titleSize: size, english: b.englishTitle }
+  return { palette, layout, art: MOTIFS[motifFor(b)].draw(r, palette), title: lines, titleSize: size, english: subtitle(b.title, b.englishTitle) }
 }

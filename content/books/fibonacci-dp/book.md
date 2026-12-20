@@ -28,7 +28,7 @@ relationships:
   - { type: related, targetId: floyd-warshall, note: 更進一步的動態規劃例子 }
   - { type: improvement, label: 矩陣快速冪 Matrix Exponentiation, note: 以 O(log n) 次乘法求第 n 項 }
 references:
-  - { title: Introduction to Algorithms（Dynamic Programming 章節）, authors: 'Cormen, Leiserson, Rivest, Stein', source: MIT Press, verified: false }
+  - { title: Introduction to Algorithms (chapter “Dynamic Programming”), authors: 'Cormen, Leiserson, Rivest, Stein', source: MIT Press, verified: false }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

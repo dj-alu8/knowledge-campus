@@ -1,4 +1,5 @@
 /** 各 Knowledge Type 的預設章節模板；可自由增刪，未填寫的章節不會阻擋發布。 */
+import { tr } from './i18n.ts'
 import type { Chapter, KnowledgeType } from './schema.ts'
 
 const c = (id: string, title: string, level: number, headings: string[]): Chapter => ({
@@ -6,36 +7,36 @@ const c = (id: string, title: string, level: number, headings: string[]): Chapte
 })
 
 const generic = (middle: Chapter[]): Chapter[] => [
-  c('quick-insight', '快速理解', 1, ['這是什麼？', '為什麼需要它？', '簡單範例']),
+  c('quick-insight', tr('快速理解', 'Quick Insight'), 1, [tr('這是什麼？', 'What is it?'), tr('為什麼需要它？', 'Why do we need it?'), tr('簡單範例', 'A simple example')]),
   ...middle,
-  c('beyond', '延伸學習', 6, ['實務應用', '常見誤解', '延伸閱讀']),
+  c('beyond', tr('延伸學習', 'Beyond'), 6, [tr('實務應用', 'Practical applications'), tr('常見誤解', 'Common misconceptions'), tr('延伸閱讀', 'Further reading')]),
 ]
 
 export const CHAPTER_TEMPLATES: Record<KnowledgeType, Chapter[]> = {
   algorithm: [
-    c('quick-insight', '快速理解', 1, ['這是什麼？', '為什麼需要它？', '解決什麼問題？', '簡單範例', '複雜度摘要']),
-    c('intuition', '建立直覺', 2, ['生活化比喻', '最直觀的解法與缺點', '如何逐步想到它', '核心設計思想']),
-    c('how-it-works', '運作原理', 3, ['演算法步驟', '逐步範例', '虛擬碼']),
-    c('deep-dive', '深入分析', 4, ['正確性證明', '時間複雜度', '空間複雜度', '成立條件與 Edge Cases', '優點與缺點']),
-    c('implementation', '程式實作', 5, ['程式碼', '輸入與輸出', '常見錯誤']),
-    c('beyond', '延伸學習', 6, ['實務應用', '何時適合／不適合使用', '相似演算法比較', '變體與改良']),
+    c('quick-insight', tr('快速理解', 'Quick Insight'), 1, [tr('這是什麼？', 'What is it?'), tr('為什麼需要它？', 'Why do we need it?'), tr('解決什麼問題？', 'What problem does it solve?'), tr('簡單範例', 'A simple example'), tr('複雜度摘要', 'Complexity at a glance')]),
+    c('intuition', tr('建立直覺', 'Intuition'), 2, [tr('生活化比喻', 'An everyday analogy'), tr('最直觀的解法與缺點', 'The obvious approach and its flaw'), tr('如何逐步想到它', 'How you could arrive at it'), tr('核心設計思想', 'The core design idea')]),
+    c('how-it-works', tr('運作原理', 'How It Works'), 3, [tr('演算法步驟', 'The steps'), tr('逐步範例', 'A worked example'), tr('虛擬碼', 'Pseudocode')]),
+    c('deep-dive', tr('深入分析', 'Deep Dive'), 4, [tr('正確性證明', 'Proof of correctness'), tr('時間複雜度', 'Time complexity'), tr('空間複雜度', 'Space complexity'), tr('成立條件與 Edge Cases', 'Preconditions and edge cases'), tr('優點與缺點', 'Strengths and weaknesses')]),
+    c('implementation', tr('程式實作', 'Implementation'), 5, [tr('程式碼', 'Code'), tr('輸入與輸出', 'Input and output'), tr('常見錯誤', 'Common mistakes')]),
+    c('beyond', tr('延伸學習', 'Beyond'), 6, [tr('實務應用', 'Practical applications'), tr('何時適合／不適合使用', 'When to use it, and when not to'), tr('相似演算法比較', 'Compared with similar algorithms'), tr('變體與改良', 'Variants and improvements')]),
   ],
-  concept: generic([c('intuition', '建立直覺', 2, ['生活化比喻', '核心想法']), c('details', '詳細說明', 3, ['定義', '範例與反例'])]),
+  concept: generic([c('intuition', tr('建立直覺', 'Intuition'), 2, [tr('生活化比喻', 'An everyday analogy'), tr('核心想法', 'The core idea')]), c('details', tr('詳細說明', 'Details'), 3, [tr('定義', 'Definition'), tr('範例與反例', 'Examples and counterexamples')])]),
   'data-structure': generic([
-    c('structure', '結構與不變量', 3, ['記憶體配置', '結構不變量']),
-    c('operations', '操作與複雜度', 4, ['支援的操作', '複雜度分析']),
-    c('implementation', '程式實作', 5, ['程式碼', '常見錯誤']),
+    c('structure', tr('結構與不變量', 'Structure and invariants'), 3, [tr('記憶體配置', 'Memory layout'), tr('結構不變量', 'Structural invariants')]),
+    c('operations', tr('操作與複雜度', 'Operations and complexity'), 4, [tr('支援的操作', 'Supported operations'), tr('複雜度分析', 'Complexity analysis')]),
+    c('implementation', tr('程式實作', 'Implementation'), 5, [tr('程式碼', 'Code'), tr('常見錯誤', 'Common mistakes')]),
   ]),
-  theory: generic([c('statement', '定理敘述', 3, ['敘述', '前提假設']), c('proof', '證明', 4, ['證明概念', '完整證明'])]),
-  'system-mechanism': generic([c('mechanism', '運作機制', 3, ['元件與流程', '狀態轉換']), c('tradeoffs', '設計取捨', 4, ['效能', '限制'])]),
-  'mathematical-formula': generic([c('formula', '公式', 3, ['公式', '符號說明']), c('derivation', '推導', 4, ['推導過程', '適用條件'])]),
+  theory: generic([c('statement', tr('定理敘述', 'Statement'), 3, [tr('敘述', 'Statement'), tr('前提假設', 'Assumptions')]), c('proof', tr('證明', 'Proof'), 4, [tr('證明概念', 'Proof idea'), tr('完整證明', 'Full proof')])]),
+  'system-mechanism': generic([c('mechanism', tr('運作機制', 'How It Works'), 3, [tr('元件與流程', 'Components and flow'), tr('狀態轉換', 'State transitions')]), c('tradeoffs', tr('設計取捨', 'Design trade-offs'), 4, [tr('效能', 'Performance'), tr('限制', 'Limitations')])]),
+  'mathematical-formula': generic([c('formula', tr('公式', 'Formula'), 3, [tr('公式', 'Formula'), tr('符號說明', 'Symbols')]), c('derivation', tr('推導', 'Derivation'), 4, [tr('推導過程', 'Derivation steps'), tr('適用條件', 'Conditions')])]),
   'research-paper': [
-    c('abstract', '一分鐘摘要', 1, ['研究問題', '主要貢獻']),
-    c('method', '方法', 3, ['方法概述', '關鍵設計']),
-    c('results', '實驗與結果', 4, ['實驗設定', '主要結果', '限制']),
-    c('notes', '個人評析', 6, ['優點與疑問', '可延伸的方向']),
+    c('abstract', tr('一分鐘摘要', 'One-minute summary'), 1, [tr('研究問題', 'Research question'), tr('主要貢獻', 'Main contributions')]),
+    c('method', tr('方法', 'Method'), 3, [tr('方法概述', 'Overview'), tr('關鍵設計', 'Key design choices')]),
+    c('results', tr('實驗與結果', 'Experiments and results'), 4, [tr('實驗設定', 'Experimental setup'), tr('主要結果', 'Main results'), tr('限制', 'Limitations')]),
+    c('notes', tr('個人評析', 'My assessment'), 6, [tr('優點與疑問', 'Strengths and questions'), tr('可延伸的方向', 'Directions to extend')]),
   ],
-  'technical-note': [c('context', '背景', 1, ['情境', '目標']), c('steps', '步驟', 3, ['操作步驟', '驗證方式']), c('pitfalls', '注意事項', 6, ['踩過的坑'])],
+  'technical-note': [c('context', tr('背景', 'Background'), 1, [tr('情境', 'Situation'), tr('目標', 'Goal')]), c('steps', tr('步驟', 'Steps'), 3, [tr('操作步驟', 'Procedure'), tr('驗證方式', 'How to verify')]), c('pitfalls', tr('注意事項', 'Caveats'), 6, [tr('踩過的坑', 'Pitfalls met along the way')])],
 }
 
 export function chaptersFor(type: KnowledgeType): Chapter[] {

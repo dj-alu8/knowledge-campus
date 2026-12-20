@@ -1,18 +1,19 @@
+import { tr } from '@/core/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { iso } from './iso'
 
 type Pose = 'sit' | 'walk' | 'sleep'
 interface Look { name: string; fur: string; dark: string; belly: string; fat: number; speed: number; lazy: number; lines: string[] }
 const CATS: Look[] = [
-  { name: '麻糬', fur: '#98a0ad', dark: '#6f7886', belly: '#f6f3ea', fat: 1.28, speed: 22, lazy: 0.72, lines: ['喵……今天也適合慢慢讀一頁。', '（翻身，繼續睡）', '不急，書又不會跑掉。', '呼嚕呼嚕……'] },
-  { name: '可可', fur: '#e59a52', dark: '#b96a2c', belly: '#fbe6c8', fat: 0.92, speed: 62, lazy: 0.16, lines: ['喵！我剛剛追到一片葉子！', '你有看到麻糬嗎？牠又睡著了。', '噴水池的水……是涼的！', '喵嗚！要不要去圖書館？'] },
+  { name: tr('麻糬', 'Mochi'), fur: '#98a0ad', dark: '#6f7886', belly: '#f6f3ea', fat: 1.28, speed: 22, lazy: 0.72, lines: [tr('喵……今天也適合慢慢讀一頁。', 'Meow… a fine day to read one slow page.'), tr('（翻身，繼續睡）', '(rolls over, goes back to sleep)'), tr('不急，書又不會跑掉。', 'No rush. The books are not going anywhere.'), tr('呼嚕呼嚕……', 'Purr, purr…')] },
+  { name: tr('可可', 'Cocoa'), fur: '#e59a52', dark: '#b96a2c', belly: '#fbe6c8', fat: 0.92, speed: 62, lazy: 0.16, lines: [tr('喵！我剛剛追到一片葉子！', 'Meow! I just caught a leaf!'), tr('你有看到麻糬嗎？牠又睡著了。', 'Have you seen Mochi? Asleep again.'), tr('噴水池的水……是涼的！', 'The fountain water… is cold!'), tr('喵嗚！要不要去圖書館？', 'Mrrow! Shall we go to the library?')] },
 ]
 /** 貓咪活動的前廣場，這一帶刻意不放高的景物，因此不需要參與深度排序 */
 const SPOTS: [number, number][] = [[16.4, 20.6], [17.4, 21.4], [18.6, 20.6], [19.9, 20.1], [19.3, 21.6], [18.2, 22.6], [17.2, 22.9], [16.9, 20.2]]
 
 function CatArt({ look, pose }: { look: Look; pose: Pose }) {
   const { fur, dark, belly, fat } = look
-  const stripe = look.name === '可可'
+  const stripe = look.lazy < 0.5
   if (pose === 'sleep') {
     return (
       <>
@@ -81,7 +82,7 @@ function Cat({ look, start, startPose }: { look: Look; start: number; startPose:
   const p = iso(...s.pos)
   return (
     <div className="absolute left-0 top-0" style={{ transform: `translate(${p.x}px, ${p.y}px)`, transition: `transform ${s.ms}ms linear`, zIndex: Math.round(p.y) }}>
-      <button type="button" aria-label={`和貓咪${look.name}打招呼`} className="absolute -left-8 -top-14 h-16 w-16 rounded-full" onClick={() => {
+      <button type="button" aria-label={tr(`和貓咪${look.name}打招呼`, `Say hello to ${look.name} the cat`)} className="absolute -left-8 -top-14 h-16 w-16 rounded-full" onClick={() => {
         setSay(look.lines[Math.floor(Math.random() * look.lines.length)])
         clearTimeout(sayTimer.current)
         sayTimer.current = window.setTimeout(() => setSay(''), 3200)

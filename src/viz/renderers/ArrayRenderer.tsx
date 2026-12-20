@@ -1,3 +1,4 @@
+import { tr } from '@/core/i18n'
 import type { ArrayView } from '../types'
 import { MARKS } from './marks'
 
@@ -17,7 +18,7 @@ export function ArrayRenderer({ view }: { view: ArrayView }) {
   const order = view.items.map((item, index) => ({ ...item, index })).sort((a, b) => a.id - b.id)
   return (
     <div className="overflow-x-auto">
-      <svg viewBox={`${-W} 0 ${(n + 2) * W} ${base + 62}`} className="mx-auto block w-full" style={{ minWidth: n * 34, maxWidth: (n + 2) * W * 1.1 }} role="img" aria-label={`陣列：${values.join('、')}`}>
+      <svg viewBox={`${-W} 0 ${(n + 2) * W} ${base + 62}`} className="mx-auto block w-full" style={{ minWidth: n * 34, maxWidth: (n + 2) * W * 1.1 }} role="img" aria-label={tr(`陣列：${values.join('、')}`, `Array: ${values.join(', ')}`)}>
         {view.range && <rect x={view.range[0] * W} y={base + 5} width={(view.range[1] - view.range[0] + 1) * W} height={5} rx={2.5} fill="var(--moss)" style={{ transition: 'x 0.4s, width 0.4s' }} />}
         {order.map(({ id, value, index }) => {
           const m = MARKS[view.marks[index] ?? 'none']

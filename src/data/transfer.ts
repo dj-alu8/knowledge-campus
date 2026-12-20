@@ -1,4 +1,5 @@
 /** 匯入檔案的解析與下載工具。只在 Content Studio 使用，會被切成獨立 chunk。 */
+import { tr } from '@/core/i18n'
 import { strToU8, zipSync } from 'fflate'
 import { z } from 'zod'
 import { slugify } from '@/core/ids'
@@ -41,7 +42,7 @@ export function parseImportText(name: string, text: string): ParsedImport {
     if (Array.isArray(object.collections)) {
       const r = z.array(collectionSchema).safeParse(object.collections)
       if (r.success) out.collections = r.data
-      else out.candidates.push({ source: `${name}（館藏）`, errors: formatIssues(r.error) })
+      else out.candidates.push({ source: tr(`${name}（館藏）`, `${name} (collection)`), errors: formatIssues(r.error) })
     }
     books.forEach((b, i) => out.candidates.push(candidate(books.length > 1 ? `${name} #${i + 1}` : name, b)))
   } catch (e) {
@@ -54,7 +55,7 @@ export async function parseImportFiles(files: File[]): Promise<ParsedImport> {
   const out: ParsedImport = { candidates: [], collections: [] }
   for (const f of files) {
     if (f.size > MAX_FILE_BYTES) {
-      out.candidates.push({ source: f.name, errors: ['檔案超過 50 MB 上限'] })
+      out.candidates.push({ source: f.name, errors: [tr('檔案超過 50 MB 上限', 'The file exceeds the 50 MB limit')] })
       continue
     }
     const r = parseImportText(f.name, await f.text())

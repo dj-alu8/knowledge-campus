@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest'
 
 type Fn = (...args: any[]) => any
 
-function load(book: string, names: string[]): Record<string, Fn> {
-  const md = readFileSync(`content/books/${book}/book.md`, 'utf8').replace(/\r\n/g, '\n')
+const loader = (file: string) => (book: string, names: string[]): Record<string, Fn> => {
+  const md = readFileSync(`content/books/${book}/${file}`, 'utf8').replace(/\r\n/g, '\n')
   const code = [...md.matchAll(/^```javascript\n([\s\S]*?)^```/gm)].map((m) => m[1]).join('\n')
   return new Function(`${code}\nreturn { ${names.join(', ')} }`)()
 }
@@ -20,7 +20,8 @@ const array = (n: number, lo = -9, hi = 9) => Array.from({ length: n }, () => ra
 const sorted = (a: number[]) => [...a].sort((x, y) => x - y)
 const ROUNDS = 400
 
-describe('書中的 JavaScript 範例', () => {
+describe.each(['book.md', 'book.en.md'])('書中的 JavaScript 範例（%s）', (file) => {
+  const load = loader(file)
   it.each([
     ['bubble-sort', 'bubbleSort'], ['selection-sort', 'selectionSort'], ['insertion-sort', 'insertionSort'],
     ['merge-sort', 'mergeSort'], ['heap-sort', 'heapSort'], ['quick-sort', 'quickSort'], ['quick-sort', 'quickSort3'],

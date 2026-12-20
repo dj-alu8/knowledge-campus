@@ -27,7 +27,7 @@ relationships:
   - { type: related, label: 雜湊表 Hash Table, note: 以額外空間換取平均 O(1) 的查詢 }
   - { type: related, label: 快取區域性 Cache Locality, note: 解釋為什麼循序掃描小資料很快 }
 references:
-  - { title: 'The Art of Computer Programming, Volume 3: Sorting and Searching（6.1 節）', authors: Donald E. Knuth, source: Addison-Wesley, verified: false }
+  - { title: 'The Art of Computer Programming, Volume 3: Sorting and Searching (§6.1)', authors: Donald E. Knuth, source: Addison-Wesley, verified: false }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

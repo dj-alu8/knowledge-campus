@@ -1,4 +1,4 @@
-import { expect, playViz, quickAdd, test } from './helpers'
+import { expect, playViz, quickAdd, switchToEnglish, test } from './helpers'
 
 test('11. 手機：從校園點進圖書館並開始閱讀', async ({ page }) => {
   await page.goto('/')
@@ -15,11 +15,15 @@ test('11. 手機：從校園點進圖書館並開始閱讀', async ({ page }) =>
   await expect(panel.getByText('手機筆記')).toBeVisible()
 })
 
-test('11b. 手機：各頁面沒有水平溢出', async ({ page }) => {
+for (const english of [false, true]) test(`11b. 手機：各頁面沒有水平溢出（${english ? '英文' : '中文'}）`, async ({ page }) => {
+  if (english) {
+    await page.goto('/')
+    await switchToEnglish(page)
+  }
   for (const path of ['/', '/library', '/library/algorithm', '/book/dijkstra', '/study', '/studio', '/studio/new', '/studio/import', '/studio/collections', '/studio/tags', '/studio/trash', '/studio/data', '/studio/edit/dijkstra']) {
     await page.goto(`/#${path}`)
     await expect(page.getByRole('heading').first()).toBeAttached()
-    if (path.startsWith('/book')) await page.getByRole('button', { name: '展開全部' }).tap()
+    if (path.startsWith('/book')) await page.getByRole('button', { name: english ? 'Expand all' : '展開全部' }).tap()
     await page.waitForLoadState('networkidle')
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(over, path).toBeLessThanOrEqual(0)

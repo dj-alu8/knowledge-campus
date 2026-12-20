@@ -32,7 +32,7 @@ relationships:
 references:
   - { title: Quicksort, authors: C. A. R. Hoare, year: 1962, source: 'The Computer Journal 5(1), 10–16', url: 'https://doi.org/10.1093/comjnl/5.1.10', verified: true }
   - { title: Introspective Sorting and Selection Algorithms, authors: David R. Musser, year: 1997, source: 'Software: Practice and Experience 27(8), 983–993', verified: true }
-  - { title: Introduction to Algorithms（Quicksort 章節）, authors: 'Cormen, Leiserson, Rivest, Stein', source: MIT Press, verified: false }
+  - { title: Introduction to Algorithms (chapter “Quicksort”), authors: 'Cormen, Leiserson, Rivest, Stein', source: MIT Press, verified: false }
 visualization: { pluginId: quick-sort, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20

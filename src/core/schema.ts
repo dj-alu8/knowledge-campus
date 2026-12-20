@@ -2,6 +2,7 @@
  * Knowledge Schema — 全站唯一的資料模型定義。
  * App、Vite plugin、CLI 驗證器與 JSON Schema 都由這個檔案推導。
  */
+import { tr } from './i18n.ts'
 import { z } from 'zod'
 
 export const SCHEMA_VERSION = 1
@@ -25,10 +26,10 @@ export const ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,95}$/
 /** 書架 ID 一律為 `<collectionId>/<shelfKey>`，因此可由書架反推館藏 */
 export const SHELF_ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,95}\/[a-z0-9][a-z0-9-]{0,95}$/
 
-const id = z.string().regex(ID_PATTERN, 'ID 只能使用小寫英數與連字號，且不可超過 96 字元')
-const shelfId = z.string().regex(SHELF_ID_PATTERN, '書架 ID 格式為 <collection>/<shelf>')
-const isoDate = z.string().refine((v) => !Number.isNaN(Date.parse(v)), '需為 ISO 8601 日期')
-const httpUrl = z.string().max(2048).regex(/^https?:\/\//i, '網址必須以 http(s):// 開頭')
+const id = z.string().regex(ID_PATTERN, tr('ID 只能使用小寫英數與連字號，且不可超過 96 字元', 'IDs may only contain lowercase letters, digits and hyphens, up to 96 characters'))
+const shelfId = z.string().regex(SHELF_ID_PATTERN, tr('書架 ID 格式為 <collection>/<shelf>', 'Shelf IDs must look like <collection>/<shelf>'))
+const isoDate = z.string().refine((v) => !Number.isNaN(Date.parse(v)), tr('需為 ISO 8601 日期', 'Must be an ISO 8601 date'))
+const httpUrl = z.string().max(2048).regex(/^https?:\/\//i, tr('網址必須以 http(s):// 開頭', 'URLs must start with http(s)://'))
 
 export const chapterSchema = z.object({
   id,
@@ -48,7 +49,7 @@ export const relationshipSchema = z
     label: z.string().min(1).max(120).optional(),
     note: z.string().max(500).optional(),
   })
-  .refine((r) => r.targetId || r.label, '關聯必須有 targetId 或 label')
+  .refine((r) => r.targetId || r.label, tr('關聯必須有 targetId 或 label', 'A relationship needs a targetId or a label'))
 export type Relationship = z.infer<typeof relationshipSchema>
 
 export const referenceSchema = z.object({
@@ -69,7 +70,7 @@ export const coverSchema = z.object({
   image: z
     .string()
     .max(3_000_000)
-    .regex(/^(data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+|https:\/\/\S+|\.\/assets\/[\w.-]+)$/, '封面格式不支援')
+    .regex(/^(data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+|https:\/\/\S+|\.\/assets\/[\w.-]+)$/, tr('封面格式不支援', 'Unsupported cover format'))
     .optional(),
 })
 
@@ -117,7 +118,7 @@ export const METADATA_SCHEMAS = {
 const bookObject = z.object({
   id,
   slug: id,
-  title: z.string().min(1, '名稱不可空白').max(200),
+  title: z.string().min(1, tr('名稱不可空白', 'The name cannot be empty')).max(200),
   englishTitle: z.string().max(200).default(''),
   type: z.enum(KNOWLEDGE_TYPES),
   collectionIds: z.array(id).max(50).default([]),
@@ -150,18 +151,18 @@ export const bookSchema = bookObject.superRefine((book, ctx) => {
   }
   const seen = new Set<string>()
   book.chapters.forEach((c, i) => {
-    if (seen.has(c.id)) ctx.addIssue({ code: 'custom', path: ['chapters', i, 'id'], message: `章節 ID 重複：${c.id}` })
+    if (seen.has(c.id)) ctx.addIssue({ code: 'custom', path: ['chapters', i, 'id'], message: tr(`章節 ID 重複：${c.id}`, `Duplicate chapter ID: ${c.id}`) })
     seen.add(c.id)
   })
   book.relationships.forEach((r, i) => {
-    if (r.targetId === book.id) ctx.addIssue({ code: 'custom', path: ['relationships', i], message: '不可與自己建立關聯' })
+    if (r.targetId === book.id) ctx.addIssue({ code: 'custom', path: ['relationships', i], message: tr('不可與自己建立關聯', 'A book cannot be related to itself') })
   })
 })
 export type KnowledgeBook = z.infer<typeof bookObject>
 
 export const shelfSchema = z.object({
   id: shelfId,
-  name: z.string().min(1, '書架名稱不可空白').max(100),
+  name: z.string().min(1, tr('書架名稱不可空白', 'The shelf name cannot be empty')).max(100),
   englishName: z.string().max(100).default(''),
   description: z.string().max(500).default(''),
 })
@@ -170,11 +171,11 @@ export type Shelf = z.infer<typeof shelfSchema>
 export const collectionSchema = z
   .object({
     id,
-    name: z.string().min(1, '館藏名稱不可空白').max(100),
+    name: z.string().min(1, tr('館藏名稱不可空白', 'The collection name cannot be empty')).max(100),
     englishName: z.string().max(100).default(''),
     icon: z.string().min(1).max(16).default('📚'),
     description: z.string().max(1000).default(''),
-    color: z.string().regex(/^#[0-9a-f]{6}$/i, '顏色需為 #RRGGBB').default('#3f7058'),
+    color: z.string().regex(/^#[0-9a-f]{6}$/i, tr('顏色需為 #RRGGBB', 'Colors must be #RRGGBB')).default('#3f7058'),
     domain: z.string().max(60).default(''),
     order: z.number().default(1000),
     shelves: z.array(shelfSchema).max(300).default([]),
@@ -182,8 +183,8 @@ export const collectionSchema = z
   .superRefine((c, ctx) => {
     const seen = new Set<string>()
     c.shelves.forEach((s, i) => {
-      if (!s.id.startsWith(`${c.id}/`)) ctx.addIssue({ code: 'custom', path: ['shelves', i, 'id'], message: `書架 ID 必須以 ${c.id}/ 開頭` })
-      if (seen.has(s.id)) ctx.addIssue({ code: 'custom', path: ['shelves', i, 'id'], message: `書架 ID 重複：${s.id}` })
+      if (!s.id.startsWith(`${c.id}/`)) ctx.addIssue({ code: 'custom', path: ['shelves', i, 'id'], message: tr(`書架 ID 必須以 ${c.id}/ 開頭`, `Shelf IDs must start with ${c.id}/`) })
+      if (seen.has(s.id)) ctx.addIssue({ code: 'custom', path: ['shelves', i, 'id'], message: tr(`書架 ID 重複：${s.id}`, `Duplicate shelf ID: ${s.id}`) })
       seen.add(s.id)
     })
   })
@@ -205,5 +206,5 @@ export function toSummary(book: KnowledgeBook, origin: BookOrigin = 'builtin'): 
 }
 
 export function formatIssues(error: z.ZodError): string[] {
-  return error.issues.map((i) => `${i.path.join('.') || '(root)'}：${i.message}`)
+  return error.issues.map((i) => tr(`${i.path.join('.') || '(root)'}：${i.message}`, `${i.path.join('.') || '(root)'}: ${i.message}`))
 }

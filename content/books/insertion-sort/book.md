@@ -28,7 +28,7 @@ relationships:
   - { type: used-by, targetId: quick-sort, note: 常用來處理很短的子區間 }
   - { type: variant, label: 希爾排序 Shell Sort, note: 先以較大間距插入，再縮小間距 }
 references:
-  - { title: Introduction to Algorithms（Insertion sort 章節）, authors: 'Cormen, Leiserson, Rivest, Stein', source: MIT Press, verified: false }
+  - { title: Introduction to Algorithms (chapter “Insertion sort”), authors: 'Cormen, Leiserson, Rivest, Stein', source: MIT Press, verified: false }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

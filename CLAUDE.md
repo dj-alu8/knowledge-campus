@@ -1,6 +1,6 @@
 # Knowledge Campus 開發指引
 
-純前端的個人知識庫：React 19、TypeScript、Vite、Tailwind 4、Dexie、Zod。介面文字使用繁體中文，英文為輔。
+純前端的個人知識庫：React 19、TypeScript、Vite、Tailwind 4、Dexie、Zod。介面與內建書籍有繁體中文（預設）與英文兩種語言。
 
 開始前先讀 `IMPLEMENTATION_PLAN.md` 了解進度；完成一個階段後更新它。
 
@@ -9,7 +9,8 @@
 1. 讀 `CONTENT_GUIDE.md`，並參考 `content/books/binary-search/book.md`。
 2. 建立 `content/books/<id>/book.md`；資料夾名稱必須等於 `id`。不需要修改任何程式碼或註冊清單。
 3. 補上與既有書籍的關聯；若既有書籍用 `label` 提到這個主題，改成 `targetId`。
-4. 實際執行書中的程式碼，再執行 `npm run validate`。
+4. 建立 `content/books/<id>/book.en.md`（格式見 `CONTENT_GUIDE.md`「英文版」）。
+5. 實際執行書中的程式碼，再執行 `npm run validate`。
 
 **禁止捏造論文、引用來源或演算法性質。** 沒有親自查證的參考資料一律 `verified: false`，介面會標示「待確認」；不確定的內文直接寫明待確認。
 
@@ -32,6 +33,12 @@
 - 書籍可以不完整。缺章節、缺複雜度、沒有動畫都必須能正常閱讀。
 - 匯入與 Markdown 皆視為不可信：先經 `parseBook`，渲染時先 sanitize 再交給 KaTeX，不允許原始 HTML。
 - 校園的變化只來自真實資料；不加入打卡、體力或解鎖機制。
+
+## 中英切換
+
+- 介面文字一律就地寫成 `tr('中文', 'English')`（`src/core/i18n.ts`），包含 `aria-label`、錯誤訊息、動畫說明與物件鍵名；數量用 `plural()`。
+- 語言在載入時決定，切換會重新載入頁面。含有未儲存文字的表單要加 `data-unsaved`，需要先寫入的草稿用 `onBeforeReload()` 登記。
+- 英文版只是同一筆書籍資料的文字覆蓋（`src/core/translation.ts`），收藏、筆記與進度共用同一個 ID。使用者自建或改寫的書在兩種語言下都顯示其原本內容。
 
 ## 修改 schema
 
