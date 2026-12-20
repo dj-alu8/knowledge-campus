@@ -1,3 +1,5 @@
+import type { ComponentType } from 'react'
+
 /**
  * 視覺化引擎的共同型別。
  *
@@ -25,7 +27,18 @@ export interface GraphView {
   edges: { from: string; to: string; weight: number; mark?: Mark }[]
 }
 
-export type View = ArrayView | GraphView
+/** 交叉表：例如 Punnett Square */
+export interface GridView {
+  kind: 'grid'
+  rowTitle: string
+  colTitle: string
+  rows: string[]
+  cols: string[]
+  /** cells[列][欄]；空字串表示還沒填入 */
+  cells: { text: string; note?: string; mark?: Mark }[][]
+}
+
+export type View = ArrayView | GraphView | GridView
 
 export interface Step {
   /** 對應 plugin.code 中的 label */
@@ -51,6 +64,7 @@ export interface InputField {
   options?: { value: string; label: string }[]
 }
 export type RawInput = Record<string, string>
+export interface PanelProps { input?: RawInput }
 
 export interface VizPlugin<I = unknown> {
   id: string
@@ -62,6 +76,8 @@ export interface VizPlugin<I = unknown> {
   /** 輸入不合法時丟出帶有中文說明的 Error */
   parse(raw: RawInput): I
   run(input: I): Step[]
+  /** 有自己操作介面的外掛（例如模擬器）提供面板；逐步播放器由面板自行嵌入 */
+  panel?: () => Promise<{ default: ComponentType<PanelProps> }>
 }
 
 export const definePlugin = <I,>(plugin: VizPlugin<I>) => plugin

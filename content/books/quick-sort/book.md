@@ -31,8 +31,8 @@ relationships:
   - { type: improvement, label: 內省排序 Introsort, note: 遞迴太深時改用堆積排序 }
 references:
   - { title: Quicksort, authors: C. A. R. Hoare, year: 1962, source: 'The Computer Journal 5(1), 10–16', url: 'https://doi.org/10.1093/comjnl/5.1.10', verified: true }
-  - { title: Introspective Sorting and Selection Algorithms, authors: David R. Musser, year: 1997, source: 'Software: Practice and Experience 27(8), 983–993', verified: true }
-  - { title: Introduction to Algorithms (chapter “Quicksort”), authors: 'Cormen, Leiserson, Rivest, Stein', source: MIT Press, verified: false }
+  - { title: Introspective Sorting and Selection Algorithms, authors: David R. Musser, year: 1997, source: 'Software: Practice and Experience 27(8), 983–993', url: 'https://doi.org/10.1002/(SICI)1097-024X(199708)27:8%3C983::AID-SPE117%3E3.0.CO;2-%23', verified: true }
+  - { title: 'Introduction to Algorithms, 3rd edition (Chapter 7: Quicksort)', authors: 'Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein', year: 2009, source: MIT Press, url: 'https://openlibrary.org/books/OL23170657M', verified: true }
 visualization: { pluginId: quick-sort, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20

@@ -19,6 +19,8 @@ export const bookTranslationSchema = z.strictObject({
   metadata: z.record(z.string(), z.unknown()).default({}),
   /** key 為 targetId，或尚未收錄時的中文 label */
   relationships: z.record(z.string(), z.strictObject({ label: z.string().min(1).max(120).optional(), note: text })).default({}),
+  /** 與 book.md 的 evidence 依序對應；可信程度沿用原書 */
+  evidence: z.array(z.strictObject({ claim: z.string().min(1).max(600), note: z.string().max(1000).optional() })).optional(),
   chapters: z.array(chapterSchema).min(1),
 })
 export type BookTranslation = z.infer<typeof bookTranslationSchema>
@@ -48,6 +50,7 @@ export function checkTranslation(book: KnowledgeBook, raw: unknown): { translati
     if (base && fences(base.content) !== fences(c.content)) warnings.push(`#${c.id} 的程式碼與圖表區塊與中文版不同（${fences(base.content)} → ${fences(c.content)}）`)
     if (HAN.test(c.title + c.content)) warnings.push(`#${c.id} 仍有中文：${(c.title + c.content).match(/.{0,12}[\u3400-\u9fff]+/)?.[0]}`)
   }
+  if ((t.evidence?.length ?? 0) !== (book.evidence?.length ?? 0)) errors.push(`evidence 的筆數必須與 book.md 相同：${book.evidence?.length ?? 0}`)
   const keys = new Set(book.relationships.map((x) => x.targetId ?? x.label))
   for (const k of Object.keys(t.relationships)) if (!keys.has(k)) errors.push(`relationships 的「${k}」不在 book.md 中`)
   const { chapters: _, relationships: rel, ...rest } = t
@@ -66,6 +69,7 @@ export function localizeBook(book: KnowledgeBook, t: BookTranslation | undefined
   return {
     ...book, title, summary: t.summary, coreIdea: t.coreIdea, tags: t.tags, chapters: t.chapters,
     metadata: { ...book.metadata, ...t.metadata },
+    ...(book.evidence && t.evidence ? { evidence: book.evidence.map((e, i) => ({ level: e.level, ...t.evidence![i] })) } : {}),
     relationships: book.relationships.map((r) => ({ ...r, ...t.relationships[r.targetId ?? r.label!] })),
   }
 }

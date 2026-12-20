@@ -2,7 +2,7 @@ import { tr } from '@/core/i18n'
 import { Bookmark, BookmarkCheck, Check, Pencil, Trash2 } from 'lucide-react'
 import { useId, useState } from 'react'
 import { confirmDialog, formatDate, toast, toastError } from '@/app/ui'
-import { LEVELS } from '@/core/labels'
+import { levelsFor } from '@/core/labels'
 import type { KnowledgeBook } from '@/core/schema'
 import type { Note, Progress } from '@/data/repository'
 import { useStore } from '@/data/store'
@@ -33,7 +33,7 @@ function Toc({ book, progress, current, onJump }: Pick<Props, 'book' | 'progress
     <ol className="relative">
       {book.chapters.map((c, i) => {
         const on = c.id === current
-        const level = LEVELS.find((l) => l.level === c.level)
+        const level = levelsFor(book.type).find((l) => l.level === c.level)
         return (
           <li key={c.id} className="group relative flex items-start gap-1">
             {i < book.chapters.length - 1 && <span aria-hidden className={`absolute bottom-[-14px] left-[19px] top-[30px] w-0.5 ${read.has(c.id) ? 'bg-moss' : 'bg-line'}`} />}

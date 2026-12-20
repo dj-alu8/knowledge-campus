@@ -1,5 +1,6 @@
 /** 各 Knowledge Type 的預設章節模板；可自由增刪，未填寫的章節不會阻擋發布。 */
 import { tr } from './i18n.ts'
+import { SCIENCE_LEVELS } from './labels.ts'
 import type { Chapter, KnowledgeType } from './schema.ts'
 
 const c = (id: string, title: string, level: number, headings: string[]): Chapter => ({
@@ -11,6 +12,18 @@ const generic = (middle: Chapter[]): Chapter[] => [
   ...middle,
   c('beyond', tr('延伸學習', 'Beyond'), 6, [tr('實務應用', 'Practical applications'), tr('常見誤解', 'Common misconceptions'), tr('延伸閱讀', 'Further reading')]),
 ]
+
+const SCIENCE_IDS = ['thirty-seconds', 'everyday', 'science', 'research', 'further-reading']
+/** 自然科學類共用五層結構，各類型只需指定第 2–4 層的小節 */
+const science = (everyday: string[], principle: string[], research: string[]): Chapter[] => {
+  const headings = [
+    [tr('一句話核心', 'In one sentence'), tr('最值得記住的重點', 'The point to remember')], everyday, principle, research,
+    [tr('常見迷思', 'Common myths'), tr('延伸問題', 'Further questions')],
+  ]
+  return SCIENCE_LEVELS.map((l, i) => c(SCIENCE_IDS[i], l.name, l.level, headings[i]))
+}
+const observe = tr('你可能看過', 'You may have seen'), why = tr('為什麼會這樣', 'Why it happens')
+const evidence = tr('研究發現', 'What studies found'), open = tr('例外與未解問題', 'Exceptions and open questions')
 
 export const CHAPTER_TEMPLATES: Record<KnowledgeType, Chapter[]> = {
   algorithm: [
@@ -37,6 +50,18 @@ export const CHAPTER_TEMPLATES: Record<KnowledgeType, Chapter[]> = {
     c('notes', tr('個人評析', 'My assessment'), 6, [tr('優點與疑問', 'Strengths and questions'), tr('可延伸的方向', 'Directions to extend')]),
   ],
   'technical-note': [c('context', tr('背景', 'Background'), 1, [tr('情境', 'Situation'), tr('目標', 'Goal')]), c('steps', tr('步驟', 'Steps'), 3, [tr('操作步驟', 'Procedure'), tr('驗證方式', 'How to verify')]), c('pitfalls', tr('注意事項', 'Caveats'), 6, [tr('踩過的坑', 'Pitfalls met along the way')])],
+  'scientific-concept': science([observe, why], [tr('定義', 'Definition'), tr('核心原理', 'The principle')], [evidence, open]),
+  'biological-mechanism': science([observe, why], [tr('參與的構造與分子', 'The parts involved'), tr('步驟', 'Step by step')], [evidence, open]),
+  genetics: science([observe, why], [tr('基因與等位基因', 'Gene and alleles'), tr('遺傳方式', 'Inheritance'), tr('基因型與表現型', 'Genotype and phenotype')], [evidence, tr('基因交互作用', 'Gene interactions'), open]),
+  species: science([tr('外觀與習性', 'Looks and habits'), tr('與人類的關係', 'Life with people')], [tr('分類位置', 'Classification'), tr('演化歷程', 'Evolution')], [tr('化石與 DNA 證據', 'Fossil and DNA evidence'), open]),
+  breed: science([tr('外觀與性情', 'Looks and temperament'), tr('日常照顧', 'Everyday care')], [tr('起源', 'Origin'), tr('遺傳特徵', 'Genetic traits')], [tr('健康注意事項', 'Health considerations'), open]),
+  behavior: science([tr('可觀察的訊號', 'What you can observe'), tr('常見情境', 'Common situations'), tr('可以怎麼回應', 'How to respond')], [tr('可能原因', 'Possible causes'), tr('生物機制', 'Biological mechanism')], [evidence, open]),
+  anatomy: science([observe, why], [tr('構造', 'Structure'), tr('功能', 'Function')], [evidence, open]),
+  physiology: science([observe, why], [tr('運作過程', 'How it works'), tr('正常範圍', 'Normal range')], [evidence, open]),
+  nutrition: science([tr('日常飲食情境', 'At mealtimes'), tr('何時該看獸醫', 'When to see a vet')], [tr('營養需求', 'Requirements'), tr('代謝機制', 'Metabolism')], [evidence, open]),
+  'health-condition': science([tr('可觀察的徵兆', 'Signs you can observe'), tr('何時該看獸醫', 'When to see a vet')], [tr('成因', 'Causes'), tr('身體發生了什麼', 'What happens in the body')], [evidence, open]),
+  'care-guide': science([tr('步驟', 'Steps'), tr('何時該看獸醫', 'When to see a vet')], [tr('為什麼這樣做', 'Why it works')], [evidence, open]),
+  'scientific-research': science([tr('研究問題', 'Research question'), tr('為什麼重要', 'Why it matters')], [tr('方法', 'Method'), tr('結果', 'Results')], [tr('限制', 'Limitations'), open]),
 }
 
 export function chaptersFor(type: KnowledgeType): Chapter[] {

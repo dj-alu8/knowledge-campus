@@ -29,8 +29,8 @@ relationships:
   - { type: alternative, targetId: merge-sort, note: 穩定，但需要 O(n) 額外空間 }
   - { type: related, label: 優先佇列 Priority Queue, note: 堆積最常見的用途 }
 references:
-  - { title: 'Algorithm 232: Heapsort', authors: 'J. W. J. Williams（作者欄待確認 / author to be confirmed）', year: 1964, source: 'Communications of the ACM 7(6), 347–348', url: 'https://doi.org/10.1145/512274.3734138', verified: false }
-  - { title: Introduction to Algorithms (chapter “Heapsort”), authors: 'Cormen, Leiserson, Rivest, Stein', source: MIT Press, verified: false }
+  - { title: 'Algorithm 232: Heapsort', authors: J. W. J. Williams, year: 1964, source: 'Communications of the ACM 7(6), 347–348', url: 'https://doi.org/10.1145/512274.3734138', verified: true }
+  - { title: 'Introduction to Algorithms, 3rd edition (Chapter 6: Heapsort)', authors: 'Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein', year: 2009, source: MIT Press, url: 'https://openlibrary.org/books/OL23170657M', verified: true }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

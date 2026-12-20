@@ -19,7 +19,7 @@
 | 層 | 位置 | 責任 |
 | --- | --- | --- |
 | 校園 | `src/campus/` | 場景、鏡頭、`buildings.ts` 建築登記處。只認識路由，不碰內容格式 |
-| 應用 | `src/library`、`reader`、`studio`、`study`、`search` | 透過 `useStore()` 與 repository 介面存取資料 |
+| 應用 | `src/library`、`reader`、`studio`、`study`、`search`、`cats`、`viz` | 透過 `useStore()` 與 repository 介面存取資料 |
 | 資料 | `src/core`、`src/data`、`content/`、`build/` | schema、遷移、內建內容、IndexedDB |
 
 `src/data/repository.ts` 是資料層的契約。換成後端時只需提供新的實作，UI 不應直接 import Dexie。
@@ -49,6 +49,10 @@
 - **建築**：`models.tsx` 加模型，`buildings.ts` 加一筆。footprint 不可重疊，深度排序依賴它。
 - **館藏**：`content/collections/<id>.json`。
 - **動畫**：`src/viz/plugins/<id>.ts` 以 `definePlugin` 匯出，會自動載入；書籍以 `visualization: {pluginId, chapterId}` 引用。演算法必須真的執行並用 recorder 留下步驟，不可寫死。新的畫面型態才需要動 `renderers/`。
+- **貓咪學院**：`src/cats/`。知識只來自館藏書籍，不另存一份；每日推薦與冷知識由 `facts.ts` 從 `evidence` 取得。
+- **導覽貓**：改 `src/cats/mascots.ts` 的名字、個性、台詞與 `look`，學院與校園共用同一份設定。
+- **遺傳規則**：`src/cats/genetics.ts` 是唯一來源，模擬器、外觀產生器與示範外掛都由它推得；修改後補 `cat-genetics.test.ts`。
+- **互動實驗室**：`/laboratory` 自動列出所有動畫外掛。
 - **封面圖樣**：`src/covers/generate.ts` 的 `MOTIFS`，只能使用傳入的亂數，結果必須固定。
 
 ## 完成前

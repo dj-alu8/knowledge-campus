@@ -1,0 +1,18 @@
+{
+  "description": "Understand cats through science, from genes and behavior to evolution. Every book lists references and evidence levels.",
+  "domain": "Natural science",
+  "shelves": {
+    "cat/genetics": "Genes, chromosomes and inheritance.",
+    "cat/coat-colors": "Where black, orange, white and the patterns come from.",
+    "cat/breeds": "Origins, traits and health notes of breeds.",
+    "cat/behavior": "Why cats do what they do.",
+    "cat/communication": "Tails, ears, eyes and voices.",
+    "cat/anatomy": "How the body is built and works.",
+    "cat/senses": "Sight, hearing, smell and touch.",
+    "cat/nutrition": "What an obligate carnivore needs.",
+    "cat/health": "General education; diagnosis and treatment belong to a vet.",
+    "cat/care": "Making a home work for a cat.",
+    "cat/evolution": "From wildcat to house cat.",
+    "cat/fun-facts": "Surprising, but backed by evidence."
+  }
+}

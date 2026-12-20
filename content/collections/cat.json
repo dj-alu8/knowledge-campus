@@ -1,0 +1,84 @@
+{
+  "id": "cat",
+  "name": "貓咪知識",
+  "englishName": "Cat Knowledge",
+  "icon": "🐈",
+  "description": "從基因、行為到演化，用科學認識貓咪。內容皆附參考資料與證據分級。",
+  "color": "#b5683f",
+  "domain": "自然科學",
+  "order": 20,
+  "shelves": [
+    {
+      "id": "cat/genetics",
+      "name": "遺傳學",
+      "englishName": "Genetics",
+      "description": "基因、染色體與遺傳方式。"
+    },
+    {
+      "id": "cat/coat-colors",
+      "name": "毛色與花紋",
+      "englishName": "Coat Colors & Patterns",
+      "description": "黑、橘、白與各種花紋怎麼來。"
+    },
+    {
+      "id": "cat/breeds",
+      "name": "貓咪品種",
+      "englishName": "Breeds",
+      "description": "品種的起源、特徵與健康注意。"
+    },
+    {
+      "id": "cat/behavior",
+      "name": "行為心理學",
+      "englishName": "Behavior",
+      "description": "貓為什麼這樣做。"
+    },
+    {
+      "id": "cat/communication",
+      "name": "貓咪語言",
+      "englishName": "Communication",
+      "description": "尾巴、耳朵、眼睛與聲音。"
+    },
+    {
+      "id": "cat/anatomy",
+      "name": "解剖與生理構造",
+      "englishName": "Anatomy",
+      "description": "身體的構造與運作。"
+    },
+    {
+      "id": "cat/senses",
+      "name": "感官系統",
+      "englishName": "Sensory Systems",
+      "description": "視覺、聽覺、嗅覺與觸覺。"
+    },
+    {
+      "id": "cat/nutrition",
+      "name": "營養與飲食",
+      "englishName": "Nutrition",
+      "description": "肉食動物的營養需求。"
+    },
+    {
+      "id": "cat/health",
+      "name": "健康與疾病",
+      "englishName": "Health",
+      "description": "一般衛教；診斷與治療請找獸醫師。"
+    },
+    {
+      "id": "cat/care",
+      "name": "飼養與環境",
+      "englishName": "Care & Environment",
+      "description": "讓家適合貓。"
+    },
+    {
+      "id": "cat/evolution",
+      "name": "演化與歷史",
+      "englishName": "Evolution",
+      "description": "從野貓到家貓。"
+    },
+    {
+      "id": "cat/fun-facts",
+      "name": "科學冷知識",
+      "englishName": "Fun Facts",
+      "description": "意外但有根據。"
+    }
+  ]
+}

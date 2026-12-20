@@ -1,20 +1,8 @@
 import { tr } from '@/core/i18n'
 import { memo, useMemo } from 'react'
 import { resolveAsset } from '@/data/assets'
-import { generateCover, type CoverModel, type CoverSource, type Shape } from './generate'
-
-function Mark({ s }: { s: Shape }) {
-  switch (s.t) {
-    case 'rect':
-      return <rect x={s.x} y={s.y} width={s.w} height={s.h} rx={s.rx} fill={s.fill} stroke={s.stroke} strokeWidth={s.sw} opacity={s.o} transform={s.rot ? `rotate(${s.rot} ${s.x + s.w / 2} ${s.y + s.h / 2})` : undefined} />
-    case 'circle':
-      return <circle cx={s.x} cy={s.y} r={s.r} fill={s.fill} stroke={s.stroke} strokeWidth={s.sw} opacity={s.o} />
-    case 'path':
-      return <path d={s.d} fill={s.fill ?? 'none'} stroke={s.stroke} strokeWidth={s.sw} strokeDasharray={s.dash} strokeLinecap="round" strokeLinejoin="round" opacity={s.o} />
-    case 'text':
-      return <text x={s.x} y={s.y} fontSize={s.size} fill={s.fill} opacity={s.o} textAnchor="middle" fontFamily="ui-monospace, Consolas, monospace" fontWeight={600}>{s.s}</text>
-  }
-}
+import { generateCover, type CoverModel, type CoverSource } from './generate'
+import { Shapes } from './Shapes'
 
 function Titles({ m, y, color, anchor = 'start' }: { m: CoverModel; y: number; color: string; anchor?: 'start' | 'middle' }) {
   const x = anchor === 'middle' ? 150 : 24
@@ -36,7 +24,7 @@ export const BookCover = memo(function BookCover({ book, className = '' }: { boo
   if (!m) return <img src={image} alt={label} loading="lazy" className={`block aspect-[3/4] w-full object-cover ${className}`} />
   const { palette: p, layout } = m
   const extra = (m.title.length - 1) * m.titleSize * 1.14
-  const art = (x: number, y: number, k: number) => <g transform={`translate(${x} ${y}) scale(${k})`}>{m.art.map((s, i) => <Mark key={i} s={s} />)}</g>
+  const art = (x: number, y: number, k: number) => <g transform={`translate(${x} ${y}) scale(${k})`}><Shapes shapes={m.art} /></g>
   return (
     <svg viewBox="0 0 300 400" role="img" aria-label={label} className={`block w-full ${className}`}>
       <rect width="300" height="400" fill={p.bg} />

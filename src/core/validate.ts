@@ -1,9 +1,9 @@
 /** 跨書籍的館藏驗證：供 Vite build 與 `npm run validate` 共用。 */
 import { tr } from './i18n.ts'
 import { extractWikiLinks } from './markdown-book.ts'
-import { LEVELS } from './labels.ts'
+import { levelsFor } from './labels.ts'
 import { findPrerequisiteCycle } from './relationships.ts'
-import type { Collection, KnowledgeBook } from './schema.ts'
+import { isScience, type Collection, type KnowledgeBook } from './schema.ts'
 
 export interface Issue { severity: 'error' | 'warning'; code: string; where: string; message: string }
 
@@ -47,11 +47,16 @@ export function validateLibrary(books: KnowledgeBook[], collections: Collection[
     if (!b.coreIdea.trim()) add('warning', 'missing-content', b.id, tr('缺少核心理念', 'Missing core idea'))
     if (!b.summary.trim()) add('warning', 'missing-content', b.id, tr('缺少簡介', 'Missing summary'))
     if (!b.categoryIds.length) add('warning', 'missing-content', b.id, tr('沒有放入任何書架', 'Not on any shelf'))
-    if (b.type === 'algorithm' && b.status === 'published') {
+    if ((b.type === 'algorithm' || isScience(b.type)) && b.status === 'published') {
       const levels = new Set(b.chapters.map((c) => c.level))
-      const missing = LEVELS.filter((l) => !levels.has(l.level)).map((l) => l.name)
+      const missing = levelsFor(b.type).filter((l) => !levels.has(l.level)).map((l) => l.name)
       if (missing.length) add('warning', 'missing-content', b.id, tr(`尚缺層次：${missing.join('、')}`, `Missing levels: ${missing.join(', ')}`))
-      if (!b.metadata.timeComplexity || !b.metadata.spaceComplexity) add('warning', 'missing-content', b.id, tr('缺少時間或空間複雜度', 'Missing time or space complexity'))
+      if (isScience(b.type)) {
+        if (!b.lastReviewed) add('warning', 'missing-content', b.id, tr('缺少最後審閱日期 lastReviewed', 'Missing lastReviewed date'))
+        if (!b.evidence?.length) add('warning', 'missing-content', b.id, tr('缺少證據分級 evidence', 'Missing evidence levels'))
+        if (!b.references.length) add('warning', 'missing-content', b.id, tr('缺少參考資料', 'Missing references'))
+        if (['nutrition', 'health-condition'].includes(b.type) && !(b.metadata.seekVetWhen as unknown[] | undefined)?.length) add('warning', 'missing-content', b.id, tr('健康類內容必須寫明何時該看獸醫 seekVetWhen', 'Health content must say when to see a vet (seekVetWhen)'))
+      } else if (!b.metadata.timeComplexity || !b.metadata.spaceComplexity) add('warning', 'missing-content', b.id, tr('缺少時間或空間複雜度', 'Missing time or space complexity'))
     }
   }
   const cycle = findPrerequisiteCycle(books)

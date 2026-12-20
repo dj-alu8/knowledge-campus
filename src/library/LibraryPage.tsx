@@ -5,7 +5,7 @@ import { Link, useParams, useSearchParams } from 'react-router'
 import { TopBar } from '@/app/Shell'
 import { updateSettings, useSettings, type Settings } from '@/app/settings'
 import { Empty, useTitle } from '@/app/ui'
-import { COMPLEXITY_CLASSES, complexityLabel, DIFFICULTY_LABELS, TYPE_LABELS, type ComplexityClass } from '@/core/labels'
+import { COMPLEXITY_CLASSES, complexityLabel, DIFFICULTY_LABELS, headlineTime, TYPE_LABELS, type ComplexityClass } from '@/core/labels'
 import { DIFFICULTIES, KNOWLEDGE_TYPES, type Difficulty, type KnowledgeType } from '@/core/schema'
 import { useStore } from '@/data/store'
 import { matchesFilters, type SearchFilters } from '@/search/engine'
@@ -55,6 +55,9 @@ export default function LibraryPage() {
     })
   }, [scope, params, favoriteIds, progressOf, isCompleted])
   const tags = useMemo(() => [...new Set(scope.flatMap((b) => b.tags))].sort((a, b) => a.localeCompare(b, locale)), [scope])
+  // 只有部分知識類型有複雜度；目前範圍裡沒有的條件就不顯示
+  const types = useMemo(() => KNOWLEDGE_TYPES.filter((t) => t === params.get('type') || scope.some((b) => b.type === t)), [scope, params])
+  const hasComplexity = !!get('complexity') || scope.some((b) => headlineTime(b))
   const active = FILTER_KEYS.filter((k) => get(k)).length
 
   const rows = useMemo((): ShelfRow[] => {
@@ -108,8 +111,8 @@ export default function LibraryPage() {
             {collection && select('shelf', tr('書架', 'Shelf'), collection.shelves.map((s) => [s.id, s.name]))}
             {select('tag', tr('標籤', 'Tags'), tags.map((t) => [t, t]))}
             {select('difficulty', tr('難度', 'Difficulty'), DIFFICULTIES.map((d) => [d, DIFFICULTY_LABELS[d]]))}
-            {select('complexity', tr('時間複雜度', 'Time complexity'), COMPLEXITY_CLASSES.map((c) => [c, complexityLabel(c)]))}
-            {select('type', tr('類型', 'Type'), KNOWLEDGE_TYPES.map((t) => [t, TYPE_LABELS[t]]))}
+            {hasComplexity && select('complexity', tr('時間複雜度', 'Time complexity'), COMPLEXITY_CLASSES.map((c) => [c, complexityLabel(c)]))}
+            {select('type', tr('類型', 'Type'), types.map((t) => [t, TYPE_LABELS[t]]))}
             {select('state', tr('閱讀狀態', 'Reading status'), Object.entries(STATES))}
           </div>
         )}

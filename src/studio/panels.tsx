@@ -4,9 +4,9 @@ import { useState } from 'react'
 import { toastError } from '@/app/ui'
 import { BookCover } from '@/covers/BookCover'
 import { motifFor, MOTIFS, PALETTES } from '@/covers/generate'
-import { DIFFICULTY_LABELS, TYPE_LABELS } from '@/core/labels'
+import { DIFFICULTY_LABELS, EVIDENCE_LABELS, TYPE_LABELS } from '@/core/labels'
 import { RELATION_LABELS } from '@/core/relationships'
-import { DIFFICULTIES, KNOWLEDGE_TYPES, RELATION_TYPES, type Difficulty, type KnowledgeBook, type KnowledgeType, type Reference, type Relationship, type RelationType } from '@/core/schema'
+import { DIFFICULTIES, EVIDENCE_LEVELS, isScience, KNOWLEDGE_TYPES, RELATION_TYPES, type Difficulty, type KnowledgeBook, type KnowledgeType, type Reference, type Relationship, type RelationType } from '@/core/schema'
 import { useStore } from '@/data/store'
 import { pluginIds } from '@/viz/registry'
 import { Field, imageToDataUrl, ShelfPicker, TagInput } from './fields'
@@ -45,6 +45,7 @@ export function DetailsPanel({ book, patch }: PanelProps) {
             <Field label={tr('空間', 'Space')}><input className="input" placeholder="O(1)" value={typeof meta.spaceComplexity === 'string' ? meta.spaceComplexity : ''} onChange={(e) => setMeta('spaceComplexity', e.target.value)} /></Field>
           </fieldset>
         )}
+        {isScience(book.type) && <EvidenceEditor book={book} patch={patch} />}
         <div className="grid grid-cols-2 gap-4">
           <Field label={tr('互動示範', 'Interactive demo')}><select className="input" value={book.visualization?.pluginId ?? ''} onChange={(e) => patch({ visualization: e.target.value ? { ...book.visualization, pluginId: e.target.value } : undefined })}><option value="">{tr('不使用', 'None')}</option>{pluginIds.map((p) => <option key={p}>{p}</option>)}</select></Field>
           {book.visualization && <Field label={tr('顯示於章節', 'Show in chapter')}><select className="input" value={book.visualization.chapterId ?? ''} onChange={(e) => patch({ visualization: { ...book.visualization!, chapterId: orUndefined(e.target.value) } })}><option value="">{tr('自動', 'Automatic')}</option>{book.chapters.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}</select></Field>}
@@ -52,6 +53,26 @@ export function DetailsPanel({ book, patch }: PanelProps) {
         <MetadataJson key={book.type} value={meta} onChange={(metadata) => patch({ metadata })} />
       </div>
     </div>
+  )
+}
+
+function EvidenceEditor({ book, patch }: PanelProps) {
+  const list = book.evidence ?? []
+  const set = (evidence: typeof list) => patch({ evidence: evidence.length ? evidence : undefined })
+  const change = (i: number, v: Partial<(typeof list)[number]>) => set(list.map((e, j) => (j === i ? { ...e, ...v } : e)))
+  return (
+    <fieldset className="space-y-3">
+      <legend className="label">{tr('重要說法與證據程度', 'Key claims and how strong the evidence is')}</legend>
+      {list.map((e, i) => (
+        <div key={i} className="panel space-y-2 p-3">
+          <div className="flex gap-2"><select className="input" aria-label={tr('證據程度', 'Evidence level')} value={e.level} onChange={(x) => change(i, { level: x.target.value as typeof e.level })}>{EVIDENCE_LEVELS.map((l) => <option key={l} value={l}>{EVIDENCE_LABELS[l].name}</option>)}</select><button type="button" className="btn btn-ghost shrink-0" onClick={() => set(list.filter((_, j) => j !== i))}>{tr('移除', 'Remove')}</button></div>
+          <input className="input" aria-label={tr('說法', 'Claim')} placeholder={tr('說法', 'Claim')} value={e.claim} onChange={(x) => change(i, { claim: x.target.value })} />
+          <input className="input" aria-label={tr('補充說明', 'Note')} placeholder={tr('限制或補充（可留空）', 'Limits or notes (optional)')} value={e.note ?? ''} onChange={(x) => change(i, { note: orUndefined(x.target.value) })} />
+        </div>
+      ))}
+      <button type="button" className="btn" onClick={() => set([...list, { level: 'supported', claim: tr('新的說法', 'New claim') }])}>{tr('新增說法', 'Add a claim')}</button>
+      <Field label={tr('最後審閱日期', 'Last reviewed')}><input className="input" type="date" value={book.lastReviewed ?? ''} onChange={(x) => patch({ lastReviewed: orUndefined(x.target.value) })} /></Field>
+    </fieldset>
   )
 }
 

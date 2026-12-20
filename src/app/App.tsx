@@ -7,6 +7,8 @@ import { Feedback, Loading } from './ui'
 const CampusPage = lazy(() => import('@/campus/CampusPage'))
 const LibraryPage = lazy(() => import('@/library/LibraryPage'))
 const ReaderPage = lazy(() => import('@/reader/ReaderPage'))
+const LaboratoryPage = lazy(() => import('@/viz/LaboratoryPage'))
+const AcademyPage = lazy(() => import('@/cats/AcademyPage'))
 const StudyPage = lazy(() => import('@/study/StudyPage'))
 const StudioPage = lazy(() => import('@/studio/StudioPage'))
 const NewBookPage = lazy(() => import('@/studio/NewBookPage'))
@@ -49,6 +51,8 @@ export function App() {
           <Route element={<Shell onSearch={openSearch} />}>
             <Route path="library/:collectionId?" element={<LibraryPage />} />
             <Route path="book/:bookKey" element={<ReaderPage />} />
+            <Route path="laboratory/:pluginId?" element={<LaboratoryPage />} />
+            <Route path="cat-academy" element={<AcademyPage />} />
             <Route path="study" element={<StudyPage />} />
             <Route path="studio" element={<StudioPage />} />
             <Route path="studio/new" element={<NewBookPage />} />

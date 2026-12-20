@@ -7,7 +7,7 @@ import { onBeforeReload } from '@/app/settings'
 import { TopBar } from '@/app/Shell'
 import { confirmDialog, Dialog, DialogHeader, Empty, Loading, toast, toastError, useTitle } from '@/app/ui'
 import { uniqueId } from '@/core/ids'
-import { LEVELS } from '@/core/labels'
+import { levelsFor } from '@/core/labels'
 import type { Chapter, KnowledgeBook } from '@/core/schema'
 import { chaptersFor } from '@/core/templates'
 import { useStore } from '@/data/store'
@@ -184,7 +184,7 @@ function Editor({ initial, restored, onReload }: { initial: KnowledgeBook; resto
               <div className="min-w-0 space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <input aria-label={tr('章節標題', 'Chapter title')} className="input min-w-48 flex-1 font-semibold" maxLength={200} value={chapter.title} onChange={(e) => setChapter(chapter.id, { title: e.target.value })} />
-                  <select aria-label={tr('閱讀層次', 'Reading level')} className="input w-auto" value={chapter.level ?? ''} onChange={(e) => setChapter(chapter.id, { level: e.target.value ? Number(e.target.value) : undefined })}><option value="">{tr('附加章節', 'Extra chapter')}</option>{LEVELS.map((l) => <option key={l.level} value={l.level}>{l.level}{tr('．', '. ')}{l.name}</option>)}</select>
+                  <select aria-label={tr('閱讀層次', 'Reading level')} className="input w-auto" value={chapter.level ?? ''} onChange={(e) => setChapter(chapter.id, { level: e.target.value ? Number(e.target.value) : undefined })}><option value="">{tr('附加章節', 'Extra chapter')}</option>{levelsFor(book.type).map((l) => <option key={l.level} value={l.level}>{l.level}{tr('．', '. ')}{l.name}</option>)}</select>
                   <button type="button" className="btn btn-ghost btn-icon" aria-label={tr('刪除章節', 'Delete chapter')} onClick={() => void removeChapter(chapter)}><Trash2 size={16} /></button>
                 </div>
                 <MarkdownEditor key={chapter.id} bookId={book.id} value={chapter.content} onChange={(content) => setChapter(chapter.id, { content })} />

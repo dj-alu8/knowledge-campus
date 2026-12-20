@@ -20,7 +20,7 @@ for (const english of [false, true]) test(`11b. 手機：各頁面沒有水平�
     await page.goto('/')
     await switchToEnglish(page)
   }
-  for (const path of ['/', '/library', '/library/algorithm', '/book/dijkstra', '/study', '/studio', '/studio/new', '/studio/import', '/studio/collections', '/studio/tags', '/studio/trash', '/studio/data', '/studio/edit/dijkstra']) {
+  for (const path of ['/', '/library', '/library/algorithm', '/library/cat', '/cat-academy', '/laboratory', '/laboratory/cat-genetics', '/book/dijkstra', '/book/calico-tortoiseshell', '/study', '/studio', '/studio/new', '/studio/import', '/studio/collections', '/studio/tags', '/studio/trash', '/studio/data', '/studio/edit/dijkstra', '/studio/edit/cat-tongue']) {
     await page.goto(`/#${path}`)
     await expect(page.getByRole('heading').first()).toBeAttached()
     if (path.startsWith('/book')) await page.getByRole('button', { name: english ? 'Expand all' : '展開全部' }).tap()

@@ -2,7 +2,7 @@ import { locale, subtitle, tr } from '@/core/i18n'
 import { Search, SlidersHorizontal } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
-import { COMPLEXITY_CLASSES, complexityLabel, DIFFICULTY_LABELS, headlineTime, type ComplexityClass } from '@/core/labels'
+import { COMPLEXITY_CLASSES, complexityLabel, DIFFICULTY_LABELS, headlineTime, TYPE_LABELS, type ComplexityClass } from '@/core/labels'
 import { DIFFICULTIES, type Difficulty } from '@/core/schema'
 import { BookCover } from '@/covers/BookCover'
 import { useStore } from '@/data/store'
@@ -27,6 +27,7 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
   const [active, setActive] = useState(0)
   const list = useRef<HTMLUListElement>(null)
   const q = useDebounced(query, 90)
+  const hasComplexity = !!complexity || published.some((b) => (!collectionId || b.collectionIds.includes(collectionId)) && headlineTime(b))
 
   const order = useMemo(() => {
     if (scope === 'new') return [...published].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 20).map((b) => b.id)
@@ -108,9 +109,9 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
             <select className="input" aria-label={tr('難度', 'Difficulty')} value={difficulty} onChange={(e) => setDifficulty(e.target.value as Difficulty | '')}>
               <option value="">{tr('所有難度', 'All difficulties')}</option>{DIFFICULTIES.map((d) => <option key={d} value={d}>{DIFFICULTY_LABELS[d]}</option>)}
             </select>
-            <select className="input" aria-label={tr('時間複雜度', 'Time complexity')} value={complexity} onChange={(e) => setComplexity(e.target.value as ComplexityClass | '')}>
+            {hasComplexity && <select className="input" aria-label={tr('時間複雜度', 'Time complexity')} value={complexity} onChange={(e) => setComplexity(e.target.value as ComplexityClass | '')}>
               <option value="">{tr('所有複雜度', 'All complexities')}</option>{COMPLEXITY_CLASSES.map((c) => <option key={c} value={c}>{complexityLabel(c)}</option>)}
-            </select>
+            </select>}
           </div>
         )}
         <ul ref={list} id="search-results" role="listbox" aria-label={tr('搜尋結果', 'Search results')} className="min-h-40 flex-1 overflow-y-auto border-t border-line p-2">
@@ -123,7 +124,7 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
                   {h.snippet && query ? <>{h.snippet.before}<mark className="rounded bg-brass-soft px-0.5 text-brass-ink">{h.snippet.match}</mark>{h.snippet.after}</> : h.book.coreIdea}
                 </p>
               </div>
-              <span className="hidden shrink-0 font-mono text-xs text-ink-3 sm:block">{headlineTime(h.book)}</span>
+              <span className="hidden shrink-0 font-mono text-xs text-ink-3 sm:block">{headlineTime(h.book) || TYPE_LABELS[h.book.type]}</span>
             </li>
           ))}
           {result && !hits.length && (

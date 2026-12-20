@@ -28,9 +28,9 @@ relationships:
   - { type: related, label: 二元搜尋樹 Binary Search Tree, note: 把減半的想法變成可以動態增刪的結構 }
   - { type: application, label: 對答案二分 Binary Search on Answer, note: 在具單調性的答案空間上搜尋 }
 references:
-  - { title: Programming pearls, authors: Jon Bentley, year: 1984, source: 'Communications of the ACM 27(9), 865–873', url: 'https://doi.org/10.1145/358234.381162', verified: true }
-  - { title: 'Extra, Extra - Read All About It: Nearly All Binary Searches and Mergesorts are Broken', authors: Joshua Bloch, year: 2006, source: Google Research Blog, url: 'https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/', verified: false }
-  - { title: 'The Art of Computer Programming, Volume 3: Sorting and Searching (§6.2.1)', authors: Donald E. Knuth, source: Addison-Wesley, verified: false }
+  - { title: 'Programming pearls: Writing correct programs', authors: Jon Bentley, year: 1983, source: 'Communications of the ACM 26(12), 1040–1045', url: 'https://doi.org/10.1145/358476.358484', verified: true }
+  - { title: 'Extra, Extra - Read All About It: Nearly All Binary Searches and Mergesorts are Broken', authors: Joshua Bloch, year: 2006, source: Google Research Blog, url: 'https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/', verified: true }
+  - { title: 'The Art of Computer Programming, Volume 3: Sorting and Searching, 2nd edition (§6.2.1 Searching an Ordered Table)', authors: Donald E. Knuth, year: 1998, source: Addison-Wesley, url: 'https://www-cs-faculty.stanford.edu/~knuth/taocp.html', verified: true }
 visualization: { pluginId: binary-search, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20

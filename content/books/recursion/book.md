@@ -28,8 +28,8 @@ relationships:
   - { type: used-by, targetId: dfs, note: 遞迴是深度優先最自然的寫法 }
   - { type: related, targetId: fibonacci-dp, note: 示範重複子問題如何拖垮遞迴 }
 references:
-  - { title: Introduction to Algorithms (chapter “Divide-and-Conquer”), authors: 'Cormen, Leiserson, Rivest, Stein', source: MIT Press, verified: false }
-  - { title: Structure and Interpretation of Computer Programs (§1.2), authors: 'Harold Abelson, Gerald Jay Sussman', source: MIT Press, verified: false }
+  - { title: 'Introduction to Algorithms, 3rd edition (Chapter 4: Divide-and-Conquer)', authors: 'Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein', year: 2009, source: MIT Press, url: 'https://openlibrary.org/books/OL23170657M', verified: true }
+  - { title: 'Structure and Interpretation of Computer Programs, 2nd edition (§1.2 Procedures and the Processes They Generate)', authors: 'Harold Abelson, Gerald Jay Sussman, Julie Sussman', source: MIT Press, url: 'https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-11.html', verified: true }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

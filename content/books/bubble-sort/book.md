@@ -27,7 +27,7 @@ relationships:
   - { type: alternative, targetId: selection-sort, note: 交換次數少得多，但不穩定 }
   - { type: related, label: 逆序對 Inversion, note: 交換次數恰好等於逆序對數量 }
 references:
-  - { title: 'The Art of Computer Programming, Volume 3: Sorting and Searching (§5.2.2)', authors: Donald E. Knuth, source: Addison-Wesley, verified: false }
+  - { title: 'The Art of Computer Programming, Volume 3: Sorting and Searching, 2nd edition (§5.2.2 Sorting by Exchanging)', authors: Donald E. Knuth, year: 1998, source: Addison-Wesley, url: 'https://www-cs-faculty.stanford.edu/~knuth/taocp.html', verified: true }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

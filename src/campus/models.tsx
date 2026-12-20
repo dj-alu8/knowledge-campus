@@ -293,3 +293,63 @@ export function StudyModel() {
     </>
   )
 }
+
+/** 貓耳：立在正面牆頂的三角錐 */
+function Ear({ x, y, z, color, inner }: { x: number; y: number; z: number; color: string; inner: string }) {
+  const t = useTone()
+  const w = 1.15, d = 0.8, tip: [number, number, number] = [x + w / 2, y - d / 2, z + 1.25]
+  return (
+    <>
+      <polygon points={P([x + w, y, z], [x + w, y - d, z], tip)} fill={t.side(color)} stroke={t.side(color)} strokeWidth={3} strokeLinejoin="round" />
+      <polygon points={P([x, y, z], [x + w, y, z], tip)} fill={t.c(color)} stroke={t.c(color)} strokeWidth={3} strokeLinejoin="round" />
+      <polygon points={P([x + 0.27, y, z + 0.06], [x + w - 0.27, y, z + 0.06], [x + w / 2, y - d * 0.3, z + 0.8])} fill={t.c(inner)} />
+    </>
+  )
+}
+
+export function AcademyModel() {
+  const t = useTone()
+  const wall = '#f8ead0', wood = '#96633c', roof = '#c9743f', roofTop = '#d98a52'
+  const X = 31.5, W = 4.8, Y = 21.2, D = 3.7, H = 2.35, front = Y + D, right = X + W
+  const tree = iso(35.75, 26.3)
+  return (
+    <>
+      {/* 庭院草地、步道與矮籬 */}
+      <polygon points={P([31.2, 21], [36.6, 21], [36.6, 27.2], [31.2, 27.2])} fill={t.c('#b7d488')} />
+      <polygon points={P([33.05, front], [34.05, front], [34.05, 27.2], [33.05, 27.2])} fill={t.c('#e8dcc2')} />
+      <Box x={X} y={Y} w={W} d={D} h={0.22} color="#cdbb9c" />
+      <Box x={X + 0.1} y={Y + 0.1} z={0.22} w={W - 0.2} d={D - 0.2} h={H} color={wall} />
+      <Left x={X + 0.1} y={front - 0.1} z={0.22}>
+        <path d="M0 0V2.35M4.6 0V2.35M0 0.12H4.6" stroke={t.c(wood)} strokeWidth={0.14} />
+        <Win u={0.28} v={0.45} w={1.1} h={1.35} arch frame={wood} /><Win u={3.22} v={0.45} w={1.1} h={1.35} arch frame={wood} />
+        <Door u={1.72} w={1.1} h={1.5} color={wood} arch />
+        {/* 貓掌招牌 */}
+        <circle cx={2.27} cy={2.12} r={0.34} fill={t.c('#fff6e2')} stroke={t.c(wood)} strokeWidth={0.06} />
+        <g fill={t.c(roof)}><ellipse cx={2.27} cy={2.02} rx={0.14} ry={0.11} /><circle cx={2.09} cy={2.16} r={0.055} /><circle cx={2.2} cy={2.28} r={0.06} /><circle cx={2.34} cy={2.28} r={0.06} /><circle cx={2.45} cy={2.16} r={0.055} /></g>
+      </Left>
+      <Right x={right - 0.1} y={front - 0.1} z={0.22}>
+        <path d="M0 0V2.35M3.5 0V2.35M0 0.12H3.5" stroke={t.side(wood)} strokeWidth={0.14} />
+        <Win u={0.35} v={0.55} w={2.8} h={1.3} frame={wood} /><path d="M1.05 0.55V1.85M2.45 0.55V1.85" stroke={t.side(wood)} strokeWidth={0.06} />
+        {/* 在窗台上睡覺的貓 */}
+        <path d="M0.2 0.5H3.3" stroke={t.side(wood)} strokeWidth={0.14} />
+        <g fill={t.side('#e59a52')}><ellipse cx={1.75} cy={0.76} rx={0.42} ry={0.2} /><circle cx={2.12} cy={0.74} r={0.17} /><path d="M1.98 0.84L2 1.02L2.12 0.9ZM2.14 0.9L2.26 1.02L2.28 0.83Z" /></g>
+        <path d="M1.36 0.7Q1.3 0.58 1.6 0.6H1.95" fill="none" stroke={t.side('#c67a35')} strokeWidth={0.09} strokeLinecap="round" />
+      </Right>
+      {/* 斜屋頂 */}
+      <polygon points={P([X - 0.25, front + 0.25, H + 0.1], [right + 0.25, front + 0.25, H + 0.1], [right - 0.9, front - 1.1, H + 1.25], [X + 0.9, front - 1.1, H + 1.25])} fill={t.c(roof)} />
+      <polygon points={P([right + 0.25, front + 0.25, H + 0.1], [right + 0.25, Y - 0.15, H + 0.1], [right - 0.9, Y + 1, H + 1.25], [right - 0.9, front - 1.1, H + 1.25])} fill={t.side(roof)} />
+      <polygon points={P([X + 0.9, front - 1.1, H + 1.25], [right - 0.9, front - 1.1, H + 1.25], [right - 0.9, Y + 1, H + 1.25], [X + 0.9, Y + 1, H + 1.25])} fill={t.c(roofTop)} />
+      <polyline points={P([X - 0.25, front + 0.25, H + 0.1], [right + 0.25, front + 0.25, H + 0.1], [right + 0.25, Y - 0.15, H + 0.1])} fill="none" stroke={t.c('#f0c79a')} strokeWidth={3} strokeLinejoin="round" />
+      <Ear x={X + 0.35} y={front - 0.25} z={H + 0.5} color={roof} inner="#f3b9a4" /><Ear x={right - 1.5} y={front - 0.25} z={H + 0.5} color={roof} inner="#f3b9a4" />
+      {/* 戶外貓跳台 */}
+      <ellipse cx={tree.x} cy={tree.y} rx={26} ry={11} fill="#2f5138" opacity={0.2} />
+      <Cylinder x={35.75} y={26.3} r={0.4} h={0.1} color={wood} top="#e9d6b4" />
+      <Cylinder x={35.75} y={26.3} z={0.1} r={0.12} h={0.75} color="#d9bd8f" />
+      <Cylinder x={35.65} y={26.35} z={0.85} r={0.36} h={0.1} color={wood} top="#e9d6b4" />
+      <Cylinder x={35.75} y={26.3} z={0.95} r={0.11} h={0.75} color="#d9bd8f" />
+      <Cylinder x={35.8} y={26.25} z={1.7} r={0.3} h={0.1} color={wood} top="#f1b59a" />
+      {[[31.9, 26.2], [32.5, 26.6], [31.7, 26.8], [34.6, 26.8]].map(([x, y], i) => { const p = iso(x, y); return <g key={i}><path d={`M${p.x} ${p.y}v-10`} stroke={t.c('#6f9e57')} strokeWidth={2} /><circle cx={p.x} cy={p.y - 12} r={4} fill={t.c(['#f0a9b4', '#f3c76a', '#f6f0e2', '#e98f72'][i])} /></g> })}
+      <Box x={31.25} y={26.95} w={1.7} d={0.22} h={0.32} color="#7fae66" /><Box x={34.15} y={26.95} w={2.4} d={0.22} h={0.32} color="#7fae66" />
+    </>
+  )
+}

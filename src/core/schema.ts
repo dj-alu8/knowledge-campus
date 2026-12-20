@@ -10,8 +10,21 @@ export const SCHEMA_VERSION = 1
 export const KNOWLEDGE_TYPES = [
   'algorithm', 'concept', 'data-structure', 'theory', 'system-mechanism',
   'mathematical-formula', 'research-paper', 'technical-note',
+  'scientific-concept', 'biological-mechanism', 'genetics', 'species', 'breed', 'behavior',
+  'anatomy', 'physiology', 'nutrition', 'health-condition', 'care-guide', 'scientific-research',
 ] as const
 export type KnowledgeType = (typeof KNOWLEDGE_TYPES)[number]
+
+/** 自然科學類知識：使用五層教學結構、證據分級與審閱日期 */
+export const SCIENCE_TYPES = [
+  'scientific-concept', 'biological-mechanism', 'genetics', 'species', 'breed', 'behavior',
+  'anatomy', 'physiology', 'nutrition', 'health-condition', 'care-guide', 'scientific-research',
+] as const satisfies readonly KnowledgeType[]
+export const isScience = (type: KnowledgeType): boolean => (SCIENCE_TYPES as readonly KnowledgeType[]).includes(type)
+
+/** 說法的可信程度，由強到弱；迷思是已知不正確或過度簡化的說法 */
+export const EVIDENCE_LEVELS = ['established', 'supported', 'hypothesis', 'myth'] as const
+export type EvidenceLevel = (typeof EVIDENCE_LEVELS)[number]
 
 export const DIFFICULTIES = ['beginner', 'intermediate', 'advanced', 'expert'] as const
 export type Difficulty = (typeof DIFFICULTIES)[number]
@@ -34,7 +47,7 @@ const httpUrl = z.string().max(2048).regex(/^https?:\/\//i, tr('網址必須以 
 export const chapterSchema = z.object({
   id,
   title: z.string().min(1).max(200),
-  /** 1–6 對應 Progressive Disclosure 層次；省略代表附加章節 */
+  /** 對應 Progressive Disclosure 層次（各類型的層次名稱見 labels.ts 的 levelsFor）；省略代表附加章節 */
   level: z.number().int().min(1).max(6).optional(),
   content: z.string().max(500_000).default(''),
 })
@@ -63,6 +76,13 @@ export const referenceSchema = z.object({
 })
 export type Reference = z.infer<typeof referenceSchema>
 
+export const evidenceSchema = z.object({
+  level: z.enum(EVIDENCE_LEVELS),
+  claim: z.string().min(1).max(600),
+  note: z.string().max(1000).optional(),
+})
+export type Evidence = z.infer<typeof evidenceSchema>
+
 export const coverSchema = z.object({
   motif: z.string().max(60).optional(),
   palette: z.string().max(40).optional(),
@@ -77,6 +97,8 @@ export const coverSchema = z.object({
 export const visualizationSchema = z.object({
   pluginId: id,
   chapterId: id.optional(),
+  /** 開啟示範時的初始輸入，鍵為外掛的欄位 key；省略時用外掛的範例 */
+  input: z.record(z.string().max(60), z.string().max(500)).optional(),
 })
 
 const complexitySchema = z.object({
@@ -86,6 +108,8 @@ const complexitySchema = z.object({
 })
 const text = z.string().max(4000).optional()
 const list = z.array(z.string().max(600)).max(100).optional()
+
+const label = z.string().max(400).optional()
 
 /** 每種 Knowledge Type 的 metadata；looseObject 保留未知欄位供未來擴充 */
 export const METADATA_SCHEMAS = {
@@ -113,6 +137,27 @@ export const METADATA_SCHEMAS = {
   'mathematical-formula': z.looseObject({ formula: text, variables: list, conditions: list }),
   'research-paper': z.looseObject({ authors: list, year: z.number().int().optional(), venue: text, doi: text }),
   'technical-note': z.looseObject({ environment: text }),
+  'scientific-concept': z.looseObject({ definition: text, keyTerms: list, examples: list, limitations: list }),
+  'biological-mechanism': z.looseObject({ definition: text, components: list, process: list, outcome: text, exceptions: list }),
+  genetics: z.looseObject({
+    gene: label, locus: label, chromosome: label, alleles: list, inheritancePattern: label,
+    genotype: list, phenotype: list, dominance: text, relatedGenes: list, exceptions: list,
+  }),
+  species: z.looseObject({ scientificName: label, classification: label, distribution: text, timeline: list, characteristics: list, conservationStatus: label }),
+  breed: z.looseObject({
+    origin: label, characteristics: list, coatTypes: list, size: label,
+    temperament: text, geneticTraits: list, healthConsiderations: list,
+  }),
+  behavior: z.looseObject({
+    observableSigns: list, possibleCauses: list, biologicalMechanism: text, environmentalFactors: list,
+    commonMisconceptions: list, recommendedResponse: list, seekVetWhen: list,
+  }),
+  anatomy: z.looseObject({ structure: text, location: label, functions: list, measurements: list, seekVetWhen: list }),
+  physiology: z.looseObject({ system: label, function: text, process: list, normalRange: list, seekVetWhen: list }),
+  nutrition: z.looseObject({ nutrients: list, recommendation: text, risks: list, seekVetWhen: list }),
+  'health-condition': z.looseObject({ signs: list, causes: list, diagnosis: text, prevention: list, seekVetWhen: list }),
+  'care-guide': z.looseObject({ goal: text, steps: list, materials: list, cautions: list, seekVetWhen: list }),
+  'scientific-research': z.looseObject({ authors: list, year: z.number().int().optional(), venue: text, doi: text, question: text, method: text, findings: list, limitations: list }),
 } satisfies Record<KnowledgeType, z.ZodType>
 
 const bookObject = z.object({
@@ -132,6 +177,10 @@ const bookObject = z.object({
   metadata: z.record(z.string(), z.unknown()).default({}),
   relationships: z.array(relationshipSchema).max(200).default([]),
   references: z.array(referenceSchema).max(200).default([]),
+  /** 區分已有充分證據、研究支持、假說與迷思 */
+  evidence: z.array(evidenceSchema).max(100).optional(),
+  /** 最後一次對照參考資料審閱內容的日期 */
+  lastReviewed: isoDate.optional(),
   visualization: visualizationSchema.optional(),
   status: z.enum(['draft', 'published']).default('published'),
   createdAt: isoDate,

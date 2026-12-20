@@ -17,6 +17,7 @@ content/books/<id>/
 - 內文無法確認的敘述，直接寫「待確認」。
 - 複雜度要寫出成立前提（`complexityAssumptions`），例如使用哪種 Priority Queue。
 - 書中的程式碼必須真的執行過。
+- 自然科學類的重要說法要標示證據程度；健康內容只寫一般衛教，並寫明何時該看獸醫。
 
 ## Front matter
 
@@ -32,10 +33,14 @@ content/books/<id>/
 | `metadata` | 複雜度、輸入輸出、限制、設計典範、應用 |
 | `relationships` | 與其他知識的關聯 |
 | `references` | 參考資料 |
+| `evidence` | 自然科學類使用，見「自然科學類書籍」 |
+| `lastReviewed` | 最後查核日期，`YYYY-MM-DD` |
 | `visualization` | 選用，`{ pluginId, chapterId }` |
 | `status` | `published` 才會上架 |
 
 演算法館藏的書架：`algorithm/fundamentals`（基礎概念）、`algorithm/searching`（搜尋）、`algorithm/sorting`（排序）、`algorithm/divide-and-conquer`（分治法）、`algorithm/two-pointers`（雙指標）、`algorithm/sliding-window`（滑動視窗）、`algorithm/greedy`（貪心法）、`algorithm/dynamic-programming`（動態規劃）、`algorithm/graph-theory`（圖論）、`algorithm/shortest-path`（最短路徑）、`algorithm/minimum-spanning-tree`（最小生成樹）、`algorithm/string-matching`（字串匹配）、`algorithm/backtracking`（回溯法）、`algorithm/computational-geometry`（計算幾何）、`algorithm/numerical-algorithms`（數值演算法）、`algorithm/advanced-algorithms`（進階演算法）。
+
+貓咪館藏的書架：`cat/genetics`（遺傳學）、`cat/coat-colors`（毛色與花紋）、`cat/breeds`（貓咪品種）、`cat/behavior`（行為心理學）、`cat/communication`（貓咪語言）、`cat/anatomy`（解剖與生理構造）、`cat/senses`（感官系統）、`cat/nutrition`（營養與飲食）、`cat/health`（健康與疾病）、`cat/care`（飼養與環境）、`cat/evolution`（演化與歷史）、`cat/fun-facts`（科學冷知識）。
 
 ### 關聯
 
@@ -45,7 +50,7 @@ content/books/<id>/
 
 ### 封面
 
-不指定也會自動產生。想更貼近主題可設 `cover.motif`：`sorting/bars`、`sorting/bubble`、`sorting/selection`、`sorting/insertion`、`sorting/merge`、`sorting/quick`、`sorting/heap`、`searching/linear`、`searching/bisect`、`graph/network`、`graph/bfs`、`graph/dfs`、`shortest-path/dijkstra`、`shortest-path/relax`、`shortest-path/matrix`、`mst/forest`、`mst/grow`、`dp/matrix`、`dp/fibonacci`、`dp/subarray`、`recursion`、`string/match`、`math/growth`、`concept`、`structure`、`paper`、`gears`。
+不指定也會自動產生。想更貼近主題可設 `cover.motif`：`sorting/bars`、`sorting/bubble`、`sorting/selection`、`sorting/insertion`、`sorting/merge`、`sorting/quick`、`sorting/heap`、`searching/linear`、`searching/bisect`、`graph/network`、`graph/bfs`、`graph/dfs`、`shortest-path/dijkstra`、`shortest-path/relax`、`shortest-path/matrix`、`mst/forest`、`mst/grow`、`dp/matrix`、`dp/fibonacci`、`dp/subarray`、`recursion`、`string/match`、`math/growth`、`concept`、`structure`、`paper`、`gears`。貓咪與生物圖樣（`cat/…`、`bio/…`）列在 `src/covers/cat-motifs.ts`。
 
 `cover.palette`：`moss`、`cream`、`dusk`、`terracotta`、`sky`、`plum`、`mustard`、`sage`、`night`、`rose`。
 
@@ -63,6 +68,38 @@ content/books/<id>/
 | 6 | `beyond` | 應用、適用時機、相似演算法比較、延伸閱讀 |
 
 寫作時讓第一層在一分鐘內讀完；先說為什麼，再說怎麼做；證明要說出不變量，不要只說「顯然」。
+
+## 自然科學類書籍
+
+`scientific-concept`、`biological-mechanism`、`genetics`、`species`、`breed`、`behavior`、`anatomy`、`physiology`、`nutrition`、`health-condition`、`care-guide`、`scientific-research` 使用五層結構，可參考 `content/books/cat-tongue/`：
+
+| 層次 | id | 要回答的問題 |
+| --- | --- | --- |
+| 1 | `thirty-seconds` | 一句話核心、最值得記住的重點 |
+| 2 | `everyday` | 生活中看得到什麼、為什麼會這樣 |
+| 3 | `science` | 定義、機制、圖解 |
+| 4 | `research` | 研究發現、限制、未解問題 |
+| 5 | `further-reading` | 常見迷思、延伸問題 |
+
+```yaml
+evidence:
+  - level: established   # 已有充分證據
+    claim: ...
+  - level: supported     # 研究支持，但仍有限制（note 寫出限制）
+    claim: ...
+    note: ...
+  - level: hypothesis    # 尚未確認的假說
+    claim: ...
+  - level: myth          # 常見迷思：claim 寫迷思，note 寫正確內容
+    claim: ...
+    note: ...
+lastReviewed: 2026-12-20
+```
+
+- `book.en.md` 的 `evidence` 依相同順序只寫 `claim` 與 `note`，證據程度沿用 `book.md`。
+- `health-condition`、`nutrition`、`care-guide` 必須有 `metadata.seekVetWhen`。
+- `established` 與 `myth` 會自動成為學院的冷知識，每一則都要能單獨讀懂。
+- 研究之間有分歧時照實呈現分歧，不要只挑一種畫成定論。
 
 ## Markdown 語法
 

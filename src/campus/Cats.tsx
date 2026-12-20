@@ -1,19 +1,19 @@
 import { tr } from '@/core/i18n'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router'
+import { factsOf, pickFact, type Fact } from '@/cats/facts'
+import { campusFur, MASCOTS, type Mascot } from '@/cats/mascots'
+import { useStore } from '@/data/store'
 import { iso } from './iso'
 
-type Pose = 'sit' | 'walk' | 'sleep'
-interface Look { name: string; fur: string; dark: string; belly: string; fat: number; speed: number; lazy: number; lines: string[] }
-const CATS: Look[] = [
-  { name: tr('麻糬', 'Mochi'), fur: '#98a0ad', dark: '#6f7886', belly: '#f6f3ea', fat: 1.28, speed: 22, lazy: 0.72, lines: [tr('喵……今天也適合慢慢讀一頁。', 'Meow… a fine day to read one slow page.'), tr('（翻身，繼續睡）', '(rolls over, goes back to sleep)'), tr('不急，書又不會跑掉。', 'No rush. The books are not going anywhere.'), tr('呼嚕呼嚕……', 'Purr, purr…')] },
-  { name: tr('可可', 'Cocoa'), fur: '#e59a52', dark: '#b96a2c', belly: '#fbe6c8', fat: 0.92, speed: 62, lazy: 0.16, lines: [tr('喵！我剛剛追到一片葉子！', 'Meow! I just caught a leaf!'), tr('你有看到麻糬嗎？牠又睡著了。', 'Have you seen Mochi? Asleep again.'), tr('噴水池的水……是涼的！', 'The fountain water… is cold!'), tr('喵嗚！要不要去圖書館？', 'Mrrow! Shall we go to the library?')] },
-]
+type Pose = 'sit' | 'walk' | 'sleep' | 'stretch'
+type Look = Mascot & ReturnType<typeof campusFur>
+const CATS: Look[] = MASCOTS.map((m) => ({ ...m, ...campusFur(m) }))
 /** 貓咪活動的前廣場，這一帶刻意不放高的景物，因此不需要參與深度排序 */
 const SPOTS: [number, number][] = [[16.4, 20.6], [17.4, 21.4], [18.6, 20.6], [19.9, 20.1], [19.3, 21.6], [18.2, 22.6], [17.2, 22.9], [16.9, 20.2]]
 
 function CatArt({ look, pose }: { look: Look; pose: Pose }) {
-  const { fur, dark, belly, fat } = look
-  const stripe = look.lazy < 0.5
+  const { fur, dark, belly, fat, tabby: stripe } = look
   if (pose === 'sleep') {
     return (
       <>
@@ -42,6 +42,17 @@ function CatArt({ look, pose }: { look: Look; pose: Pose }) {
       </>
     )
   }
+  if (pose === 'stretch') {
+    // 伸懶腰：前腳往前趴低、臀部抬高
+    return (
+      <>
+        <path d={`M${-13 * fat} -22Q${-20 * fat} -34 ${-12 * fat} -42`} stroke={dark} strokeWidth={4.5} fill="none" strokeLinecap="round" />
+        <path d={`M${-12 * fat} -12V-1M${-7 * fat} -12V-1M${8 * fat} -5L${25 * fat} -1M${6 * fat} -4L${21 * fat} 0`} stroke={dark} strokeWidth={5} strokeLinecap="round" />
+        <path d={`M${-16 * fat} -12Q${-14 * fat} -27 ${-4 * fat} -22Q${6 * fat} -16 ${15 * fat} -10L${12 * fat} -2Q${-2 * fat} -6 ${-9 * fat} -7Z`} fill={fur} stroke={fur} strokeWidth={3} strokeLinejoin="round" />
+        {head(17 * fat, -13)}
+      </>
+    )
+  }
   return (
     <>
       <path d={`M${-15 * fat} -17Q${-26 * fat} -20 ${-24 * fat} -32`} stroke={dark} strokeWidth={4.5} fill="none" strokeLinecap="round" />
@@ -53,9 +64,10 @@ function CatArt({ look, pose }: { look: Look; pose: Pose }) {
   )
 }
 
-function Cat({ look, start, startPose }: { look: Look; start: number; startPose: Pose }) {
+function Cat({ look, facts, start, startPose }: { look: Look; facts: Fact[]; start: number; startPose: Pose }) {
   const [s, set] = useState({ pos: SPOTS[start], pose: startPose, flip: false, ms: 0 })
-  const [say, setSay] = useState('')
+  const [say, setSay] = useState<{ text: string; fact?: Fact }>()
+  const greeted = useRef(0)
   const pos = useRef(SPOTS[start])
   const timer = useRef(0)
   const sayTimer = useRef(0)
@@ -63,7 +75,7 @@ function Cat({ look, start, startPose }: { look: Look; start: number; startPose:
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const rest = () => {
-      const pose: Pose = Math.random() < look.lazy ? 'sleep' : 'sit'
+      const pose: Pose = Math.random() < look.lazy ? 'sleep' : Math.random() < 0.3 ? 'stretch' : 'sit'
       set((v) => ({ ...v, pose, ms: 0 }))
       timer.current = window.setTimeout(walk, (pose === 'sleep' ? 9000 : 2600) * (0.7 + Math.random() * 0.8))
     }
@@ -83,24 +95,28 @@ function Cat({ look, start, startPose }: { look: Look; start: number; startPose:
   return (
     <div className="absolute left-0 top-0" style={{ transform: `translate(${p.x}px, ${p.y}px)`, transition: `transform ${s.ms}ms linear`, zIndex: Math.round(p.y) }}>
       <button type="button" aria-label={tr(`和貓咪${look.name}打招呼`, `Say hello to ${look.name} the cat`)} className="absolute -left-8 -top-14 h-16 w-16 rounded-full" onClick={() => {
-        setSay(look.lines[Math.floor(Math.random() * look.lines.length)])
+        // 先打招呼，再點一次就說一則館藏裡的知識，之後輪流
+        const fact = greeted.current++ % 2 ? pickFact(facts, say?.fact) : undefined
+        setSay(fact ? { text: `${look.intro}${fact.text}`, fact } : { text: look.lines[Math.floor(Math.random() * look.lines.length)] })
         clearTimeout(sayTimer.current)
-        sayTimer.current = window.setTimeout(() => setSay(''), 3200)
+        sayTimer.current = window.setTimeout(() => setSay(undefined), fact ? 14000 : 3200)
       }}>
         <svg aria-hidden width={80} height={64} viewBox="-40 -56 80 64" className="absolute -left-2 top-0 overflow-visible">
           <ellipse cx={4} cy={0} rx={19 * look.fat} ry={6} fill="#2f5138" opacity={0.22} />
           <g transform={s.flip ? 'scale(-1 1)' : undefined}><CatArt look={look} pose={s.pose} /></g>
         </svg>
       </button>
-      {say && <p role="status" className="absolute bottom-16 left-0 m-0 w-max max-w-60 rounded-xl bg-surface px-3 py-1.5 text-sm text-ink shadow-soft" style={{ transform: 'translateX(-50%) scale(var(--inv))', transformOrigin: '50% 100%' }}><b className="font-semibold">{look.name}</b>　{say}</p>}
+      {say && <p role="status" className="absolute bottom-16 left-0 m-0 w-max max-w-72 rounded-xl bg-surface px-3 py-1.5 text-sm text-ink shadow-soft" style={{ transform: 'translateX(-50%) scale(var(--inv))', transformOrigin: '50% 100%' }}><b className="font-semibold">{look.name}</b>　{say.text}{say.fact && <Link to={`/book/${say.fact.book.slug}`} className="mt-1 block text-moss-ink underline underline-offset-4">{say.fact.book.title}</Link>}</p>}
     </div>
   )
 }
 
 export function Cats({ wasDragged }: { wasDragged: () => boolean }) {
+  const { published } = useStore()
+  const facts = useMemo(() => factsOf(published), [published])
   return (
     <div onClickCapture={(e) => { if (wasDragged()) e.stopPropagation() }}>
-      <Cat look={CATS[0]} start={1} startPose="sleep" /><Cat look={CATS[1]} start={3} startPose="sit" />
+      {CATS.map((c, i) => <Cat key={c.id} look={c} facts={facts} start={(1 + i * 2) % SPOTS.length} startPose={i ? 'sit' : 'sleep'} />)}
     </div>
   )
 }

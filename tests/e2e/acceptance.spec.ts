@@ -13,7 +13,7 @@ test('1. 從校園點擊建築進入圖書館', async ({ page }) => {
 
 test('1b. 未開放的建築只提供介紹，快速導覽可直接前往', async ({ page }) => {
   await page.goto('/')
-  await page.locator('[data-label=laboratory]').click()
+  await page.locator('[data-label=lecture]').click()
   const preview = page.getByTestId('building-preview')
   await expect(preview).toContainText('即將開放')
   await expect(preview.getByRole('button', { name: /^進入/ })).toHaveCount(0)

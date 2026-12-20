@@ -30,7 +30,19 @@
         "system-mechanism",
         "mathematical-formula",
         "research-paper",
-        "technical-note"
+        "technical-note",
+        "scientific-concept",
+        "biological-mechanism",
+        "genetics",
+        "species",
+        "breed",
+        "behavior",
+        "anatomy",
+        "physiology",
+        "nutrition",
+        "health-condition",
+        "care-guide",
+        "scientific-research"
       ]
     },
     "collectionIds": {
@@ -220,6 +232,40 @@
         ]
       }
     },
+    "evidence": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "established",
+              "supported",
+              "hypothesis",
+              "myth"
+            ]
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "level",
+          "claim"
+        ]
+      }
+    },
+    "lastReviewed": {
+      "type": "string"
+    },
     "visualization": {
       "type": "object",
       "properties": {
@@ -230,6 +276,17 @@
         "chapterId": {
           "type": "string",
           "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+        },
+        "input": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 500
+          }
         }
       },
       "required": [
@@ -599,6 +656,691 @@
               "environment": {
                 "type": "string",
                 "maxLength": 4000
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "scientific-concept"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "definition": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "keyTerms": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "examples": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "limitations": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "biological-mechanism"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "definition": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "components": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "process": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "outcome": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "exceptions": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "genetics"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "gene": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "locus": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "chromosome": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "alleles": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "inheritancePattern": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "genotype": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "phenotype": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "dominance": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "relatedGenes": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "exceptions": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "species"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "scientificName": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "classification": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "distribution": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "timeline": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "characteristics": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "conservationStatus": {
+                "type": "string",
+                "maxLength": 400
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "breed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "origin": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "characteristics": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "coatTypes": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "size": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "temperament": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "geneticTraits": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "healthConsiderations": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "behavior"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "observableSigns": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "possibleCauses": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "biologicalMechanism": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "environmentalFactors": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "commonMisconceptions": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "recommendedResponse": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "seekVetWhen": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "anatomy"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "structure": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "location": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "functions": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "measurements": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "seekVetWhen": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "physiology"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "system": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "function": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "process": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "normalRange": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "seekVetWhen": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "nutrition"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "nutrients": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "recommendation": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "risks": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "seekVetWhen": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "health-condition"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "signs": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "causes": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "diagnosis": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "prevention": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "seekVetWhen": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "care-guide"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "goal": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "steps": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "materials": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "cautions": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "seekVetWhen": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "scientific-research"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "authors": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "year": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "venue": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "doi": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "question": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "method": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "findings": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "limitations": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 600
+                }
               }
             },
             "additionalProperties": {}

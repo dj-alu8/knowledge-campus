@@ -5,7 +5,7 @@
 import { tr } from '@/core/i18n'
 import type { ComponentType } from 'react'
 import type { Footprint } from './iso'
-import { ArenaModel, GardenModel, LabModel, LectureModel, LibraryModel, ResearchModel, StudioModel, StudyModel, type Growth } from './models'
+import { AcademyModel, ArenaModel, GardenModel, LabModel, LectureModel, LibraryModel, ResearchModel, StudioModel, StudyModel, type Growth } from './models'
 
 export interface Building {
   id: string
@@ -51,10 +51,14 @@ export const BUILDINGS: Building[] = [
     footprint: { x0: 22, y0: 3, x1: 30, y1: 9 }, height: 5.6, model: LectureModel,
   },
   {
-    id: 'laboratory', name: tr('演算法實驗室', 'Algorithm Laboratory'), englishName: 'Laboratory', tagline: tr('動手操作與觀察', 'Hands-on experiments'), status: 'coming-soon', color: '#4d8a88',
-    description: tr('把書中的互動視覺化集中起來，用自己的資料做實驗、並排比較。', 'Brings the interactive visualizations together, so you can experiment with your own data and compare side by side.'),
-    planned: [tr('多個演算法並排執行同一份輸入', 'Several algorithms running side by side on the same input'), tr('操作次數與成長曲線比較', 'Operation counts and growth curves compared'), tr('沿用書中的視覺化外掛', 'Reuses the visualization plugins from the books')],
+    id: 'laboratory', name: tr('互動實驗室', 'Laboratory'), englishName: 'Laboratory', tagline: tr('動手操作與觀察', 'Hands-on experiments'), status: 'open', route: '/laboratory', color: '#4d8a88',
+    description: tr('把書中的互動示範集中起來：改變輸入、一步一步觀察，從演算法到貓咪毛色遺傳。', 'All the interactive demos from the books in one place: change the input and watch each step, from algorithms to cat coat genetics.'),
     footprint: { x0: 28, y0: 10, x1: 33, y1: 15 }, height: 4.8, labelBelow: true, model: LabModel,
+  },
+  {
+    id: 'cat-academy', name: tr('貓咪學院', 'Cat Academy'), englishName: 'Cat Academy', tagline: tr('用科學認識貓咪', 'Cats, explained by science'), status: 'open', route: '/cat-academy', color: '#b5683f',
+    description: tr('從毛色遺傳、行為、感官到演化。兩隻貓咪館員在裡面值班，還有一座可以配對父母貓的遺傳模擬器。', 'Coat genetics, behaviour, senses and evolution. Two resident cats are on duty, and a genetics simulator lets you pair up parents.'),
+    footprint: { x0: 31.2, y0: 21, x1: 36.6, y1: 27.2 }, height: 4.9, model: AcademyModel,
   },
   {
     id: 'research', name: tr('研究中心', 'Research Center'), englishName: 'Research Center', tagline: tr('論文與進階主題', 'Papers and advanced topics'), status: 'coming-soon', color: '#54648a',

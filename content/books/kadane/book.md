@@ -26,7 +26,7 @@ relationships:
   - { type: prerequisite, targetId: big-o-notation, note: 比較三種解法的成長速度 }
   - { type: related, label: 前綴和 Prefix Sum, note: 最大子陣列等於最大的前綴和差 }
 references:
-  - { title: Programming pearls, authors: Jon Bentley, year: 1984, source: 'Communications of the ACM 27(9), 865–873', url: 'https://doi.org/10.1145/358234.381162', verified: true }
+  - { title: 'Programming pearls: algorithm design techniques', authors: Jon Bentley, year: 1984, source: 'Communications of the ACM 27(9), 865–873', url: 'https://doi.org/10.1145/358234.381162', verified: true }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

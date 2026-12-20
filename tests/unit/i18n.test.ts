@@ -50,10 +50,11 @@ describe('英文版書籍', () => {
     expect([...en.translated].sort()).toEqual(books.map((b) => b.id).sort())
     for (const b of books) {
       const e = en.books.find((x) => x.id === b.id)!
-      expect(HAN.test(JSON.stringify([e.title, e.summary, e.coreIdea, e.tags, e.metadata, e.chapters, e.relationships])), b.id).toBe(false)
-      expect({ ...e, title: 0, summary: 0, coreIdea: 0, tags: 0, metadata: 0, chapters: 0, relationships: 0 })
-        .toEqual({ ...b, title: 0, summary: 0, coreIdea: 0, tags: 0, metadata: 0, chapters: 0, relationships: 0 })
+      expect(HAN.test(JSON.stringify([e.title, e.summary, e.coreIdea, e.tags, e.metadata, e.chapters, e.relationships, e.evidence])), b.id).toBe(false)
+      expect({ ...e, title: 0, summary: 0, coreIdea: 0, tags: 0, metadata: 0, chapters: 0, relationships: 0, evidence: 0 })
+        .toEqual({ ...b, title: 0, summary: 0, coreIdea: 0, tags: 0, metadata: 0, chapters: 0, relationships: 0, evidence: 0 })
       expect(e.relationships.map((r) => [r.type, r.targetId])).toEqual(b.relationships.map((r) => [r.type, r.targetId]))
+      expect(e.evidence?.map((x) => x.level), b.id).toEqual(b.evidence?.map((x) => x.level))
       // 複雜度等不含文字的資料必須與中文版相同
       for (const [k, v] of Object.entries(b.metadata)) if (!HAN.test(JSON.stringify(v))) expect(e.metadata[k], `${b.id}.${k}`).toEqual(v)
     }

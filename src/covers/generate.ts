@@ -3,13 +3,10 @@
  * 純函式，輸出與框架無關的圖元，由 BookCover.tsx 繪製。新增 motif 只需在 MOTIFS 加一個函式。
  */
 import { subtitle, tr } from '@/core/i18n'
+import { seeded } from '@/core/random'
+import type { Shape } from '@/core/shapes'
+import { CAT_MOTIFS } from './cat-motifs'
 import type { BookSummary, KnowledgeType } from '../core/schema.ts'
-
-export type Shape =
-  | { t: 'rect'; x: number; y: number; w: number; h: number; rx?: number; fill: string; stroke?: string; sw?: number; o?: number; rot?: number }
-  | { t: 'circle'; x: number; y: number; r: number; fill: string; stroke?: string; sw?: number; o?: number }
-  | { t: 'path'; d: string; stroke?: string; sw?: number; fill?: string; dash?: string; o?: number }
-  | { t: 'text'; x: number; y: number; s: string; size: number; fill: string; o?: number }
 
 export interface Palette { name: string; bg: string; ink: string; main: string; pop: string; soft: string }
 export const PALETTES: Record<string, Palette> = {
@@ -26,17 +23,6 @@ export const PALETTES: Record<string, Palette> = {
 }
 
 type Rand = () => number
-/** mulberry32，以 FNV-1a 雜湊作為種子 */
-export function seeded(key: string): Rand {
-  let h = 2166136261
-  for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619)
-  return () => {
-    h = (h + 0x6d2b79f5) | 0
-    let t = Math.imul(h ^ (h >>> 15), 1 | h)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
 const int = (r: Rand, a: number, b: number) => a + Math.floor(r() * (b - a + 1))
 const shuffle = <T,>(r: Rand, xs: T[]) => {
   const a = [...xs]
@@ -49,7 +35,7 @@ const shuffle = <T,>(r: Rand, xs: T[]) => {
 const range = (n: number) => Array.from({ length: n }, (_, i) => i)
 
 /** 每個 motif 畫在 260×230 的畫布上 */
-type Motif = { label: string; draw: (r: Rand, p: Palette) => Shape[] }
+export type Motif = { label: string; draw: (r: Rand, p: Palette) => Shape[] }
 const W = 260
 const H = 230
 const P = (d: string, stroke: string, sw = 3, extra: Partial<Extract<Shape, { t: 'path' }>> = {}): Shape => ({ t: 'path', d, stroke, sw, ...extra })
@@ -91,6 +77,7 @@ const matrix = (r: Rand, p: Palette, n: number, hot: (i: number, j: number) => n
 }
 
 export const MOTIFS: Record<string, Motif> = {
+  ...CAT_MOTIFS,
   'sorting/bars': {
     label: tr('排序長條', 'Sorting bars'),
     draw: (r, p) => heights(r, 9).map((v, i) => bar(i, 9, v, v > 0.85 ? p.pop : p.main)),
@@ -412,6 +399,8 @@ export const MOTIFS: Record<string, Motif> = {
 const BY_TYPE: Record<KnowledgeType, string> = {
   algorithm: 'sorting/bars', concept: 'concept', 'data-structure': 'structure', theory: 'concept',
   'system-mechanism': 'gears', 'mathematical-formula': 'math/growth', 'research-paper': 'paper', 'technical-note': 'paper',
+  'scientific-concept': 'concept', 'biological-mechanism': 'bio/helix', genetics: 'bio/helix', species: 'cat/portrait', breed: 'cat/portrait', behavior: 'cat/portrait',
+  anatomy: 'cat/portrait', physiology: 'bio/waves', nutrition: 'concept', 'health-condition': 'bio/waves', 'care-guide': 'paper', 'scientific-research': 'paper',
 }
 const BY_SHELF: [RegExp, string][] = [
   [/searching|two-pointers|sliding/, 'searching/bisect'], [/sorting/, 'sorting/bars'], [/shortest-path/, 'shortest-path/dijkstra'],

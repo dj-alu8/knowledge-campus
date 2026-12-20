@@ -22,5 +22,6 @@ export class StepRecorder {
 
 function marked(view: View, mark: string): string[] {
   if (view.kind === 'array') return Object.keys(view.marks).filter((i) => view.marks[Number(i)] === mark).map((i) => `[${i}]`)
+  if (view.kind === 'grid') return view.cells.flatMap((row, r) => row.flatMap((c, i) => (c.mark === mark ? [`${view.rows[r]}×${view.cols[i]}`] : [])))
   return [...view.nodes.filter((n) => n.mark === mark).map((n) => n.id), ...view.edges.filter((e) => e.mark === mark).map((e) => `${e.from}–${e.to}`)]
 }

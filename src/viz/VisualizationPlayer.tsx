@@ -1,14 +1,14 @@
 import { tr } from '@/core/i18n'
 import { Pause, Play, RotateCcw, Shuffle, SkipBack, SkipForward } from 'lucide-react'
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState, useSyncExternalStore, type ComponentType } from 'react'
 import { Loading } from '@/app/ui'
 import { createPlayback, SPEEDS } from './playback'
 import { loadPlugin } from './registry'
 import { StepView } from './renderers'
 import { MARKS } from './renderers/marks'
-import type { Mark, RawInput, Step, VizPlugin } from './types'
+import type { Mark, PanelProps, RawInput, Step, VizPlugin } from './types'
 
-export default function VisualizationPlayer({ pluginId }: { pluginId: string }) {
+export default function VisualizationPlayer({ pluginId, input }: { pluginId: string; input?: RawInput }) {
   const [state, setState] = useState<{ id: string; plugin: VizPlugin | null }>()
   useEffect(() => {
     let alive = true
@@ -17,21 +17,40 @@ export default function VisualizationPlayer({ pluginId }: { pluginId: string }) 
   }, [pluginId])
   if (state?.id !== pluginId) return <Loading label={tr('準備互動示範…', 'Preparing the interactive demo…')} />
   if (!state.plugin) return <p className="rounded-xl bg-sunken p-4 text-sm text-ink-2">{tr('這本書指定的互動示範「', 'The interactive demo “')}{pluginId}{tr('」目前無法使用，文字內容不受影響。', '” chosen for this book is not available right now. The text is not affected.')}</p>
-  return <Player key={pluginId} plugin={state.plugin} />
+  const Panel = panelOf(state.plugin)
+  return Panel ? <Suspense fallback={<Loading label={tr('準備互動示範…', 'Preparing the interactive demo…')} />}><Panel key={pluginId} input={input} /></Suspense> : <Player key={pluginId} plugin={state.plugin} input={input} />
+}
+
+const panels = new Map<string, ComponentType<PanelProps>>()
+function panelOf(plugin: VizPlugin) {
+  if (plugin.panel && !panels.has(plugin.id)) panels.set(plugin.id, lazy(plugin.panel))
+  return panels.get(plugin.id)
+}
+
+/** 書籍附帶的初始輸入可能已不合外掛的格式：不合就退回範例 */
+const startInput = (plugin: VizPlugin, input?: RawInput): RawInput => {
+  const raw = { ...plugin.defaultInput, ...input }
+  try {
+    plugin.parse(raw)
+    return raw
+  } catch {
+    return plugin.defaultInput
+  }
 }
 
 const usedMarks = (steps: Step[]) => {
   const out = new Set<string>()
   for (const { view } of steps) {
     if (view.kind === 'array') Object.values(view.marks).forEach((m) => out.add(m))
+    else if (view.kind === 'grid') view.cells.flat().forEach((c) => c.mark && out.add(c.mark))
     else [...view.nodes, ...view.edges].forEach((x) => x.mark && out.add(x.mark))
   }
   return (Object.keys(MARKS) as Mark[]).filter((m) => out.has(m))
 }
 
-function Player({ plugin }: { plugin: VizPlugin }) {
-  const [draft, setDraft] = useState<RawInput>(plugin.defaultInput)
-  const [steps, setSteps] = useState(() => plugin.run(plugin.parse(plugin.defaultInput)))
+export function Player({ plugin, input }: { plugin: VizPlugin; input?: RawInput }) {
+  const [draft, setDraft] = useState<RawInput>(() => startInput(plugin, input))
+  const [steps, setSteps] = useState(() => plugin.run(plugin.parse(draft)))
   const [error, setError] = useState('')
   const [playback] = useState(() => createPlayback(steps.length))
   const { index, length, playing, speed } = useSyncExternalStore(playback.subscribe, playback.getState)

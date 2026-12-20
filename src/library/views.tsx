@@ -4,7 +4,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Dialog, DialogHeader, DifficultyMark, ProgressBar, toastError } from '@/app/ui'
 import { BookCover } from '@/covers/BookCover'
-import { classifyComplexity, COMPLEXITY_CLASSES, headlineTime, spaceComplexity, timeComplexity, TYPE_LABELS } from '@/core/labels'
+import { classifyComplexity, COMPLEXITY_CLASSES, headlineTime, metadataFacts, spaceComplexity, timeComplexity, TYPE_LABELS } from '@/core/labels'
 import { DIFFICULTIES, type BookSummary } from '@/core/schema'
 import { useStore } from '@/data/store'
 import { BookObject } from './BookObject'
@@ -106,6 +106,7 @@ export function TableView({ books, onOpen }: ViewProps) {
       </button>
     </th>
   )
+  const complexity = books.some((b) => headlineTime(b) || spaceComplexity(b))
   const chosen = picked.flatMap((id) => books.find((b) => b.id === id) ?? [])
   return (
     <>
@@ -116,7 +117,7 @@ export function TableView({ books, onOpen }: ViewProps) {
       <div className="panel overflow-x-auto">
         <table className="w-full min-w-[46rem] text-sm">
           <thead className="border-b border-line text-ink-2">
-            <tr><th className="w-10"><span className="sr-only">{tr('選取比較', 'Select to compare')}</span></th>{th('title', tr('名稱', 'Title'))}{th('difficulty', tr('難度', 'Difficulty'))}{th('time', tr('時間', 'Time'))}{th('space', tr('空間', 'Space'))}<th scope="col" className="px-3 text-left font-medium">{tr('標籤', 'Tags')}</th>{th('progress', tr('進度', 'Progress'))}{th('updated', tr('更新', 'Updated'))}</tr>
+            <tr><th className="w-10"><span className="sr-only">{tr('選取比較', 'Select to compare')}</span></th>{th('title', tr('名稱', 'Title'))}{th('difficulty', tr('難度', 'Difficulty'))}{complexity ? <>{th('time', tr('時間', 'Time'))}{th('space', tr('空間', 'Space'))}</> : <th scope="col" className="px-3 text-left font-medium">{tr('類型', 'Type')}</th>}<th scope="col" className="px-3 text-left font-medium">{tr('標籤', 'Tags')}</th>{th('progress', tr('進度', 'Progress'))}{th('updated', tr('更新', 'Updated'))}</tr>
           </thead>
           <tbody>
             {sorted.map((b) => (
@@ -124,8 +125,7 @@ export function TableView({ books, onOpen }: ViewProps) {
                 <td className="text-center"><input type="checkbox" className="size-4 accent-[var(--moss)]" aria-label={tr(`比較 ${b.title}`, `Compare ${b.title}`)} checked={picked.includes(b.id)} disabled={!picked.includes(b.id) && chosen.length >= 4} onChange={(e) => setPicked(e.target.checked ? [...picked, b.id] : picked.filter((x) => x !== b.id))} /></td>
                 <td className="px-3 py-1.5"><button type="button" className="min-h-9 text-left hover:underline" onClick={() => onOpen(b)}><span className="block font-semibold">{b.title}</span><span className="text-ink-3">{subtitle(b.title, b.englishTitle)}</span></button></td>
                 <td className="px-3"><DifficultyMark value={b.difficulty} /></td>
-                <td className="whitespace-nowrap px-3">{headlineTime(b) || '—'}</td>
-                <td className="whitespace-nowrap px-3">{spaceComplexity(b) || '—'}</td>
+                {complexity ? <><td className="whitespace-nowrap px-3">{headlineTime(b) || '—'}</td><td className="whitespace-nowrap px-3">{spaceComplexity(b) || '—'}</td></> : <td className="whitespace-nowrap px-3">{TYPE_LABELS[b.type]}</td>}
                 <td className="px-3"><span className="flex gap-1">{b.tags.slice(0, 2).map((t) => <span key={t} className="chip whitespace-nowrap">{t}</span>)}</span></td>
                 <td className="px-3 tabular-nums">{Math.round(progressOf(b.id) * 100)}%</td>
                 <td className="whitespace-nowrap px-3 tabular-nums text-ink-2">{b.updatedAt.slice(0, 10)}</td>
@@ -141,10 +141,15 @@ export function TableView({ books, onOpen }: ViewProps) {
 
 function Compare({ books, onClose }: { books: BookSummary[]; onClose: () => void }) {
   const { user, favoriteIds } = useStore()
+  const some = (f: (b: BookSummary) => unknown) => books.some(f)
+  // 各類知識的 metadata 欄位不同：只並排至少一本書有填的欄位
+  const facts = [...new Map(books.flatMap((b) => metadataFacts(b)).map((f) => [f.key, f.label]))]
+  const factOf = (b: BookSummary, key: string) => [metadataFacts(b).find((f) => f.key === key)?.value ?? '—'].flat().join(tr('、', '; '))
   const rows: [string, (b: BookSummary) => ReactNode][] = [
     [tr('核心想法', 'Core idea'), (b) => b.coreIdea || '—'], [tr('類型', 'Type'), (b) => TYPE_LABELS[b.type]], [tr('難度', 'Difficulty'), (b) => <DifficultyMark value={b.difficulty} />],
-    [tr('最佳時間', 'Best time'), (b) => timeComplexity(b).best ?? '—'], [tr('平均時間', 'Average time'), (b) => timeComplexity(b).average ?? '—'], [tr('最壞時間', 'Worst time'), (b) => timeComplexity(b).worst ?? '—'],
-    [tr('空間', 'Space'), (b) => spaceComplexity(b) || '—'], [tr('標籤', 'Tags'), (b) => b.tags.join(tr('、', ', ')) || '—'],
+    ...(some(headlineTime) ? [[tr('最佳時間', 'Best time'), (b) => timeComplexity(b).best ?? '—'], [tr('平均時間', 'Average time'), (b) => timeComplexity(b).average ?? '—'], [tr('最壞時間', 'Worst time'), (b) => timeComplexity(b).worst ?? '—']] as [string, (b: BookSummary) => ReactNode][] : []),
+    ...(some(spaceComplexity) ? [[tr('空間', 'Space'), (b) => spaceComplexity(b) || '—']] as [string, (b: BookSummary) => ReactNode][] : []),
+    ...facts.map(([key, label]): [string, (b: BookSummary) => ReactNode] => [label, (b) => factOf(b, key)]), [tr('標籤', 'Tags'), (b) => b.tags.join(tr('、', ', ')) || '—'],
     [tr('收藏', 'Favorite'), (b) => <button type="button" className="btn btn-ghost btn-icon" aria-pressed={favoriteIds.has(b.id)} aria-label={tr(`收藏 ${b.title}`, `Favorite ${b.title}`)} onClick={() => void user.toggleFavorite(b.id).catch(toastError)}><Heart size={16} fill={favoriteIds.has(b.id) ? 'currentColor' : 'none'} /></button>],
   ]
   return (

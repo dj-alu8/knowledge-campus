@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { toast, toastError } from '@/app/ui'
 import { TYPE_LABELS } from '@/core/labels'
-import { KNOWLEDGE_TYPES, type KnowledgeType } from '@/core/schema'
+import { KNOWLEDGE_TYPES, type BookSummary, type KnowledgeType } from '@/core/schema'
 import { chaptersFor } from '@/core/templates'
 import { useStore } from '@/data/store'
 import { Field, ShelfPicker } from './fields'
@@ -17,21 +17,32 @@ const MODES = [
 ] as const
 type Mode = (typeof MODES)[number]['id']
 
+function commonType(books: BookSummary[], place: { collectionIds: string[]; categoryIds: string[] }): KnowledgeType {
+  const onShelf = books.filter((b) => b.categoryIds.some((id) => place.categoryIds.includes(id)))
+  const pool = onShelf.length ? onShelf : books.filter((b) => b.collectionIds.some((id) => place.collectionIds.includes(id)))
+  const count = new Map<KnowledgeType, number>()
+  for (const b of pool) count.set(b.type, (count.get(b.type) ?? 0) + 1)
+  return [...count].sort((a, b) => b[1] - a[1])[0]?.[0] ?? (place.collectionIds.includes('cat') ? 'scientific-concept' : place.collectionIds.length ? 'concept' : 'algorithm')
+}
+
 export default function NewBookPage() {
-  const { knowledge, collections } = useStore()
+  const { knowledge, collections, published } = useStore()
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const [mode, setMode] = useState<Mode>('quick')
   const [title, setTitle] = useState(params.get('title') ?? '')
   const [englishTitle, setEnglish] = useState('')
   const [coreIdea, setCore] = useState('')
-  const [type, setType] = useState<KnowledgeType>('algorithm')
   const [busy, setBusy] = useState(false)
   const shelf = params.get('shelf')
   const [place, setPlace] = useState(() => {
     const c = shelf?.split('/')[0] ?? params.get('collection')
     return { collectionIds: c && collections.some((x) => x.id === c) ? [c] : [], categoryIds: shelf ? [shelf] : [] }
   })
+
+  const [chosen, setType] = useState<KnowledgeType>()
+  // 沒有指定時，跟著同一座書架（或館藏）裡最常見的類型走，不預設每本書都是演算法
+  const type = chosen ?? commonType(published, place)
 
   const create = async () => {
     setBusy(true)

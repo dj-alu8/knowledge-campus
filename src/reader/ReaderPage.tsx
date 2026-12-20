@@ -6,12 +6,13 @@ import { TopBar } from '@/app/Shell'
 import { updateSettings, useSettings } from '@/app/settings'
 import { Dialog, DialogHeader, DifficultyMark, Empty, Loading, ProgressBar, toast, toastError, useTitle } from '@/app/ui'
 import { BookCover } from '@/covers/BookCover'
-import { LEVELS, spaceComplexity, timeComplexity, TYPE_LABELS } from '@/core/labels'
+import { levelsFor, spaceComplexity, timeComplexity, TYPE_LABELS, type Level } from '@/core/labels'
 import type { Chapter, KnowledgeBook } from '@/core/schema'
 import type { Progress } from '@/data/repository'
 import { useBook, useStore } from '@/data/store'
 import { Markdown } from '@/markdown/Markdown'
 import { References, RelatedBooks } from './BookFooter'
+import { Evidence, Facts, VetNotice } from './Science'
 import { SidePanel, type PanelTab } from './SidePanel'
 
 const VisualizationPlayer = lazy(() => import('@/viz/VisualizationPlayer'))
@@ -127,6 +128,8 @@ function Reader({ book }: { book: KnowledgeBook }) {
           </dl>
           {book.summary && <p className="mt-5 text-ink-2">{book.summary}</p>}
           {book.tags.length > 0 && <div className="mt-3 flex flex-wrap gap-1.5">{book.tags.map((t) => <Link key={t} to={`/library?tag=${encodeURIComponent(t)}`} className="chip hover:text-ink">{t}</Link>)}</div>}
+          <VetNotice book={book} />
+          <Facts book={book} />
           <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-ink-2">
             <ProgressBar value={progressOf(book.id)} className="min-w-32 flex-1" />{Math.round(progressOf(book.id) * 100)}%
             {resumeId && resumeId !== ids[0] && book.chapters.some((c) => c.id === resumeId) && <button type="button" className="btn" onClick={() => jump(resumeId)}>{tr('回到上次：', 'Back to where you left off: ')}{book.chapters.find((c) => c.id === resumeId)!.title}</button>}
@@ -137,9 +140,9 @@ function Reader({ book }: { book: KnowledgeBook }) {
           <div className="mt-6">
             {book.chapters.length === 0 && <Empty title={tr('這本書還沒有章節', 'This book has no chapters yet')}><Link className="underline" to={`/studio/edit/${book.id}`}>{tr('開始撰寫', 'Start writing')}</Link></Empty>}
             {book.chapters.map((c) => (
-              <ChapterSection key={c.id} chapter={c} bookId={book.id} open={open.has(c.id)} read={!!progress?.readChapterIds.includes(c.id)} onRead={setRead}
+              <ChapterSection key={c.id} chapter={c} level={levelsFor(book.type).find((l) => l.level === c.level)} bookId={book.id} open={open.has(c.id)} read={!!progress?.readChapterIds.includes(c.id)} onRead={setRead}
                 onToggle={() => setOpen((s) => { const n = new Set(s); if (!n.delete(c.id)) n.add(c.id); return n })}
-                plugin={vizChapter === c.id ? book.visualization!.pluginId : undefined} />
+                plugin={vizChapter === c.id ? book.visualization!.pluginId : undefined} vizInput={book.visualization?.input} />
             ))}
           </div>
 
@@ -147,6 +150,7 @@ function Reader({ book }: { book: KnowledgeBook }) {
             {isCompleted(book.id) ? <p className="flex items-center gap-2 font-display text-xl font-bold text-moss-ink"><Trophy size={20} />{tr('你已經讀完這本書', 'You have finished this book')}</p> : <><p className="font-display text-xl font-bold">{tr('讀到這裡，覺得理解了嗎？', 'You made it here. Does it make sense now?')}</p><button type="button" className="btn btn-primary" onClick={complete}><Check size={17} />{tr('標記為讀完', 'Mark as finished')}</button></>}
             {(progress?.readChapterIds.length ?? 0) > 0 && <button type="button" className="text-sm text-ink-2 underline underline-offset-4" onClick={() => void user.resetProgress(book.id).catch(toastError)}>{tr('重設這本書的進度', 'Reset progress for this book')}</button>}
           </div>
+          <Evidence book={book} />
           <RelatedBooks book={book} />
           <References book={book} />
         </article>
@@ -157,9 +161,8 @@ function Reader({ book }: { book: KnowledgeBook }) {
   )
 }
 
-function ChapterSection({ chapter: c, bookId, open, read, onToggle, onRead, plugin }: { chapter: Chapter; bookId: string; open: boolean; read: boolean; onToggle: () => void; onRead: (id: string, read: boolean) => void; plugin?: string }) {
+function ChapterSection({ chapter: c, level, bookId, open, read, onToggle, onRead, plugin, vizInput }: { chapter: Chapter; level?: Level; bookId: string; open: boolean; read: boolean; onToggle: () => void; onRead: (id: string, read: boolean) => void; plugin?: string; vizInput?: Record<string, string> }) {
   const end = useRef<HTMLDivElement>(null)
-  const level = LEVELS.find((l) => l.level === c.level)
   const blank = isBlank(c.content)
   // 章節結尾在畫面中停留一秒才算讀過
   useEffect(() => {
@@ -187,7 +190,7 @@ function ChapterSection({ chapter: c, bookId, open, read, onToggle, onRead, plug
       {open && (
         <div className="pb-10">
           {blank ? <p className="rounded-xl border border-dashed border-line px-5 py-6 text-ink-2">{tr('這一章還沒有內容。', 'This chapter is empty.')}<Link className="ml-1 underline underline-offset-4" to={`/studio/edit/${bookId}?chapter=${c.id}`}>{tr('到工作室補上', 'Fill it in at the studio')}</Link></p> : <Markdown bookId={bookId}>{c.content}</Markdown>}
-          {plugin && <div id="viz" className="mt-8 min-h-96 scroll-mt-16"><Suspense fallback={<Loading label={tr('準備互動示範…', 'Preparing the interactive demo…')} />}><VisualizationPlayer pluginId={plugin} /></Suspense></div>}
+          {plugin && <div id="viz" className="mt-8 min-h-96 scroll-mt-16"><Suspense fallback={<Loading label={tr('準備互動示範…', 'Preparing the interactive demo…')} />}><VisualizationPlayer pluginId={plugin} input={vizInput} /></Suspense></div>}
           <div ref={end} className="mt-6 flex justify-end"><button type="button" className="btn btn-ghost text-ink-3" aria-pressed={read} onClick={() => onRead(c.id, !read)}><Check size={15} />{read ? tr('已讀', 'Read') : tr('標記為已讀', 'Mark as read')}</button></div>
         </div>
       )}

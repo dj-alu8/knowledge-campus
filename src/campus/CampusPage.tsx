@@ -7,6 +7,8 @@ import { useIsDark } from '@/app/settings'
 import { LanguageButton } from '@/app/LanguageButton'
 import { SearchButton, ThemeButton } from '@/app/Shell'
 import { useStore } from '@/data/store'
+import { CAT_COLLECTION, catBooks } from '@/cats/facts'
+import { pluginIds } from '@/viz/registry'
 import { BUILDINGS, type Building } from './buildings'
 import { Cats } from './Cats'
 import { iso } from './iso'
@@ -34,6 +36,8 @@ function Preview({ b, onClose, onEnter }: { b: Building; onClose: () => void; on
   const stats: Record<string, [string, number][]> = {
     library: [[tr('館藏', 'Collections'), collections.length], [tr('書籍', 'Books'), published.length], [tr('領域', 'Domains'), new Set(collections.map((c) => c.domain)).size]],
     studio: [[tr('自建書籍', 'Your books'), [...bookById.values()].filter((x) => x.origin === 'custom').length], [tr('草稿', 'Drafts'), drafts.length]],
+    'cat-academy': [[tr('貓咪之書', 'Cat books'), catBooks(published).length], [tr('書架', 'Shelves'), collections.find((c) => c.id === CAT_COLLECTION)?.shelves.length ?? 0]],
+    laboratory: [[tr('互動實驗', 'Experiments'), pluginIds.length]],
     study: [[tr('收藏', 'Favorites'), userData.favorites.length], [tr('已讀完', 'Finished'), published.filter((x) => isCompleted(x.id)).length], [tr('筆記', 'Notes'), userData.notes.length]],
   }
   const ref = useRef<HTMLHeadingElement>(null)
@@ -149,8 +153,8 @@ export default function CampusPage({ onSearch }: { onSearch: () => void }) {
 
       {!(building && !isWide()) && (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-wrap items-end gap-2 p-3 md:p-6">
-          <nav aria-label={tr('快速導覽', 'Quick navigation')} className="pointer-events-auto order-first flex w-full rounded-xl bg-surface p-1 shadow-soft md:order-none md:w-auto">
-            {BUILDINGS.filter((b) => b.route).map((b) => <Link key={b.id} to={b.route!} className="btn btn-ghost flex-1 px-3">{b.name}</Link>)}
+          <nav aria-label={tr('快速導覽', 'Quick navigation')} className="pointer-events-auto order-first grid w-full grid-cols-3 rounded-xl bg-surface p-1 shadow-soft md:order-none md:flex md:w-auto">
+            {BUILDINGS.filter((b) => b.route).map((b) => <Link key={b.id} to={b.route!} className="btn btn-ghost min-w-0 px-2 md:px-3">{b.name}</Link>)}
           </nav>
           <GrowthPanel growth={growth} />
           <div role="group" aria-label={tr('視角控制', 'View controls')} className="pointer-events-auto ml-auto flex gap-1 rounded-xl bg-surface p-1 shadow-soft">
