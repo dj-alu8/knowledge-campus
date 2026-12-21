@@ -1,4 +1,4 @@
-import { expect, openSearch, playViz, test } from './helpers'
+import { expect, playViz, test } from './helpers'
 
 test('貓咪學院：從校園進入、導覽貓說話、換冷知識、走到書架', async ({ page }) => {
   await page.goto('/')
@@ -26,7 +26,11 @@ test('貓咪學院：從校園進入、導覽貓說話、換冷知識、走到�
 test('貓咪書籍：圖書館與搜尋都找得到，閱讀器顯示證據程度、迷思與審閱日期', async ({ page }) => {
   await page.goto('/#/library')
   await expect(page.getByRole('link', { name: /貓咪知識/ }).first()).toBeVisible()
-  await (await openSearch(page, '翻正反射')).getByRole('option').first().click()
+  const box = page.getByRole('combobox', { name: '搜尋知識' })
+  // 快捷鍵在頁面載入完成前可能還沒註冊，按到面板出現為止
+  await expect(async () => { if (!(await box.isVisible())) await page.keyboard.press('Control+k'); await expect(box).toBeVisible({ timeout: 1000 }) }).toPass()
+  await box.fill('翻正反射')
+  await page.getByRole('listbox', { name: '搜尋結果' }).getByRole('option').first().click()
   await page.goto('/#/book/cat-tongue')
   await expect(page.getByRole('heading', { level: 1, name: '貓咪舌頭的特殊構造' })).toBeVisible()
   const main = page.getByRole('main')
