@@ -31,6 +31,7 @@ references:
   - { title: Depth-First Search and Linear Graph Algorithms, authors: Robert Tarjan, year: 1972, source: 'SIAM Journal on Computing 1(2), 146–160', url: 'https://doi.org/10.1137/0201010', verified: true }
   - { title: A strong-connectivity algorithm and its applications in data flow analysis, authors: M. Sharir, year: 1981, source: 'Computers & Mathematics with Applications 7(1), 67–72', url: 'https://doi.org/10.1016/0898-1221(81)90008-0', verified: true }
   - { title: Path-based depth-first search for strong and biconnected components, authors: Harold N. Gabow, year: 2000, source: 'Information Processing Letters 74(3–4), 107–114', url: 'https://doi.org/10.1016/S0020-0190(00)00051-X', verified: true }
+visualization: { pluginId: tarjan-scc, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

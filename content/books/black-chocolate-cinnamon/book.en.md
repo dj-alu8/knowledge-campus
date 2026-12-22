@@ -56,6 +56,12 @@ The order of dominance is **B > b > bˡ**. A single B keeps the cat in the black
 - Chocolate and cinnamon are uncommon in street cats and mostly appear in certain breeds.
 - A chocolate tabby has dark brown stripes where a black tabby has black ones.
 
+```cat-figure
+black | Black B
+chocolate | Chocolate b
+cinnamon | Cinnamon bˡ
+```
+
 ## Why it happens
 
 All three versions make eumelanin, but it matures to different depths, like the same coffee beans roasted light or dark.

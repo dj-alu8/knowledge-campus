@@ -29,6 +29,7 @@ relationships:
   - { type: variant, label: 希爾排序 Shell Sort, note: 先以較大間距插入，再縮小間距 }
 references:
   - { title: 'Introduction to Algorithms, 3rd edition (§2.1 Insertion sort)', authors: 'Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein', year: 2009, source: MIT Press, url: 'https://openlibrary.org/books/OL23170657M', verified: true }
+visualization: { pluginId: insertion-sort, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

@@ -129,6 +129,12 @@ schemaVersion: 1
 | 三花 Calico | O/o | 有 |
 | 稀釋三花 Dilute calico | O/o，加上 d/d | 有，顏色是灰與奶油 |
 
+```cat-figure
+tortoiseshell | 玳瑁
+calico | 三花
+dilute-calico | 稀釋三花
+```
+
 橘色區塊常看得到條紋，黑色區塊則可能是素色。這是因為 agouti 基因管不到橘色毛。
 
 ## 為什麼玳瑁細碎、三花大塊

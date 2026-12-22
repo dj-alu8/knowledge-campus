@@ -24,7 +24,8 @@ export interface GraphView {
   kind: 'graph'
   directed: boolean
   nodes: { id: string; x: number; y: number; note: string; mark?: Mark }[]
-  edges: { from: string; to: string; weight: number; mark?: Mark }[]
+  /** 沒有 weight 的邊（無權圖）不畫權重標籤 */
+  edges: { from: string; to: string; weight?: number; mark?: Mark }[]
 }
 
 /** 交叉表：例如 Punnett Square */
@@ -36,6 +37,8 @@ export interface GridView {
   cols: string[]
   /** cells[列][欄]；空字串表示還沒填入 */
   cells: { text: string; note?: string; mark?: Mark }[][]
+  /** 欄位很多（例如字串的每個字元）時改用窄格子 */
+  dense?: boolean
 }
 
 export type View = ArrayView | GraphView | GridView

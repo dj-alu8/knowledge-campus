@@ -130,6 +130,14 @@ html:has(.campus-root) { scrollbar-gutter: auto; overflow: hidden; }
 .cat-leg-b { animation-direction: alternate-reverse; }
 @keyframes step { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
 
+/* 書中貓咪插圖的小動作（```cat-figure```） */
+.cat-blink [data-layer='eyes'] { transform-box: fill-box; transform-origin: center; animation: cat-blink 5s ease-in-out infinite; }
+.cat-wag [data-layer='tail'] { transform-box: fill-box; transform-origin: 0% 100%; animation: cat-wag 1.6s ease-in-out infinite alternate; }
+.cat-knead [data-layer^='paw'] { animation: cat-knead 1.2s ease-in-out infinite; }
+.cat-knead [data-layer='paw-right'] { animation-delay: -0.6s; }
+@keyframes cat-blink { 0%, 35%, 92%, 100% { transform: scaleY(1); } 48%, 78% { transform: scaleY(0.12); } }
+@keyframes cat-wag { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes cat-knead { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

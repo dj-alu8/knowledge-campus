@@ -114,6 +114,10 @@ schemaVersion: 1
 3. 停一兩秒，再慢慢睜開。
 4. 看向旁邊，等待。不要立刻伸手。
 
+```cat-figure
+grey-tabby blink | 慢慢瞇眼，停一下，再睜開
+```
+
 # 科學原理 {#science level=3}
 
 ## 訊號的組成

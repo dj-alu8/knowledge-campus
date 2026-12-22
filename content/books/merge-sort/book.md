@@ -31,6 +31,7 @@ relationships:
 references:
   - { title: 'The Art of Computer Programming, Volume 3: Sorting and Searching, 2nd edition (§5.2.4 Sorting by Merging)', authors: Donald E. Knuth, year: 1998, source: Addison-Wesley, url: 'https://www-cs-faculty.stanford.edu/~knuth/taocp.html', verified: true }
   - { title: 'Introduction to Algorithms, 3rd edition (§2.3 Designing algorithms)', authors: 'Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein', year: 2009, source: MIT Press, url: 'https://openlibrary.org/books/OL23170657M', verified: true }
+visualization: { pluginId: merge-sort, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

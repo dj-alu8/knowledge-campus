@@ -25,8 +25,12 @@ export function GraphRenderer({ view }: { view: GraphView }) {
         return (
           <g key={`${e.from}-${e.to}`}>
             <line x1={a.x + ux * R + ox} y1={a.y + uy * R + oy} x2={b.x - ux * (R + 2) + ox} y2={b.y - uy * (R + 2) + oy} stroke={m.stroke} strokeWidth={e.mark && e.mark !== 'excluded' ? 4.5 : 2} strokeDasharray={m.dash} markerEnd={view.directed ? `url(#${uid}-${key})` : undefined} style={{ transition: 'stroke 0.25s, stroke-width 0.25s' }} />
-            <rect x={lx - 13} y={ly - 11} width={26} height={22} rx={6} fill="var(--surface)" stroke={m.stroke} />
-            <text x={lx} y={ly + 5} textAnchor="middle" fontSize={14} fontWeight={600} fill="var(--ink)">{e.weight}</text>
+            {e.weight !== undefined && (
+              <>
+                <rect x={lx - 13} y={ly - 11} width={26} height={22} rx={6} fill="var(--surface)" stroke={m.stroke} />
+                <text x={lx} y={ly + 5} textAnchor="middle" fontSize={14} fontWeight={600} fill="var(--ink)">{e.weight}</text>
+              </>
+            )}
           </g>
         )
       })}

@@ -57,6 +57,10 @@ Read in the order **white → orange or black → shade → pattern → length**
 
 A shorthaired grey-and-white cat with swirls:
 
+```cat-figure
+grey-white-blotched | A grey-and-white blotched shorthair
+```
+
 1. Some white but not all → carries white spotting Wˢ.
 2. No orange → o/Y if male, o/o if female.
 3. Grey → black series with d/d.

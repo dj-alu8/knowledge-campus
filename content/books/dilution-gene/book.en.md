@@ -57,6 +57,17 @@ Dilution is recessive and shows only with **two copies of d**. Two black cats ca
 | Orange | Cream |
 | Calico | Grey, cream and white |
 
+```cat-figure
+black | Black
+grey | Grey (blue)
+orange | Orange
+cream | Cream
+chocolate | Chocolate
+lilac | Lilac
+calico | Calico
+dilute-calico | Dilute calico
+```
+
 ## Think of ink
 
 Spread many ink dots evenly over paper and it looks black. Gather the same dots into a few blobs with gaps between and from a distance it looks grey.

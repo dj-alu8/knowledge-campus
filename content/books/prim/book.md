@@ -29,6 +29,7 @@ relationships:
 references:
   - { title: Shortest Connection Networks And Some Generalizations, authors: R. C. Prim, year: 1957, source: 'Bell System Technical Journal 36(6), 1389–1401', url: 'https://doi.org/10.1002/j.1538-7305.1957.tb01515.x', verified: true }
   - { title: O jistém problému minimálním, authors: Vojtěch Jarník, year: 1930, source: 'Práce moravské přírodovědecké společnosti 6(4), 57–63', url: 'https://dml.cz/handle/10338.dmlcz/500726', verified: true }
+visualization: { pluginId: prim, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

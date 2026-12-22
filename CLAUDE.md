@@ -24,6 +24,8 @@
 
 `src/data/repository.ts` 是資料層的契約。換成後端時只需提供新的實作，UI 不應直接 import Dexie。
 
+本機帳號：`build/vite-plugin-accounts.ts` 讓 `vite` 與 `vite preview` 提供 `/api/*`，資料由 `build/account-store.ts` 寫入 `.campus-accounts/`（可用 `CAMPUS_ACCOUNTS_DIR` 指定，e2e 用暫存資料夾）。`src/data/index.ts` 在啟動時查詢登入狀態：已登入時個人資料改用 `RemoteUserDataRepository`，否則用 Dexie。靜態網站沒有 API，自動維持訪客模式。登入、登出會重新載入頁面。
+
 ## 不可破壞的規則
 
 - Knowledge ID 永久且唯一。改名只改 `title` 或 `slug`，收藏、筆記與關聯都以 `id` 參照。
@@ -48,10 +50,11 @@
 
 - **建築**：`models.tsx` 加模型，`buildings.ts` 加一筆。footprint 不可重疊，深度排序依賴它。
 - **館藏**：`content/collections/<id>.json`。
-- **動畫**：`src/viz/plugins/<id>.ts` 以 `definePlugin` 匯出，會自動載入；書籍以 `visualization: {pluginId, chapterId}` 引用。演算法必須真的執行並用 recorder 留下步驟，不可寫死。新的畫面型態才需要動 `renderers/`。
+- **動畫**：`src/viz/plugins/<id>.ts` 以 `definePlugin` 匯出，會自動載入；書籍以 `visualization: {pluginId, chapterId}` 引用。演算法必須真的執行並用 recorder 留下步驟，不可寫死。新的畫面型態才需要動 `renderers/`。外掛共用的工具放 `src/viz/shared.ts`（不可放在 `plugins/`，否則會被當成外掛），新外掛要加進 `tests/unit/viz-plugins.test.ts` 並對照參考實作。
 - **貓咪學院**：`src/cats/`。知識只來自館藏書籍，不另存一份；每日推薦與冷知識由 `facts.ts` 從 `evidence` 取得。
 - **導覽貓**：改 `src/cats/mascots.ts` 的名字、個性、台詞與 `look`，學院與校園共用同一份設定。
 - **遺傳規則**：`src/cats/genetics.ts` 是唯一來源，模擬器、外觀產生器與示範外掛都由它推得；修改後補 `cat-genetics.test.ts`。
+- **貓咪插圖**：書中的 `cat-figure` 區塊（`src/markdown/CatFigures.tsx`），外觀只能用 `FIGURE_LOOKS` 白名單；新增外觀加在 `src/cats/look.ts`，不要改 `LOOKS`（會改變既有封面）。
 - **互動實驗室**：`/laboratory` 自動列出所有動畫外掛。
 - **封面圖樣**：`src/covers/generate.ts` 的 `MOTIFS`，只能使用傳入的亂數，結果必須固定。
 

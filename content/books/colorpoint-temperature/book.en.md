@@ -58,6 +58,11 @@ Ears, face, feet and tail are far from the body's core and cooler, so they are d
 
 Hair colour is fixed **while the hair is growing**. Shaved skin loses insulation and cools, so the new hair comes in darker.
 
+```cat-figure
+colorpoint | Seal point: the coolest parts are darkest
+blue-point | Blue point: with dilution added
+```
+
 # The Science {#science level=3}
 
 ## Enzyme and temperature

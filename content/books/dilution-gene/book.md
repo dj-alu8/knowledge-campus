@@ -112,6 +112,17 @@ schemaVersion: 1
 | 橘 | 奶油 Cream |
 | 三花 | 灰、奶油加白 |
 
+```cat-figure
+black | 黑
+grey | 灰（藍）
+orange | 橘
+cream | 奶油
+chocolate | 巧克力
+lilac | 淡紫
+calico | 三花
+dilute-calico | 稀釋三花
+```
+
 ## 用水彩來想
 
 把同樣多的墨點均勻塗滿紙面，看起來很黑。把墨點聚成幾大團，中間留白，遠看就是灰色。

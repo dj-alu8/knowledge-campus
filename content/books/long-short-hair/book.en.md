@@ -50,6 +50,11 @@ Long hair needs **two copies of l**. Two longhaired parents normally have only l
 - Extra length on the tail, neck and hind legs of a longhaired cat.
 - The same cat looking much fuller in winter than in summer.
 
+```cat-figure
+tabby | Short: at least one L
+long-tabby | Long: l/l
+```
+
 ## Why it happens
 
 Each hair has its own cycle: growth, transition, rest and shedding. Longhaired cats have a longer growth phase. Seasonal moulting is a separate system influenced by daylight.

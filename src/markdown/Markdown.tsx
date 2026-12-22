@@ -10,6 +10,7 @@ import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
 import { resolveAsset } from '@/data/assets'
 import { useStore } from '@/data/store'
+import { CatFigures } from './CatFigures'
 import { CodeBlock } from './CodeBlock'
 import { ArrayDiagram, Mermaid } from './diagrams'
 import { remarkCodeTabs, remarkWikiLinks } from './remark'
@@ -50,6 +51,7 @@ const components = (bookId?: string): Components => ({
     const text = textOf(code).replace(/\n$/, '')
     if (lang === 'mermaid') return <Mermaid code={text} />
     if (lang === 'diagram-array') return <ArrayDiagram code={text} />
+    if (lang === 'cat-figure') return <CatFigures code={text} />
     if (lang === 'code-tabs') {
       try {
         return <CodeBlock items={JSON.parse(text) as { lang: string; code: string }[]} />

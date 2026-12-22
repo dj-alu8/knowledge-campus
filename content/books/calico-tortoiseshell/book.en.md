@@ -60,6 +60,12 @@ The distribution is random, so no two calicos have exactly the same coat.
 | Calico | O/o | Yes |
 | Dilute calico | O/o with d/d | Yes; colours are grey and cream |
 
+```cat-figure
+tortoiseshell | Tortoiseshell
+calico | Calico
+dilute-calico | Dilute calico
+```
+
 Orange areas often show stripes while black areas may be solid, because the agouti gene has no say over orange hair.
 
 ## Why torties are fine-grained and calicos patchy

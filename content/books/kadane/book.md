@@ -27,6 +27,7 @@ relationships:
   - { type: related, label: 前綴和 Prefix Sum, note: 最大子陣列等於最大的前綴和差 }
 references:
   - { title: 'Programming pearls: algorithm design techniques', authors: Jon Bentley, year: 1984, source: 'Communications of the ACM 27(9), 865–873', url: 'https://doi.org/10.1145/358234.381162', verified: true }
+visualization: { pluginId: kadane, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

@@ -57,6 +57,13 @@ Two cats that look the same can have different genotypes. That is how two black 
 - Shorthaired parents with a longhaired kitten.
 - A kitten that resembles a grandparent more than its parents.
 
+```cat-figure
+orange | Littermate: orange
+tortoiseshell | Littermate: tortoiseshell
+black | Littermate: black
+long-tabby | Littermate: long-haired tabby
+```
+
 ## Why it happens
 
 Every kitten is a fresh draw. An egg carries half of the mother's chromosomes and a sperm half of the father's, so one pair of parents can produce many combinations.

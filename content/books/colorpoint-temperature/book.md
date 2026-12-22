@@ -119,6 +119,11 @@ schemaVersion: 1
 
 毛的顏色在**長出來的當下**決定。剃毛後皮膚失去保溫，溫度下降，新毛就比較深。
 
+```cat-figure
+colorpoint | 海豹重點色：末端最冷、顏色最深
+blue-point | 藍色重點色：再加上稀釋
+```
+
 # 科學原理 {#science level=3}
 
 ## 酵素與溫度

@@ -74,6 +74,13 @@ Cats are predators but can also be prey for larger animals. A spot with a wall b
 
 A stressed cat's first choice is often to avoid, not to fight. With a hiding place it decides when to come out. This **sense of control** matters in animal welfare.
 
+```mermaid
+flowchart LR
+  A[Feels stressed] --> B[Avoids first: gets into a box]
+  B --> C[Back to a wall, one direction to watch]
+  C --> D[Decides when to come out]
+```
+
 Feline veterinary guidelines on environmental needs list "a safe place" as one of five pillars of a healthy environment. A box is the easiest way to provide it.
 
 | A good box | Why |

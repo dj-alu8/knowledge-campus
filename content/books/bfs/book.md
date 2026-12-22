@@ -28,6 +28,7 @@ relationships:
   - { type: used-by, targetId: dijkstra, note: 把同樣的擴張概念推廣到非負權重 }
 references:
   - { title: 'Introduction to Algorithms, 3rd edition (§22.2 Breadth-first search)', authors: 'Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein', year: 2009, source: MIT Press, url: 'https://openlibrary.org/books/OL23170657M', verified: true }
+visualization: { pluginId: bfs, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

@@ -72,6 +72,12 @@ A tail held upright as a cat walks to you mostly means "hello".
 | Tip twitching gently | Focused or mildly impatient | Keep watching |
 | Upright and quivering | Excited to see someone; if backing to a wall, may be about to spray | Check the place |
 
+```cat-figure
+tabby tail=hook | Upright with a curved tip: friendly
+black tail=puffed | Fully puffed: startled
+orange tail=up wag | Lashing side to side: irritated
+```
+
 ## Why the tail alone is not enough
 
 A puffed tail may be a kitten overexcited in play or a truly frightened cat. Ears, body height and what is happening supply the rest.

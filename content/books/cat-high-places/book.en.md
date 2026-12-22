@@ -69,6 +69,15 @@ Providing height is good. **Unprotected windows and balconies** are the real dan
 
 On the ground a cat must watch every side. Higher up there are fewer ways to approach and a wider view, good for both rest and observation.
 
+```mermaid
+flowchart LR
+  G[On the ground] --> G1[Must watch every side]
+  H[Up high] --> H1[Fewer ways to approach]
+  H --> H2[Wider view]
+  H1 --> R[Good for rest and for watching]
+  H2 --> R
+```
+
 # The Science {#science level=3}
 
 ## A body built for it

@@ -28,6 +28,7 @@ relationships:
   - { type: alternative, targetId: bubble-sort, note: 穩定，但交換次數較多 }
 references:
   - { title: 'The Art of Computer Programming, Volume 3: Sorting and Searching, 2nd edition (§5.2.3 Sorting by Selection)', authors: Donald E. Knuth, year: 1998, source: Addison-Wesley, url: 'https://www-cs-faculty.stanford.edu/~knuth/taocp.html', verified: true }
+visualization: { pluginId: selection-sort, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

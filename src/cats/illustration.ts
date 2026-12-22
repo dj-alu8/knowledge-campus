@@ -4,9 +4,9 @@
  */
 import { seeded } from '@/core/random'
 import type { Shape } from '@/core/shapes'
-import type { CatLook } from './look'
+import type { CatLook, TailPose } from './look'
 
-export const CAT_LAYERS = ['tail', 'body', 'base-coat', 'orange-patches', 'tabby', 'points', 'white', 'ears', 'eyes', 'face'] as const
+export const CAT_LAYERS = ['tail', 'body', 'base-coat', 'orange-patches', 'tabby', 'points', 'white', 'ears', 'eyes', 'face', 'paw-left', 'paw-right'] as const
 export interface CatLayer { name: (typeof CAT_LAYERS)[number]; shapes: Shape[] }
 
 const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
@@ -18,6 +18,13 @@ export function tint(c: string, t: number): string {
 
 const TAIL = 'M138 178C176 182 190 152 178 124C174 114 162 117 164 128C168 148 158 160 134 160Z'
 const TAIL_LONG = 'M134 184C188 192 204 148 188 112C180 96 154 102 156 124C160 146 154 156 130 158Z'
+/** 其他尾巴姿勢：豎直、問號、炸毛、垂低。條紋另外給，才會橫跨尾巴 */
+const TAILS: Record<Exclude<TailPose, 'wrap'>, { d: string; stripes: string[] }> = {
+  up: { d: 'M136 168C152 150 160 112 160 62C160 46 176 46 176 62C176 114 164 160 142 184Z', stripes: ['M156 80H180', 'M156 104H180', 'M154 128H178'] },
+  hook: { d: 'M142 184C162 160 176 116 176 66C176 34 144 30 138 50C144 46 162 46 162 68C162 110 152 150 136 168Z', stripes: ['M156 86H182', 'M156 112H182', 'M150 46L160 30'] },
+  puffed: { d: 'M132 170C146 150 148 110 146 58C144 34 190 34 188 58C188 112 172 164 146 188Z', stripes: ['M144 76H192', 'M144 104H192', 'M142 132H190'] },
+  low: { d: 'M136 180C160 182 184 184 198 194L194 200C176 194 156 194 136 194Z', stripes: ['M160 178V198', 'M178 180V200'] },
+}
 const HEAD = 'M56 70C56 40 76 28 100 28C124 28 144 40 144 70C144 98 124 112 100 112C76 112 56 98 56 70Z'
 const HEAD_LONG = 'M54 68C54 38 76 27 100 27C124 27 146 38 146 68L152 82L143 86L146 98L133 98C124 110 113 114 100 114C87 114 76 110 67 98L54 98L57 86L48 82Z'
 const EARS = ['M60 58L56 14Q58 10 62 13L92 34Z', 'M140 58L144 14Q142 10 138 13L108 34Z']
@@ -36,6 +43,7 @@ const STRIPES = {
   mackerel: ['M60 124Q72 128 78 136', 'M55 140Q68 143 75 152', 'M52 157Q66 159 73 167', 'M140 124Q128 128 122 136', 'M145 140Q132 143 125 152', 'M148 157Q134 159 127 167', 'M82 180V190', 'M118 180V190'],
   blotched: ['M56 150C58 132 80 130 80 148C80 162 64 162 66 152', 'M144 150C142 132 120 130 120 148C120 162 136 162 134 152', 'M64 118Q76 122 80 130', 'M136 118Q124 122 120 130', 'M54 172Q68 168 78 176', 'M146 172Q132 168 122 176'],
   ticked: ['M62 128L68 130', 'M138 128L132 130', 'M58 150L64 152', 'M142 150L136 152'],
+  spotted: [],
   tail: ['M166 160L176 170', 'M170 146L184 148', 'M166 130L181 126'],
 }
 
@@ -54,12 +62,16 @@ function patches(seed: string, color: string): Shape[] {
   })
 }
 
+/** 斑點紋：在身體兩側排成幾列的圓點 */
+const SPOTS: [number, number, number][] = [[64, 124, 4.5], [76, 132, 4], [58, 142, 5], [72, 150, 4.5], [86, 146, 3.5], [56, 162, 5], [70, 170, 4.5], [84, 164, 4]].flatMap(([x, y, r]) => [[x, y, r], [200 - x, y, r]] as [number, number, number][])
+
 export function catLayers(look: CatLook): CatLayer[] {
   const long = look.hair === 'long'
   const k = look.build
   const BODY = body(k, long)
   const head = long ? HEAD_LONG : HEAD
-  const tail = long ? TAIL_LONG : TAIL
+  const pose = look.tail && look.tail !== 'wrap' ? TAILS[look.tail] : null
+  const tail = pose ? pose.d : long ? TAIL_LONG : TAIL
   const white = '#fbf8f1'
   const coat = look.white === 3 ? white : (look.base ?? look.orange ?? '#999999')
   const main = look.points ? tint(coat, 0.8) : coat
@@ -74,7 +86,10 @@ export function catLayers(look: CatLook): CatLayer[] {
     if (look.tabby === 'none' || look.white === 3) return []
     const s = tint(c, look.points ? -0.18 : -0.42)
     const w = look.tabby === 'blotched' ? 6.5 : look.tabby === 'ticked' ? 2.5 : 4.5
-    return [...STRIPES.head.map((d) => line(d, s, 4, o)), ...STRIPES[look.tabby].map((d) => line(d, s, w, o)), ...STRIPES.tail.map((d) => line(d, s, 5, o))]
+    const extra: Shape[] = look.tabby === 'spotted'
+      ? SPOTS.map(([x, y, r]) => ({ t: 'circle', x, y, r, fill: s, o }))
+      : look.tabby === 'ticked' ? speckles(look.seed, s) : []
+    return [...STRIPES.head.map((d) => line(d, s, 4, o)), ...STRIPES[look.tabby].map((d) => line(d, s, w, o)), ...extra, ...(pose ? pose.stripes : STRIPES.tail).map((d) => line(d, s, 5, o))]
   }
   const tabby: Shape[] = mixed
     ? [...(look.tabbyOnBase ? stripes(main) : []), ...patches(look.seed, orange!).map((p) => clip((p as { d: string }).d, stripes(orange!)))]
@@ -91,7 +106,7 @@ export function catLayers(look: CatLook): CatLayer[] {
   const ink = tint(coat, -0.6)
   const dark = hex(main).reduce((a, b) => a + b) < 300 && look.white !== 1 && look.white !== 2
   return [
-    { name: 'tail', shapes: [fill(tail, look.points ? tint(point, 0.15) : main), clip(tail, [...(mixed ? patches(look.seed, orange!) : []), ...(look.tabbyOnBase || !mixed ? stripes(main) : [])]), line(tail, outline, 2)] },
+    { name: 'tail', shapes: [fill(tail, look.points ? tint(point, 0.15) : main), clip(tail, [...(mixed ? patches(look.seed, orange!) : []), ...(look.tabbyOnBase || !mixed ? stripes(main) : [])]), line(tail, outline, look.tail === 'puffed' ? 4 : 2)] },
     { name: 'body', shapes: [fill(BODY, main), line(BODY, outline, 2.5), ...EARS.map((d) => fill(d, main)), ...EARS.map((d) => line(d, outline, 2.5))] },
     { name: 'base-coat', shapes: [fill(head, main)] },
     { name: 'orange-patches', shapes: mixed ? onCat(patches(look.seed, orange!)) : [] },
@@ -101,11 +116,19 @@ export function catLayers(look: CatLook): CatLayer[] {
     { name: 'ears', shapes: INNER.map((d) => fill(d, '#e2a79d', look.points ? 0.35 : 0.75)) },
     { name: 'eyes', shapes: [80, 120].flatMap((x): Shape[] => [{ t: 'circle', x, y: 70, r: 8.5, fill: look.eyes, stroke: ink, sw: 1.5 }, fill(`M${x} 63Q${x + 4} 70 ${x} 77Q${x - 4} 70 ${x} 63Z`, '#1d1a1a'), { t: 'circle', x: x + 2.4, y: 67, r: 1.8, fill: '#ffffff' }]) },
     { name: 'face', shapes: [
-      line(head, outline, 2.5), line('M88 192V166', outline, 2.5), line('M112 192V166', outline, 2.5),
+      line(head, outline, 2.5),
       fill('M95 83H105Q103 90 100 90Q97 90 95 83Z', look.nose),
       line('M100 90V94Q94 101 88 96M100 94Q106 101 112 96', dark || look.points ? tint(main, 0.45) : ink, 1.8),
       ...['M70 88L48 84', 'M70 93L49 96', 'M130 88L152 84', 'M130 93L151 96'].map((d) => line(d, '#b9b2a6', 1.2, 0.9)),
     ] },
+    // 前腳分成左右兩層，插圖的踩踩動畫才能交替移動
+    ...([88, 112] as const).map((x, i): CatLayer => ({ name: i ? 'paw-right' : 'paw-left', shapes: [line(`M${x} 192V166`, outline, 2.5), line(`M${x - 9} 192Q${x - 6} 188 ${x - 3} 192M${x + 3} 192Q${x + 6} 188 ${x + 9} 192`, outline, 1.4, 0.7)] })),
   ]
+}
+
+/** 細紋（ticked）：每根毛都有深淺環帶，遠看像細小的胡椒點 */
+function speckles(seed: string, color: string): Shape[] {
+  const r = seeded(`ticked:${seed}`)
+  return Array.from({ length: 70 }, (): Shape => ({ t: 'circle', x: 54 + r() * 92, y: 100 + r() * 90, r: 0.9 + r() * 0.8, fill: color, o: 0.55 }))
 }
 export const catShapes = (look: CatLook): Shape[] => catLayers(look).flatMap((l) => l.shapes)

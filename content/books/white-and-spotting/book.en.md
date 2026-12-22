@@ -57,6 +57,13 @@ An all-white cat can carry any colour genes. It also has a higher risk of congen
 - A white cat with two different eye colours.
 - A white mother with kittens of many colours.
 
+```cat-figure
+black | No white
+black-white | A little white
+black-white-high | A lot of white
+white | Dominant white: all white
+```
+
 ## Why feet and bellies
 
 Precursors of pigment cells start at the back and migrate to the belly, feet and face. The farthest places are the likeliest to be missed, so white tends to appear below.

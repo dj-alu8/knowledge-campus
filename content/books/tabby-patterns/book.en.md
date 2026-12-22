@@ -57,6 +57,13 @@ Tabby is a layout drawn in advance, and hair follicles follow it when choosing d
 | Spotted | Stripes broken into spots |
 | Ticked | Almost no body stripes; each hair is banded |
 
+```cat-figure
+mackerel | Mackerel: thin stripes
+blotched | Blotched: wide swirls
+spotted | Spotted: broken into spots
+ticked | Ticked: banded hairs, a peppered look
+```
+
 The "M" on the forehead is common to them all.
 
 ## Why we can see it

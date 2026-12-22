@@ -54,6 +54,11 @@ A pet cat is not a shrunken tiger. Its closest wild relative is about its own si
 - A love of warm places and modest drinking.
 - Even the clingiest cat crouching when something small moves.
 
+```cat-figure
+wild-tabby | African wildcat: sandy, faint stripes
+tabby | A domestic tabby
+```
+
 ## Why it happens
 
 Cats have lived with people for a relatively short time and mostly chose their own mates. Unlike some dogs, they were not reshaped over long periods for particular jobs. Body and behaviour still keep much of the wildcat.

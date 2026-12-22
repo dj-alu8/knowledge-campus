@@ -48,6 +48,12 @@ To know whether a son can be orange, **look only at the mother**. The father's c
 - Calico cats that are nearly all female.
 - A black father and a calico mother with an orange son.
 
+```cat-figure
+black | Black father
+calico | Calico mother
+orange | Orange son
+```
+
 ## Why it happens
 
 A male has one X, so one O makes him orange. A female has two and needs O on both to be fully orange. With only one she shows both orange and black, which is tortoiseshell.

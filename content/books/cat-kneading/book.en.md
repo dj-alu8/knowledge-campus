@@ -64,6 +64,10 @@ A relaxed cat kneading your lap is usually a good sign. Claws pricking you are n
 - Some cats mouth the blanket, others drool.
 - Some never knead, which is perfectly normal too.
 
+```cat-figure
+orange-white knead blink | Front paws push in turn
+```
+
 ## Why it happens
 
 Pushing on the mother helps milk flow. From the start the movement goes with warmth, food and safety, so adults may repeat it when comfortable.

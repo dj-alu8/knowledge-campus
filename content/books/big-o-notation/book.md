@@ -22,6 +22,7 @@ relationships:
 references:
   - { title: Big Omicron and big Omega and big Theta, authors: Donald E. Knuth, year: 1976, source: 'ACM SIGACT News 8(2), 18–24', url: 'https://doi.org/10.1145/1008328.1008329', verified: true }
   - { title: 'Introduction to Algorithms, 3rd edition (Chapter 3: Growth of Functions)', authors: 'Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein', year: 2009, source: MIT Press, url: 'https://openlibrary.org/books/OL23170657M', verified: true }
+visualization: { pluginId: big-o-notation, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

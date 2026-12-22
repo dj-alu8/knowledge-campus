@@ -29,6 +29,7 @@ relationships:
   - { type: improvement, label: 矩陣快速冪 Matrix Exponentiation, note: 以 O(log n) 次乘法求第 n 項 }
 references:
   - { title: 'Introduction to Algorithms, 3rd edition (Chapter 15: Dynamic Programming)', authors: 'Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein', year: 2009, source: MIT Press, url: 'https://openlibrary.org/books/OL23170657M', verified: true }
+visualization: { pluginId: fibonacci-dp, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

@@ -56,6 +56,11 @@ The internet often says "one calico in three thousand is male". The figure is wi
 - A brown or black tabby with white and some warm tones is often misread too.
 - Very young kittens are easy to sex wrongly.
 
+```cat-figure
+calico | Calico
+orange-white | Orange-and-white tabby, often mistaken for calico
+```
+
 Confirmation needs a veterinarian to check the sex and, if necessary, a chromosome analysis.
 
 # The Science {#science level=3}

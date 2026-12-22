@@ -116,6 +116,11 @@ schemaVersion: 1
 - 黑色或棕色虎斑加白，身上帶點暖色，也常被誤認。
 - 小貓太小，性別看錯。
 
+```cat-figure
+calico | 三花
+orange-white | 橘白虎斑：容易被認成三花
+```
+
 確認要靠獸醫檢查性別，必要時做染色體分析。
 
 # 科學原理 {#science level=3}

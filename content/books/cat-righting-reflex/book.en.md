@@ -81,6 +81,15 @@ Because a cat is **not a rigid body**. Its front and back halves can turn in dif
 3. Swap: front legs out, hind legs in.
 4. The back turns through a large angle to catch up and the front turns back only a little.
 
+```mermaid
+flowchart TB
+  S[Back down, no spin] --> A[① Front legs in, hind legs out]
+  A --> B[The front turns a lot]
+  B --> C[② Swap: front out, hind in]
+  C --> D[The back turns a lot to catch up]
+  D --> E[Feet down, total angular momentum still zero]
+```
+
 At each moment, roughly:
 
 $$I_1\omega_1 + I_2\omega_2 = 0$$

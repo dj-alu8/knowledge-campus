@@ -53,6 +53,11 @@ Which one is silenced is **random**. Once decided, all descendants of that cell 
 
 A tortoiseshell mixes orange and black, and no two cats share a pattern, not even sisters from one litter.
 
+```cat-figure
+tortoiseshell | Sister A
+tortoiseshell | Sister B
+```
+
 ## Think of teams
 
 Picture workers in the embryo, each holding two manuals: one says "make orange", the other "make black". Each tosses a coin, keeps one and puts the other away. Every apprentice they train uses the same manual. In the adult, orange teams and black teams hold different parts of the body.

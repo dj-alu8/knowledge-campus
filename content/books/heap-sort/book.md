@@ -31,6 +31,7 @@ relationships:
 references:
   - { title: 'Algorithm 232: Heapsort', authors: J. W. J. Williams, year: 1964, source: 'Communications of the ACM 7(6), 347–348', url: 'https://doi.org/10.1145/512274.3734138', verified: true }
   - { title: 'Introduction to Algorithms, 3rd edition (Chapter 6: Heapsort)', authors: 'Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein', year: 2009, source: MIT Press, url: 'https://openlibrary.org/books/OL23170657M', verified: true }
+visualization: { pluginId: heap-sort, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

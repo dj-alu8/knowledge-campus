@@ -114,6 +114,16 @@ lastReviewed: 2026-12-20
 ~1~ ~3~ ~5~ *7* 9 | 左半排除
 ```
 
+- 貓咪插圖：`cat-figure` 區塊，每行一隻貓，最多 8 隻：`外觀 [選項] | 說明`。外觀名稱見 `src/cats/look.ts` 的 `FIGURE_LOOKS`（orange、black、grey、cream、white、tabby、blotched、mackerel、spotted、ticked、grey-tabby、chocolate-tabby、calico、tortoiseshell、dilute-tortoiseshell、colorpoint、blue-point、black-white-high、grey-white、grey-white-blotched、long-tabby、lilac、fawn 等）；選項有 `blink`（眨眼）、`wag`（搖尾）、`knead`（踩踩）、`tail=up|hook|puffed|low|wrap`、`long`（長毛）。插圖下方會自動註明「示意插圖」，不要用它代替真實照片當證據：
+
+```cat-figure
+mackerel | 鯖魚紋：細直條紋
+spotted | 斑點：條紋斷成點
+tabby tail=up wag | 尾巴豎直
+```
+
+- 逐步動畫：不寫在內文，而是在 front matter 加 `visualization: { pluginId: <id>, chapterId: how-it-works }`，英文版共用同一個設定。
+
 不支援原始 HTML。
 
 ## 英文版

@@ -30,6 +30,7 @@ relationships:
 references:
   - { title: On a routing problem, authors: Richard Bellman, year: 1958, source: 'Quarterly of Applied Mathematics 16(1), 87–90', url: 'https://doi.org/10.1090/qam/102435', verified: true }
   - { title: Network Flow Theory, authors: L. R. Ford Jr., year: 1956, source: 'RAND Corporation, Paper P-923', url: 'https://www.rand.org/pubs/papers/P923.html', verified: true }
+visualization: { pluginId: bellman-ford, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

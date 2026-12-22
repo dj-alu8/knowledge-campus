@@ -50,6 +50,12 @@ A white cat does not lack colour genes. It may carry orange, tabby and dilution,
 - A pure white mother with orange and black kittens: white covered the colours without deleting them.
 - Orange cats nearly always show stripes, while black cats can be completely solid.
 
+```cat-figure
+white | White hides the colour beneath
+orange | A kitten may be orange
+black | or black
+```
+
 ## Think of lights
 
 Dominance is like two switches on one lamp: either one turns it on. Epistasis is like the main breaker: when it is off, no lamp switch matters.

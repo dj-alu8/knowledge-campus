@@ -29,6 +29,7 @@ relationships:
   - { type: improvement, label: Aho–Corasick, note: 把同樣的想法推廣到多個模式 }
 references:
   - { title: Fast Pattern Matching in Strings, authors: 'Donald E. Knuth, James H. Morris Jr., Vaughan R. Pratt', year: 1977, source: 'SIAM Journal on Computing 6(2), 323–350', url: 'https://doi.org/10.1137/0206024', verified: true }
+visualization: { pluginId: kmp, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

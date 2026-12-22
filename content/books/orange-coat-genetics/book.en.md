@@ -57,6 +57,12 @@ A male needs one O to be orange; a female needs two. With only one, a female is 
 - Some are closer to cream, which is orange plus dilution.
 - A black father can have orange sons, because their orange comes from the mother.
 
+```cat-figure
+orange | Orange cats nearly always show stripes
+cream | Add dilution and get cream
+orange-white | Orange and white
+```
+
 ## Why it happens
 
 Cat hair has two pigments: **eumelanin** (black-brown) and **pheomelanin** (orange-yellow). Pigment cells in each follicle switch between them. In orange cats the switch stays on pheomelanin.

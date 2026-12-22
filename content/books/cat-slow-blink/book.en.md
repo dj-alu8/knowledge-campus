@@ -75,6 +75,10 @@ A nervous cat needs to keep watching. One that narrows its eyes in front of you 
 3. Hold for a second or two and open them slowly.
 4. Look aside and wait. Don't reach out at once.
 
+```cat-figure
+grey-tabby blink | Narrow the eyes slowly, pause, open again
+```
+
 # The Science {#science level=3}
 
 ## What the signal consists of

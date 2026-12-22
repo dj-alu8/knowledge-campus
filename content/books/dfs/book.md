@@ -29,6 +29,7 @@ relationships:
   - { type: application, label: 拓撲排序 Topological Sort, note: 完成順序反轉就是拓撲順序 }
 references:
   - { title: Depth-First Search and Linear Graph Algorithms, authors: Robert Tarjan, year: 1972, source: 'SIAM Journal on Computing 1(2), 146–160', url: 'https://doi.org/10.1137/0201010', verified: true }
+visualization: { pluginId: dfs, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

@@ -123,6 +123,13 @@ schemaVersion: 1
 | 斑點 Spotted | 條紋斷成一點一點 |
 | 細紋 Ticked | 身體幾乎沒有條紋，每根毛有深淺環帶 |
 
+```cat-figure
+mackerel | 鯖魚紋：細直條
+blotched | 古典紋：大漩渦
+spotted | 斑點紋：斷成圓點
+ticked | 細紋：毛上有深淺環帶
+```
+
 額頭的「M」字在各種虎斑上都很常見。
 
 ## 為什麼看得到

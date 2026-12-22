@@ -30,6 +30,7 @@ relationships:
 references:
   - { title: 'Algorithm 97: Shortest path', authors: Robert W. Floyd, year: 1962, source: 'Communications of the ACM 5(6), 345', url: 'https://doi.org/10.1145/367766.368168', verified: true }
   - { title: A Theorem on Boolean Matrices, authors: Stephen Warshall, year: 1962, source: 'Journal of the ACM 9(1), 11–12', url: 'https://doi.org/10.1145/321105.321107', verified: true }
+visualization: { pluginId: floyd-warshall, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20

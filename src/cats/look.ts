@@ -7,7 +7,8 @@ export interface CatLook {
   base: string | null
   /** 橘色系毛色；沒有橘毛時為 null */
   orange: string | null
-  tabby: 'none' | 'mackerel' | 'blotched' | 'ticked'
+  /** spotted 只供插圖示意：斑點紋的修飾基因尚未完全解明，genetics.ts 不會產生它 */
+  tabby: 'none' | 'mackerel' | 'blotched' | 'ticked' | 'spotted'
   /** 素色底的玳瑁只有橘毛看得到斑紋 */
   tabbyOnBase: boolean
   /** 0 沒有白色、1 少量、2 大面積、3 全白 */
@@ -20,7 +21,10 @@ export interface CatLook {
   build: number
   /** 決定色塊位置；相同種子永遠得到相同圖案 */
   seed: string
+  /** 尾巴姿勢，省略時繞在身旁 */
+  tail?: TailPose
 }
+export type TailPose = 'wrap' | 'up' | 'hook' | 'puffed' | 'low'
 
 export const SHADE_COLORS: Record<Shade, [string, string]> = { black: ['#3b3838', '#8b95a3'], chocolate: ['#6b4433', '#b3a1a6'], cinnamon: ['#a8673f', '#cfb59d'] }
 export const ORANGE_COLORS: [string, string] = ['#e39543', '#f0d2a6']
@@ -67,3 +71,22 @@ export const LOOKS = {
   'wild-tabby': { ...defaultLook, base: '#b39a74', tabby: 'mackerel', tabbyOnBase: true, build: 0.92, nose: '#b8746c' },
 } satisfies Record<string, CatLook>
 export type LookName = keyof typeof LOOKS
+
+/** 書中插圖（```cat-figure```）可用的外觀：LOOKS 加上只在插圖出現的花紋。另外存放，避免改變封面的隨機結果 */
+export const FIGURE_LOOKS: Record<string, CatLook> = {
+  ...LOOKS,
+  mackerel: LOOKS.tabby,
+  spotted: { ...LOOKS.tabby, tabby: 'spotted' },
+  ticked: { ...LOOKS.tabby, base: '#a88a66', tabby: 'ticked' },
+  'grey-tabby': { ...LOOKS.tabby, base: '#98a0ad' },
+  'chocolate-tabby': { ...LOOKS.tabby, base: '#8a6a55' },
+  cream: { ...defaultLook, base: null, orange: ORANGE_COLORS[1], tabby: 'mackerel', nose: '#e0948a' },
+  'grey-white': { ...defaultLook, base: grey, white: 1, nose: '#e0948a' },
+  'black-white-high': { ...defaultLook, white: 2, nose: '#e0948a' },
+  'dilute-tortoiseshell': { ...defaultLook, base: grey, orange: ORANGE_COLORS[1], tabby: 'mackerel', nose: '#d9a3a0' },
+  'blue-point': { ...defaultLook, points: true, eyes: '#6fa3cf', base: '#6d7686', nose: '#7d7f8c' },
+  'long-tabby': { ...LOOKS.tabby, hair: 'long' },
+  lilac: { ...defaultLook, base: SHADE_COLORS.chocolate[1], nose: '#b48f93' },
+  fawn: { ...defaultLook, base: SHADE_COLORS.cinnamon[1], nose: '#c99a8f' },
+  'grey-white-blotched': { ...LOOKS.blotched, base: grey, white: 1, nose: '#e0948a' },
+}

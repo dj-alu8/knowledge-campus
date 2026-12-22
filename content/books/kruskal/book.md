@@ -29,6 +29,7 @@ relationships:
   - { type: related, label: 貪婪演算法 Greedy, note: 以交換論證證明局部選擇正確 }
 references:
   - { title: On the shortest spanning subtree of a graph and the traveling salesman problem, authors: Joseph B. Kruskal, year: 1956, source: 'Proceedings of the American Mathematical Society 7(1), 48–50', url: 'https://doi.org/10.1090/S0002-9939-1956-0078686-7', verified: true }
+visualization: { pluginId: kruskal, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
 updatedAt: 2026-12-20
