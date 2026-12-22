@@ -2,14 +2,18 @@ import { language, tr } from '@/core/i18n'
 import { runBeforeReload, updateSettings } from './settings'
 import { confirmDialog } from './ui'
 
-/** 切換語言會重新載入頁面：先存好編輯器的草稿，並確認沒有尚未儲存的文字 */
-async function switchLanguage() {
+/** 重新載入頁面前：先存好編輯器的草稿，並確認沒有尚未儲存的文字。回傳 false 表示使用者取消。 */
+export async function readyToReload(title: string, action: string) {
   await runBeforeReload()
-  if (document.querySelector('[data-unsaved="true"]') && !(await confirmDialog({
-    title: tr('切換語言會重新載入頁面', 'Switching language reloads the page'),
-    body: tr('這個畫面上有尚未儲存的文字，切換後會遺失。', 'Some text on this screen has not been saved and would be lost.'),
-    action: tr('仍要切換', 'Switch anyway'), danger: true,
-  }))) return
+  return !document.querySelector('[data-unsaved="true"]') || confirmDialog({
+    title,
+    body: tr('這個畫面上有尚未儲存的文字，繼續的話會遺失。', 'Some text on this screen has not been saved and would be lost.'),
+    action, danger: true,
+  })
+}
+
+async function switchLanguage() {
+  if (!(await readyToReload(tr('切換語言會重新載入頁面', 'Switching language reloads the page'), tr('仍要切換', 'Switch anyway')))) return
   updateSettings({ language: language === 'en' ? 'zh' : 'en' })
   location.reload()
 }

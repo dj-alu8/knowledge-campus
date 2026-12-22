@@ -11,7 +11,7 @@ import { BookPreview } from '@/library/BookPreview'
 
 export default function StudyPage() {
   useTitle(tr('個人書房', 'Personal Study'))
-  const { userData, bookById, progressOf, isCompleted, favoriteIds } = useStore()
+  const { userData, bookById, progressOf, isCompleted, favoriteIds, account } = useStore()
   const [open, setOpen] = useState<string>()
   const recent = [...userData.progress].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).flatMap((p) => bookById.get(p.bookId) ?? [])
   const reading = recent.filter((b) => !isCompleted(b.id))
@@ -49,7 +49,7 @@ export default function StudyPage() {
             {marks.length === 0 ? <p className="mt-2 text-ink-3">{tr('在目錄中點選書籤圖示，標記想再回來的章節。', 'Use the bookmark icon in the contents to mark chapters you want to return to.')}</p> : <ul className="mt-2 divide-y divide-line">{marks.map((m) => { const b = bookById.get(m.bookId)!; return <li key={m.id}><Link to={`/book/${b.slug}?chapter=${m.chapterId}`} className="block py-3 hover:underline"><span className="font-medium">{m.label}</span><span className="block text-sm text-ink-3">{tr('《', '“')}{b.title}{tr('》', '”')}</span></Link></li> })}</ul>}
           </section>
         </div>
-        <p className="mt-12 text-sm text-ink-3">{tr('這些紀錄只存在目前的瀏覽器。', 'These records exist only in this browser. ')}<Link className="underline" to="/studio/data">{tr('下載備份', 'Download a backup')}</Link></p>
+        <p className="mt-12 text-sm text-ink-3"><Link className="underline" to="/history">{tr('查看完整讀書紀錄', 'View the full reading history')}</Link>{tr('。', '. ')}{account.user ? tr(`這些紀錄屬於帳號「${account.user.username}」，存在執行知識校園的電腦上。`, `These records belong to the account “${account.user.username}” on the computer running Knowledge Campus. `) : tr('這些紀錄只存在目前的瀏覽器。', 'These records exist only in this browser. ')}<Link className="underline" to="/studio/data">{tr('下載備份', 'Download a backup')}</Link></p>
       </div>
       {preview && <BookPreview book={preview} onClose={() => setOpen(undefined)} />}
     </>

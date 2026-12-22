@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useIsDark } from '@/app/settings'
+import { AccountButton } from '@/app/AccountButton'
 import { LanguageButton } from '@/app/LanguageButton'
 import { SearchButton, ThemeButton } from '@/app/Shell'
 import { useStore } from '@/data/store'
@@ -148,7 +149,7 @@ export default function CampusPage({ onSearch }: { onSearch: () => void }) {
           <p className={`m-0 font-display text-2xl font-bold leading-tight md:text-[2rem] ${night ? 'text-[#f4efdf]' : 'text-[#1f3d36]'}`}>{tr('知識校園', 'Knowledge Campus')}</p>
           {language === 'zh' && <p className={`m-0 text-sm ${night ? 'text-[#b9cbd0]' : 'text-[#3b5a53]'}`}>Knowledge Campus</p>}
         </div>
-        <div className="pointer-events-auto flex gap-2"><SearchButton onClick={onSearch} className="shadow-soft" /><LanguageButton className="!border-line !bg-surface shadow-soft" /><ThemeButton className="!border-line !bg-surface shadow-soft" /></div>
+        <div className="pointer-events-auto flex gap-2"><SearchButton onClick={onSearch} className="shadow-soft" /><AccountButton className="!border-line !bg-surface shadow-soft" /><LanguageButton className="!border-line !bg-surface shadow-soft" /><ThemeButton className="!border-line !bg-surface shadow-soft" /></div>
       </header>
 
       {!(building && !isWide()) && (

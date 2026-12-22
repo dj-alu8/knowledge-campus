@@ -1,3 +1,5 @@
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { defineConfig, devices } from '@playwright/test'
 
 // 使用系統已安裝的 Chrome，避免額外下載瀏覽器
@@ -18,5 +20,7 @@ export default defineConfig({
     command: 'npx vite preview --port 4319 --strictPort',
     url: 'http://localhost:4319',
     reuseExistingServer: false,
+    // 測試建立的帳號放在暫存資料夾，不碰專案裡的真實帳號
+    env: { CAMPUS_ACCOUNTS_DIR: join(tmpdir(), `kc-e2e-accounts-${Date.now()}`) },
   },
 })

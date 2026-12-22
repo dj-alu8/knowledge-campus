@@ -3,6 +3,7 @@ import { Armchair, ChevronRight, Library, Map, Monitor, Moon, PenLine, Search, S
 import { Fragment, Suspense, type ReactNode } from 'react'
 import { Link, NavLink, Outlet, useOutletContext } from 'react-router'
 import { useStore } from '@/data/store'
+import { AccountButton } from './AccountButton'
 import { LanguageButton } from './LanguageButton'
 import { updateSettings, useSettings } from './settings'
 import { Loading } from './ui'
@@ -56,7 +57,8 @@ export function Shell({ onSearch }: { onSearch: () => void }) {
           ))}
         </nav>
         <div className="flex items-center gap-2 border-t border-line p-3">
-          <SearchButton onClick={onSearch} className="flex-1" />
+          <SearchButton onClick={onSearch} className="min-w-0 flex-1" />
+          <AccountButton />
           <LanguageButton />
           <ThemeButton />
         </div>
@@ -102,6 +104,7 @@ export function TopBar({ crumbs, children }: { crumbs: Crumb[]; children?: React
       </nav>
       {children}
       <button type="button" className="btn btn-ghost btn-icon lg:hidden" onClick={onSearch} aria-label={tr('搜尋', 'Search')}><Search size={18} /></button>
+      <AccountButton className="lg:hidden" />
       <LanguageButton className="lg:hidden" />
       <ThemeButton className="lg:hidden" />
     </header>

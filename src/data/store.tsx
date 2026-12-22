@@ -22,13 +22,20 @@ export function StoreProvider({ services, children }: { services: Services; chil
 
   const latest = useRef(0)
 
+  const [failure, setFailure] = useState<string | null>(null)
+
   const refresh = useCallback(async () => {
     const turn = ++latest.current
-    const [books, collections, drafts, userData] = await Promise.all([
-      services.knowledge.list(), services.knowledge.listCollections(), services.knowledge.listDrafts(), services.user.getAll(),
-    ])
-    // 重疊的更新只採用最後一次，避免舊快照蓋掉新快照
-    if (turn === latest.current) setSnap({ books, collections, drafts, userData })
+    try {
+      const [books, collections, drafts, userData] = await Promise.all([
+        services.knowledge.list(), services.knowledge.listCollections(), services.knowledge.listDrafts(), services.user.getAll(),
+      ])
+      // 重疊的更新只採用最後一次，避免舊快照蓋掉新快照
+      if (turn === latest.current) setSnap({ books, collections, drafts, userData })
+    } catch (e) {
+      // 帳號資料暫時讀不到時保留畫面上的內容；第一次就失敗才顯示錯誤
+      if (turn === latest.current) setFailure(e instanceof Error ? e.message : String(e))
+    }
   }, [services])
 
   useEffect(() => {
@@ -58,6 +65,15 @@ export function StoreProvider({ services, children }: { services: Services; chil
     }
   }, [snap, services, refresh])
 
+  if (!store && failure) {
+    return (
+      <main className="mx-auto max-w-lg px-6 py-24">
+        <h1 className="text-2xl">{tr('讀不到個人資料', 'Could not load your personal data')}</h1>
+        <p className="mt-3 text-ink-2">{failure}</p>
+        <button type="button" className="btn btn-primary mt-5" onClick={() => location.reload()}>{tr('重新整理', 'Reload')}</button>
+      </main>
+    )
+  }
   return store && <StoreContext value={store}>{children}</StoreContext>
 }
 

@@ -10,6 +10,8 @@ const ReaderPage = lazy(() => import('@/reader/ReaderPage'))
 const LaboratoryPage = lazy(() => import('@/viz/LaboratoryPage'))
 const AcademyPage = lazy(() => import('@/cats/AcademyPage'))
 const StudyPage = lazy(() => import('@/study/StudyPage'))
+const HistoryPage = lazy(() => import('@/study/HistoryPage'))
+const AccountPage = lazy(() => import('@/study/AccountPage'))
 const StudioPage = lazy(() => import('@/studio/StudioPage'))
 const NewBookPage = lazy(() => import('@/studio/NewBookPage'))
 const EditorPage = lazy(() => import('@/studio/EditorPage'))
@@ -54,6 +56,8 @@ export function App() {
             <Route path="laboratory/:pluginId?" element={<LaboratoryPage />} />
             <Route path="cat-academy" element={<AcademyPage />} />
             <Route path="study" element={<StudyPage />} />
+            <Route path="history" element={<HistoryPage />} />
+            <Route path="account" element={<AccountPage />} />
             <Route path="studio" element={<StudioPage />} />
             <Route path="studio/new" element={<NewBookPage />} />
             <Route path="studio/edit/:id" element={<EditorPage />} />

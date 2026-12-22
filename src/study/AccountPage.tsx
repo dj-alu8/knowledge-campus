@@ -1,0 +1,134 @@
+import { plural, tr } from '@/core/i18n'
+import { History, LogOut } from 'lucide-react'
+import { useEffect, useState, type FormEvent } from 'react'
+import { Link } from 'react-router'
+import { readyToReload } from '@/app/LanguageButton'
+import { TopBar } from '@/app/Shell'
+import { confirmDialog, toast, toastError, useTitle } from '@/app/ui'
+import { api } from '@/data/account'
+import type { UserData } from '@/data/repository'
+import { useStore } from '@/data/store'
+
+const count = (d: UserData) => d.progress.length + d.favorites.length + d.bookmarks.length + d.notes.length
+
+export default function AccountPage() {
+  useTitle(tr('帳號', 'Account'))
+  const { account } = useStore()
+  return (
+    <>
+      <TopBar crumbs={[{ label: tr('校園', 'Campus'), to: '/' }, { label: tr('帳號', 'Account') }]} />
+      <div className="mx-auto max-w-xl px-4 py-7 sm:px-6">
+        {!account.available ? <Unavailable /> : account.user ? <SignedIn username={account.user.username} /> : <SignIn />}
+      </div>
+    </>
+  )
+}
+
+function Unavailable() {
+  return (
+    <>
+      <h1 className="text-3xl">{tr('帳號', 'Account')}</h1>
+      <p className="mt-3 text-ink-2">{tr('帳號功能需要在自己的電腦上執行知識校園（npm run dev）。這個網站沒有伺服器，閱讀紀錄只會存在目前的瀏覽器。', 'Accounts need Knowledge Campus running on your own computer (npm run dev). This site has no server, so your reading history stays in this browser.')}</p>
+      <Link to="/history" className="btn mt-5"><History size={16} aria-hidden />{tr('查看讀書紀錄', 'View reading history')}</Link>
+    </>
+  )
+}
+
+function SignIn() {
+  const [mode, setMode] = useState<'login' | 'register'>('login')
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
+  const [confirm, setConfirm] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const registering = mode === 'register'
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault()
+    setError('')
+    if (registering && password !== confirm) return setError(tr('兩次輸入的密碼不一樣', 'The two passwords do not match'))
+    setBusy(true)
+    try {
+      await api(registering ? 'register' : 'login', { username, password })
+      // 登入後個人資料改從帳號讀取，重新載入讓整個網站換成帳號的資料
+      location.reload()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err))
+      setBusy(false)
+    }
+  }
+
+  return (
+    <>
+      <h1 className="text-3xl">{registering ? tr('建立帳號', 'Create an account') : tr('登入', 'Sign in')}</h1>
+      <p className="mt-2 text-ink-2">{tr('登入後，閱讀進度、收藏、書籤與筆記會存在執行知識校園的電腦上。手機和電腦登入同一個帳號，就會看到同一份讀書紀錄。', 'Once you sign in, your reading progress, favorites, bookmarks and notes are kept on the computer running Knowledge Campus. Sign in with the same account on your phone and computer to share one reading history.')}</p>
+      <form onSubmit={(e) => void submit(e)} className="panel mt-6 grid gap-4 p-5" aria-label={registering ? tr('建立帳號', 'Create an account') : tr('登入', 'Sign in')}>
+        <label className="grid gap-1"><span className="text-sm font-medium">{tr('帳號名稱', 'Username')}</span>
+          <input className="input" name="username" autoComplete="username" autoCapitalize="none" required minLength={2} maxLength={32} value={username} onChange={(e) => setUsername(e.target.value)} /></label>
+        <label className="grid gap-1"><span className="text-sm font-medium">{tr('密碼', 'Password')}</span>
+          <input className="input" name="password" type="password" autoComplete={registering ? 'new-password' : 'current-password'} required minLength={registering ? 4 : 1} value={password} onChange={(e) => setPassword(e.target.value)} /></label>
+        {registering && <label className="grid gap-1"><span className="text-sm font-medium">{tr('再輸入一次密碼', 'Confirm password')}</span>
+          <input className="input" name="confirm" type="password" autoComplete="new-password" required value={confirm} onChange={(e) => setConfirm(e.target.value)} /></label>}
+        {error && <p role="alert" className="rounded-lg bg-coral-soft px-3 py-2 text-sm text-coral-ink">{error}</p>}
+        <button type="submit" className="btn btn-primary" disabled={busy}>{registering ? tr('建立帳號並登入', 'Create account and sign in') : tr('登入', 'Sign in')}</button>
+      </form>
+      <p className="mt-4 text-sm text-ink-2">{registering ? tr('已經有帳號了？', 'Already have an account? ') : tr('還沒有帳號？', 'No account yet? ')}
+        <button type="button" className="underline underline-offset-4" onClick={() => { setMode(registering ? 'login' : 'register'); setError('') }}>{registering ? tr('改為登入', 'Sign in instead') : tr('建立新帳號', 'Create one')}</button></p>
+      <p className="mt-6 text-sm text-ink-3">{tr('帳號只存在這台電腦，沒有忘記密碼的救援方式。密碼在區域網路上未加密傳送，請只在信任的網路上使用。', 'Accounts exist only on this computer, and there is no password recovery. Passwords travel unencrypted over the local network, so use this only on networks you trust.')}</p>
+    </>
+  )
+}
+
+function SignedIn({ username }: { username: string }) {
+  const { userData, guest, importToAccount } = useStore()
+  const [guestData, setGuestData] = useState<UserData | null>(null)
+  useEffect(() => {
+    void guest.getAll().then(setGuestData)
+  }, [guest])
+  const readCount = userData.progress.length
+  const finished = userData.progress.filter((p) => p.completedAt).length
+
+  const logout = async () => {
+    if (!(await readyToReload(tr('登出會重新載入頁面', 'Signing out reloads the page'), tr('仍要登出', 'Sign out anyway')))) return
+    try {
+      await api('logout', {})
+      location.reload()
+    } catch (e) {
+      toastError(e)
+    }
+  }
+
+  const mergeGuest = async () => {
+    if (!guestData || !importToAccount) return
+    if (!(await confirmDialog({
+      title: tr('把這個瀏覽器的訪客紀錄併入帳號？', 'Add this browser’s guest records to the account?'),
+      body: tr('同一本書的進度與同一則筆記以較新的為準，其餘紀錄都會保留。瀏覽器裡的訪客紀錄不會被刪除。', 'For the same book or note, the newer record wins; everything else is kept. The guest records stay in this browser.'),
+      action: tr('併入帳號', 'Add to account'),
+    }))) return
+    try {
+      await importToAccount(guestData, 'merge')
+      toast(tr('已併入帳號', 'Added to the account'))
+    } catch (e) {
+      toastError(e)
+    }
+  }
+
+  return (
+    <>
+      <h1 className="text-3xl">{tr(`你好，${username}`, `Hello, ${username}`)}</h1>
+      <p className="mt-2 text-ink-2">{tr(`讀過 ${readCount} 本書，${finished} 本已讀完，收藏 ${userData.favorites.length} 本，留下 ${userData.notes.length} 則筆記。`, `${plural(readCount, 'book')} opened, ${finished} finished, ${userData.favorites.length} favorited, ${plural(userData.notes.length, 'note')} written.`)}</p>
+      <div className="mt-5 flex flex-wrap gap-2">
+        <Link to="/history" className="btn btn-primary"><History size={16} aria-hidden />{tr('查看讀書紀錄', 'View reading history')}</Link>
+        <button type="button" className="btn" onClick={() => void logout()}><LogOut size={16} aria-hidden />{tr('登出', 'Sign out')}</button>
+      </div>
+      <section className="panel mt-8 p-5">
+        <h2 className="text-xl">{tr('資料存在哪裡', 'Where your data lives')}</h2>
+        <p className="mt-1 text-[0.95rem] text-ink-2">{tr('閱讀進度、收藏、書籤與筆記存在執行知識校園的電腦上，屬於這個帳號。自建或修改的書仍存在各自的瀏覽器裡。', 'Reading progress, favorites, bookmarks and notes are kept on the computer running Knowledge Campus, under this account. Books you write or edit still live in each browser.')}</p>
+        {guestData && count(guestData) > 0 && <>
+          <p className="mt-3 text-[0.95rem] text-ink-2">{tr(`這個瀏覽器還有登入前留下的 ${guestData.progress.length} 本閱讀進度、${guestData.notes.length} 則筆記等訪客紀錄。`, `This browser also holds guest records from before you signed in: progress on ${plural(guestData.progress.length, 'book')}, ${plural(guestData.notes.length, 'note')} and more.`)}</p>
+          <button type="button" className="btn mt-3" onClick={() => void mergeGuest()}>{tr('併入這個帳號', 'Add them to this account')}</button>
+        </>}
+      </section>
+    </>
+  )
+}

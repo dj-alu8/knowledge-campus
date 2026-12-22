@@ -16,7 +16,7 @@ const RESOLUTION: Record<ImportResolution, string> = { create: tr('新增', 'Add
 const stillHere = () => window.location.hash.startsWith('#/studio/import')
 
 export default function ImportPage() {
-  const { knowledge, backup, bookById } = useStore()
+  const { knowledge, backup, bookById, account } = useStore()
   const navigate = useNavigate()
   const [parsed, setParsed] = useState<ParsedImport>()
   const [choice, setChoice] = useState<Record<number, ImportResolution>>({})
@@ -44,7 +44,7 @@ export default function ImportPage() {
     } catch (e) { toastError(e) } finally { setBusy(false) }
   }
   const restore = async (mode: 'merge' | 'replace') => {
-    if (mode === 'replace' && !(await confirmDialog({ title: tr('以備份取代目前資料？', 'Replace current data with the backup?'), body: tr('這個瀏覽器中的自建書籍、修改、筆記與進度都會先被清除，再寫入備份內容。', 'Your own books, edits, notes and progress in this browser will be erased first, then the backup will be written.'), action: tr('清除並還原', 'Erase and restore'), danger: true }))) return
+    if (mode === 'replace' && !(await confirmDialog({ title: tr('以備份取代目前資料？', 'Replace current data with the backup?'), body: account.user ? tr(`這個瀏覽器中的自建書籍與修改，以及帳號「${account.user.username}」的筆記與進度，都會先被清除，再寫入備份內容。`, `Your own books and edits in this browser, and the notes and progress of the account “${account.user.username}”, will be erased first, then the backup will be written.`) : tr('這個瀏覽器中的自建書籍、修改、筆記與進度都會先被清除，再寫入備份內容。', 'Your own books, edits, notes and progress in this browser will be erased first, then the backup will be written.'), action: tr('清除並還原', 'Erase and restore'), danger: true }))) return
     await backup.restoreBackup(parsed!.backup!, mode)
     toast(tr('備份已還原', 'Backup restored'))
     if (stillHere()) navigate('/studio')

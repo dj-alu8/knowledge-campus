@@ -9,7 +9,7 @@ import { StudioLayout } from './StudioLayout'
 const today = () => new Date().toISOString().slice(0, 10)
 
 export default function DataPage() {
-  const { backup, knowledge, books, userData } = useStore()
+  const { backup, knowledge, books, userData, account } = useStore()
   const [space, setSpace] = useState<{ used: number; persisted: boolean }>()
   useEffect(() => {
     void Promise.all([navigator.storage?.estimate?.(), navigator.storage?.persisted?.()]).then(([e, p]) => setSpace({ used: e?.usage ?? 0, persisted: !!p }), () => {})
@@ -35,7 +35,7 @@ export default function DataPage() {
       <section className="flex gap-4 rounded-2xl bg-brass-soft p-5">
         <HardDrive className="mt-1 shrink-0 text-brass-ink" aria-hidden />
         <div><h2 className="text-lg">{tr('你的資料只存在這個瀏覽器', 'Your data lives only in this browser')}</h2>
-          <p className="mt-1 text-[0.95rem]">{tr('自建書籍、修改、筆記、收藏與進度都儲存在這台裝置的瀏覽器裡，不會自動上傳或同步到其他裝置。清除網站資料或使用無痕視窗時，內容可能會消失，請定期下載備份。', 'Books you wrote, your edits, notes, favorites and progress are stored in the browser on this device. Nothing is uploaded or synced to other devices. Clearing site data or using a private window can erase it, so download a backup regularly.')}</p>
+          <p className="mt-1 text-[0.95rem]">{account.user ? tr(`筆記、收藏、書籤與閱讀進度屬於帳號「${account.user.username}」，存在執行知識校園的電腦上；自建書籍與修改仍儲存在這台裝置的瀏覽器裡。清除網站資料或使用無痕視窗時，瀏覽器裡的內容可能會消失，請定期下載備份。`, `Notes, favorites, bookmarks and reading progress belong to the account “${account.user.username}” on the computer running Knowledge Campus. Books you wrote and your edits are still stored in the browser on this device. Clearing site data or using a private window can erase what is in the browser, so download a backup regularly.`) : tr('自建書籍、修改、筆記、收藏與進度都儲存在這台裝置的瀏覽器裡，不會自動上傳或同步到其他裝置。清除網站資料或使用無痕視窗時，內容可能會消失，請定期下載備份。', 'Books you wrote, your edits, notes, favorites and progress are stored in the browser on this device. Nothing is uploaded or synced to other devices. Clearing site data or using a private window can erase it, so download a backup regularly.')}</p>
           {space && <p className="mt-2 text-sm text-ink-2">{tr('目前約使用 ', 'Currently using about ')}{(space.used / 1048576).toFixed(1)}{tr(' MB。', ' MB. ')}{space.persisted ? tr('瀏覽器已允許持久保存。', 'The browser has granted persistent storage.') : <button type="button" className="underline underline-offset-4" onClick={run(async () => { const ok = await navigator.storage.persist(); setSpace({ ...space, persisted: ok }); toast(ok ? tr('瀏覽器會盡量保留這些資料', 'The browser will try to keep this data') : tr('瀏覽器暫時不允許持久保存，請以備份為主', 'The browser does not allow persistent storage for now. Rely on backups instead')) })}>{tr('請瀏覽器避免自動清除', 'Ask the browser not to clear it automatically')}</button>}</p>}</div>
       </section>
       <section className="mt-8"><h2 className="text-xl">{tr('完整備份', 'Full backup')}</h2><p className="mt-1 text-ink-2">{tr('包含自建與修改過的書、館藏、草稿、回收桶、筆記、收藏、書籤與閱讀進度。', 'Includes books you wrote or edited, collections, drafts, the trash, notes, favorites, bookmarks and reading progress.')}</p>
