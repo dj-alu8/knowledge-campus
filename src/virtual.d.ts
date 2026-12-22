@@ -11,3 +11,8 @@ declare module 'virtual:kc/*/fulltext' {
   const fulltext: Record<string, string>
   export default fulltext
 }
+declare module 'virtual:kc/history' {
+  import type { Region, Tour } from '@/core/history'
+  export const regions: Region[]
+  export const tours: Tour[]
+}

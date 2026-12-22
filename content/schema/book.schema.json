@@ -42,7 +42,16 @@
         "nutrition",
         "health-condition",
         "care-guide",
-        "scientific-research"
+        "scientific-research",
+        "historical-event",
+        "historical-person",
+        "historical-polity",
+        "dynasty",
+        "civilization",
+        "historical-period",
+        "historical-place",
+        "historical-route",
+        "historical-boundary"
       ]
     },
     "collectionIds": {
@@ -170,7 +179,20 @@
               "improvement",
               "application",
               "derived-from",
-              "used-by"
+              "used-by",
+              "precedes",
+              "succeeds",
+              "contributes-to",
+              "causes",
+              "influences",
+              "part-of",
+              "participates-in",
+              "founded-by",
+              "ruled-by",
+              "located-in",
+              "contemporary-with",
+              "allied-with",
+              "conflicts-with"
             ]
           },
           "targetId": {
@@ -183,6 +205,14 @@
             "maxLength": 120
           },
           "note": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "perspective": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "source": {
             "type": "string",
             "maxLength": 500
           }
@@ -1341,6 +1371,3219 @@
                   "type": "string",
                   "maxLength": 600
                 }
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "historical-event"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "originalName": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "aliases": {
+                "maxItems": 30,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "startDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              },
+              "endDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              },
+              "datePrecision": {
+                "type": "string",
+                "enum": [
+                  "day",
+                  "month",
+                  "year",
+                  "decade",
+                  "century",
+                  "millennium"
+                ]
+              },
+              "dateUncertainty": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(country-[A-Z]{3}|[a-z0-9][a-z0-9-]{0,95})$"
+                }
+              },
+              "polityIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+                }
+              },
+              "civilizationIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+                }
+              },
+              "coordinates": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "placeName": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "geometryRefs": {
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "politics",
+                  "battle",
+                  "war",
+                  "treaty",
+                  "exploration",
+                  "migration",
+                  "trade",
+                  "religion",
+                  "culture",
+                  "science",
+                  "disaster",
+                  "society"
+                ]
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "importance": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "disputed": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "stages": {
+                "maxItems": 60,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "startDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      ]
+                    },
+                    "endDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      ]
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "required": [
+                    "startDate",
+                    "text"
+                  ]
+                }
+              },
+              "path": {
+                "minItems": 2,
+                "maxItems": 500,
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": -180,
+                      "maximum": 180
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -90,
+                      "maximum": 90
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "routeKind": {
+                "type": "string",
+                "enum": [
+                  "trade",
+                  "exploration",
+                  "migration",
+                  "campaign"
+                ]
+              },
+              "polityId": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+              },
+              "geometry": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "Polygon"
+                      },
+                      "coordinates": {
+                        "minItems": 1,
+                        "maxItems": 500,
+                        "type": "array",
+                        "items": {
+                          "minItems": 4,
+                          "maxItems": 20000,
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "number",
+                                "minimum": -180,
+                                "maximum": 180
+                              },
+                              {
+                                "type": "number",
+                                "minimum": -90,
+                                "maximum": 90
+                              }
+                            ],
+                            "items": {
+                              "type": "number"
+                            },
+                            "minItems": 2
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "coordinates"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "MultiPolygon"
+                      },
+                      "coordinates": {
+                        "minItems": 1,
+                        "maxItems": 500,
+                        "type": "array",
+                        "items": {
+                          "minItems": 1,
+                          "maxItems": 500,
+                          "type": "array",
+                          "items": {
+                            "minItems": 4,
+                            "maxItems": 20000,
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "number",
+                                  "minimum": -180,
+                                  "maximum": 180
+                                },
+                                {
+                                  "type": "number",
+                                  "minimum": -90,
+                                  "maximum": 90
+                                }
+                              ],
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "coordinates"
+                    ]
+                  }
+                ]
+              },
+              "boundaryType": {
+                "type": "string",
+                "enum": [
+                  "territory",
+                  "influence",
+                  "claimed",
+                  "cultural"
+                ]
+              },
+              "accuracy": {
+                "type": "string",
+                "enum": [
+                  "approximate",
+                  "moderate",
+                  "precise"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "license": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "historical-person"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "originalName": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "aliases": {
+                "maxItems": 30,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "startDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              },
+              "endDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              },
+              "datePrecision": {
+                "type": "string",
+                "enum": [
+                  "day",
+                  "month",
+                  "year",
+                  "decade",
+                  "century",
+                  "millennium"
+                ]
+              },
+              "dateUncertainty": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(country-[A-Z]{3}|[a-z0-9][a-z0-9-]{0,95})$"
+                }
+              },
+              "polityIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+                }
+              },
+              "civilizationIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+                }
+              },
+              "coordinates": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "placeName": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "geometryRefs": {
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "politics",
+                  "battle",
+                  "war",
+                  "treaty",
+                  "exploration",
+                  "migration",
+                  "trade",
+                  "religion",
+                  "culture",
+                  "science",
+                  "disaster",
+                  "society"
+                ]
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "importance": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "disputed": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "stages": {
+                "maxItems": 60,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "startDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      ]
+                    },
+                    "endDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      ]
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "required": [
+                    "startDate",
+                    "text"
+                  ]
+                }
+              },
+              "path": {
+                "minItems": 2,
+                "maxItems": 500,
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": -180,
+                      "maximum": 180
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -90,
+                      "maximum": 90
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "routeKind": {
+                "type": "string",
+                "enum": [
+                  "trade",
+                  "exploration",
+                  "migration",
+                  "campaign"
+                ]
+              },
+              "polityId": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+              },
+              "geometry": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "Polygon"
+                      },
+                      "coordinates": {
+                        "minItems": 1,
+                        "maxItems": 500,
+                        "type": "array",
+                        "items": {
+                          "minItems": 4,
+                          "maxItems": 20000,
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "number",
+                                "minimum": -180,
+                                "maximum": 180
+                              },
+                              {
+                                "type": "number",
+                                "minimum": -90,
+                                "maximum": 90
+                              }
+                            ],
+                            "items": {
+                              "type": "number"
+                            },
+                            "minItems": 2
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "coordinates"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "MultiPolygon"
+                      },
+                      "coordinates": {
+                        "minItems": 1,
+                        "maxItems": 500,
+                        "type": "array",
+                        "items": {
+                          "minItems": 1,
+                          "maxItems": 500,
+                          "type": "array",
+                          "items": {
+                            "minItems": 4,
+                            "maxItems": 20000,
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "number",
+                                  "minimum": -180,
+                                  "maximum": 180
+                                },
+                                {
+                                  "type": "number",
+                                  "minimum": -90,
+                                  "maximum": 90
+                                }
+                              ],
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "coordinates"
+                    ]
+                  }
+                ]
+              },
+              "boundaryType": {
+                "type": "string",
+                "enum": [
+                  "territory",
+                  "influence",
+                  "claimed",
+                  "cultural"
+                ]
+              },
+              "accuracy": {
+                "type": "string",
+                "enum": [
+                  "approximate",
+                  "moderate",
+                  "precise"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "license": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "historical-polity"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "originalName": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "aliases": {
+                "maxItems": 30,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "startDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              },
+              "endDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              },
+              "datePrecision": {
+                "type": "string",
+                "enum": [
+                  "day",
+                  "month",
+                  "year",
+                  "decade",
+                  "century",
+                  "millennium"
+                ]
+              },
+              "dateUncertainty": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(country-[A-Z]{3}|[a-z0-9][a-z0-9-]{0,95})$"
+                }
+              },
+              "polityIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+                }
+              },
+              "civilizationIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+                }
+              },
+              "coordinates": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "placeName": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "geometryRefs": {
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "politics",
+                  "battle",
+                  "war",
+                  "treaty",
+                  "exploration",
+                  "migration",
+                  "trade",
+                  "religion",
+                  "culture",
+                  "science",
+                  "disaster",
+                  "society"
+                ]
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "importance": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "disputed": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "stages": {
+                "maxItems": 60,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "startDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      ]
+                    },
+                    "endDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      ]
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "required": [
+                    "startDate",
+                    "text"
+                  ]
+                }
+              },
+              "path": {
+                "minItems": 2,
+                "maxItems": 500,
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": -180,
+                      "maximum": 180
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -90,
+                      "maximum": 90
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "routeKind": {
+                "type": "string",
+                "enum": [
+                  "trade",
+                  "exploration",
+                  "migration",
+                  "campaign"
+                ]
+              },
+              "polityId": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+              },
+              "geometry": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "Polygon"
+                      },
+                      "coordinates": {
+                        "minItems": 1,
+                        "maxItems": 500,
+                        "type": "array",
+                        "items": {
+                          "minItems": 4,
+                          "maxItems": 20000,
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "number",
+                                "minimum": -180,
+                                "maximum": 180
+                              },
+                              {
+                                "type": "number",
+                                "minimum": -90,
+                                "maximum": 90
+                              }
+                            ],
+                            "items": {
+                              "type": "number"
+                            },
+                            "minItems": 2
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "coordinates"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "MultiPolygon"
+                      },
+                      "coordinates": {
+                        "minItems": 1,
+                        "maxItems": 500,
+                        "type": "array",
+                        "items": {
+                          "minItems": 1,
+                          "maxItems": 500,
+                          "type": "array",
+                          "items": {
+                            "minItems": 4,
+                            "maxItems": 20000,
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "number",
+                                  "minimum": -180,
+                                  "maximum": 180
+                                },
+                                {
+                                  "type": "number",
+                                  "minimum": -90,
+                                  "maximum": 90
+                                }
+                              ],
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "coordinates"
+                    ]
+                  }
+                ]
+              },
+              "boundaryType": {
+                "type": "string",
+                "enum": [
+                  "territory",
+                  "influence",
+                  "claimed",
+                  "cultural"
+                ]
+              },
+              "accuracy": {
+                "type": "string",
+                "enum": [
+                  "approximate",
+                  "moderate",
+                  "precise"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "license": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "dynasty"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "originalName": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "aliases": {
+                "maxItems": 30,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "startDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              },
+              "endDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              },
+              "datePrecision": {
+                "type": "string",
+                "enum": [
+                  "day",
+                  "month",
+                  "year",
+                  "decade",
+                  "century",
+                  "millennium"
+                ]
+              },
+              "dateUncertainty": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(country-[A-Z]{3}|[a-z0-9][a-z0-9-]{0,95})$"
+                }
+              },
+              "polityIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+                }
+              },
+              "civilizationIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+                }
+              },
+              "coordinates": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "placeName": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "geometryRefs": {
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "politics",
+                  "battle",
+                  "war",
+                  "treaty",
+                  "exploration",
+                  "migration",
+                  "trade",
+                  "religion",
+                  "culture",
+                  "science",
+                  "disaster",
+                  "society"
+                ]
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "importance": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "disputed": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "stages": {
+                "maxItems": 60,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "startDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      ]
+                    },
+                    "endDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      ]
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "required": [
+                    "startDate",
+                    "text"
+                  ]
+                }
+              },
+              "path": {
+                "minItems": 2,
+                "maxItems": 500,
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": -180,
+                      "maximum": 180
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -90,
+                      "maximum": 90
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "routeKind": {
+                "type": "string",
+                "enum": [
+                  "trade",
+                  "exploration",
+                  "migration",
+                  "campaign"
+                ]
+              },
+              "polityId": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+              },
+              "geometry": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "Polygon"
+                      },
+                      "coordinates": {
+                        "minItems": 1,
+                        "maxItems": 500,
+                        "type": "array",
+                        "items": {
+                          "minItems": 4,
+                          "maxItems": 20000,
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "number",
+                                "minimum": -180,
+                                "maximum": 180
+                              },
+                              {
+                                "type": "number",
+                                "minimum": -90,
+                                "maximum": 90
+                              }
+                            ],
+                            "items": {
+                              "type": "number"
+                            },
+                            "minItems": 2
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "coordinates"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "MultiPolygon"
+                      },
+                      "coordinates": {
+                        "minItems": 1,
+                        "maxItems": 500,
+                        "type": "array",
+                        "items": {
+                          "minItems": 1,
+                          "maxItems": 500,
+                          "type": "array",
+                          "items": {
+                            "minItems": 4,
+                            "maxItems": 20000,
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "number",
+                                  "minimum": -180,
+                                  "maximum": 180
+                                },
+                                {
+                                  "type": "number",
+                                  "minimum": -90,
+                                  "maximum": 90
+                                }
+                              ],
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "coordinates"
+                    ]
+                  }
+                ]
+              },
+              "boundaryType": {
+                "type": "string",
+                "enum": [
+                  "territory",
+                  "influence",
+                  "claimed",
+                  "cultural"
+                ]
+              },
+              "accuracy": {
+                "type": "string",
+                "enum": [
+                  "approximate",
+                  "moderate",
+                  "precise"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "license": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "civilization"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "originalName": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "aliases": {
+                "maxItems": 30,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "startDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              },
+              "endDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              },
+              "datePrecision": {
+                "type": "string",
+                "enum": [
+                  "day",
+                  "month",
+                  "year",
+                  "decade",
+                  "century",
+                  "millennium"
+                ]
+              },
+              "dateUncertainty": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(country-[A-Z]{3}|[a-z0-9][a-z0-9-]{0,95})$"
+                }
+              },
+              "polityIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+                }
+              },
+              "civilizationIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+                }
+              },
+              "coordinates": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "placeName": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "geometryRefs": {
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "politics",
+                  "battle",
+                  "war",
+                  "treaty",
+                  "exploration",
+                  "migration",
+                  "trade",
+                  "religion",
+                  "culture",
+                  "science",
+                  "disaster",
+                  "society"
+                ]
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "importance": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "disputed": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "stages": {
+                "maxItems": 60,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "startDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      ]
+                    },
+                    "endDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      ]
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "required": [
+                    "startDate",
+                    "text"
+                  ]
+                }
+              },
+              "path": {
+                "minItems": 2,
+                "maxItems": 500,
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": -180,
+                      "maximum": 180
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -90,
+                      "maximum": 90
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "routeKind": {
+                "type": "string",
+                "enum": [
+                  "trade",
+                  "exploration",
+                  "migration",
+                  "campaign"
+                ]
+              },
+              "polityId": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+              },
+              "geometry": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "Polygon"
+                      },
+                      "coordinates": {
+                        "minItems": 1,
+                        "maxItems": 500,
+                        "type": "array",
+                        "items": {
+                          "minItems": 4,
+                          "maxItems": 20000,
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "number",
+                                "minimum": -180,
+                                "maximum": 180
+                              },
+                              {
+                                "type": "number",
+                                "minimum": -90,
+                                "maximum": 90
+                              }
+                            ],
+                            "items": {
+                              "type": "number"
+                            },
+                            "minItems": 2
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "coordinates"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "MultiPolygon"
+                      },
+                      "coordinates": {
+                        "minItems": 1,
+                        "maxItems": 500,
+                        "type": "array",
+                        "items": {
+                          "minItems": 1,
+                          "maxItems": 500,
+                          "type": "array",
+                          "items": {
+                            "minItems": 4,
+                            "maxItems": 20000,
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "number",
+                                  "minimum": -180,
+                                  "maximum": 180
+                                },
+                                {
+                                  "type": "number",
+                                  "minimum": -90,
+                                  "maximum": 90
+                                }
+                              ],
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "coordinates"
+                    ]
+                  }
+                ]
+              },
+              "boundaryType": {
+                "type": "string",
+                "enum": [
+                  "territory",
+                  "influence",
+                  "claimed",
+                  "cultural"
+                ]
+              },
+              "accuracy": {
+                "type": "string",
+                "enum": [
+                  "approximate",
+                  "moderate",
+                  "precise"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "license": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "historical-period"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "originalName": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "aliases": {
+                "maxItems": 30,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "startDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              },
+              "endDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              },
+              "datePrecision": {
+                "type": "string",
+                "enum": [
+                  "day",
+                  "month",
+                  "year",
+                  "decade",
+                  "century",
+                  "millennium"
+                ]
+              },
+              "dateUncertainty": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(country-[A-Z]{3}|[a-z0-9][a-z0-9-]{0,95})$"
+                }
+              },
+              "polityIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+                }
+              },
+              "civilizationIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+                }
+              },
+              "coordinates": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "placeName": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "geometryRefs": {
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "politics",
+                  "battle",
+                  "war",
+                  "treaty",
+                  "exploration",
+                  "migration",
+                  "trade",
+                  "religion",
+                  "culture",
+                  "science",
+                  "disaster",
+                  "society"
+                ]
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "importance": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "disputed": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "stages": {
+                "maxItems": 60,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "startDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      ]
+                    },
+                    "endDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      ]
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "required": [
+                    "startDate",
+                    "text"
+                  ]
+                }
+              },
+              "path": {
+                "minItems": 2,
+                "maxItems": 500,
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": -180,
+                      "maximum": 180
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -90,
+                      "maximum": 90
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "routeKind": {
+                "type": "string",
+                "enum": [
+                  "trade",
+                  "exploration",
+                  "migration",
+                  "campaign"
+                ]
+              },
+              "polityId": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+              },
+              "geometry": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "Polygon"
+                      },
+                      "coordinates": {
+                        "minItems": 1,
+                        "maxItems": 500,
+                        "type": "array",
+                        "items": {
+                          "minItems": 4,
+                          "maxItems": 20000,
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "number",
+                                "minimum": -180,
+                                "maximum": 180
+                              },
+                              {
+                                "type": "number",
+                                "minimum": -90,
+                                "maximum": 90
+                              }
+                            ],
+                            "items": {
+                              "type": "number"
+                            },
+                            "minItems": 2
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "coordinates"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "MultiPolygon"
+                      },
+                      "coordinates": {
+                        "minItems": 1,
+                        "maxItems": 500,
+                        "type": "array",
+                        "items": {
+                          "minItems": 1,
+                          "maxItems": 500,
+                          "type": "array",
+                          "items": {
+                            "minItems": 4,
+                            "maxItems": 20000,
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "number",
+                                  "minimum": -180,
+                                  "maximum": 180
+                                },
+                                {
+                                  "type": "number",
+                                  "minimum": -90,
+                                  "maximum": 90
+                                }
+                              ],
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "coordinates"
+                    ]
+                  }
+                ]
+              },
+              "boundaryType": {
+                "type": "string",
+                "enum": [
+                  "territory",
+                  "influence",
+                  "claimed",
+                  "cultural"
+                ]
+              },
+              "accuracy": {
+                "type": "string",
+                "enum": [
+                  "approximate",
+                  "moderate",
+                  "precise"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "license": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "historical-place"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "originalName": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "aliases": {
+                "maxItems": 30,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "startDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              },
+              "endDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              },
+              "datePrecision": {
+                "type": "string",
+                "enum": [
+                  "day",
+                  "month",
+                  "year",
+                  "decade",
+                  "century",
+                  "millennium"
+                ]
+              },
+              "dateUncertainty": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(country-[A-Z]{3}|[a-z0-9][a-z0-9-]{0,95})$"
+                }
+              },
+              "polityIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+                }
+              },
+              "civilizationIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+                }
+              },
+              "coordinates": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "placeName": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "geometryRefs": {
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "politics",
+                  "battle",
+                  "war",
+                  "treaty",
+                  "exploration",
+                  "migration",
+                  "trade",
+                  "religion",
+                  "culture",
+                  "science",
+                  "disaster",
+                  "society"
+                ]
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "importance": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "disputed": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "stages": {
+                "maxItems": 60,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "startDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      ]
+                    },
+                    "endDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      ]
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "required": [
+                    "startDate",
+                    "text"
+                  ]
+                }
+              },
+              "path": {
+                "minItems": 2,
+                "maxItems": 500,
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": -180,
+                      "maximum": 180
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -90,
+                      "maximum": 90
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "routeKind": {
+                "type": "string",
+                "enum": [
+                  "trade",
+                  "exploration",
+                  "migration",
+                  "campaign"
+                ]
+              },
+              "polityId": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+              },
+              "geometry": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "Polygon"
+                      },
+                      "coordinates": {
+                        "minItems": 1,
+                        "maxItems": 500,
+                        "type": "array",
+                        "items": {
+                          "minItems": 4,
+                          "maxItems": 20000,
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "number",
+                                "minimum": -180,
+                                "maximum": 180
+                              },
+                              {
+                                "type": "number",
+                                "minimum": -90,
+                                "maximum": 90
+                              }
+                            ],
+                            "items": {
+                              "type": "number"
+                            },
+                            "minItems": 2
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "coordinates"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "MultiPolygon"
+                      },
+                      "coordinates": {
+                        "minItems": 1,
+                        "maxItems": 500,
+                        "type": "array",
+                        "items": {
+                          "minItems": 1,
+                          "maxItems": 500,
+                          "type": "array",
+                          "items": {
+                            "minItems": 4,
+                            "maxItems": 20000,
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "number",
+                                  "minimum": -180,
+                                  "maximum": 180
+                                },
+                                {
+                                  "type": "number",
+                                  "minimum": -90,
+                                  "maximum": 90
+                                }
+                              ],
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "coordinates"
+                    ]
+                  }
+                ]
+              },
+              "boundaryType": {
+                "type": "string",
+                "enum": [
+                  "territory",
+                  "influence",
+                  "claimed",
+                  "cultural"
+                ]
+              },
+              "accuracy": {
+                "type": "string",
+                "enum": [
+                  "approximate",
+                  "moderate",
+                  "precise"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "license": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "historical-route"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "originalName": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "aliases": {
+                "maxItems": 30,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "startDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              },
+              "endDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              },
+              "datePrecision": {
+                "type": "string",
+                "enum": [
+                  "day",
+                  "month",
+                  "year",
+                  "decade",
+                  "century",
+                  "millennium"
+                ]
+              },
+              "dateUncertainty": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(country-[A-Z]{3}|[a-z0-9][a-z0-9-]{0,95})$"
+                }
+              },
+              "polityIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+                }
+              },
+              "civilizationIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+                }
+              },
+              "coordinates": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "placeName": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "geometryRefs": {
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "politics",
+                  "battle",
+                  "war",
+                  "treaty",
+                  "exploration",
+                  "migration",
+                  "trade",
+                  "religion",
+                  "culture",
+                  "science",
+                  "disaster",
+                  "society"
+                ]
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "importance": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "disputed": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "stages": {
+                "maxItems": 60,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "startDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      ]
+                    },
+                    "endDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      ]
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "required": [
+                    "startDate",
+                    "text"
+                  ]
+                }
+              },
+              "path": {
+                "minItems": 2,
+                "maxItems": 500,
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": -180,
+                      "maximum": 180
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -90,
+                      "maximum": 90
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "routeKind": {
+                "type": "string",
+                "enum": [
+                  "trade",
+                  "exploration",
+                  "migration",
+                  "campaign"
+                ]
+              },
+              "polityId": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+              },
+              "geometry": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "Polygon"
+                      },
+                      "coordinates": {
+                        "minItems": 1,
+                        "maxItems": 500,
+                        "type": "array",
+                        "items": {
+                          "minItems": 4,
+                          "maxItems": 20000,
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "number",
+                                "minimum": -180,
+                                "maximum": 180
+                              },
+                              {
+                                "type": "number",
+                                "minimum": -90,
+                                "maximum": 90
+                              }
+                            ],
+                            "items": {
+                              "type": "number"
+                            },
+                            "minItems": 2
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "coordinates"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "MultiPolygon"
+                      },
+                      "coordinates": {
+                        "minItems": 1,
+                        "maxItems": 500,
+                        "type": "array",
+                        "items": {
+                          "minItems": 1,
+                          "maxItems": 500,
+                          "type": "array",
+                          "items": {
+                            "minItems": 4,
+                            "maxItems": 20000,
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "number",
+                                  "minimum": -180,
+                                  "maximum": 180
+                                },
+                                {
+                                  "type": "number",
+                                  "minimum": -90,
+                                  "maximum": 90
+                                }
+                              ],
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "coordinates"
+                    ]
+                  }
+                ]
+              },
+              "boundaryType": {
+                "type": "string",
+                "enum": [
+                  "territory",
+                  "influence",
+                  "claimed",
+                  "cultural"
+                ]
+              },
+              "accuracy": {
+                "type": "string",
+                "enum": [
+                  "approximate",
+                  "moderate",
+                  "precise"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "license": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "additionalProperties": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "historical-boundary"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "originalName": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "aliases": {
+                "maxItems": 30,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "startDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              },
+              "endDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              },
+              "datePrecision": {
+                "type": "string",
+                "enum": [
+                  "day",
+                  "month",
+                  "year",
+                  "decade",
+                  "century",
+                  "millennium"
+                ]
+              },
+              "dateUncertainty": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "regionIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(country-[A-Z]{3}|[a-z0-9][a-z0-9-]{0,95})$"
+                }
+              },
+              "polityIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+                }
+              },
+              "civilizationIds": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+                }
+              },
+              "coordinates": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "placeName": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "geometryRefs": {
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "politics",
+                  "battle",
+                  "war",
+                  "treaty",
+                  "exploration",
+                  "migration",
+                  "trade",
+                  "religion",
+                  "culture",
+                  "science",
+                  "disaster",
+                  "society"
+                ]
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "importance": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "disputed": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "stages": {
+                "maxItems": 60,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "startDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      ]
+                    },
+                    "endDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 40
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      ]
+                    },
+                    "text": {
+                      "type": "string",
+                      "maxLength": 1000
+                    }
+                  },
+                  "required": [
+                    "startDate",
+                    "text"
+                  ]
+                }
+              },
+              "path": {
+                "minItems": 2,
+                "maxItems": 500,
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": -180,
+                      "maximum": 180
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -90,
+                      "maximum": 90
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "routeKind": {
+                "type": "string",
+                "enum": [
+                  "trade",
+                  "exploration",
+                  "migration",
+                  "campaign"
+                ]
+              },
+              "polityId": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,95}$"
+              },
+              "geometry": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "Polygon"
+                      },
+                      "coordinates": {
+                        "minItems": 1,
+                        "maxItems": 500,
+                        "type": "array",
+                        "items": {
+                          "minItems": 4,
+                          "maxItems": 20000,
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "prefixItems": [
+                              {
+                                "type": "number",
+                                "minimum": -180,
+                                "maximum": 180
+                              },
+                              {
+                                "type": "number",
+                                "minimum": -90,
+                                "maximum": 90
+                              }
+                            ],
+                            "items": {
+                              "type": "number"
+                            },
+                            "minItems": 2
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "coordinates"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "MultiPolygon"
+                      },
+                      "coordinates": {
+                        "minItems": 1,
+                        "maxItems": 500,
+                        "type": "array",
+                        "items": {
+                          "minItems": 1,
+                          "maxItems": 500,
+                          "type": "array",
+                          "items": {
+                            "minItems": 4,
+                            "maxItems": 20000,
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "number",
+                                  "minimum": -180,
+                                  "maximum": 180
+                                },
+                                {
+                                  "type": "number",
+                                  "minimum": -90,
+                                  "maximum": 90
+                                }
+                              ],
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "coordinates"
+                    ]
+                  }
+                ]
+              },
+              "boundaryType": {
+                "type": "string",
+                "enum": [
+                  "territory",
+                  "influence",
+                  "claimed",
+                  "cultural"
+                ]
+              },
+              "accuracy": {
+                "type": "string",
+                "enum": [
+                  "approximate",
+                  "moderate",
+                  "precise"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "maxLength": 1000
+              },
+              "license": {
+                "type": "string",
+                "maxLength": 200
               }
             },
             "additionalProperties": {}

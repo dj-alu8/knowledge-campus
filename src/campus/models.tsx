@@ -98,6 +98,55 @@ export function LectureModel() {
   )
 }
 
+export function MuseumModel() {
+  const t = useTone()
+  const wall = '#ecd9b0', stone = '#d9c8a4', cream = '#fbf1da', copper = '#6b9c8f', gold = '#d9a441'
+  const globe = iso(24.15, 15.35, 1.05), obelisk = [iso(20.25, 15.35, 0.45), iso(20.25, 15.35, 2.5)]
+  return (
+    <>
+      <Box x={19.8} y={10.2} w={4.8} d={5.4} h={0.3} color={stone} />
+      <Box x={20} y={10.4} z={0.3} w={4.4} d={3.5} h={3} color={wall} />
+      <Right x={24.4} y={13.9} z={0.3}>
+        {[0.35, 1.4, 2.45].map((u) => <Win key={u} u={u} v={0.55} w={0.7} h={1.75} arch />)}
+        <path d="M0 2.72H3.5" stroke={t.side(cream)} strokeWidth={0.2} />
+        {/* 迴紋飾帶 */}
+        <path d={range(8).map((i) => `M${0.2 + i * 0.41} 2.44v-.16h.24v.1h-.12`).join('')} stroke={t.side('#a8713a')} strokeWidth={0.045} fill="none" />
+      </Right>
+      <Left x={20} y={13.9} z={0.3}>
+        <Door u={1.6} w={1.2} h={2.05} arch color="#6d4326" />
+        <Win u={0.4} v={0.6} w={0.65} h={1.6} arch /><Win u={3.35} v={0.6} w={0.65} h={1.6} arch />
+      </Left>
+      {/* 圓頂 */}
+      <Cylinder x={22.2} y={12.1} z={3.3} r={1.5} h={0.22} color={cream} />
+      <Cylinder x={22.2} y={12.1} z={3.52} r={1.3} h={0.75} color={wall} />
+      <Dome x={22.2} y={12.1} z={4.27} r={1.32} color={copper} />
+      <Cylinder x={22.2} y={12.1} z={5.45} r={0.2} h={0.35} color={cream} />
+      <Dome x={22.2} y={12.1} z={5.8} r={0.19} color={gold} />
+      {/* 柱廊 */}
+      <Box x={20.6} y={13.9} z={0.3} w={3.2} d={1.15} h={0.14} color={cream} />
+      {[20.8, 21.5, 22.9, 23.6].map((x) => (
+        <g key={x}><Cylinder x={x} y={14.8} z={0.44} r={0.2} h={0.12} color={stone} /><Cylinder x={x} y={14.8} z={0.56} r={0.14} h={2.05} color={cream} /><Cylinder x={x} y={14.8} z={2.61} r={0.2} h={0.12} color={stone} /></g>
+      ))}
+      <Box x={20.5} y={13.9} z={2.73} w={3.4} d={1.15} h={0.34} color={cream} />
+      <Left x={20.5} y={15.05} z={2.73}><path d={range(11).map((i) => `M${0.16 + i * 0.3} .1v.14`).join('')} stroke={t.c('#b98b3e')} strokeWidth={0.07} /></Left>
+      <Gable x={20.5} y={13.9} z={3.07} w={3.4} d={1.15} h={0.85} wall={cream} roof="#b5683f" over={0.14} axis="y" />
+      <Left x={20.5} y={15.06} z={3.07}><circle cx={1.7} cy={0.32} r={0.2} fill="none" stroke={t.c('#b98b3e')} strokeWidth={0.07} /><path d="M1.5 .32h.4M1.7 .12v.4" stroke={t.c('#b98b3e')} strokeWidth={0.05} /></Left>
+      <Box x={21} y={15.05} w={2.4} d={0.7} h={0.2} color={stone} />
+      <Box x={21.2} y={15.05} z={0.2} w={2} d={0.35} h={0.14} color={stone} />
+      {/* 方尖碑與地球儀 */}
+      <Box x={19.95} y={15.05} z={0.3} w={0.6} d={0.6} h={0.2} color={stone} />
+      <path d={`M${obelisk[0].x - 7} ${obelisk[0].y}L${obelisk[1].x - 4} ${obelisk[1].y}L${obelisk[1].x} ${obelisk[1].y - 8}L${obelisk[1].x} ${obelisk[0].y + 4}Z`} fill={t.c('#dfa777')} />
+      <path d={`M${obelisk[0].x + 7} ${obelisk[0].y}L${obelisk[1].x + 4} ${obelisk[1].y}L${obelisk[1].x} ${obelisk[1].y - 8}L${obelisk[1].x} ${obelisk[0].y + 4}Z`} fill={t.side('#dfa777')} />
+      <Cylinder x={24.15} y={15.35} z={0.3} r={0.24} h={0.5} color={cream} />
+      <g transform={`translate(${globe.x} ${globe.y - 8})`}>
+        <circle r={15} fill={t.c('#5b93ab')} />
+        <path d="M-12 -7q5 -7 11 -6q3 4 -2 6q-1 5 -5 5q-5 0 -4 -5ZM-3 2q6 -2 7 2q-1 7 -4 9q-4 -3 -3 -11ZM6 -9q6 1 7 6q-1 5 -5 2q-4 -3 -2 -8Z" fill={t.c('#8fb06a')} />
+        <ellipse rx={18.5} ry={6} transform="rotate(-24)" fill="none" stroke={t.c(gold)} strokeWidth={2.4} />
+      </g>
+    </>
+  )
+}
+
 export function LabModel() {
   const t = useTone()
   const white = '#eff2ee', teal = '#5aa3a0'

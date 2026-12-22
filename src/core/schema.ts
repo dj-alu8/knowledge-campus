@@ -2,6 +2,7 @@
  * Knowledge Schema — 全站唯一的資料模型定義。
  * App、Vite plugin、CLI 驗證器與 JSON Schema 都由這個檔案推導。
  */
+import { historyMetadata } from './history.ts'
 import { tr } from './i18n.ts'
 import { z } from 'zod'
 
@@ -12,6 +13,8 @@ export const KNOWLEDGE_TYPES = [
   'mathematical-formula', 'research-paper', 'technical-note',
   'scientific-concept', 'biological-mechanism', 'genetics', 'species', 'breed', 'behavior',
   'anatomy', 'physiology', 'nutrition', 'health-condition', 'care-guide', 'scientific-research',
+  'historical-event', 'historical-person', 'historical-polity', 'dynasty', 'civilization', 'historical-period',
+  'historical-place', 'historical-route', 'historical-boundary',
 ] as const
 export type KnowledgeType = (typeof KNOWLEDGE_TYPES)[number]
 
@@ -21,6 +24,14 @@ export const SCIENCE_TYPES = [
   'anatomy', 'physiology', 'nutrition', 'health-condition', 'care-guide', 'scientific-research',
 ] as const satisfies readonly KnowledgeType[]
 export const isScience = (type: KnowledgeType): boolean => (SCIENCE_TYPES as readonly KnowledgeType[]).includes(type)
+
+/** 歷史類知識：metadata 帶有時間與空間，會自動出現在歷史地圖、時間軸與關聯圖 */
+export const HISTORY_TYPES = [
+  'historical-event', 'historical-person', 'historical-polity', 'dynasty', 'civilization', 'historical-period',
+  'historical-place', 'historical-route', 'historical-boundary',
+] as const satisfies readonly KnowledgeType[]
+export type HistoryType = (typeof HISTORY_TYPES)[number]
+export const isHistory = (type: KnowledgeType): type is HistoryType => (HISTORY_TYPES as readonly KnowledgeType[]).includes(type)
 
 /** 說法的可信程度，由強到弱；迷思是已知不正確或過度簡化的說法 */
 export const EVIDENCE_LEVELS = ['established', 'supported', 'hypothesis', 'myth'] as const
@@ -32,6 +43,8 @@ export type Difficulty = (typeof DIFFICULTIES)[number]
 export const RELATION_TYPES = [
   'prerequisite', 'related', 'alternative', 'variant',
   'improvement', 'application', 'derived-from', 'used-by',
+  'precedes', 'succeeds', 'contributes-to', 'causes', 'influences', 'part-of', 'participates-in', 'founded-by', 'ruled-by',
+  'located-in', 'contemporary-with', 'allied-with', 'conflicts-with',
 ] as const
 export type RelationType = (typeof RELATION_TYPES)[number]
 
@@ -61,6 +74,10 @@ export const relationshipSchema = z
     /** 尚未收錄的知識用 label 佔位，未來建立後再補 targetId */
     label: z.string().min(1).max(120).optional(),
     note: z.string().max(500).optional(),
+    /** 這個說法屬於哪一種觀點或學派；歷史因果可能有多種解釋 */
+    perspective: z.string().max(300).optional(),
+    /** 支持這個關聯的來源 */
+    source: z.string().max(500).optional(),
   })
   .refine((r) => r.targetId || r.label, tr('關聯必須有 targetId 或 label', 'A relationship needs a targetId or a label'))
 export type Relationship = z.infer<typeof relationshipSchema>
@@ -158,6 +175,8 @@ export const METADATA_SCHEMAS = {
   'health-condition': z.looseObject({ signs: list, causes: list, diagnosis: text, prevention: list, seekVetWhen: list }),
   'care-guide': z.looseObject({ goal: text, steps: list, materials: list, cautions: list, seekVetWhen: list }),
   'scientific-research': z.looseObject({ authors: list, year: z.number().int().optional(), venue: text, doi: text, question: text, method: text, findings: list, limitations: list }),
+  'historical-event': historyMetadata, 'historical-person': historyMetadata, 'historical-polity': historyMetadata, dynasty: historyMetadata, civilization: historyMetadata,
+  'historical-period': historyMetadata, 'historical-place': historyMetadata, 'historical-route': historyMetadata, 'historical-boundary': historyMetadata,
 } satisfies Record<KnowledgeType, z.ZodType>
 
 const bookObject = z.object({

@@ -57,7 +57,7 @@ export function Shell({ onSearch }: { onSearch: () => void }) {
           ))}
         </nav>
         <div className="flex items-center gap-2 border-t border-line p-3">
-          <SearchButton onClick={onSearch} className="min-w-0 flex-1" />
+          <SearchButton onClick={onSearch} className="min-w-0 flex-1 [&_kbd]:hidden" />
           <AccountButton />
           <LanguageButton />
           <ThemeButton />

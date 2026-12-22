@@ -1,0 +1,409 @@
+/**
+ * 歷史地圖。底圖、疆界與標籤畫在 canvas；事件標記是真正的按鈕，因此可用鍵盤與螢幕閱讀器操作。
+ * 幾何只投影一次並存成 Path2D，縮放與平移只改變繪圖矩陣。
+ */
+import { select } from 'd3-selection'
+import { zoom as d3zoom, zoomIdentity, type D3ZoomEvent, type ZoomBehavior, type ZoomTransform } from 'd3-zoom'
+import { memo, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from 'react'
+import { formatYear } from '@/core/history'
+import { tr } from '@/core/i18n'
+import { boundariesAt, visibleBoundaries, type Boundary } from './boundaries'
+import { isConflictEvent, type HistoryEntity } from './engine'
+import { countryAt, project, unproject, WORLD_BBOX, WORLD_H, WORLD_W, type BaseMap, type Bbox, type Country } from './geo'
+import { cluster, type Marker } from './markers'
+import { polityColor, PALETTES, type Layer, type MapStyle } from './style'
+
+export interface Pick { lonlat: [number, number]; country?: Country; boundaries: Boundary[] }
+export interface MapHandle { fit(b: Bbox, opts?: { maxZoom?: number }): void; zoomBy(f: number): void; world(): void }
+export interface Outline { boundary: Boundary; dash: 'start' | 'end' }
+
+interface Props {
+  ref?: Ref<MapHandle>
+  base: BaseMap
+  boundaries: Boundary[]
+  year: number
+  style: MapStyle
+  layers: ReadonlySet<Layer>
+  markers: HistoryEntity[]
+  civilizations: HistoryEntity[]
+  routes: HistoryEntity[]
+  /** 強調的疆界名稱與國家代碼 */
+  highlight: ReadonlySet<string>
+  countries: ReadonlySet<string>
+  selectedId?: string
+  outlines: Outline[]
+  /** 右側（或下方）面板遮住的像素，定位時避開 */
+  inset: { right: number; bottom: number }
+  onPick(p: Pick): void
+  onEntity(id: string): void
+  /** 同一地點有多筆資料，再放大也分不開 */
+  onMany(items: HistoryEntity[]): void
+}
+
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
+
+export function MapCanvas(props: Props) {
+  const { ref, base, boundaries, layers, markers, selectedId, onPick, onEntity, onMany } = props
+  const box = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const pins = useRef<HTMLDivElement>(null)
+  const tip = useRef<HTMLDivElement>(null)
+  const t = useRef<ZoomTransform>(zoomIdentity)
+  const size = useRef({ w: 0, h: 0 })
+  const behavior = useRef<ZoomBehavior<HTMLDivElement, unknown> | null>(null)
+  const frame = useRef(0)
+  const flight = useRef(0)
+  const hover = useRef<{ boundary?: Boundary; country?: Country }>({})
+  const scene = useRef(props)
+  /** 縮放停下後的視野，標記聚合與可視範圍裁切由此計算 */
+  const [view, setView] = useState({ k: 1, x: 0, y: 0, w: 0, h: 0 })
+
+  const minK = () => Math.min(size.current.w / WORLD_W, size.current.h / WORLD_H) || 1
+  const detailed = (k: number) => k > 3.2
+
+  const draw = useCallback(() => {
+    frame.current = 0
+    const ctx = canvas.current?.getContext('2d')
+    if (!ctx) return
+    paint(ctx, scene.current, t.current, size.current, hover.current, detailed(t.current.k))
+  }, [])
+  const redraw = useCallback(() => { frame.current ||= requestAnimationFrame(draw) }, [draw])
+
+  // 每次 render 都把最新資料交給繪圖函式；真正重畫只在下一個 frame 發生一次
+  useEffect(() => {
+    scene.current = props
+    redraw()
+  })
+
+  useEffect(() => {
+    const el = box.current!
+    const sel = select(el)
+    let settle = 0
+    const z = d3zoom<HTMLDivElement, unknown>()
+      .filter((e: Event) => !(e.target as Element).closest?.('[data-map-ui]') && !((e as MouseEvent).ctrlKey && e.type !== 'wheel') && !(e as MouseEvent).button)
+      .clickDistance(6)
+      .on('start', (e: D3ZoomEvent<HTMLDivElement, unknown>) => { if (e.sourceEvent) cancelAnimationFrame(flight.current) })
+      .on('zoom', (e: D3ZoomEvent<HTMLDivElement, unknown>) => {
+        t.current = e.transform
+        const p = pins.current
+        if (p) {
+          p.style.transform = `translate(${e.transform.x}px, ${e.transform.y}px)`
+          p.style.setProperty('--k', String(e.transform.k))
+        }
+        redraw()
+        clearTimeout(settle)
+        settle = window.setTimeout(() => setView({ ...pickView(e.transform), w: size.current.w, h: size.current.h }), 90)
+      })
+    behavior.current = z
+    sel.call(z).on('dblclick.zoom', null)
+    const ro = new ResizeObserver(([entry]) => {
+      const { width: w, height: h } = entry.contentRect
+      if (!w || !h) return
+      const first = !size.current.w
+      const old = size.current
+      size.current = { w, h }
+      const dpr = Math.min(devicePixelRatio || 1, 2)
+      canvas.current!.width = Math.round(w * dpr)
+      canvas.current!.height = Math.round(h * dpr)
+      z.extent([[0, 0], [w, h]]).scaleExtent([minK(), 90]).translateExtent([[0, 0], [WORLD_W, WORLD_H]])
+      if (first) {
+        const k = Math.max(w / WORLD_W, h / WORLD_H)
+        // 預設以歐亞非為中心；手機畫面較窄時裁掉兩側海洋
+        const [cx, cy] = project(w < 700 ? 60 : 30, 25)
+        z.transform(sel, zoomIdentity.translate(w / 2 - cx * k, h / 2 - cy * k).scale(k))
+      } else z.translateBy(sel, (w - old.w) / 2 / t.current.k, (h - old.h) / 2 / t.current.k)
+      redraw()
+    })
+    ro.observe(el)
+    return () => {
+      ro.disconnect()
+      sel.on('.zoom', null)
+      clearTimeout(settle)
+      cancelAnimationFrame(frame.current)
+      cancelAnimationFrame(flight.current)
+      frame.current = 0
+      size.current = { w: 0, h: 0 }
+    }
+  }, [redraw])
+
+  const flyTo = useCallback((k1: number, wx: number, wy: number, ms = 650) => {
+    const el = box.current, z = behavior.current
+    if (!el || !z || !size.current.w) return
+    const sel = select(el)
+    const { w, h } = size.current
+    const inset = scene.current.inset
+    const cx = (w - inset.right) / 2, cy = (h - inset.bottom) / 2
+    k1 = clamp(k1, minK(), 90)
+    const from = t.current
+    const x0 = from.invertX(cx), y0 = from.invertY(cy), k0 = from.k
+    cancelAnimationFrame(flight.current)
+    const at = (u: number) => {
+      const k = k0 * (k1 / k0) ** u
+      // 放大時先移動再靠近，縮小時相反，路徑才不會離開目標
+      const s = k0 === k1 ? u : (1 / k0 - 1 / k) / (1 / k0 - 1 / k1)
+      const x = x0 + (wx - x0) * s, y = y0 + (wy - y0) * s
+      z.transform(sel, zoomIdentity.translate(cx - x * k, cy - y * k).scale(k))
+    }
+    if (reduced()) return at(1)
+    const began = performance.now()
+    const tick = (now: number) => {
+      const u = clamp((now - began) / ms, 0, 1)
+      at(u < 0.5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2)
+      if (u < 1) flight.current = requestAnimationFrame(tick)
+    }
+    flight.current = requestAnimationFrame(tick)
+  }, [])
+
+  useImperativeHandle(ref, () => ({
+    fit(b, { maxZoom = 14 } = {}) {
+      const [x0, y1] = project(b[0], b[1]), [x1, y0] = project(b[2], b[3])
+      const { w, h } = size.current
+      const inset = scene.current.inset
+      const k = Math.min((w - inset.right) / Math.max(1, (x1 - x0) * 1.15), (h - inset.bottom) / Math.max(1, (y1 - y0) * 1.15))
+      flyTo(Math.min(k, maxZoom), (x0 + x1) / 2, (y0 + y1) / 2)
+    },
+    zoomBy(f) {
+      const { w, h } = size.current
+      flyTo(t.current.k * f, t.current.invertX((w - scene.current.inset.right) / 2), t.current.invertY((h - scene.current.inset.bottom) / 2), 220)
+    },
+    world() {
+      const [x0, y1] = project(WORLD_BBOX[0], WORLD_BBOX[1]), [x1, y0] = project(WORLD_BBOX[2], WORLD_BBOX[3])
+      flyTo(minK(), (x0 + x1) / 2, (y0 + y1) / 2)
+    },
+  }), [flyTo])
+
+  const pickAt = (clientX: number, clientY: number): Pick => {
+    const r = box.current!.getBoundingClientRect()
+    const x = t.current.invertX(clientX - r.left), y = t.current.invertY(clientY - r.top)
+    const rows = layers.has('polities') ? boundariesAt(visibleBoundaries(boundaries, detailed(t.current.k)), x, y) : []
+    return { lonlat: unproject(x, y), country: countryAt(base, x, y), boundaries: rows }
+  }
+
+  const onMove = (e: React.PointerEvent) => {
+    const el = tip.current!
+    if (e.pointerType === 'touch' || e.buttons || (e.target as Element).closest('[data-map-ui], button')) {
+      el.hidden = true
+      return
+    }
+    const p = pickAt(e.clientX, e.clientY)
+    const b = p.boundaries[0]
+    if (hover.current.boundary?.id !== b?.id || hover.current.country?.id !== p.country?.id) {
+      hover.current = { boundary: b, country: p.country }
+      redraw()
+    }
+    const text = [b?.title, p.country && tr(`今 ${p.country.name}`, `today ${p.country.name}`)].filter(Boolean).join(' · ')
+    el.hidden = !text
+    el.textContent = text
+    const r = box.current!.getBoundingClientRect()
+    el.style.transform = `translate(${Math.min(e.clientX - r.left + 14, r.width - 220)}px, ${e.clientY - r.top + 16}px)`
+  }
+  const onLeave = () => {
+    hover.current = {}
+    tip.current!.hidden = true
+    redraw()
+  }
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.target !== box.current) return
+    const { w, h } = size.current
+    const move = (dx: number, dy: number) => flyTo(t.current.k, t.current.invertX((w - props.inset.right) / 2 + dx), t.current.invertY((h - props.inset.bottom) / 2 + dy), 180)
+    const run = { ArrowLeft: () => move(-120, 0), ArrowRight: () => move(120, 0), ArrowUp: () => move(0, -120), ArrowDown: () => move(0, 120), '+': () => zoomKey(1.5), '=': () => zoomKey(1.5), '-': () => zoomKey(1 / 1.5) }[e.key]
+    if (!run) return
+    e.preventDefault()
+    run()
+  }
+  const zoomKey = (f: number) => flyTo(t.current.k * f, t.current.invertX((size.current.w - props.inset.right) / 2), t.current.invertY((size.current.h - props.inset.bottom) / 2), 200)
+
+  const clusters = useMemo(() => cluster(markers, view, selectedId), [markers, view, selectedId])
+  const openCluster = useCallback((c: Marker) => {
+    const [x, y] = [c.x, c.y]
+    flyTo(t.current.k * 2.4, x, y)
+  }, [flyTo])
+
+  return (
+    <div
+      ref={box}
+      tabIndex={0}
+      role="application"
+      aria-label={tr(`歷史地圖，${formatYear(props.year)}。方向鍵移動，加減號縮放；事件標記可用 Tab 選取。`, `Historical map, ${formatYear(props.year)}. Arrow keys pan, plus and minus zoom; use Tab to reach event markers.`)}
+      className="absolute inset-0 cursor-grab touch-none overflow-hidden outline-offset-[-3px] active:cursor-grabbing"
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+      onKeyDown={onKey}
+      onClick={(e) => !(e.target as Element).closest('button') && onPick(pickAt(e.clientX, e.clientY))}
+    >
+      <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full" />
+      <Pins ref={pins} clusters={clusters} selectedId={selectedId} onEntity={onEntity} onCluster={openCluster} onMany={onMany} />
+      <div ref={tip} hidden className="pointer-events-none absolute left-0 top-0 z-10 max-w-[13rem] rounded-md bg-ink px-2 py-1 text-xs text-paper" />
+    </div>
+  )
+}
+const pickView = (z: ZoomTransform) => ({ k: z.k, x: z.x, y: z.y })
+
+/** 標記圖層：容器跟著地圖平移，個別標記的位置由 CSS 變數 --k 換算 */
+const Pins = memo(function Pins({ ref, clusters, selectedId, onEntity, onCluster, onMany }: { ref: Ref<HTMLDivElement>; clusters: Marker[]; selectedId?: string; onEntity(id: string): void; onCluster(c: Marker): void; onMany(items: HistoryEntity[]): void }) {
+  return (
+    <div ref={ref} className="absolute left-0 top-0 size-0">
+      {clusters.map((c) => {
+        const e = c.items[0]
+        const many = c.items.length > 1
+        const place = e.type === 'historical-place'
+        const selected = c.items.some((x) => x.id === selectedId)
+        const tone = isConflictEvent(e) ? 'conflict' : place ? 'place' : 'event'
+        return (
+          <button
+            key={c.key}
+            type="button"
+            className={`map-pin map-pin-${tone}`}
+            data-many={many || undefined}
+            data-selected={selected || undefined}
+            style={{ transform: `translate(calc(var(--k) * ${c.x}px), calc(var(--k) * ${c.y}px)) translate(-50%, -50%)` }}
+            aria-label={many ? tr(`${c.items.length} 個項目：${c.items.slice(0, 3).map((x) => x.title).join('、')}`, `${c.items.length} items: ${c.items.slice(0, 3).map((x) => x.title).join(', ')}`) : `${e.title}, ${formatYear(e.startYear)}`}
+            title={many ? c.items.slice(0, 8).map((x) => x.title).join('\n') : `${e.title}（${formatYear(e.startYear)}）`}
+            onClick={() => (!many ? onEntity(e.id) : c.spread ? onCluster(c) : onMany(c.items))}
+          >
+            <span aria-hidden>{many ? c.items.length : ''}</span>
+            {!many && c.label && <span className="map-pin-label" aria-hidden>{e.title}</span>}
+          </button>
+        )
+      })}
+    </div>
+  )
+})
+
+/* ---------- 繪圖 ---------- */
+type Rect = [number, number, number, number]
+function paint(ctx: CanvasRenderingContext2D, s: Props, t: ZoomTransform, { w, h }: { w: number; h: number }, hover: { boundary?: Boundary; country?: Country }, detailed: boolean) {
+  const dpr = ctx.canvas.width / w || 1
+  const p = PALETTES[s.style]
+  const { base, layers } = s
+  const k = t.k
+  const px = 1 / k
+  const world = () => ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * t.x, dpr * t.y)
+  const screen = () => ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+  const stroke = (path: Path2D, color: string, width: number, dash: number[] = []) => {
+    ctx.strokeStyle = color
+    ctx.lineWidth = width * px
+    ctx.setLineDash(dash.map((d) => d * px))
+    ctx.stroke(path)
+  }
+  const [vx0, vy0] = t.invert([0, 0]), [vx1, vy1] = t.invert([w, h])
+  const seen = (b: Bbox) => b[0] < vx1 && b[2] > vx0 && b[1] < vy1 && b[3] > vy0
+
+  ctx.globalAlpha = 1
+  screen()
+  ctx.fillStyle = p.sea
+  ctx.fillRect(0, 0, w, h)
+  world()
+  ctx.lineJoin = 'round'
+  stroke(base.coast, p.coastGlow, 7)
+  ctx.fillStyle = p.land
+  ctx.fill(base.land)
+
+  const rows = layers.has('polities') ? visibleBoundaries(s.boundaries, detailed).filter((b) => seen(b.shape.box)) : []
+  const strong = (b: Boundary) => s.highlight.has(b.key) || b.parents.some((x) => s.highlight.has(x))
+  for (const b of [...rows].sort((a, c) => c.shape.area - a.shape.area)) {
+    ctx.globalAlpha = s.highlight.size && !strong(b) ? p.fill * 0.42 : p.fill
+    ctx.fillStyle = polityColor(p, b.key)
+    ctx.fill(b.shape.path, 'evenodd')
+  }
+  ctx.globalAlpha = 1
+  if (layers.has('terrain') && base.relief) {
+    ctx.save()
+    ctx.clip(base.land)
+    ctx.globalCompositeOperation = 'multiply'
+    ctx.globalAlpha = p.relief
+    ctx.drawImage(base.relief, 0, 0, WORLD_W, WORLD_H)
+    ctx.restore()
+    if (k > 2) stroke(base.rivers, p.river, Math.min(1.6, 0.5 + k / 14))
+  }
+  ctx.fillStyle = p.lake
+  ctx.fill(base.lakes)
+  for (const b of rows) stroke(b.shape.path, strong(b) ? p.accent : p.border, strong(b) ? 1.8 : 0.9, b.book ? [5, 3] : [])
+  if (layers.has('modern')) stroke(base.borders, p.label, 0.7, [2, 3])
+  stroke(base.coast, p.coast, 0.8)
+  for (const c of base.countries) if (s.countries.has(c.id) && seen(c.shape.box)) stroke(c.shape.path, p.accent, 1.4, [6, 3])
+  for (const o of s.outlines) stroke(o.boundary.shape.path, p.accent, 2, o.dash === 'start' ? [7, 5] : [1.5, 4])
+  const target = hover.boundary ?? hover.country
+  if (target) {
+    ctx.fillStyle = p.label
+    ctx.globalAlpha = 0.1
+    ctx.fill(target.shape.path, 'evenodd')
+    ctx.globalAlpha = 1
+    stroke(target.shape.path, p.label, 1.6)
+  }
+
+  const show = (e: HistoryEntity) => (e.meta.routeKind === 'trade' ? layers.has('trade') : layers.has('routes'))
+  for (const e of s.routes) {
+    if (!e.meta.path || (!show(e) && e.id !== s.selectedId)) continue
+    const path = new Path2D()
+    e.meta.path.forEach((q, i) => {
+      const [x, y] = project(q[0], q[1])
+      if (i) path.lineTo(x, y)
+      else path.moveTo(x, y)
+    })
+    const on = e.id === s.selectedId
+    stroke(path, p.halo, on ? 6 : 4)
+    stroke(path, on ? p.accent : p.route, on ? 2.6 : 1.7, e.meta.routeKind === 'trade' ? [] : [6, 4])
+  }
+
+  /* 標籤一律以螢幕座標繪製，重要的先畫，重疊就略過 */
+  screen()
+  ctx.setLineDash([])
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  const taken: Rect[] = []
+  const text = (label: string, wx: number, wy: number, font: string, sizePx: number, color: string, force = false) => {
+    const x = t.applyX(wx), y = t.applyY(wy)
+    ctx.font = font
+    const half = ctx.measureText(label).width / 2 + 3
+    const r: Rect = [x - half, y - sizePx * 0.62, x + half, y + sizePx * 0.62]
+    if (r[2] < 0 || r[0] > w || r[3] < 0 || r[1] > h) return
+    if (!force && taken.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])) return
+    taken.push(r)
+    ctx.lineJoin = 'round'
+    ctx.lineWidth = 3.2
+    ctx.strokeStyle = p.halo
+    ctx.strokeText(label, x, y)
+    ctx.fillStyle = color
+    ctx.fillText(label, x, y)
+  }
+  const display = "'LXGW WenKai TC', 'Noto Serif TC', serif"
+  const sans = "'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif"
+  for (const b of [...rows].sort((a, c) => Number(strong(c)) - Number(strong(a)) || c.shape.area - a.shape.area)) {
+    const room = b.shape.label.w * k
+    const fs = clamp(Math.sqrt(b.shape.area) * k * 0.13, 11, 26)
+    ctx.font = `700 ${fs}px ${display}`
+    if (!strong(b) && ctx.measureText(b.title).width > room * 1.5) continue
+    text(b.title, b.shape.label.x, b.shape.label.y, `700 ${fs}px ${display}`, fs, p.label, strong(b))
+  }
+  if (layers.has('civilizations')) for (const c of s.civilizations) {
+    if (!c.coords) continue
+    const [x, y] = project(...c.coords)
+    const sx = t.applyX(x), sy = t.applyY(y), r = clamp(12 * k, 26, 120)
+    const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, r)
+    const color = polityColor(p, c.id)
+    g.addColorStop(0, `${color}cc`)
+    g.addColorStop(1, `${color}00`)
+    ctx.fillStyle = g
+    ctx.beginPath()
+    ctx.arc(sx, sy, r, 0, 7)
+    ctx.fill()
+    text(c.title, x, y, `italic 700 14px ${display}`, 14, p.accent, true)
+  }
+  if (layers.has('modern')) {
+    for (const c of base.countries) if (k > 1.4 * c.rank) text(c.name, ...c.at, `500 11px ${sans}`, 11, p.landLabel)
+    for (const c of base.cities) {
+      if (k < [2, 5, 9, 16, 24][Math.min(4, c.rank)]) continue
+      const x = t.applyX(c.at[0]), y = t.applyY(c.at[1])
+      if (x < 0 || x > w || y < 0 || y > h) continue
+      ctx.fillStyle = p.city
+      ctx.fillRect(x - 1.5, y - 1.5, 3, 3)
+      text(c.name, c.at[0], c.at[1] + 9 * px, `400 11px ${sans}`, 11, p.city)
+    }
+  }
+  if (layers.has('terrain')) for (const l of base.labels) {
+    if (k < (l.kind === 'sea' ? [0, 0, 2.5, 5, 9] : [0, 2.5, 5, 9, 14])[Math.min(4, l.rank)]) continue
+    text(l.name, ...l.at, `italic 400 ${l.kind === 'sea' ? 13 : 11.5}px ${display}`, 13, l.kind === 'sea' ? p.seaLabel : p.landLabel)
+  }
+}

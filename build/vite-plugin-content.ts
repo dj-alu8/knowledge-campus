@@ -1,15 +1,18 @@
 import { resolve, sep } from 'node:path'
 import type { Plugin } from 'vite'
 import { plainText } from '../src/core/markdown-book.ts'
-import { toSummary } from '../src/core/schema.ts'
+import { isHistory, toSummary, type KnowledgeBook } from '../src/core/schema.ts'
 import { loadContent, type LoadedContent } from './content-loader.ts'
 
 const PREFIX = '\0virtual:kc/'
+const packed = (b: KnowledgeBook) => isHistory(b.type)
 
 /**
  * virtual:kc/assets            書籍圖片的網址
  * virtual:kc/<zh|en>/index     書目摘要 + 每本書的 lazy loader
  * virtual:kc/<zh|en>/book/<id> 單一書籍全文（各自成為一個 chunk）
+ * virtual:kc/<zh|en>/pack/<type> 同一種歷史資料的全文；歷史條目短而多，合成一個 chunk
+ * virtual:kc/history           歷史地圖的地區與播放設定
  * virtual:kc/<zh|en>/fulltext  全文搜尋索引，第一次搜尋時才載入
  */
 export function knowledgeContent(): Plugin {
@@ -44,8 +47,10 @@ export function knowledgeContent(): Plugin {
         return `${files.map(({ id, f }, i) => `import a${i} from '/content/books/${id}/assets/${f}?url'`).join('\n')}
 export const assets = [${files.map(({ id, f }, i) => `{ bookId: ${JSON.stringify(id)}, path: ${JSON.stringify(`./assets/${f}`)}, url: a${i} }`).join(', ')}]`
       }
+      if (lang === 'history') return `export const regions = ${JSON.stringify(loaded.history.regions)}
+export const tours = ${JSON.stringify(loaded.history.tours)}`
       if (key === 'index') {
-        const loaders = books.map((b) => `${JSON.stringify(b.id)}: () => import('virtual:kc/${lang}/book/${b.id}')`)
+        const loaders = books.map((b) => `${JSON.stringify(b.id)}: () => import('virtual:kc/${lang}/${packed(b) ? `pack/${b.type}').then((m) => ({ default: m.default[${JSON.stringify(b.id)}] }))` : `book/${b.id}')`}`)
         return `export const collections = ${JSON.stringify(collections)}
 export const books = ${JSON.stringify(books.map((b) => toSummary(b)))}
 export const loaders = { ${loaders.join(',\n')} }`
@@ -59,6 +64,7 @@ export const loaders = { ${loaders.join(',\n')} }`
         })
         return `export default ${JSON.stringify(Object.fromEntries(entries))}`
       }
+      if (key.startsWith('pack/')) return `export default ${JSON.stringify(Object.fromEntries(books.filter((b) => key === `pack/${b.type}`).map((b) => [b.id, b])))}`
       const book = books.find((b) => `book/${b.id}` === key)
       if (!book) return
       return `export default ${JSON.stringify(book)}`

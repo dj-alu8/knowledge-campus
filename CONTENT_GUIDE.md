@@ -101,6 +101,46 @@ lastReviewed: 2026-12-20
 - `established` 與 `myth` 會自動成為學院的冷知識，每一則都要能單獨讀懂。
 - 研究之間有分歧時照實呈現分歧，不要只挑一種畫成定論。
 
+## 歷史資料
+
+內建歷史資料不寫成 `book.md`，而是 `content/history/*.yaml` 的一筆一筆資料，建置時各自產生中英文兩版的書。檔名決定類型：`events`、`people`、`polities`（可用 `t: dynasty` 或 `t: civilization`）、`periods`、`places`、`routes`。`regions.yaml` 是地區登記、`tours.yaml` 是歷史播放，兩者是地圖設定，不是書。
+
+```yaml
+- id: battle-of-salamis          # 永久且唯一
+  zh: 薩拉米斯海戰
+  en: Battle of Salamis
+  wiki: Battle of Salamis        # 英文維基百科條目名稱，用來核對年代與座標
+  d: [480 BCE]                   # 開始；長時期再加結束，如 [1467, 1477]
+  p: year                        # 精度：day month year decade century millennium
+  in: [greece, middle-east]      # regions.yaml 的地區，第一個是核心地區
+  at: [23.57, 37.95]             # [經度, 緯度]
+  pl: 薩拉米斯海峽
+  PL: Straits of Salamis
+  k: battle                      # 事件類型
+  i: 1                           # 1 在世界地圖就顯示，3 放大後才顯示
+  c: high                        # 可信度：high medium low
+  s: 一到兩句摘要。              # 小寫為中文，對應的大寫為英文，必須成對
+  S: One or two sentences.
+  rel: { contributes-to: [classical-greece] }
+```
+
+| 欄位 | 意義 |
+| --- | --- |
+| `b` `h` `r` | 歷史背景、詳細歷程、影響；較長的內容寫在 `details.yaml`，以 `id` 併入 |
+| `stages.yaml` | 地點各時期的沿革，以 `id` 併入；`[開始, 結束或 null, 中文, 英文]`，依時間排序且不重疊，沒有把握的期間留白 |
+| `v` `dis` `u` | 不同觀點、爭議、年代的不確定之處 |
+| `pol` `civ` `who` | 相關政權、文明、人物 |
+| `geo` | 疆界資料集（Cliopatria）中的名稱，必須存在於 `public/history/boundaries/index.json` |
+| `path` `rk` | 路線的座標與類型 |
+| `rel` | 關聯。需要說明時寫成 `{ to, n, N, p, P, src }`：說明、觀點與來源 |
+
+- **年代**：寫 `221 BCE` 或 `1945-08-15`。沒有西元 0 年。不確定時降低 `p` 並用 `u` 說明，不要假裝精確。
+- **因果**：只有通行研究明確支持時才用 `causes`、`contributes-to`。時間先後不等於因果。
+- **疆界**：不得用現代國界代替，也不得自行推估形狀。沒有資料就不寫 `geo`。
+- **核對**：新增後執行 `node scripts/history/verify.mjs`（需要網路，只送出條目名稱），結果寫入 `verified.json`。比對不上的條目會顯示「待確認」；確認自己沒寫錯後保持原狀即可，不要為了通過而改年代。
+
+在網站上新增：工作室 → 新增書籍 → 選擇歷史類型，或在博物館的地區面板按「在這個位置新增事件」。GeoJSON 匯入時，每個 Feature 的 `properties` 需要 `name`（或 `title`）與 `startDate`（或 `validFrom`），多邊形成為歷史疆界、線成為路線、點成為地點（有 `kind` 時為事件）。
+
 ## Markdown 語法
 
 - 表格、清單等 GFM 語法；行內公式 `$O(n)$`，獨立公式 `$$…$$`。

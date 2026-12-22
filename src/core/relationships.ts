@@ -12,6 +12,19 @@ export const RELATION_LABELS: Record<RelationType, { out: string; in: string }> 
   application: { out: tr('應用', 'Applications'), in: tr('應用到的知識', 'Uses these ideas') },
   'derived-from': { out: tr('源自', 'Derived from'), in: tr('衍生出', 'Led to') },
   'used-by': { out: tr('被用於', 'Used by'), in: tr('使用了', 'Uses') },
+  precedes: { out: tr('之後發生', 'Followed by'), in: tr('之前發生', 'Preceded by') },
+  succeeds: { out: tr('承接自', 'Succeeds'), in: tr('後繼', 'Succeeded by') },
+  'contributes-to': { out: tr('促成', 'Contributed to'), in: tr('促成因素', 'Contributing factors') },
+  causes: { out: tr('導致', 'Led to'), in: tr('成因', 'Caused by') },
+  influences: { out: tr('影響了', 'Influenced'), in: tr('受其影響', 'Influenced by') },
+  'part-of': { out: tr('屬於', 'Part of'), in: tr('包含', 'Includes') },
+  'participates-in': { out: tr('參與', 'Took part in'), in: tr('參與者', 'Participants') },
+  'founded-by': { out: tr('創立者', 'Founded by'), in: tr('創立了', 'Founded') },
+  'ruled-by': { out: tr('統治者', 'Ruled by'), in: tr('統治過', 'Ruled') },
+  'located-in': { out: tr('位於', 'Located in'), in: tr('境內的地點與事件', 'Places and events here') },
+  'contemporary-with': { out: tr('同時期', 'Contemporary with'), in: tr('同時期', 'Contemporary with') },
+  'allied-with': { out: tr('同盟', 'Allied with'), in: tr('同盟', 'Allied with') },
+  'conflicts-with': { out: tr('對立或交戰', 'In conflict with'), in: tr('對立或交戰', 'In conflict with') },
 }
 
 /** 只檢查 prerequisite 是否形成環；其他關聯允許一般圖。回傳環上的 ID（首尾相同）或 null。 */

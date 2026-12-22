@@ -5,7 +5,9 @@ import { z } from 'zod'
 import { slugify } from '@/core/ids'
 import { parseMarkdownBook, serializeMarkdownBook } from '@/core/markdown-book'
 import { parseBook } from '@/core/migrate'
-import { collectionSchema, formatIssues, type Collection, type KnowledgeBook } from '@/core/schema'
+import { collectionSchema, formatIssues, type Collection, type KnowledgeBook, type KnowledgeType } from '@/core/schema'
+import { isGeoJson, parseGeoJson } from '@/history/geojson'
+import { historyShelf, HISTORY_COLLECTION } from '@/core/history'
 import { parseBackup } from './backup'
 import type { Backup } from './repository'
 
@@ -14,8 +16,17 @@ const MAX_FILE_BYTES = 50 * 1024 * 1024
 export interface Candidate { source: string; book?: KnowledgeBook; errors: string[] }
 export interface ParsedImport { candidates: Candidate[]; collections: Collection[]; backup?: Backup }
 
+/** 沒有指定位置的歷史資料放進世界歷史館藏對應的書架，才會出現在圖書館 */
+function shelved(raw: unknown): unknown {
+  if (typeof raw !== 'object' || raw === null) return raw
+  const b = raw as Record<string, unknown>
+  const shelf = historyShelf(String(b.type) as KnowledgeType)
+  const none = (v: unknown) => !Array.isArray(v) || !v.length
+  return shelf && none(b.collectionIds) && none(b.categoryIds) ? { ...b, collectionIds: [HISTORY_COLLECTION], categoryIds: [shelf] } : raw
+}
+
 function candidate(source: string, raw: unknown): Candidate {
-  const r = parseBook(raw)
+  const r = parseBook(shelved(raw))
   return r.ok ? { source, book: r.book, errors: [] } : { source, errors: r.errors }
 }
 
@@ -36,6 +47,10 @@ export function parseImportText(name: string, text: string): ParsedImport {
     const object = (typeof json === 'object' && json !== null ? json : {}) as Record<string, unknown>
     if (object.format === 'knowledge-campus-backup') {
       out.backup = parseBackup(json)
+      return out
+    }
+    if (isGeoJson(json)) {
+      for (const r of parseGeoJson(name, json)) out.candidates.push('raw' in r ? candidate(r.source, r.raw) : { source: r.source, errors: [r.error] })
       return out
     }
     const books = Array.isArray(json) ? json : Array.isArray(object.books) ? object.books : [json]

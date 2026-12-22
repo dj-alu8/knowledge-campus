@@ -1,6 +1,8 @@
 /** Build-time Discovery：掃描 content/，解析並驗證所有內建知識。新增檔案即可，不需註冊。 */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { loadHistory } from './history-content.ts'
+import type { Region, Tour } from '../src/core/history.ts'
 import { parseMarkdownBook } from '../src/core/markdown-book.ts'
 import { parseBook } from '../src/core/migrate.ts'
 import { collectionSchema, formatIssues, type Collection, type KnowledgeBook } from '../src/core/schema.ts'
@@ -12,6 +14,8 @@ export interface LoadedContent {
   collections: Collection[]
   /** 英文版；沒有 book.en.md 的書保留中文內容，只換成英文書名 */
   en: { books: KnowledgeBook[]; collections: Collection[]; translated: string[] }
+  /** 歷史地圖專用的地區與播放設定；歷史實體本身已經在 books 裡 */
+  history: { regions: Region[]; tours: Tour[] }
   issues: Issue[]
   /** bookId → assets 目錄內的檔名 */
   assets: Record<string, string[]>
@@ -95,6 +99,22 @@ export function loadContent(root: string): LoadedContent {
     }
   }
 
+  const history = loadHistory(root)
+  history.errors.forEach((e) => error('history', e.where, e.message))
+  for (const { book, en } of history.entries) {
+    const r = parseBook(book)
+    if (!r.ok) {
+      r.errors.forEach((m) => error('invalid-metadata', `history#${book.id}`, m))
+      continue
+    }
+    assets[book.id] = []
+    books.push(r.book)
+    const t = checkTranslation(r.book, en)
+    t.errors.forEach((m) => error('translation', `history#${book.id}`, m))
+    t.warnings.forEach((m) => warn(`history#${book.id}`, m))
+    if (t.translation && !t.errors.length) bookText.set(book.id, t.translation)
+  }
+
   const pluginIds = new Set(
     readdirSync(join(root, 'src/viz/plugins')).filter((f) => f.endsWith('.ts')).map((f) => f.slice(0, -3)),
   )
@@ -112,5 +132,5 @@ export function loadContent(root: string): LoadedContent {
     for (const m of b.chapters.map((c) => c.content).join('\n').matchAll(/\.\/assets\/([\w.-]+)/g)) if (!assets[b.id].includes(m[1])) error('broken-reference', `books/${b.id}/book.en.md`, `找不到 assets/${m[1]}`)
   }
   for (const i of validateLibrary(en.books, en.collections, pluginIds)) if (!known.has(`${i.where}|${i.message}`)) issues.push({ ...i, where: `${i.where}（英文版）` })
-  return { books, collections, en, issues, assets }
+  return { books, collections, en, history: { regions: history.regions, tours: history.tours }, issues, assets }
 }

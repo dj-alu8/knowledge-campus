@@ -5,7 +5,7 @@
 import { tr } from '@/core/i18n'
 import type { ComponentType } from 'react'
 import type { Footprint } from './iso'
-import { AcademyModel, ArenaModel, GardenModel, LabModel, LectureModel, LibraryModel, ResearchModel, StudioModel, StudyModel, type Growth } from './models'
+import { AcademyModel, ArenaModel, GardenModel, LabModel, LectureModel, LibraryModel, MuseumModel, ResearchModel, StudioModel, StudyModel, type Growth } from './models'
 
 export interface Building {
   id: string
@@ -49,6 +49,11 @@ export const BUILDINGS: Building[] = [
     description: tr('把書串成有順序的導讀，適合第一次接觸某個主題的人。', 'Strings books into an ordered guide, for anyone meeting a topic for the first time.'),
     planned: [tr('依先備知識排出學習路徑', 'Learning paths ordered by prerequisites'), tr('逐步講解模式', 'A step-by-step lecture mode'), tr('把館藏的章節組成一堂課', 'Lessons assembled from chapters in the library')],
     footprint: { x0: 22, y0: 3, x1: 30, y1: 9 }, height: 5.6, model: LectureModel,
+  },
+  {
+    id: 'museum', name: tr('世界歷史博物館', 'World History Museum'), englishName: 'World History Museum', tagline: tr('把歷史放回地圖與時間上', 'History, back in its place and time'), status: 'open', route: '/museum', color: '#8a5a2b',
+    description: tr('一張可以移動年份的歷史地圖：看疆界變化、事件與路線，並排比較不同地區同時發生的事，再打開書細讀。', 'A historical map you can move through time: watch borders change, follow events and routes, compare regions side by side, then open a book to read more.'),
+    footprint: { x0: 19.8, y0: 10.2, x1: 24.6, y1: 15.8 }, height: 6.4, model: MuseumModel,
   },
   {
     id: 'laboratory', name: tr('互動實驗室', 'Laboratory'), englishName: 'Laboratory', tagline: tr('動手操作與觀察', 'Hands-on experiments'), status: 'open', route: '/laboratory', color: '#4d8a88',

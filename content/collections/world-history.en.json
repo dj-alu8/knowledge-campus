@@ -1,0 +1,24 @@
+{
+  "description": "World history connected by place and time. Every entry can be found on the historical map, with date precision and sources.",
+  "domain": "Humanities",
+  "shelves": {
+    "world-history/events": "Wars, treaties, voyages and social change.",
+    "world-history/people": "People who left a mark, and the times they lived in.",
+    "world-history/polities": "The rise and fall of states, empires and dynasties.",
+    "world-history/civilizations": "Long-lasting cultural and social traditions.",
+    "world-history/periods": "How each region’s past is divided. Periods can overlap, and most are later conventions.",
+    "world-history/places": "Cities, sites and landmarks.",
+    "world-history/routes": "Routes of trade, exploration and migration.",
+    "world-history/boundaries": "Boundary versions you add. The built-in boundaries come from the Cliopatria dataset and appear on the map.",
+    "world-history/taiwan": "Periods, events and people of Taiwan.",
+    "world-history/china": "Periods, events and people of China.",
+    "world-history/japan": "Periods, events and people of Japan.",
+    "world-history/korea": "Periods, events and people of the Korean Peninsula.",
+    "world-history/mongolia": "Steppe empires and Mongolia.",
+    "world-history/europe": "Periods, events and people of Europe.",
+    "world-history/greece": "Greece from the Bronze Age to modern times.",
+    "world-history/rome": "From the founding of Rome to modern Italy.",
+    "world-history/middle-east": "From Mesopotamia to the contemporary Middle East.",
+    "world-history/egypt": "Egypt from the Early Dynastic Period to modern times."
+  }
+}

@@ -18,7 +18,7 @@ export const bookTranslationSchema = z.strictObject({
   /** 覆蓋同名欄位；複雜度等與語言無關的欄位不必重寫 */
   metadata: z.record(z.string(), z.unknown()).default({}),
   /** key 為 targetId，或尚未收錄時的中文 label */
-  relationships: z.record(z.string(), z.strictObject({ label: z.string().min(1).max(120).optional(), note: text })).default({}),
+  relationships: z.record(z.string(), z.strictObject({ label: z.string().min(1).max(120).optional(), note: text, perspective: z.string().max(300).optional() })).default({}),
   /** 與 book.md 的 evidence 依序對應；可信程度沿用原書 */
   evidence: z.array(z.strictObject({ claim: z.string().min(1).max(600), note: z.string().max(1000).optional() })).optional(),
   chapters: z.array(chapterSchema).min(1),
@@ -57,7 +57,7 @@ export function checkTranslation(book: KnowledgeBook, raw: unknown): { translati
   if (HAN.test(JSON.stringify([rest, Object.values(rel)]))) warnings.push('Front Matter 仍有中文')
   for (const x of book.relationships) {
     const mine = rel[x.targetId ?? x.label!]
-    if ((x.label && !x.targetId && HAN.test(x.label) && !mine?.label) || (x.note && !mine?.note)) warnings.push(`關聯「${x.targetId ?? x.label}」尚未翻譯`)
+    if ((x.label && !x.targetId && HAN.test(x.label) && !mine?.label) || (x.note && !mine?.note) || (x.perspective && !mine?.perspective)) warnings.push(`關聯「${x.targetId ?? x.label}」尚未翻譯`)
   }
   for (const k of Object.keys(book.metadata)) if (HAN.test(JSON.stringify(book.metadata[k])) && !(k in t.metadata)) warnings.push(`metadata.${k} 尚未翻譯`)
   return { translation: t, errors, warnings }

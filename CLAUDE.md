@@ -19,7 +19,7 @@
 | 層 | 位置 | 責任 |
 | --- | --- | --- |
 | 校園 | `src/campus/` | 場景、鏡頭、`buildings.ts` 建築登記處。只認識路由，不碰內容格式 |
-| 應用 | `src/library`、`reader`、`studio`、`study`、`search`、`cats`、`viz` | 透過 `useStore()` 與 repository 介面存取資料 |
+| 應用 | `src/library`、`reader`、`studio`、`study`、`search`、`cats`、`viz`、`history` | 透過 `useStore()` 與 repository 介面存取資料 |
 | 資料 | `src/core`、`src/data`、`content/`、`build/` | schema、遷移、內建內容、IndexedDB |
 
 `src/data/repository.ts` 是資料層的契約。換成後端時只需提供新的實作，UI 不應直接 import Dexie。
@@ -35,6 +35,10 @@
 - 書籍可以不完整。缺章節、缺複雜度、沒有動畫都必須能正常閱讀。
 - 匯入與 Markdown 皆視為不可信：先經 `parseBook`，渲染時先 sanitize 再交給 KaTeX，不允許原始 HTML。
 - 校園的變化只來自真實資料；不加入打卡、體力或解鎖機制。
+
+## 歷史紀年
+
+內部一律用天文紀年（西元前 1 年 = 0），介面與內容檔用傳統紀年（沒有 0 年）。只用 `parseHistoryDate`、`formatYear`、`stepYear` 等 `src/core/history.ts` 的函式換算，不要自己加減。
 
 ## 中英切換
 
@@ -55,6 +59,8 @@
 - **導覽貓**：改 `src/cats/mascots.ts` 的名字、個性、台詞與 `look`，學院與校園共用同一份設定。
 - **遺傳規則**：`src/cats/genetics.ts` 是唯一來源，模擬器、外觀產生器與示範外掛都由它推得；修改後補 `cat-genetics.test.ts`。
 - **貓咪插圖**：書中的 `cat-figure` 區塊（`src/markdown/CatFigures.tsx`），外觀只能用 `FIGURE_LOOKS` 白名單；新增外觀加在 `src/cats/look.ts`，不要改 `LOOKS`（會改變既有封面）。
+- **世界歷史博物館**：`src/history/`。歷史資料就是書，時間與空間放在 `metadata`（`src/core/history.ts` 定義格式）；內建資料寫在 `content/history/*.yaml`，由 `build/history-content.ts` 產生中英文書籍，格式見 `CONTENT_GUIDE.md`「歷史資料」。時間查詢一律經過 `engine.ts` 的 `HistoryIndex`。
+- **歷史疆界**：`scripts/history/` 離線產生 `public/history/`（流程：`download` → `build-boundaries` → `build-names` → `build-base` → `relief.py`；下載快取在 `.geo-cache/`）。疆界只能是有來源的年份版本，不得內插，也不得用現代國界代替。
 - **互動實驗室**：`/laboratory` 自動列出所有動畫外掛。
 - **封面圖樣**：`src/covers/generate.ts` 的 `MOTIFS`，只能使用傳入的亂數，結果必須固定。
 

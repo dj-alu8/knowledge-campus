@@ -1,0 +1,135 @@
+# 歷史播放。畫面上的疆界完全來自 Cliopatria 的年份版本；captions 只負責旁白。
+# evidence: boundaries＝疆界資料足以呈現演變；events＝疆界資料不足，只播放事件。
+- id: rise-and-fall-of-rome
+  name: 羅馬的擴張與分裂
+  englishName: The Expansion and Division of Rome
+  summary: 從義大利半島的共和國，到環地中海的帝國，再到西部瓦解。
+  summaryEn: From a republic in Italy to an empire around the Mediterranean, and the breakup of the west.
+  from: 300 BCE
+  to: 480
+  step: 20
+  bbox: [-10, 24, 48, 56]
+  highlight: [Roman Republic, Roman Empire, Western Roman Empire, Eastern Roman Empire]
+  evidence: boundaries
+  captions:
+    - { year: 300 BCE, zh: 羅馬共和國逐步控制義大利半島，地中海西部的對手是迦太基。, en: The Roman Republic is taking control of Italy. Its rival in the western Mediterranean is Carthage., entity: roman-republic }
+    - { year: 264 BCE, zh: 第一次布匿戰爭開始，羅馬為了西西里島建立海軍。, en: The First Punic War begins; Rome builds a navy to fight for Sicily., entity: first-punic-war }
+    - { year: 218 BCE, zh: 漢尼拔翻越阿爾卑斯山。羅馬在坎尼慘敗，卻沒有屈服。, en: Hannibal crosses the Alps. Rome is crushed at Cannae but does not give in., entity: second-punic-war }
+    - { year: 146 BCE, zh: 迦太基與科林斯都在這一年被毀，羅馬成為地中海霸主。, en: Carthage and Corinth are both destroyed this year, leaving Rome dominant in the Mediterranean., entity: destruction-of-carthage }
+    - { year: 44 BCE, zh: 凱撒征服高盧後掌權，隨後遇刺，內戰再起。, en: "After conquering Gaul, Caesar takes power and is assassinated; civil war returns.", entity: assassination-of-caesar }
+    - { year: 27 BCE, zh: 屋大維獲得「奧古斯都」稱號，元首制開始。, en: Octavian receives the title Augustus and the Principate begins., entity: roman-empire }
+    - { year: 117, zh: 圖拉真去世前後，帝國領土達到最大。, en: "Around the death of Trajan, the empire reaches its greatest extent.", entity: roman-empire }
+    - { year: 235, zh: 三世紀危機：皇帝頻繁更替，邊境受壓，帝國一度分裂。, en: "The crisis of the third century: emperors change rapidly, the frontiers are under pressure and the empire briefly splits.", entity: dominate }
+    - { year: 330, zh: 君士坦丁堡落成，帝國重心東移。, en: Constantinople is dedicated and the empire’s centre moves east., entity: founding-of-constantinople }
+    - { year: 395, zh: 狄奧多西一世去世，東西兩部由兩位皇帝分治，此後未再統一。, en: Theodosius I dies. East and west have separate emperors and are never reunited., entity: byzantine-empire }
+    - { year: 476, zh: 西羅馬末代皇帝退位，東羅馬帝國仍持續近千年。, en: The last western emperor is deposed; the eastern empire lasts almost another thousand years., entity: fall-of-western-rome }
+- id: mongol-expansion
+  name: 蒙古帝國的擴張
+  englishName: The Mongol Expansion
+  summary: 1206 年統一草原後，數十年內橫跨歐亞，再分裂為四大汗國。
+  summaryEn: After uniting the steppe in 1206, the empire spanned Eurasia within decades and then divided into khanates.
+  from: 1200
+  to: 1370
+  step: 5
+  bbox: [20, 14, 145, 62]
+  highlight: [Mongol Empire, Yuan Dynasty, Golden Horde, Ilkhanate, Chagatai Khanate]
+  evidence: boundaries
+  captions:
+    - { year: 1200, zh: 蒙古高原上諸部林立，鐵木真正在整合各部。, en: The plateau is divided among many peoples; Temüjin is bringing them together., entity: genghis-khan }
+    - { year: 1206, zh: 鐵木真受推舉為成吉思汗，蒙古帝國建立。, en: Temüjin is proclaimed Genghis Khan and the Mongol Empire begins., entity: founding-of-mongol-empire }
+    - { year: 1219, zh: 西征花剌子模，中亞多座城市被毀。, en: The campaign against Khwarazm destroys several Central Asian cities., entity: mongol-conquest-of-khwarazm }
+    - { year: 1227, zh: 成吉思汗去世，窩闊台於 1229 年繼位。, en: Genghis Khan dies; Ögedei succeeds him in 1229., entity: genghis-khan }
+    - { year: 1234, zh: 蒙古與南宋聯軍滅金。, en: The Mongols and Southern Song destroy the Jin., entity: jin-dynasty-jurchen }
+    - { year: 1241, zh: 拔都的西征軍進入波蘭與匈牙利，隔年撤回。, en: Batu’s armies enter Poland and Hungary and withdraw the following year., entity: battle-of-legnica }
+    - { year: 1258, zh: 旭烈兀攻陷巴格達。, en: Hülegü takes Baghdad., entity: siege-of-baghdad }
+    - { year: 1260, zh: 艾因賈魯之戰使西進停頓；大汗之位的爭奪使帝國走向分裂。, en: The defeat at Ain Jalut halts the westward advance; a struggle for the throne begins to split the empire., entity: battle-of-ain-jalut }
+    - { year: 1279, zh: 元朝滅南宋。, en: The Yuan complete the conquest of the Southern Song., entity: battle-of-yamen }
+    - { year: 1294, zh: 忽必烈去世。元朝與欽察、伊兒、察合台汗國各自為政。, en: "Kublai dies. The Yuan, Golden Horde, Ilkhanate and Chagatai Khanate go their own ways.", entity: kublai-khan }
+    - { year: 1335, zh: 伊兒汗國瓦解。, en: The Ilkhanate breaks up., entity: ilkhanate }
+    - { year: 1368, zh: 明朝建立，元廷退回草原。, en: The Ming are founded and the Yuan court retreats to the steppe., entity: ming-dynasty }
+- id: age-of-exploration
+  name: 大航海時代
+  englishName: The Age of Exploration
+  summary: 從鄭和與葡萄牙人的航行，到西班牙征服美洲。
+  summaryEn: From the voyages of Zheng He and the Portuguese to the Spanish conquest of the Americas.
+  from: 1400
+  to: 1650
+  step: 10
+  bbox: [-120, -50, 140, 60]
+  highlight: [(Portuguese Empire), Portuguese Empire, (Spanish Empire), Spanish Empire, (Dutch Republic), Dutch East India Company]
+  evidence: boundaries
+  captions:
+    - { year: 1405, zh: 鄭和開始第一次遠航。, en: Zheng He sets out on his first voyage., entity: zheng-he-voyages }
+    - { year: 1415, zh: 葡萄牙攻占北非休達，之後沿非洲西岸南下。, en: Portugal takes Ceuta in North Africa and then works down the west coast., entity: portuguese-empire }
+    - { year: 1453, zh: 鄂圖曼攻下君士坦丁堡。, en: The Ottomans take Constantinople., entity: fall-of-constantinople }
+    - { year: 1492, zh: 哥倫布橫渡大西洋，抵達加勒比海。, en: Columbus crosses the Atlantic to the Caribbean., entity: columbus-landfall }
+    - { year: 1498, zh: 達伽馬抵達印度。葡萄牙的勢力以沿海據點為主，地圖上的面積因此很小。, en: "Vasco da Gama reaches India. Portuguese power rests on coastal posts, so it covers little area on the map.", entity: da-gama-calicut }
+    - { year: 1521, zh: 特諾奇提特蘭陷落；同年麥哲倫死於菲律賓。, en: Tenochtitlan falls; Magellan dies in the Philippines the same year., entity: fall-of-tenochtitlan }
+    - { year: 1532, zh: 皮薩羅俘虜印加君主。, en: Pizarro captures the Inca ruler., entity: battle-of-cajamarca }
+    - { year: 1600, zh: 英國與荷蘭相繼成立東印度公司，加入亞洲貿易競爭。, en: England and the Netherlands found East India companies and join the contest for Asian trade., entity: british-empire }
+    - { year: 1624, zh: 荷蘭東印度公司在台灣大員建立據點。, en: The Dutch East India Company sets up a base at Tayouan in Taiwan., entity: dutch-arrive-in-taiwan }
+- id: sengoku-japan
+  name: 日本戰國
+  englishName: Sengoku Japan
+  summary: 從應仁之亂到大坂之役。各大名領地沒有可用的開放疆界資料，因此以事件呈現。
+  summaryEn: From the Ōnin War to the Siege of Osaka. No usable open boundary data exists for the lords’ domains, so events are shown instead.
+  from: 1467
+  to: 1615
+  step: 1
+  bbox: [129, 30.5, 142, 41.5]
+  highlight: []
+  evidence: events
+  captions:
+    - { year: 1467, zh: 應仁之亂爆發，京都淪為戰場。, en: The Ōnin War turns Kyoto into a battlefield., entity: onin-war }
+    - { year: 1478, zh: 幕府威信不再，各地大名自立。地圖上只有一整塊，並不代表當時由單一政權統治。, en: "The shogunate has lost its hold and lords rule their own domains. The map shows a single block, but no single power governed it.", entity: sengoku-period }
+    - { year: 1543, zh: 火繩槍傳入種子島。, en: Matchlocks arrive at Tanegashima., entity: firearms-reach-japan }
+    - { year: 1560, zh: 織田信長在桶狹間擊敗今川義元。, en: Oda Nobunaga defeats Imagawa Yoshimoto at Okehazama., entity: battle-of-okehazama }
+    - { year: 1573, zh: 信長驅逐將軍足利義昭，室町幕府實質結束。, en: Nobunaga drives out the shōgun Ashikaga Yoshiaki and the Muromachi shogunate effectively ends., entity: oda-nobunaga }
+    - { year: 1575, zh: 長篠之戰，武田氏受到重創。, en: The Takeda are badly beaten at Nagashino., entity: battle-of-nagashino }
+    - { year: 1582, zh: 本能寺之變，信長身亡，秀吉接手統一。, en: Nobunaga dies in the Honnō-ji Incident and Hideyoshi takes over unification., entity: honnoji-incident }
+    - { year: 1590, zh: 秀吉平定關東與奧羽，完成全國統一。, en: Hideyoshi subdues the Kantō and the northeast and completes unification., entity: toyotomi-hideyoshi }
+    - { year: 1592, zh: 秀吉出兵朝鮮。, en: Hideyoshi invades Korea., entity: imjin-war }
+    - { year: 1600, zh: 關原之戰，德川家康取得主導權。, en: Tokugawa Ieyasu wins control at Sekigahara., entity: battle-of-sekigahara }
+    - { year: 1615, zh: 大坂城陷落，豐臣氏滅亡。, en: Osaka Castle falls and the Toyotomi are destroyed., entity: siege-of-osaka }
+- id: world-war-one
+  name: 第一次世界大戰
+  englishName: World War I
+  summary: 戰爭期間與戰後的歐洲與中東版圖。疆界資料反映國家領土，不是每日戰線。
+  summaryEn: Europe and the Middle East during and after the war. The boundaries show state territory, not daily front lines.
+  from: 1912
+  to: 1924
+  step: 1
+  bbox: [-10, 28, 50, 62]
+  highlight: [German Empire, Austria-Hungary, Ottoman Empire, Russian Empire]
+  evidence: boundaries
+  captions:
+    - { year: 1912, zh: 巴爾幹戰爭使鄂圖曼失去大部分歐洲領土，同盟對立加劇。, en: The Balkan Wars cost the Ottomans most of their European lands as rival alliances harden., entity: ottoman-empire }
+    - { year: 1914, zh: 塞拉耶佛事件引發連鎖宣戰。, en: The Sarajevo assassination sets off a chain of declarations of war., entity: sarajevo-assassination }
+    - { year: 1915, zh: 西線陷入壕溝戰，協約國進攻加里波利。, en: The west is locked in trench warfare and the Allies attack Gallipoli., entity: gallipoli-campaign }
+    - { year: 1916, zh: 凡爾登與索姆河戰役造成巨大傷亡。, en: Verdun and the Somme cause enormous casualties., entity: battle-of-verdun }
+    - { year: 1917, zh: 俄國革命爆發，美國參戰。, en: Revolution breaks out in Russia and the United States enters the war., entity: russian-revolution }
+    - { year: 1918, zh: 停戰。德意志、奧匈與俄羅斯三大帝國都已瓦解。, en: "Armistice. The German, Austro-Hungarian and Russian empires have all fallen.", entity: world-war-i }
+    - { year: 1919, zh: 凡爾賽條約與其他和約重畫中東歐疆界。, en: The Treaty of Versailles and other settlements redraw the borders of central and eastern Europe., entity: treaty-of-versailles }
+    - { year: 1923, zh: 土耳其共和國成立，鄂圖曼時代結束。, en: The Republic of Turkey is founded and the Ottoman era is over., entity: ottoman-empire }
+- id: world-war-two
+  name: 第二次世界大戰
+  englishName: World War II
+  summary: 1936 至 1950 年的歐洲與東亞。疆界資料為年度快照，不能代表戰線。
+  summaryEn: Europe and East Asia from 1936 to 1950. The boundaries are yearly snapshots, not front lines.
+  from: 1936
+  to: 1950
+  step: 1
+  bbox: [-12, -12, 155, 66]
+  highlight: [Nazi Germany, Empire of Japan, Union of Soviet Socialist Republics]
+  evidence: boundaries
+  captions:
+    - { year: 1936, zh: 德國重新武裝，日本已控制中國東北。, en: Germany is rearming and Japan already controls Manchuria., entity: mukden-incident }
+    - { year: 1937, zh: 盧溝橋事變後，中日全面戰爭爆發。, en: The Marco Polo Bridge Incident leads to full-scale war between China and Japan., entity: marco-polo-bridge-incident }
+    - { year: 1939, zh: 德國入侵波蘭，歐洲戰爭開始。, en: Germany invades Poland and war begins in Europe., entity: invasion-of-poland }
+    - { year: 1940, zh: 法國在六週內戰敗。, en: France is defeated in six weeks., entity: battle-of-france }
+    - { year: 1941, zh: 德國進攻蘇聯；年底日本襲擊珍珠港。, en: Germany invades the Soviet Union; in December Japan attacks Pearl Harbor., entity: operation-barbarossa }
+    - { year: 1942, zh: 中途島與史達林格勒成為轉捩點。, en: Midway and Stalingrad mark turning points., entity: battle-of-stalingrad }
+    - { year: 1944, zh: 盟軍登陸諾曼第。, en: The Allies land in Normandy., entity: normandy-landings }
+    - { year: 1945, zh: 德國於五月投降，日本在原子彈轟炸與蘇聯參戰後於八月投降。, en: "Germany surrenders in May; Japan in August, after the atomic bombings and Soviet entry into the war.", entity: surrender-of-japan }
+    - { year: 1947, zh: 冷戰格局逐漸形成。, en: The lines of the Cold War are taking shape., entity: cold-war }
+    - { year: 1949, zh: 中華人民共和國成立，中華民國政府遷台；兩個德國成立。, en: "The People’s Republic of China is founded, the Republic of China government moves to Taiwan, and two German states are created.", entity: founding-of-prc }

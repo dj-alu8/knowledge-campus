@@ -1,0 +1,120 @@
+{
+  "id": "world-history",
+  "name": "世界歷史",
+  "englishName": "World History",
+  "icon": "🏛️",
+  "description": "以地點與時間相連的世界史。每一筆都能在歷史地圖上找到，並標示年代精度與資料來源。",
+  "color": "#8a5a2b",
+  "domain": "人文歷史",
+  "order": 30,
+  "shelves": [
+    {
+      "id": "world-history/events",
+      "name": "歷史事件",
+      "englishName": "Events",
+      "description": "戰爭、條約、探索與社會變革。"
+    },
+    {
+      "id": "world-history/people",
+      "name": "歷史人物",
+      "englishName": "People",
+      "description": "留下影響的人，以及他們身處的時代。"
+    },
+    {
+      "id": "world-history/polities",
+      "name": "政權與王朝",
+      "englishName": "Polities and Dynasties",
+      "description": "國家、帝國與朝代的興衰。"
+    },
+    {
+      "id": "world-history/civilizations",
+      "name": "文明",
+      "englishName": "Civilizations",
+      "description": "長期延續的文化與社會傳統。"
+    },
+    {
+      "id": "world-history/periods",
+      "name": "歷史時期",
+      "englishName": "Periods",
+      "description": "各地區的歷史分期。時期可以重疊，分期多半是後世的整理。"
+    },
+    {
+      "id": "world-history/places",
+      "name": "歷史地點",
+      "englishName": "Places",
+      "description": "城市、遺址與重要地標。"
+    },
+    {
+      "id": "world-history/routes",
+      "name": "路線",
+      "englishName": "Routes",
+      "description": "貿易、探索與遷徙的路線。"
+    },
+    {
+      "id": "world-history/boundaries",
+      "name": "歷史疆界",
+      "englishName": "Boundaries",
+      "description": "由你新增的疆界版本。內建疆界來自 Cliopatria 資料集，直接顯示在地圖上。"
+    },
+    {
+      "id": "world-history/taiwan",
+      "name": "台灣",
+      "englishName": "Taiwan",
+      "description": "台灣相關的時期、事件與人物。"
+    },
+    {
+      "id": "world-history/china",
+      "name": "中國",
+      "englishName": "China",
+      "description": "中國相關的時期、事件與人物。"
+    },
+    {
+      "id": "world-history/japan",
+      "name": "日本",
+      "englishName": "Japan",
+      "description": "日本相關的時期、事件與人物。"
+    },
+    {
+      "id": "world-history/korea",
+      "name": "朝鮮半島",
+      "englishName": "Korean Peninsula",
+      "description": "朝鮮半島相關的時期、事件與人物。"
+    },
+    {
+      "id": "world-history/mongolia",
+      "name": "蒙古高原",
+      "englishName": "Mongolian Plateau",
+      "description": "草原帝國與蒙古相關的內容。"
+    },
+    {
+      "id": "world-history/europe",
+      "name": "歐洲",
+      "englishName": "Europe",
+      "description": "歐洲相關的時期、事件與人物。"
+    },
+    {
+      "id": "world-history/greece",
+      "name": "希臘",
+      "englishName": "Greece",
+      "description": "從青銅時代到近現代的希臘。"
+    },
+    {
+      "id": "world-history/rome",
+      "name": "羅馬與義大利",
+      "englishName": "Rome and Italy",
+      "description": "從羅馬建城到現代義大利。"
+    },
+    {
+      "id": "world-history/middle-east",
+      "name": "中東",
+      "englishName": "Middle East",
+      "description": "從兩河流域到當代中東。"
+    },
+    {
+      "id": "world-history/egypt",
+      "name": "埃及",
+      "englishName": "Egypt",
+      "description": "從早王朝到近現代的埃及。"
+    }
+  ]
+}

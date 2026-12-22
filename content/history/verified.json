@@ -1,0 +1,2413 @@
+{
+ "invention-of-cuneiform": {
+  "q": "Q401",
+  "enwiki": "Cuneiform",
+  "zhwiki": "楔形文字"
+ },
+ "great-pyramid-of-giza": {
+  "q": "Q37200",
+  "enwiki": "Great Pyramid of Giza",
+  "zhwiki": "胡夫金字塔",
+  "place": true
+ },
+ "code-of-hammurabi": {
+  "q": "Q93304",
+  "enwiki": "Code of Hammurabi",
+  "zhwiki": "汉谟拉比法典"
+ },
+ "battle-of-kadesh": {
+  "q": "Q203729",
+  "enwiki": "Battle of Kadesh",
+  "zhwiki": "卡迭石战役",
+  "dates": true,
+  "place": true
+ },
+ "egyptian-hittite-treaty": {
+  "q": "Q253155",
+  "enwiki": "Egyptian–Hittite peace treaty",
+  "zhwiki": "埃及赫梯和約",
+  "dates": true
+ },
+ "late-bronze-age-collapse": {
+  "q": "Q1059758",
+  "enwiki": "Late Bronze Age collapse",
+  "zhwiki": "青銅時代晚期崩潰",
+  "dates": true
+ },
+ "battle-of-muye": {
+  "q": "Q1273506",
+  "enwiki": "Battle of Muye",
+  "zhwiki": "牧野之战",
+  "dates": true
+ },
+ "first-olympic-games": {
+  "q": "Q188468",
+  "enwiki": "Ancient Olympic Games",
+  "zhwiki": "古代奥林匹克运动会",
+  "dates": true
+ },
+ "founding-of-rome": {
+  "q": "Q1247524",
+  "enwiki": "Founding of Rome",
+  "zhwiki": "罗马的建立",
+  "dates": true
+ },
+ "fall-of-babylon": {
+  "q": "Q28169617",
+  "enwiki": "Fall of Babylon",
+  "zhwiki": "巴比倫陷落",
+  "dates": true,
+  "place": true
+ },
+ "cleisthenes-reforms": {
+  "q": "Q207634",
+  "enwiki": "Cleisthenes",
+  "zhwiki": "克里斯提尼",
+  "text": true
+ },
+ "battle-of-marathon": {
+  "q": "Q31900",
+  "enwiki": "Battle of Marathon",
+  "zhwiki": "马拉松战役",
+  "dates": true,
+  "place": true
+ },
+ "battle-of-thermopylae": {
+  "q": "Q131969",
+  "enwiki": "Battle of Thermopylae",
+  "zhwiki": "温泉关战役",
+  "dates": true,
+  "place": true
+ },
+ "battle-of-salamis": {
+  "q": "Q178850",
+  "enwiki": "Battle of Salamis",
+  "zhwiki": "薩拉米斯海戰",
+  "dates": true,
+  "place": true
+ },
+ "peloponnesian-war": {
+  "q": "Q33745",
+  "enwiki": "Peloponnesian War",
+  "zhwiki": "伯罗奔尼撒战争",
+  "dates": true
+ },
+ "trial-of-socrates": {
+  "q": "Q3110066",
+  "enwiki": "Trial of Socrates",
+  "dates": true
+ },
+ "shang-yang-reforms": {
+  "q": "Q351345",
+  "enwiki": "Shang Yang",
+  "zhwiki": "商鞅",
+  "text": true
+ },
+ "battle-of-gaugamela": {
+  "q": "Q179670",
+  "enwiki": "Battle of Gaugamela",
+  "zhwiki": "高加米拉戰役",
+  "dates": true,
+  "place": true
+ },
+ "death-of-alexander": {
+  "q": "Q5247391",
+  "enwiki": "Death of Alexander the Great",
+  "dates": true
+ },
+ "battle-of-changping": {
+  "q": "Q1195760",
+  "enwiki": "Battle of Changping",
+  "zhwiki": "长平之战",
+  "dates": true,
+  "place": true
+ },
+ "first-punic-war": {
+  "q": "Q6286",
+  "enwiki": "First Punic War",
+  "zhwiki": "第一次布匿战争",
+  "dates": true
+ },
+ "qin-unification": {
+  "q": "Q2986801",
+  "enwiki": "Qin's wars of unification",
+  "zhwiki": "秦灭六国之战",
+  "dates": true
+ },
+ "second-punic-war": {
+  "q": "Q6271",
+  "enwiki": "Second Punic War",
+  "zhwiki": "第二次布匿战争",
+  "dates": true
+ },
+ "burning-of-books": {
+  "q": "Q1147887",
+  "enwiki": "Burning of books and burying of scholars",
+  "zhwiki": "焚书坑儒"
+ },
+ "chu-han-contention": {
+  "q": "Q1151705",
+  "enwiki": "Chu–Han Contention",
+  "zhwiki": "楚汉战争",
+  "dates": true
+ },
+ "destruction-of-carthage": {
+  "q": "Q6334",
+  "enwiki": "Third Punic War",
+  "zhwiki": "第三次布匿战争",
+  "dates": true
+ },
+ "zhang-qian-mission": {
+  "q": "Q197276",
+  "enwiki": "Zhang Qian",
+  "zhwiki": "張騫"
+ },
+ "assassination-of-caesar": {
+  "q": "Q1025466",
+  "enwiki": "Assassination of Julius Caesar",
+  "zhwiki": "尤利烏斯·凱撒遇刺案",
+  "dates": true,
+  "place": true
+ },
+ "battle-of-actium": {
+  "q": "Q160387",
+  "enwiki": "Battle of Actium",
+  "zhwiki": "亚克兴海战",
+  "dates": true,
+  "place": true
+ },
+ "crucifixion-of-jesus": {
+  "q": "Q51636",
+  "enwiki": "Crucifixion of Jesus",
+  "zhwiki": "耶穌被釘十字架",
+  "dates": true,
+  "place": true
+ },
+ "eruption-of-vesuvius": {
+  "q": "Q2411998",
+  "enwiki": "Eruption of Mount Vesuvius in 79 AD",
+  "zhwiki": "西元79年維蘇威火山爆發",
+  "dates": true,
+  "place": true
+ },
+ "cai-lun-papermaking": {
+  "q": "Q229235",
+  "enwiki": "Cai Lun",
+  "zhwiki": "蔡伦",
+  "text": true
+ },
+ "yellow-turban-rebellion": {
+  "q": "Q751743",
+  "enwiki": "Yellow Turban Rebellion",
+  "zhwiki": "黃巾之亂",
+  "dates": true
+ },
+ "battle-of-red-cliffs": {
+  "q": "Q830059",
+  "enwiki": "Battle of Red Cliffs",
+  "zhwiki": "赤壁之戰",
+  "dates": true,
+  "place": true
+ },
+ "edict-of-milan": {
+  "q": "Q180764",
+  "enwiki": "Edict of Milan",
+  "zhwiki": "米兰敕令 (君士坦丁)",
+  "text": true
+ },
+ "founding-of-constantinople": {
+  "q": "Q16869",
+  "enwiki": "Constantinople",
+  "zhwiki": "君士坦丁堡",
+  "dates": true,
+  "place": true
+ },
+ "sack-of-rome-410": {
+  "q": "Q1463845",
+  "enwiki": "Sack of Rome (410)",
+  "zhwiki": "罗马之劫 (410年)",
+  "dates": true,
+  "place": true
+ },
+ "fall-of-western-rome": {
+  "q": "Q608613",
+  "enwiki": "Fall of the Western Roman Empire",
+  "zhwiki": "罗马帝国的衰落",
+  "dates": true
+ },
+ "hagia-sophia-completed": {
+  "q": "Q12506",
+  "enwiki": "Hagia Sophia",
+  "zhwiki": "阿亚索菲亚",
+  "dates": true,
+  "place": true
+ },
+ "plague-of-justinian": {
+  "q": "Q821711",
+  "enwiki": "Plague of Justinian",
+  "zhwiki": "查士丁尼大瘟疫",
+  "text": true
+ },
+ "hijra": {
+  "q": "Q131482",
+  "enwiki": "Hijrah",
+  "zhwiki": "希吉拉",
+  "dates": true
+ },
+ "taika-reform": {
+  "q": "Q570140",
+  "enwiki": "Taika Reform",
+  "zhwiki": "大化改新",
+  "dates": true
+ },
+ "battle-of-baekgang": {
+  "q": "Q608727",
+  "enwiki": "Battle of Baekgang",
+  "zhwiki": "白江口之战",
+  "dates": true,
+  "place": true
+ },
+ "battle-of-karbala": {
+  "q": "Q626058",
+  "enwiki": "Battle of Karbala",
+  "zhwiki": "卡尔巴拉战役",
+  "dates": true,
+  "place": true
+ },
+ "battle-of-tours": {
+  "q": "Q173077",
+  "enwiki": "Battle of Tours",
+  "zhwiki": "圖爾戰役",
+  "dates": true,
+  "place": true
+ },
+ "battle-of-talas": {
+  "q": "Q492415",
+  "enwiki": "Battle of Talas",
+  "zhwiki": "怛罗斯战役",
+  "dates": true,
+  "place": true
+ },
+ "an-lushan-rebellion": {
+  "q": "Q253774",
+  "enwiki": "An Lushan rebellion",
+  "zhwiki": "安史之亂",
+  "dates": true
+ },
+ "founding-of-baghdad": {
+  "q": "Q1191316",
+  "enwiki": "Round City of Baghdad",
+  "zhwiki": "巴格达圆城",
+  "dates": true,
+  "place": true
+ },
+ "coronation-of-charlemagne": {
+  "q": "Q3044",
+  "enwiki": "Charlemagne",
+  "zhwiki": "查理曼",
+  "text": true
+ },
+ "treaty-of-verdun": {
+  "q": "Q134840",
+  "enwiki": "Treaty of Verdun",
+  "zhwiki": "凡尔登条约",
+  "dates": true
+ },
+ "battle-of-hastings": {
+  "q": "Q83224",
+  "enwiki": "Battle of Hastings",
+  "zhwiki": "黑斯廷斯之战",
+  "dates": true,
+  "place": true
+ },
+ "first-crusade": {
+  "q": "Q51649",
+  "enwiki": "First Crusade",
+  "zhwiki": "第一次十字军东征",
+  "dates": true
+ },
+ "jingkang-incident": {
+  "q": "Q1326831",
+  "enwiki": "Jingkang incident",
+  "zhwiki": "靖康之变",
+  "text": true
+ },
+ "battle-of-dan-no-ura": {
+  "q": "Q968676",
+  "enwiki": "Battle of Dan-no-ura",
+  "zhwiki": "壇之浦之戰",
+  "dates": true,
+  "place": true
+ },
+ "founding-of-mongol-empire": {
+  "q": "Q12557",
+  "enwiki": "Mongol Empire",
+  "zhwiki": "蒙古帝国",
+  "dates": true
+ },
+ "magna-carta": {
+  "q": "Q12519",
+  "enwiki": "Magna Carta",
+  "zhwiki": "大憲章",
+  "dates": true
+ },
+ "mongol-conquest-of-khwarazm": {
+  "q": "Q431177",
+  "enwiki": "Mongol invasion of the Khwarazmian Empire",
+  "zhwiki": "蒙古征服花剌子模",
+  "dates": true
+ },
+ "battle-of-legnica": {
+  "q": "Q159512",
+  "enwiki": "Battle of Legnica",
+  "zhwiki": "莱格尼察战役",
+  "dates": true,
+  "place": true
+ },
+ "siege-of-baghdad": {
+  "q": "Q369560",
+  "enwiki": "Siege of Baghdad",
+  "zhwiki": "巴格达之战 (1258年)",
+  "dates": true,
+  "place": true
+ },
+ "battle-of-ain-jalut": {
+  "q": "Q244356",
+  "enwiki": "Battle of Ain Jalut",
+  "zhwiki": "阿音札鲁特战役",
+  "dates": true,
+  "place": true
+ },
+ "mongol-invasions-of-japan": {
+  "q": "Q208156",
+  "enwiki": "Mongol invasions of Japan",
+  "zhwiki": "元日战争",
+  "dates": true
+ },
+ "battle-of-yamen": {
+  "q": "Q1078359",
+  "enwiki": "Battle of Yamen",
+  "zhwiki": "崖门海战",
+  "dates": true,
+  "place": true
+ },
+ "hundred-years-war": {
+  "q": "Q12551",
+  "enwiki": "Hundred Years' War",
+  "zhwiki": "百年战争",
+  "dates": true
+ },
+ "black-death": {
+  "q": "Q42005",
+  "enwiki": "Black Death",
+  "zhwiki": "黑死病",
+  "dates": true
+ },
+ "founding-of-joseon": {
+  "q": "Q378483",
+  "enwiki": "Taejo of Joseon",
+  "zhwiki": "朝鲜太祖",
+  "text": true
+ },
+ "zheng-he-voyages": {
+  "q": "Q699127",
+  "enwiki": "Ming treasure voyages",
+  "zhwiki": "郑和下西洋",
+  "dates": true
+ },
+ "creation-of-hangul": {
+  "q": "Q18990",
+  "enwiki": "Hunminjeongeum",
+  "zhwiki": "訓民正音",
+  "dates": true
+ },
+ "fall-of-constantinople": {
+  "q": "Q160077",
+  "enwiki": "Fall of Constantinople",
+  "zhwiki": "君士坦丁堡陷落",
+  "dates": true,
+  "place": true
+ },
+ "gutenberg-bible": {
+  "q": "Q158075",
+  "enwiki": "Gutenberg Bible",
+  "zhwiki": "古腾堡圣经",
+  "text": true
+ },
+ "onin-war": {
+  "q": "Q385676",
+  "enwiki": "Ōnin War",
+  "zhwiki": "应仁之乱",
+  "dates": true,
+  "place": true
+ },
+ "columbus-landfall": {
+  "q": "Q18578423",
+  "enwiki": "Voyages of Christopher Columbus",
+  "dates": true
+ },
+ "treaty-of-tordesillas": {
+  "q": "Q180897",
+  "enwiki": "Treaty of Tordesillas",
+  "zhwiki": "托德西利亚斯条约",
+  "dates": true
+ },
+ "da-gama-calicut": {
+  "q": "Q951383",
+  "enwiki": "Portuguese discovery of the sea route to India",
+  "dates": true
+ },
+ "ninety-five-theses": {
+  "q": "Q157506",
+  "enwiki": "Ninety-five Theses",
+  "zhwiki": "九十五条论纲",
+  "text": true
+ },
+ "magellan-circumnavigation": {
+  "q": "Q1225170",
+  "enwiki": "Magellan expedition",
+  "zhwiki": "麥哲倫探險隊",
+  "dates": true
+ },
+ "fall-of-tenochtitlan": {
+  "q": "Q593267",
+  "enwiki": "Fall of Tenochtitlan",
+  "dates": true,
+  "place": true
+ },
+ "battle-of-cajamarca": {
+  "q": "Q1425362",
+  "enwiki": "Battle of Cajamarca",
+  "zhwiki": "卡哈马卡战役",
+  "dates": true,
+  "place": true
+ },
+ "firearms-reach-japan": {
+  "q": "Q358057",
+  "enwiki": "Tanegashima (gun)",
+  "zhwiki": "鐵炮",
+  "text": true
+ },
+ "battle-of-okehazama": {
+  "q": "Q349422",
+  "enwiki": "Battle of Okehazama",
+  "zhwiki": "桶狹間之戰",
+  "dates": true,
+  "place": true
+ },
+ "battle-of-lepanto": {
+  "q": "Q165425",
+  "enwiki": "Battle of Lepanto",
+  "zhwiki": "勒班陀海戰",
+  "dates": true,
+  "place": true
+ },
+ "battle-of-nagashino": {
+  "q": "Q428369",
+  "enwiki": "Battle of Nagashino",
+  "zhwiki": "長篠之戰",
+  "dates": true,
+  "place": true
+ },
+ "honnoji-incident": {
+  "q": "Q169598",
+  "enwiki": "Honnō-ji Incident",
+  "zhwiki": "本能寺之变",
+  "dates": true,
+  "place": true
+ },
+ "imjin-war": {
+  "q": "Q576338",
+  "enwiki": "Imjin War",
+  "zhwiki": "萬曆朝鮮之役",
+  "dates": true
+ },
+ "battle-of-sekigahara": {
+  "q": "Q234188",
+  "enwiki": "Battle of Sekigahara",
+  "zhwiki": "關原之戰",
+  "dates": true,
+  "place": true
+ },
+ "siege-of-osaka": {
+  "q": "Q475780",
+  "enwiki": "Siege of Osaka",
+  "zhwiki": "大坂之役",
+  "dates": true,
+  "place": true
+ },
+ "thirty-years-war": {
+  "q": "Q2487",
+  "enwiki": "Thirty Years' War",
+  "zhwiki": "三十年戰爭",
+  "dates": true
+ },
+ "dutch-arrive-in-taiwan": {
+  "q": "Q20706255",
+  "enwiki": "Fort Zeelandia (Taiwan)",
+  "zhwiki": "安平古堡",
+  "dates": true,
+  "place": true
+ },
+ "sakoku-edicts": {
+  "q": "Q332075",
+  "enwiki": "Sakoku",
+  "zhwiki": "锁国 (日本)",
+  "text": true
+ },
+ "fall-of-beijing-1644": {
+  "q": "Q3427966",
+  "enwiki": "Transition from Ming to Qing",
+  "zhwiki": "明清战争",
+  "text": true
+ },
+ "peace-of-westphalia": {
+  "q": "Q150995",
+  "enwiki": "Peace of Westphalia",
+  "zhwiki": "威斯特伐利亚和约",
+  "dates": true,
+  "place": true
+ },
+ "guo-huaiyi-rebellion": {
+  "q": "Q6165289",
+  "enwiki": "Guo Huaiyi rebellion",
+  "zhwiki": "郭懷一事件",
+  "dates": true
+ },
+ "siege-of-fort-zeelandia": {
+  "q": "Q697621",
+  "enwiki": "Siege of Fort Zeelandia",
+  "zhwiki": "鄭成功攻臺之役",
+  "dates": true,
+  "place": true
+ },
+ "battle-of-penghu": {
+  "q": "Q276656",
+  "enwiki": "Battle of Penghu",
+  "zhwiki": "澎湖海战",
+  "dates": true,
+  "place": true
+ },
+ "principia-published": {
+  "q": "Q205921",
+  "enwiki": "Philosophiæ Naturalis Principia Mathematica",
+  "zhwiki": "自然哲学的数学原理",
+  "text": true
+ },
+ "lin-shuangwen-rebellion": {
+  "q": "Q499468",
+  "enwiki": "Lin Shuangwen rebellion",
+  "zhwiki": "林爽文事件",
+  "dates": true
+ },
+ "declaration-of-independence": {
+  "q": "Q127912",
+  "enwiki": "United States Declaration of Independence",
+  "zhwiki": "美國獨立宣言",
+  "dates": true,
+  "place": true
+ },
+ "french-revolution": {
+  "q": "Q6534",
+  "enwiki": "French Revolution",
+  "zhwiki": "法国大革命",
+  "dates": true
+ },
+ "french-campaign-in-egypt": {
+  "q": "Q253684",
+  "enwiki": "French invasion of Egypt and Syria",
+  "zhwiki": "法國入侵埃及與敘利亞",
+  "dates": true
+ },
+ "battle-of-austerlitz": {
+  "q": "Q134114",
+  "enwiki": "Battle of Austerlitz",
+  "zhwiki": "奧斯特利茨之戰",
+  "dates": true,
+  "place": true
+ },
+ "battle-of-waterloo": {
+  "q": "Q48314",
+  "enwiki": "Battle of Waterloo",
+  "zhwiki": "滑鐵盧之戰",
+  "dates": true,
+  "place": true
+ },
+ "greek-war-of-independence": {
+  "q": "Q182062",
+  "enwiki": "Greek War of Independence",
+  "zhwiki": "希腊独立战争",
+  "dates": true
+ },
+ "first-opium-war": {
+  "q": "Q191282",
+  "enwiki": "First Opium War",
+  "zhwiki": "第一次鸦片战争",
+  "dates": true
+ },
+ "taiping-rebellion": {
+  "q": "Q192408",
+  "enwiki": "Taiping Rebellion",
+  "zhwiki": "太平天國之亂",
+  "dates": true
+ },
+ "perry-expedition": {
+  "q": "Q7169780",
+  "enwiki": "Perry Expedition",
+  "zhwiki": "黑船來航",
+  "dates": true
+ },
+ "proclamation-of-kingdom-of-italy": {
+  "q": "Q3922436",
+  "enwiki": "Proclamation of the Kingdom of Italy",
+  "dates": true
+ },
+ "meiji-restoration": {
+  "q": "Q8707",
+  "enwiki": "Meiji Restoration",
+  "zhwiki": "明治维新",
+  "dates": true
+ },
+ "opening-of-suez-canal": {
+  "q": "Q899",
+  "enwiki": "Suez Canal",
+  "zhwiki": "苏伊士运河",
+  "place": true,
+  "text": true
+ },
+ "proclamation-of-german-empire": {
+  "q": "Q10354157",
+  "enwiki": "Proclamation of the German Empire",
+  "zhwiki": "德意志帝國宣告成立",
+  "dates": true,
+  "place": true
+ },
+ "mudan-incident": {
+  "q": "Q703942",
+  "enwiki": "1874 Japanese expedition to Taiwan",
+  "zhwiki": "牡丹社事件",
+  "dates": true
+ },
+ "first-sino-japanese-war": {
+  "q": "Q178687",
+  "enwiki": "First Sino-Japanese War",
+  "zhwiki": "甲午战争",
+  "dates": true
+ },
+ "treaty-of-shimonoseki": {
+  "q": "Q269655",
+  "enwiki": "Treaty of Shimonoseki",
+  "zhwiki": "马关条约",
+  "dates": true
+ },
+ "republic-of-formosa": {
+  "q": "Q319881",
+  "enwiki": "Republic of Formosa",
+  "zhwiki": "臺灣民主國",
+  "dates": true
+ },
+ "russo-japanese-war": {
+  "q": "Q159950",
+  "enwiki": "Russo-Japanese War",
+  "zhwiki": "日俄战争",
+  "dates": true
+ },
+ "xinhai-revolution": {
+  "q": "Q190517",
+  "enwiki": "1911 Revolution",
+  "zhwiki": "辛亥革命",
+  "dates": true
+ },
+ "mongolian-independence-1911": {
+  "q": "Q838303",
+  "enwiki": "Mongolian Revolution of 1911",
+  "zhwiki": "外蒙古独立",
+  "place": true,
+  "text": true
+ },
+ "sarajevo-assassination": {
+  "q": "Q192050",
+  "enwiki": "Assassination of Archduke Franz Ferdinand",
+  "zhwiki": "萨拉热窝事件",
+  "dates": true,
+  "place": true
+ },
+ "battle-of-the-marne": {
+  "q": "Q190712",
+  "enwiki": "First Battle of the Marne",
+  "zhwiki": "第一次马恩河战役",
+  "dates": true,
+  "place": true
+ },
+ "gallipoli-campaign": {
+  "q": "Q164983",
+  "enwiki": "Gallipoli campaign",
+  "zhwiki": "加里波利之战",
+  "dates": true,
+  "place": true
+ },
+ "battle-of-verdun": {
+  "q": "Q130847",
+  "enwiki": "Battle of Verdun",
+  "zhwiki": "凡尔登战役",
+  "dates": true,
+  "place": true
+ },
+ "russian-revolution": {
+  "q": "Q8729",
+  "enwiki": "Russian Revolution",
+  "zhwiki": "1917年俄国革命",
+  "dates": true
+ },
+ "march-first-movement": {
+  "q": "Q482525",
+  "enwiki": "March First Movement",
+  "zhwiki": "三一運動",
+  "dates": true
+ },
+ "treaty-of-versailles": {
+  "q": "Q8736",
+  "enwiki": "Treaty of Versailles",
+  "zhwiki": "凡尔赛条约",
+  "dates": true
+ },
+ "mongolian-revolution-1921": {
+  "q": "Q2081446",
+  "enwiki": "Mongolian Revolution of 1921",
+  "zhwiki": "1921年蒙古革命",
+  "dates": true
+ },
+ "discovery-of-tutankhamun": {
+  "q": "Q2533735",
+  "enwiki": "Discovery of the tomb of Tutankhamun",
+  "text": true
+ },
+ "great-kanto-earthquake": {
+  "q": "Q274498",
+  "enwiki": "Great Kantō Earthquake",
+  "zhwiki": "關東大地震",
+  "dates": true,
+  "place": true
+ },
+ "wushe-incident": {
+  "q": "Q714535",
+  "enwiki": "Musha Incident",
+  "zhwiki": "霧社事件",
+  "dates": true
+ },
+ "mukden-incident": {
+  "q": "Q242099",
+  "enwiki": "Mukden incident",
+  "zhwiki": "九一八事變",
+  "dates": true,
+  "place": true
+ },
+ "marco-polo-bridge-incident": {
+  "q": "Q219230",
+  "enwiki": "Marco Polo Bridge incident",
+  "zhwiki": "七七事变",
+  "dates": true,
+  "place": true
+ },
+ "nanjing-massacre": {
+  "q": "Q192055",
+  "enwiki": "Nanjing Massacre",
+  "zhwiki": "南京大屠殺",
+  "dates": true,
+  "place": true
+ },
+ "invasion-of-poland": {
+  "q": "Q150812",
+  "enwiki": "Invasion of Poland",
+  "zhwiki": "波蘭戰役",
+  "dates": true
+ },
+ "battle-of-france": {
+  "q": "Q151340",
+  "enwiki": "Battle of France",
+  "zhwiki": "法國戰役",
+  "dates": true
+ },
+ "operation-barbarossa": {
+  "q": "Q83055",
+  "enwiki": "Operation Barbarossa",
+  "zhwiki": "巴巴羅薩行動",
+  "dates": true
+ },
+ "the-holocaust": {
+  "q": "Q2763",
+  "enwiki": "The Holocaust",
+  "zhwiki": "納粹大屠殺",
+  "text": true
+ },
+ "attack-on-pearl-harbor": {
+  "q": "Q52418",
+  "enwiki": "Attack on Pearl Harbor",
+  "zhwiki": "珍珠港事件",
+  "dates": true,
+  "place": true
+ },
+ "battle-of-midway": {
+  "q": "Q173034",
+  "enwiki": "Battle of Midway",
+  "zhwiki": "中途岛海战",
+  "dates": true
+ },
+ "battle-of-stalingrad": {
+  "q": "Q38789",
+  "enwiki": "Battle of Stalingrad",
+  "zhwiki": "斯大林格勒战役",
+  "dates": true,
+  "place": true
+ },
+ "normandy-landings": {
+  "q": "Q16470",
+  "enwiki": "Normandy landings",
+  "zhwiki": "诺曼底登陆",
+  "dates": true,
+  "place": true
+ },
+ "atomic-bombing-of-hiroshima": {
+  "q": "Q488",
+  "enwiki": "Atomic bombings of Hiroshima and Nagasaki",
+  "zhwiki": "廣島與長崎原子彈爆炸",
+  "dates": true,
+  "place": true
+ },
+ "surrender-of-japan": {
+  "q": "Q6540361",
+  "enwiki": "Surrender of Japan",
+  "zhwiki": "日本投降",
+  "dates": true,
+  "place": true
+ },
+ "founding-of-united-nations": {
+  "q": "Q1065",
+  "enwiki": "United Nations",
+  "zhwiki": "联合国",
+  "dates": true
+ },
+ "february-28-incident": {
+  "q": "Q244939",
+  "enwiki": "February 28 incident",
+  "zhwiki": "二二八事件",
+  "dates": true
+ },
+ "israeli-declaration-of-independence": {
+  "q": "Q223732",
+  "enwiki": "Israeli Declaration of Independence",
+  "zhwiki": "以色列独立宣言",
+  "dates": true,
+  "place": true
+ },
+ "founding-of-prc": {
+  "q": "Q10872057",
+  "enwiki": "Proclamation of the People's Republic of China",
+  "zhwiki": "中華人民共和國中央人民政府成立典禮",
+  "dates": true
+ },
+ "roc-retreat-to-taiwan": {
+  "q": "Q16165653",
+  "enwiki": "Retreat of the government of the Republic of China to Taiwan",
+  "zhwiki": "中華民國政府播遷臺灣",
+  "dates": true
+ },
+ "korean-war": {
+  "q": "Q8663",
+  "enwiki": "Korean War",
+  "zhwiki": "朝鲜战争",
+  "dates": true
+ },
+ "egyptian-revolution-1952": {
+  "q": "Q1780431",
+  "enwiki": "Egyptian revolution of 1952",
+  "zhwiki": "7月23日革命",
+  "dates": true
+ },
+ "suez-crisis": {
+  "q": "Q49101",
+  "enwiki": "Suez Crisis",
+  "zhwiki": "第二次中东战争",
+  "dates": true
+ },
+ "treaty-of-rome": {
+  "q": "Q167457",
+  "enwiki": "Treaty of Rome",
+  "zhwiki": "羅馬條約",
+  "dates": true
+ },
+ "cultural-revolution": {
+  "q": "Q8690",
+  "enwiki": "Cultural Revolution",
+  "zhwiki": "文化大革命",
+  "dates": true
+ },
+ "fall-of-berlin-wall": {
+  "q": "Q69163529",
+  "enwiki": "Fall of the Berlin Wall",
+  "zhwiki": "柏林墙倒塌",
+  "dates": true,
+  "place": true
+ },
+ "dissolution-of-soviet-union": {
+  "q": "Q5167679",
+  "enwiki": "Dissolution of the Soviet Union",
+  "zhwiki": "苏联解体",
+  "dates": true
+ },
+ "taiwan-presidential-election-1996": {
+  "q": "Q431657",
+  "enwiki": "1996 Taiwanese presidential election",
+  "zhwiki": "1996年中華民國總統選舉",
+  "dates": true
+ },
+ "tohoku-earthquake-2011": {
+  "q": "Q36204",
+  "enwiki": "2011 Tōhoku earthquake and tsunami",
+  "zhwiki": "2011年日本東北地方太平洋近海地震",
+  "dates": true,
+  "place": true
+ },
+ "khufu": {
+  "q": "Q161904",
+  "enwiki": "Khufu",
+  "zhwiki": "胡夫"
+ },
+ "hammurabi": {
+  "q": "Q36359",
+  "enwiki": "Hammurabi",
+  "zhwiki": "汉谟拉比",
+  "dates": true
+ },
+ "hatshepsut": {
+  "q": "Q129234",
+  "enwiki": "Hatshepsut",
+  "zhwiki": "哈特谢普苏特",
+  "dates": true
+ },
+ "akhenaten": {
+  "q": "Q81794",
+  "enwiki": "Akhenaten",
+  "zhwiki": "阿肯那顿",
+  "dates": true
+ },
+ "ramesses-ii": {
+  "q": "Q1523",
+  "enwiki": "Ramesses II",
+  "zhwiki": "拉美西斯二世",
+  "dates": true
+ },
+ "cyrus-the-great": {
+  "q": "Q8423",
+  "enwiki": "Cyrus the Great",
+  "zhwiki": "居鲁士二世",
+  "dates": true
+ },
+ "darius-the-great": {
+  "q": "Q44387",
+  "enwiki": "Darius the Great",
+  "zhwiki": "大流士一世",
+  "dates": true
+ },
+ "confucius": {
+  "q": "Q4604",
+  "enwiki": "Confucius",
+  "zhwiki": "孔子",
+  "dates": true
+ },
+ "siddhartha-gautama": {
+  "q": "Q9441",
+  "enwiki": "The Buddha",
+  "zhwiki": "释迦牟尼",
+  "dates": true
+ },
+ "pericles": {
+  "q": "Q80398",
+  "enwiki": "Pericles",
+  "zhwiki": "伯里克利",
+  "dates": true
+ },
+ "socrates": {
+  "q": "Q913",
+  "enwiki": "Socrates",
+  "zhwiki": "苏格拉底",
+  "dates": true
+ },
+ "alexander-the-great": {
+  "q": "Q8409",
+  "enwiki": "Alexander the Great",
+  "zhwiki": "亚历山大大帝",
+  "dates": true
+ },
+ "ashoka": {
+  "q": "Q8589",
+  "enwiki": "Ashoka",
+  "zhwiki": "阿育王",
+  "dates": true
+ },
+ "qin-shi-huang": {
+  "q": "Q7192",
+  "enwiki": "Qin Shi Huang",
+  "zhwiki": "秦始皇",
+  "dates": true
+ },
+ "hannibal": {
+  "q": "Q36456",
+  "enwiki": "Hannibal",
+  "zhwiki": "汉尼拔",
+  "dates": true
+ },
+ "emperor-wu-of-han": {
+  "q": "Q7225",
+  "enwiki": "Emperor Wu of Han",
+  "zhwiki": "汉武帝",
+  "dates": true
+ },
+ "julius-caesar": {
+  "q": "Q1048",
+  "enwiki": "Julius Caesar",
+  "zhwiki": "尤利烏斯·凱撒",
+  "dates": true
+ },
+ "cleopatra": {
+  "q": "Q635",
+  "enwiki": "Cleopatra",
+  "zhwiki": "克娄巴特拉七世",
+  "dates": true
+ },
+ "augustus": {
+  "q": "Q1405",
+  "enwiki": "Augustus",
+  "zhwiki": "奥古斯都",
+  "dates": true
+ },
+ "constantine-the-great": {
+  "q": "Q8413",
+  "enwiki": "Constantine the Great",
+  "zhwiki": "君士坦丁大帝",
+  "dates": true
+ },
+ "justinian-i": {
+  "q": "Q41866",
+  "enwiki": "Justinian I",
+  "zhwiki": "查士丁尼一世",
+  "dates": true
+ },
+ "muhammad": {
+  "q": "Q9458",
+  "enwiki": "Muhammad",
+  "zhwiki": "穆罕默德",
+  "dates": true
+ },
+ "emperor-taizong-of-tang": {
+  "q": "Q9701",
+  "enwiki": "Emperor Taizong of Tang",
+  "zhwiki": "唐太宗",
+  "dates": true
+ },
+ "wu-zetian": {
+  "q": "Q9738",
+  "enwiki": "Wu Zetian",
+  "zhwiki": "武则天",
+  "dates": true
+ },
+ "charlemagne": {
+  "q": "Q3044",
+  "enwiki": "Charlemagne",
+  "zhwiki": "查理曼",
+  "dates": true
+ },
+ "harun-al-rashid": {
+  "q": "Q131002",
+  "enwiki": "Harun al-Rashid",
+  "zhwiki": "哈伦·拉希德",
+  "dates": true
+ },
+ "murasaki-shikibu": {
+  "q": "Q81731",
+  "enwiki": "Murasaki Shikibu",
+  "zhwiki": "紫式部",
+  "dates": true
+ },
+ "minamoto-no-yoritomo": {
+  "q": "Q242800",
+  "enwiki": "Minamoto no Yoritomo",
+  "zhwiki": "源赖朝",
+  "dates": true
+ },
+ "genghis-khan": {
+  "q": "Q720",
+  "enwiki": "Genghis Khan",
+  "zhwiki": "成吉思汗",
+  "dates": true
+ },
+ "hulegu": {
+  "q": "Q177320",
+  "enwiki": "Hulegu Khan",
+  "zhwiki": "旭烈兀",
+  "dates": true
+ },
+ "kublai-khan": {
+  "q": "Q7523",
+  "enwiki": "Kublai Khan",
+  "zhwiki": "忽必烈",
+  "dates": true
+ },
+ "marco-polo": {
+  "q": "Q6101",
+  "enwiki": "Marco Polo",
+  "zhwiki": "马可·波罗",
+  "dates": true
+ },
+ "zheng-he": {
+  "q": "Q7333",
+  "enwiki": "Zheng He",
+  "zhwiki": "鄭和",
+  "dates": true
+ },
+ "sejong-the-great": {
+  "q": "Q37682",
+  "enwiki": "Sejong the Great",
+  "zhwiki": "朝鮮世宗",
+  "dates": true
+ },
+ "mehmed-ii": {
+  "q": "Q34503",
+  "enwiki": "Mehmed II",
+  "zhwiki": "穆罕默德二世 (奥斯曼帝国)",
+  "dates": true
+ },
+ "christopher-columbus": {
+  "q": "Q7322",
+  "enwiki": "Christopher Columbus",
+  "zhwiki": "克里斯托弗·哥伦布",
+  "dates": true
+ },
+ "vasco-da-gama": {
+  "q": "Q7328",
+  "enwiki": "Vasco da Gama",
+  "zhwiki": "瓦斯科·達伽馬",
+  "dates": true
+ },
+ "martin-luther": {
+  "q": "Q9554",
+  "enwiki": "Martin Luther",
+  "zhwiki": "馬丁·路德",
+  "dates": true
+ },
+ "suleiman-the-magnificent": {
+  "q": "Q8474",
+  "enwiki": "Suleiman the Magnificent",
+  "zhwiki": "苏莱曼一世 (奥斯曼帝国)",
+  "dates": true
+ },
+ "oda-nobunaga": {
+  "q": "Q171411",
+  "enwiki": "Oda Nobunaga",
+  "zhwiki": "織田信長",
+  "dates": true
+ },
+ "toyotomi-hideyoshi": {
+  "q": "Q187550",
+  "enwiki": "Toyotomi Hideyoshi",
+  "zhwiki": "丰臣秀吉",
+  "dates": true
+ },
+ "tokugawa-ieyasu": {
+  "q": "Q171977",
+  "enwiki": "Tokugawa Ieyasu",
+  "zhwiki": "德川家康",
+  "dates": true
+ },
+ "yi-sun-sin": {
+  "q": "Q50184",
+  "enwiki": "Yi Sun-sin",
+  "zhwiki": "李舜臣",
+  "dates": true
+ },
+ "koxinga": {
+  "q": "Q197615",
+  "enwiki": "Koxinga",
+  "zhwiki": "鄭成功",
+  "dates": true
+ },
+ "kangxi-emperor": {
+  "q": "Q17790",
+  "enwiki": "Kangxi Emperor",
+  "zhwiki": "康熙帝",
+  "dates": true
+ },
+ "isaac-newton": {
+  "q": "Q935",
+  "enwiki": "Isaac Newton",
+  "zhwiki": "艾萨克·牛顿",
+  "dates": true
+ },
+ "napoleon": {
+  "q": "Q517",
+  "enwiki": "Napoleon",
+  "zhwiki": "拿破仑一世",
+  "dates": true
+ },
+ "queen-victoria": {
+  "q": "Q9439",
+  "enwiki": "Queen Victoria",
+  "zhwiki": "维多利亚女王",
+  "dates": true
+ },
+ "emperor-meiji": {
+  "q": "Q174231",
+  "enwiki": "Emperor Meiji",
+  "zhwiki": "明治天皇",
+  "dates": true
+ },
+ "sun-yat-sen": {
+  "q": "Q8573",
+  "enwiki": "Sun Yat-sen",
+  "zhwiki": "孫中山",
+  "dates": true
+ },
+ "shang-dynasty": {
+  "q": "Q128938",
+  "enwiki": "Shang dynasty",
+  "zhwiki": "商朝",
+  "dates": true
+ },
+ "zhou-dynasty": {
+  "q": "Q35216",
+  "enwiki": "Zhou dynasty",
+  "zhwiki": "周朝",
+  "dates": true
+ },
+ "qin-dynasty": {
+  "q": "Q7183",
+  "enwiki": "Qin dynasty",
+  "zhwiki": "秦朝",
+  "dates": true
+ },
+ "han-dynasty": {
+  "q": "Q7209",
+  "enwiki": "Han dynasty",
+  "zhwiki": "汉朝",
+  "text": true
+ },
+ "tang-dynasty": {
+  "q": "Q9683",
+  "enwiki": "Tang dynasty",
+  "zhwiki": "唐朝",
+  "dates": true
+ },
+ "song-dynasty": {
+  "q": "Q7462",
+  "enwiki": "Song dynasty",
+  "zhwiki": "宋朝",
+  "dates": true
+ },
+ "liao-dynasty": {
+  "q": "Q4958",
+  "enwiki": "Liao dynasty",
+  "zhwiki": "辽朝",
+  "dates": true
+ },
+ "jin-dynasty-jurchen": {
+  "q": "Q5066",
+  "enwiki": "Jin dynasty (1115–1234)",
+  "zhwiki": "金朝",
+  "dates": true
+ },
+ "yuan-dynasty": {
+  "q": "Q7313",
+  "enwiki": "Yuan dynasty",
+  "zhwiki": "元朝",
+  "dates": true
+ },
+ "ming-dynasty": {
+  "q": "Q9903",
+  "enwiki": "Ming dynasty",
+  "zhwiki": "明朝",
+  "dates": true
+ },
+ "qing-dynasty": {
+  "q": "Q8733",
+  "enwiki": "Qing dynasty",
+  "zhwiki": "清朝",
+  "dates": true
+ },
+ "dutch-formosa": {
+  "q": "Q699446",
+  "enwiki": "Dutch Formosa",
+  "zhwiki": "臺灣荷蘭統治時期",
+  "dates": true
+ },
+ "kingdom-of-tungning": {
+  "q": "Q152855",
+  "enwiki": "Kingdom of Tungning",
+  "zhwiki": "臺灣明鄭時期",
+  "dates": true
+ },
+ "kamakura-shogunate": {
+  "q": "Q736839",
+  "enwiki": "Kamakura shogunate",
+  "zhwiki": "镰仓幕府",
+  "text": true
+ },
+ "tokugawa-shogunate": {
+  "q": "Q205662",
+  "enwiki": "Tokugawa shogunate",
+  "zhwiki": "江户幕府",
+  "dates": true
+ },
+ "empire-of-japan": {
+  "q": "Q188712",
+  "enwiki": "Empire of Japan",
+  "zhwiki": "大日本帝国",
+  "dates": true
+ },
+ "goguryeo": {
+  "q": "Q28370",
+  "enwiki": "Goguryeo",
+  "zhwiki": "高句丽",
+  "dates": true
+ },
+ "baekje": {
+  "q": "Q28428",
+  "enwiki": "Paekche",
+  "zhwiki": "百济",
+  "dates": true
+ },
+ "silla": {
+  "q": "Q28456",
+  "enwiki": "Silla",
+  "zhwiki": "新罗",
+  "text": true
+ },
+ "balhae": {
+  "q": "Q28322",
+  "enwiki": "Parhae",
+  "zhwiki": "渤海国",
+  "dates": true
+ },
+ "goryeo": {
+  "q": "Q28208",
+  "enwiki": "Goryeo",
+  "zhwiki": "高麗",
+  "dates": true
+ },
+ "joseon": {
+  "q": "Q28179",
+  "enwiki": "Joseon",
+  "zhwiki": "朝鲜王朝",
+  "dates": true
+ },
+ "mongol-empire": {
+  "q": "Q12557",
+  "enwiki": "Mongol Empire",
+  "zhwiki": "蒙古帝国",
+  "dates": true
+ },
+ "golden-horde": {
+  "q": "Q79965",
+  "enwiki": "Golden Horde",
+  "zhwiki": "欽察汗國",
+  "dates": true
+ },
+ "ilkhanate": {
+  "q": "Q178084",
+  "enwiki": "Ilkhanate",
+  "zhwiki": "伊兒汗國",
+  "dates": true
+ },
+ "chagatai-khanate": {
+  "q": "Q487829",
+  "enwiki": "Chagatai Khanate",
+  "zhwiki": "察合台汗國"
+ },
+ "sumer": {
+  "q": "Q35355",
+  "enwiki": "Sumer",
+  "zhwiki": "苏美尔"
+ },
+ "akkadian-empire": {
+  "q": "Q4461035",
+  "enwiki": "Akkadian Empire",
+  "zhwiki": "阿卡德帝国",
+  "dates": true
+ },
+ "babylonia": {
+  "q": "Q47690",
+  "enwiki": "Babylonia",
+  "zhwiki": "巴比倫尼亞",
+  "dates": true
+ },
+ "neo-assyrian-empire": {
+  "q": "Q10914393",
+  "enwiki": "Neo-Assyrian Empire",
+  "zhwiki": "新亚述帝国",
+  "dates": true
+ },
+ "hittite-empire": {
+  "q": "Q5406",
+  "enwiki": "Hittites",
+  "zhwiki": "赫梯",
+  "text": true
+ },
+ "achaemenid-empire": {
+  "q": "Q389688",
+  "enwiki": "Achaemenid Empire",
+  "zhwiki": "阿契美尼德王朝",
+  "dates": true
+ },
+ "parthian-empire": {
+  "q": "Q1986139",
+  "enwiki": "Parthian Empire",
+  "zhwiki": "安息帝國",
+  "dates": true
+ },
+ "sasanian-empire": {
+  "q": "Q83891",
+  "enwiki": "Sasanian Empire",
+  "zhwiki": "薩珊帝國",
+  "dates": true
+ },
+ "umayyad-caliphate": {
+  "q": "Q8575586",
+  "enwiki": "Umayyad Caliphate",
+  "zhwiki": "奧瑪亞哈里發國",
+  "dates": true
+ },
+ "abbasid-caliphate": {
+  "q": "Q12536",
+  "enwiki": "Abbasid Caliphate",
+  "zhwiki": "阿拔斯王朝",
+  "dates": true
+ },
+ "ottoman-empire": {
+  "q": "Q12560",
+  "enwiki": "Ottoman Empire",
+  "zhwiki": "奥斯曼帝国",
+  "dates": true
+ },
+ "safavid-iran": {
+  "q": "Q18234383",
+  "enwiki": "Safavid Iran",
+  "zhwiki": "薩非帝國",
+  "dates": true
+ },
+ "ancient-egypt": {
+  "q": "Q11768",
+  "enwiki": "Ancient Egypt",
+  "zhwiki": "古埃及"
+ },
+ "old-kingdom-egypt": {
+  "q": "Q177819",
+  "enwiki": "Old Kingdom of Egypt",
+  "zhwiki": "古王國時期",
+  "text": true
+ },
+ "new-kingdom-egypt": {
+  "q": "Q180568",
+  "enwiki": "New Kingdom of Egypt",
+  "zhwiki": "新王國時期",
+  "dates": true
+ },
+ "ptolemaic-kingdom": {
+  "q": "Q2320005",
+  "enwiki": "Ptolemaic Kingdom",
+  "zhwiki": "托勒密王國",
+  "dates": true
+ },
+ "minoan-civilization": {
+  "q": "Q134178",
+  "enwiki": "Minoan civilization",
+  "zhwiki": "米诺斯文明"
+ },
+ "mycenaean-greece": {
+  "q": "Q181264",
+  "enwiki": "Mycenaean Greece",
+  "zhwiki": "迈锡尼文明",
+  "dates": true
+ },
+ "classical-athens": {
+  "q": "Q844930",
+  "enwiki": "Classical Athens",
+  "zhwiki": "古雅典",
+  "dates": true
+ },
+ "sparta": {
+  "q": "Q5690",
+  "enwiki": "Sparta",
+  "zhwiki": "斯巴达",
+  "dates": true
+ },
+ "macedonian-empire": {
+  "q": "Q83958",
+  "enwiki": "Macedonia (ancient kingdom)",
+  "zhwiki": "馬其頓王國",
+  "text": true
+ },
+ "roman-republic": {
+  "q": "Q17167",
+  "enwiki": "Roman Republic",
+  "zhwiki": "罗马共和国",
+  "dates": true
+ },
+ "roman-empire": {
+  "q": "Q2277",
+  "enwiki": "Roman Empire",
+  "zhwiki": "羅馬帝國",
+  "dates": true
+ },
+ "byzantine-empire": {
+  "q": "Q12544",
+  "enwiki": "Byzantine Empire",
+  "zhwiki": "東羅馬帝國",
+  "dates": true
+ },
+ "carthage": {
+  "q": "Q2429397",
+  "enwiki": "Ancient Carthage",
+  "zhwiki": "古迦太基",
+  "dates": true
+ },
+ "carolingian-empire": {
+  "q": "Q31929",
+  "enwiki": "Carolingian Empire",
+  "zhwiki": "加洛林帝国",
+  "text": true
+ },
+ "holy-roman-empire": {
+  "q": "Q12548",
+  "enwiki": "Holy Roman Empire",
+  "zhwiki": "神圣罗马帝国",
+  "dates": true
+ },
+ "portuguese-empire": {
+  "q": "Q200464",
+  "enwiki": "Portuguese Empire",
+  "zhwiki": "葡萄牙帝國",
+  "dates": true
+ },
+ "spanish-empire": {
+  "q": "Q80702",
+  "enwiki": "Spanish Empire",
+  "zhwiki": "西班牙帝國",
+  "dates": true
+ },
+ "british-empire": {
+  "q": "Q8680",
+  "enwiki": "British Empire",
+  "zhwiki": "大英帝国",
+  "dates": true
+ },
+ "first-french-empire": {
+  "q": "Q71084",
+  "enwiki": "First French Empire",
+  "zhwiki": "法兰西第一帝国",
+  "dates": true
+ },
+ "russian-empire": {
+  "q": "Q34266",
+  "enwiki": "Russian Empire",
+  "zhwiki": "俄罗斯帝国",
+  "dates": true
+ },
+ "german-empire": {
+  "q": "Q43287",
+  "enwiki": "German Empire",
+  "zhwiki": "德意志帝國",
+  "dates": true
+ },
+ "nazi-germany": {
+  "q": "Q7318",
+  "enwiki": "Nazi Germany",
+  "zhwiki": "納粹德國",
+  "dates": true
+ },
+ "soviet-union": {
+  "q": "Q15180",
+  "enwiki": "Soviet Union",
+  "zhwiki": "苏联",
+  "dates": true
+ },
+ "indus-valley-civilization": {
+  "q": "Q42534",
+  "enwiki": "Indus Valley Civilisation",
+  "zhwiki": "印度河流域文明",
+  "text": true
+ },
+ "maurya-empire": {
+  "q": "Q62943",
+  "enwiki": "Maurya Empire",
+  "zhwiki": "孔雀王朝",
+  "dates": true
+ },
+ "maya-civilization": {
+  "q": "Q28567",
+  "enwiki": "Maya civilization",
+  "zhwiki": "瑪雅文明"
+ },
+ "aztec-empire": {
+  "q": "Q2608489",
+  "enwiki": "Aztec Empire",
+  "zhwiki": "阿兹特克帝国",
+  "text": true
+ },
+ "inca-empire": {
+  "q": "Q28573",
+  "enwiki": "Inca Empire",
+  "zhwiki": "印加帝國",
+  "dates": true
+ },
+ "mali-empire": {
+  "q": "Q184536",
+  "enwiki": "Mali Empire",
+  "zhwiki": "马里帝国",
+  "dates": true
+ },
+ "taiwan-prehistory": {
+  "q": "Q709357",
+  "enwiki": "Prehistory of Taiwan",
+  "zhwiki": "臺灣史前時期"
+ },
+ "changbin-culture": {
+  "q": "Q709357",
+  "enwiki": "Prehistory of Taiwan",
+  "zhwiki": "臺灣史前時期"
+ },
+ "dapenkeng-culture": {
+  "q": "Q9884947",
+  "enwiki": "Dapenkeng culture",
+  "zhwiki": "大坌坑文化"
+ },
+ "shihsanhang-culture": {
+  "q": "Q7496482",
+  "enwiki": "Shihsanhang Museum of Archaeology",
+  "zhwiki": "新北市立十三行博物館"
+ },
+ "taiwanese-indigenous-history": {
+  "q": "Q216839",
+  "enwiki": "Taiwanese indigenous peoples",
+  "zhwiki": "臺灣原住民族"
+ },
+ "dutch-spanish-taiwan": {
+  "q": "Q699446",
+  "enwiki": "Dutch Formosa",
+  "zhwiki": "臺灣荷蘭統治時期",
+  "dates": true
+ },
+ "spanish-formosa": {
+  "q": "Q74049",
+  "enwiki": "Spanish Formosa",
+  "zhwiki": "臺灣西班牙統治時期",
+  "dates": true
+ },
+ "zheng-taiwan": {
+  "q": "Q152855",
+  "enwiki": "Kingdom of Tungning",
+  "zhwiki": "臺灣明鄭時期",
+  "dates": true
+ },
+ "qing-taiwan": {
+  "q": "Q391189",
+  "enwiki": "Taiwan under Qing rule",
+  "zhwiki": "臺灣清治時期",
+  "dates": true
+ },
+ "japanese-taiwan": {
+  "q": "Q137816",
+  "enwiki": "Taiwan under Japanese rule",
+  "zhwiki": "台灣日治時期",
+  "dates": true
+ },
+ "postwar-taiwan": {
+  "q": "Q712602",
+  "enwiki": "History of Taiwan (1945–present)",
+  "zhwiki": "臺灣戰後時期",
+  "text": true
+ },
+ "martial-law-taiwan": {
+  "q": "Q4501943",
+  "enwiki": "Martial law in Taiwan",
+  "zhwiki": "臺灣省戒嚴令",
+  "dates": true
+ },
+ "xia-dynasty": {
+  "q": "Q169705",
+  "enwiki": "Xia dynasty",
+  "zhwiki": "夏朝",
+  "dates": true
+ },
+ "western-zhou": {
+  "q": "Q1069609",
+  "enwiki": "Western Zhou",
+  "zhwiki": "西周",
+  "dates": true
+ },
+ "spring-and-autumn": {
+  "q": "Q185047",
+  "enwiki": "Spring and Autumn period",
+  "zhwiki": "春秋时期",
+  "dates": true
+ },
+ "warring-states": {
+  "q": "Q185063",
+  "enwiki": "Warring States period",
+  "zhwiki": "战国时期",
+  "dates": true
+ },
+ "three-kingdoms-china": {
+  "q": "Q185043",
+  "enwiki": "Three Kingdoms",
+  "zhwiki": "三国",
+  "dates": true
+ },
+ "jin-dynasty-266": {
+  "q": "Q7352",
+  "enwiki": "Jin dynasty (266–420)",
+  "zhwiki": "晋朝",
+  "dates": true
+ },
+ "northern-southern-dynasties": {
+  "q": "Q49696",
+  "enwiki": "Northern and Southern dynasties",
+  "zhwiki": "南北朝",
+  "dates": true
+ },
+ "sui-dynasty": {
+  "q": "Q7405",
+  "enwiki": "Sui dynasty",
+  "zhwiki": "隋朝",
+  "dates": true
+ },
+ "five-dynasties": {
+  "q": "Q242115",
+  "enwiki": "Five Dynasties and Ten Kingdoms period",
+  "zhwiki": "五代十国",
+  "text": true
+ },
+ "republic-of-china-mainland": {
+  "q": "Q13426199",
+  "enwiki": "Republic of China (1912–1949)",
+  "zhwiki": "中華民國大陸時期",
+  "dates": true
+ },
+ "peoples-republic-of-china": {
+  "q": "Q862552",
+  "enwiki": "History of the People's Republic of China",
+  "zhwiki": "中华人民共和国历史",
+  "text": true
+ },
+ "jomon-period": {
+  "q": "Q52824",
+  "enwiki": "Jōmon period",
+  "zhwiki": "繩紋時代",
+  "dates": true
+ },
+ "yayoi-period": {
+  "q": "Q207858",
+  "enwiki": "Yayoi period",
+  "zhwiki": "彌生時代",
+  "dates": true
+ },
+ "kofun-period": {
+  "q": "Q459939",
+  "enwiki": "Kofun period",
+  "zhwiki": "古坟时代",
+  "dates": true
+ },
+ "asuka-period": {
+  "q": "Q210688",
+  "enwiki": "Asuka period",
+  "zhwiki": "飛鳥時代",
+  "dates": true
+ },
+ "nara-period": {
+  "q": "Q189178",
+  "enwiki": "Nara period",
+  "zhwiki": "奈良時代",
+  "dates": true
+ },
+ "heian-period": {
+  "q": "Q193292",
+  "enwiki": "Heian period",
+  "zhwiki": "平安时代",
+  "dates": true
+ },
+ "kamakura-period": {
+  "q": "Q236205",
+  "enwiki": "Kamakura period",
+  "zhwiki": "鎌倉時代",
+  "dates": true
+ },
+ "muromachi-period": {
+  "q": "Q334845",
+  "enwiki": "Muromachi period",
+  "zhwiki": "室町时代",
+  "dates": true
+ },
+ "sengoku-period": {
+  "q": "Q204023",
+  "enwiki": "Sengoku period",
+  "zhwiki": "战国时代 (日本)",
+  "dates": true
+ },
+ "azuchi-momoyama-period": {
+  "q": "Q319531",
+  "enwiki": "Azuchi–Momoyama period",
+  "zhwiki": "安土桃山时代",
+  "text": true
+ },
+ "edo-period": {
+  "q": "Q184963",
+  "enwiki": "Edo period",
+  "zhwiki": "江户时代",
+  "dates": true
+ },
+ "meiji-period": {
+  "q": "Q3125096",
+  "enwiki": "Meiji era",
+  "zhwiki": "明治",
+  "dates": true
+ },
+ "taisho-period": {
+  "q": "Q329174",
+  "enwiki": "Taishō era",
+  "zhwiki": "大正",
+  "dates": true
+ },
+ "showa-period": {
+  "q": "Q327567",
+  "enwiki": "Shōwa era",
+  "zhwiki": "昭和",
+  "dates": true
+ },
+ "heisei-period": {
+  "q": "Q234510",
+  "enwiki": "Heisei era",
+  "zhwiki": "平成",
+  "dates": true
+ },
+ "reiwa-period": {
+  "q": "Q62609017",
+  "enwiki": "Reiwa era",
+  "zhwiki": "令和",
+  "dates": true
+ },
+ "gojoseon": {
+  "q": "Q28405",
+  "enwiki": "Old Chosŏn",
+  "zhwiki": "古朝鮮"
+ },
+ "three-kingdoms-korea": {
+  "q": "Q165292",
+  "enwiki": "Three Kingdoms of Korea",
+  "zhwiki": "三国时代 (朝鲜半岛)",
+  "text": true
+ },
+ "unified-silla": {
+  "q": "Q715257",
+  "enwiki": "Unified Silla",
+  "zhwiki": "统一新罗",
+  "text": true
+ },
+ "korean-empire": {
+  "q": "Q28233",
+  "enwiki": "Korean Empire",
+  "zhwiki": "大韓帝國",
+  "dates": true
+ },
+ "japanese-korea": {
+  "q": "Q503585",
+  "enwiki": "Korea under Japanese rule",
+  "zhwiki": "朝鮮日治時期",
+  "dates": true
+ },
+ "divided-korea": {
+  "q": "Q498735",
+  "enwiki": "Division of Korea",
+  "zhwiki": "朝鲜半岛南北分治",
+  "dates": true
+ },
+ "xiongnu": {
+  "q": "Q188836",
+  "enwiki": "Xiongnu",
+  "zhwiki": "匈奴"
+ },
+ "turkic-khaganate": {
+  "q": "Q15146034",
+  "enwiki": "First Turkic Khaganate",
+  "zhwiki": "突厥汗国",
+  "dates": true
+ },
+ "uyghur-khaganate": {
+  "q": "Q831218",
+  "enwiki": "Uyghur Khaganate",
+  "zhwiki": "回鹘汗国",
+  "dates": true
+ },
+ "qing-mongolia": {
+  "q": "Q3408526",
+  "enwiki": "Mongolia under Qing rule",
+  "zhwiki": "清代蒙古"
+ },
+ "mongolian-peoples-republic": {
+  "q": "Q212056",
+  "enwiki": "Mongolian People's Republic",
+  "zhwiki": "蒙古人民共和国",
+  "dates": true
+ },
+ "modern-mongolia": {
+  "q": "Q711",
+  "enwiki": "Mongolia",
+  "zhwiki": "蒙古国",
+  "dates": true
+ },
+ "early-middle-ages": {
+  "q": "Q202763",
+  "enwiki": "Early Middle Ages",
+  "zhwiki": "中世纪前期",
+  "dates": true
+ },
+ "high-middle-ages": {
+  "q": "Q212685",
+  "enwiki": "High Middle Ages",
+  "zhwiki": "中世紀盛期",
+  "dates": true
+ },
+ "late-middle-ages": {
+  "q": "Q212976",
+  "enwiki": "Late Middle Ages",
+  "zhwiki": "中世紀後期",
+  "dates": true
+ },
+ "renaissance": {
+  "q": "Q4692",
+  "enwiki": "Renaissance",
+  "zhwiki": "文艺复兴",
+  "dates": true
+ },
+ "age-of-discovery": {
+  "q": "Q133641",
+  "enwiki": "Age of Discovery",
+  "zhwiki": "地理大发现",
+  "dates": true
+ },
+ "reformation": {
+  "q": "Q12562",
+  "enwiki": "Reformation",
+  "zhwiki": "宗教改革",
+  "dates": true
+ },
+ "enlightenment": {
+  "q": "Q12539",
+  "enwiki": "Age of Enlightenment",
+  "zhwiki": "啟蒙時代",
+  "dates": true
+ },
+ "industrial-revolution": {
+  "q": "Q2269",
+  "enwiki": "Industrial Revolution",
+  "zhwiki": "第一次工业革命",
+  "dates": true
+ },
+ "world-war-i": {
+  "q": "Q361",
+  "enwiki": "World War I",
+  "zhwiki": "第一次世界大战",
+  "dates": true
+ },
+ "interwar-period": {
+  "q": "Q154611",
+  "enwiki": "Interwar period",
+  "zhwiki": "战间期",
+  "dates": true
+ },
+ "world-war-ii": {
+  "q": "Q362",
+  "enwiki": "World War II",
+  "zhwiki": "第二次世界大战",
+  "dates": true
+ },
+ "cold-war": {
+  "q": "Q8683",
+  "enwiki": "Cold War",
+  "zhwiki": "冷战",
+  "dates": true
+ },
+ "european-integration": {
+  "q": "Q458",
+  "enwiki": "European Union",
+  "zhwiki": "欧洲联盟"
+ },
+ "greek-dark-ages": {
+  "q": "Q210443",
+  "enwiki": "Greek Dark Ages",
+  "zhwiki": "希腊黑暗时代",
+  "dates": true
+ },
+ "archaic-greece": {
+  "q": "Q271834",
+  "enwiki": "Archaic Greece",
+  "zhwiki": "古風時期",
+  "dates": true
+ },
+ "classical-greece": {
+  "q": "Q843745",
+  "enwiki": "Classical Greece",
+  "zhwiki": "古典希臘時期",
+  "text": true
+ },
+ "hellenistic-period": {
+  "q": "Q428995",
+  "enwiki": "Hellenistic period",
+  "zhwiki": "希臘化時代",
+  "dates": true
+ },
+ "roman-greece": {
+  "q": "Q2497438",
+  "enwiki": "Greece in the Roman era",
+  "zhwiki": "希腊的罗马时期",
+  "dates": true
+ },
+ "ottoman-greece": {
+  "q": "Q871792",
+  "enwiki": "Ottoman Greece",
+  "dates": true
+ },
+ "modern-greece": {
+  "q": "Q1204808",
+  "enwiki": "History of modern Greece",
+  "zhwiki": "近代希臘",
+  "dates": true
+ },
+ "roman-kingdom": {
+  "q": "Q201038",
+  "enwiki": "Roman Kingdom",
+  "zhwiki": "羅馬王國",
+  "dates": true
+ },
+ "principate": {
+  "q": "Q206414",
+  "enwiki": "Principate",
+  "zhwiki": "元首制",
+  "dates": true
+ },
+ "dominate": {
+  "q": "Q238399",
+  "enwiki": "Dominate",
+  "zhwiki": "多米那特制"
+ },
+ "ostrogothic-italy": {
+  "q": "Q583038",
+  "enwiki": "Ostrogothic Kingdom",
+  "zhwiki": "東哥德王國",
+  "dates": true
+ },
+ "italian-city-states": {
+  "q": "Q4115680",
+  "enwiki": "Italian city-states",
+  "zhwiki": "意大利城邦"
+ },
+ "kingdom-of-italy": {
+  "q": "Q172579",
+  "enwiki": "Kingdom of Italy",
+  "zhwiki": "意大利王国",
+  "dates": true
+ },
+ "italian-republic": {
+  "q": "Q2602944",
+  "enwiki": "History of the Italian Republic",
+  "text": true
+ },
+ "early-dynastic-egypt": {
+  "q": "Q187979",
+  "enwiki": "Early Dynastic Period of Egypt",
+  "zhwiki": "早王朝時期 (埃及)",
+  "dates": true
+ },
+ "middle-kingdom-egypt": {
+  "q": "Q191324",
+  "enwiki": "Middle Kingdom of Egypt",
+  "zhwiki": "中王國時期",
+  "text": true
+ },
+ "second-intermediate-egypt": {
+  "q": "Q206715",
+  "enwiki": "Second Intermediate Period of Egypt",
+  "zhwiki": "第二中间时期",
+  "text": true
+ },
+ "third-intermediate-egypt": {
+  "q": "Q212728",
+  "enwiki": "Third Intermediate Period of Egypt",
+  "zhwiki": "第三中間時期",
+  "dates": true
+ },
+ "late-period-egypt": {
+  "q": "Q621917",
+  "enwiki": "Late Period of Egypt",
+  "zhwiki": "古埃及后期",
+  "dates": true
+ },
+ "roman-egypt": {
+  "q": "Q202311",
+  "enwiki": "Roman Egypt",
+  "zhwiki": "埃及 (羅馬行省)",
+  "dates": true
+ },
+ "medieval-islamic-egypt": {
+  "q": "Q11696332",
+  "enwiki": "Egypt in the Middle Ages",
+  "dates": true
+ },
+ "ottoman-egypt": {
+  "q": "Q491507",
+  "enwiki": "Ottoman Egypt",
+  "zhwiki": "埃及省",
+  "dates": true
+ },
+ "modern-egypt": {
+  "q": "Q2477361",
+  "enwiki": "History of modern Egypt",
+  "zhwiki": "埃及现代史",
+  "text": true
+ },
+ "mandate-middle-east": {
+  "q": "Q4970316",
+  "enwiki": "Mandate for Palestine",
+  "text": true
+ },
+ "islamic-golden-age": {
+  "q": "Q745799",
+  "enwiki": "Islamic Golden Age",
+  "zhwiki": "伊斯蘭黃金時代",
+  "dates": true
+ },
+ "modern-middle-east": {
+  "q": "Q51615",
+  "enwiki": "History of the Middle East",
+  "zhwiki": "中东历史"
+ },
+ "uruk": {
+  "q": "Q168518",
+  "enwiki": "Uruk",
+  "zhwiki": "烏魯克",
+  "place": true,
+  "text": true
+ },
+ "babylon-city": {
+  "q": "Q5684",
+  "enwiki": "Babylon",
+  "zhwiki": "巴比伦",
+  "place": true
+ },
+ "memphis-egypt": {
+  "q": "Q5715",
+  "enwiki": "Memphis, Egypt",
+  "zhwiki": "孟菲斯 (埃及)",
+  "dates": true,
+  "place": true
+ },
+ "thebes-egypt": {
+  "q": "Q101583",
+  "enwiki": "Thebes, Egypt",
+  "zhwiki": "底比斯 (埃及)",
+  "place": true
+ },
+ "knossos": {
+  "q": "Q173527",
+  "enwiki": "Knossos",
+  "zhwiki": "克诺索斯",
+  "place": true
+ },
+ "athens-city": {
+  "q": "Q1524",
+  "enwiki": "Athens",
+  "zhwiki": "雅典",
+  "place": true,
+  "text": true
+ },
+ "rome-city": {
+  "q": "Q220",
+  "enwiki": "Rome",
+  "zhwiki": "罗马",
+  "dates": true,
+  "place": true
+ },
+ "carthage-city": {
+  "q": "Q6343",
+  "enwiki": "Carthage",
+  "zhwiki": "迦太基",
+  "place": true,
+  "text": true
+ },
+ "alexandria-city": {
+  "q": "Q87",
+  "enwiki": "Alexandria",
+  "zhwiki": "亚历山大 (埃及)",
+  "dates": true,
+  "place": true
+ },
+ "jerusalem-city": {
+  "q": "Q1218",
+  "enwiki": "Jerusalem",
+  "zhwiki": "耶路撒冷",
+  "place": true
+ },
+ "constantinople-city": {
+  "q": "Q16869",
+  "enwiki": "Constantinople",
+  "zhwiki": "君士坦丁堡",
+  "dates": true,
+  "place": true
+ },
+ "baghdad-city": {
+  "q": "Q1530",
+  "enwiki": "Baghdad",
+  "zhwiki": "巴格达",
+  "dates": true,
+  "place": true
+ },
+ "samarkand-city": {
+  "q": "Q5753",
+  "enwiki": "Samarkand",
+  "zhwiki": "撒馬爾罕",
+  "dates": true,
+  "place": true
+ },
+ "karakorum-city": {
+  "q": "Q62677",
+  "enwiki": "Karakorum",
+  "zhwiki": "哈拉和林",
+  "dates": true,
+  "place": true
+ },
+ "changan-city": {
+  "q": "Q6501000",
+  "enwiki": "Chang'an",
+  "zhwiki": "长安",
+  "place": true,
+  "text": true
+ },
+ "luoyang-city": {
+  "q": "Q187136",
+  "enwiki": "Luoyang",
+  "zhwiki": "洛阳市",
+  "place": true,
+  "text": true
+ },
+ "kaifeng-city": {
+  "q": "Q208471",
+  "enwiki": "Kaifeng",
+  "zhwiki": "开封市",
+  "place": true
+ },
+ "beijing-city": {
+  "q": "Q956",
+  "enwiki": "Beijing",
+  "zhwiki": "北京市",
+  "place": true
+ },
+ "nara-city": {
+  "q": "Q862509",
+  "enwiki": "Heijō-kyō",
+  "zhwiki": "平城京",
+  "dates": true,
+  "place": true
+ },
+ "kyoto-city": {
+  "q": "Q751907",
+  "enwiki": "Heian-kyō",
+  "zhwiki": "平安京",
+  "dates": true,
+  "place": true
+ },
+ "edo-city": {
+  "q": "Q215646",
+  "enwiki": "Edo",
+  "zhwiki": "江戶",
+  "place": true,
+  "text": true
+ },
+ "gyeongju-city": {
+  "q": "Q42097",
+  "enwiki": "Gyeongju",
+  "zhwiki": "慶州市",
+  "place": true,
+  "text": true
+ },
+ "hanyang-city": {
+  "q": "Q8684",
+  "enwiki": "Seoul",
+  "zhwiki": "首爾特別市",
+  "dates": true,
+  "place": true
+ },
+ "fort-zeelandia-place": {
+  "q": "Q20706255",
+  "enwiki": "Fort Zeelandia (Taiwan)",
+  "zhwiki": "安平古堡",
+  "dates": true,
+  "place": true
+ },
+ "venice-city": {
+  "q": "Q641",
+  "enwiki": "Venice",
+  "zhwiki": "威尼斯",
+  "place": true,
+  "text": true
+ },
+ "silk-road": {
+  "q": "Q36288",
+  "enwiki": "Silk Road",
+  "zhwiki": "丝绸之路",
+  "dates": true
+ },
+ "maritime-silk-road": {
+  "q": "Q6021159",
+  "enwiki": "Indian Ocean trade"
+ },
+ "trans-saharan-trade": {
+  "q": "Q465279",
+  "enwiki": "Trans-Saharan trade",
+  "zhwiki": "跨撒哈拉贸易"
+ },
+ "zheng-he-route": {
+  "q": "Q699127",
+  "enwiki": "Ming treasure voyages",
+  "zhwiki": "郑和下西洋",
+  "dates": true
+ },
+ "columbus-first-voyage-route": {
+  "q": "Q18578423",
+  "enwiki": "Voyages of Christopher Columbus",
+  "text": true
+ },
+ "da-gama-route": {
+  "q": "Q951383",
+  "enwiki": "Portuguese discovery of the sea route to India",
+  "text": true
+ },
+ "magellan-route": {
+  "q": "Q1225170",
+  "enwiki": "Magellan expedition",
+  "zhwiki": "麥哲倫探險隊",
+  "dates": true
+ },
+ "austronesian-expansion": {
+  "q": "Q861225",
+  "enwiki": "Austronesian peoples",
+  "zhwiki": "南岛民族"
+ },
+ "hannibal-route": {
+  "q": "Q1337302",
+  "enwiki": "Hannibal's crossing of the Alps",
+  "dates": true
+ },
+ "alexander-route": {
+  "q": "Q551888",
+  "enwiki": "Wars of Alexander the Great",
+  "zhwiki": "亚历山大大帝东征",
+  "text": true
+ }
+}

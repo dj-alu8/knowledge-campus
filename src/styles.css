@@ -144,3 +144,14 @@ html:has(.campus-root) { scrollbar-gutter: auto; overflow: hidden; }
 @media print {
   .no-print { display: none !important; }
 }
+
+/* ---------- 歷史地圖 ---------- */
+.map-pin { --tone: #7a4a1f; position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 14px; height: 14px; border-radius: 999px; border: 2px solid #fffaf0; background: var(--tone); color: #fffaf0; font-size: 11px; font-weight: 700; line-height: 1; box-shadow: 0 1px 3px rgb(0 0 0 / 0.45); }
+.map-pin::before { content: ''; position: absolute; inset: -9px; border-radius: 999px; }
+.map-pin-conflict { --tone: #a8321c; border-color: transparent; background: none; box-shadow: none; }
+.map-pin-conflict::after { content: ''; position: absolute; inset: -1px; z-index: -1; rotate: 45deg; border: 2px solid #fffaf0; border-radius: 3px; background: var(--tone); box-shadow: 0 1px 3px rgb(0 0 0 / 0.45); }
+.map-pin-place { --tone: #2f5a72; border-radius: 3px; width: 11px; height: 11px; }
+.map-pin[data-many] { width: 24px; height: 24px; }
+.map-pin:hover, .map-pin:focus-visible { z-index: 3; filter: brightness(1.15); }
+.map-pin[data-selected] { z-index: 4; box-shadow: 0 0 0 4px rgb(196 138 44 / 0.75), 0 1px 4px rgb(0 0 0 / 0.5); }
+.map-pin-label { position: absolute; left: 14px; top: 50%; translate: 0 -50%; white-space: nowrap; font-size: 12px; font-weight: 600; color: #3a2a16; text-shadow: 0 0 3px #fff6e0, 0 0 3px #fff6e0, 0 0 2px #fff6e0, 0 1px 2px #fff6e0; }

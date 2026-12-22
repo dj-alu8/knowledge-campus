@@ -1,6 +1,6 @@
 /** 各 Knowledge Type 的預設章節模板；可自由增刪，未填寫的章節不會阻擋發布。 */
 import { tr } from './i18n.ts'
-import { SCIENCE_LEVELS } from './labels.ts'
+import { HISTORY_LEVELS, SCIENCE_LEVELS } from './labels.ts'
 import type { Chapter, KnowledgeType } from './schema.ts'
 
 const c = (id: string, title: string, level: number, headings: string[]): Chapter => ({
@@ -21,6 +21,18 @@ const science = (everyday: string[], principle: string[], research: string[]): C
     [tr('常見迷思', 'Common myths'), tr('延伸問題', 'Further questions')],
   ]
   return SCIENCE_LEVELS.map((l, i) => c(SCIENCE_IDS[i], l.name, l.level, headings[i]))
+}
+/** 歷史類共用五層結構；章節 ID 與內建史料產生器一致 */
+export const HISTORY_CHAPTER_IDS = ['thirty-seconds', 'background', 'course', 'analysis', 'explore'] as const
+const history = (course: string[]): Chapter[] => {
+  const headings = [
+    [tr('一句話摘要', 'In one sentence'), tr('歷史重要性', 'Why it matters')],
+    [tr('當時的局勢', 'The wider situation'), tr('政治與經濟背景', 'Political and economic background'), tr('社會與文化背景', 'Social and cultural background')],
+    course,
+    [tr('直接與間接原因', 'Direct and indirect causes'), tr('短期與長期影響', 'Short- and long-term effects'), tr('不同歷史觀點', 'Competing interpretations'), tr('史料限制', 'Limits of the sources')],
+    [tr('同時期其他地區', 'Elsewhere at the same time'), tr('原始史料', 'Primary sources')],
+  ]
+  return HISTORY_LEVELS.map((l, i) => c(HISTORY_CHAPTER_IDS[i], l.name, l.level, headings[i]))
 }
 const observe = tr('你可能看過', 'You may have seen'), why = tr('為什麼會這樣', 'Why it happens')
 const evidence = tr('研究發現', 'What studies found'), open = tr('例外與未解問題', 'Exceptions and open questions')
@@ -61,6 +73,15 @@ export const CHAPTER_TEMPLATES: Record<KnowledgeType, Chapter[]> = {
   nutrition: science([tr('日常飲食情境', 'At mealtimes'), tr('何時該看獸醫', 'When to see a vet')], [tr('營養需求', 'Requirements'), tr('代謝機制', 'Metabolism')], [evidence, open]),
   'health-condition': science([tr('可觀察的徵兆', 'Signs you can observe'), tr('何時該看獸醫', 'When to see a vet')], [tr('成因', 'Causes'), tr('身體發生了什麼', 'What happens in the body')], [evidence, open]),
   'care-guide': science([tr('步驟', 'Steps'), tr('何時該看獸醫', 'When to see a vet')], [tr('為什麼這樣做', 'Why it works')], [evidence, open]),
+  'historical-event': history([tr('主要發展階段', 'Main stages'), tr('關鍵轉折', 'Turning points'), tr('重要人物', 'Key people')]),
+  'historical-person': history([tr('生平', 'Life'), tr('主要作為', 'Main actions')]),
+  'historical-polity': history([tr('興起', 'Rise'), tr('疆域變化', 'Territorial change'), tr('衰落', 'Decline')]),
+  dynasty: history([tr('建立', 'Founding'), tr('疆域變化', 'Territorial change'), tr('結束', 'End')]),
+  civilization: history([tr('發展階段', 'Stages of development'), tr('生活與文化', 'Life and culture')]),
+  'historical-period': history([tr('主要變化', 'Main changes'), tr('重要事件', 'Key events')]),
+  'historical-place': history([tr('歷史沿革', 'Through the ages')]),
+  'historical-route': history([tr('路線與站點', 'Route and stops'), tr('時代變化', 'Change over time')]),
+  'historical-boundary': [c('notes', tr('疆界說明', 'About this boundary'), 1, [tr('繪製依據', 'Basis'), tr('不確定之處', 'Uncertainties')])],
   'scientific-research': science([tr('研究問題', 'Research question'), tr('為什麼重要', 'Why it matters')], [tr('方法', 'Method'), tr('結果', 'Results')], [tr('限制', 'Limitations'), open]),
 }
 

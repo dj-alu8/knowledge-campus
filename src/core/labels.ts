@@ -1,5 +1,5 @@
 import { tr } from './i18n.ts'
-import { isScience, type Difficulty, type EvidenceLevel, type KnowledgeType } from './schema.ts'
+import { isHistory, isScience, type Difficulty, type EvidenceLevel, type KnowledgeType } from './schema.ts'
 
 export const TYPE_LABELS: Record<KnowledgeType, string> = {
   algorithm: tr('演算法', 'Algorithm'), concept: tr('概念', 'Concept'), 'data-structure': tr('資料結構', 'Data structure'), theory: tr('理論', 'Theory'),
@@ -7,6 +7,8 @@ export const TYPE_LABELS: Record<KnowledgeType, string> = {
   'scientific-concept': tr('科學概念', 'Scientific concept'), 'biological-mechanism': tr('生物機制', 'Biological mechanism'), genetics: tr('遺傳學', 'Genetics'), species: tr('物種', 'Species'),
   breed: tr('品種', 'Breed'), behavior: tr('行為', 'Behavior'), anatomy: tr('解剖構造', 'Anatomy'), physiology: tr('生理', 'Physiology'), nutrition: tr('營養', 'Nutrition'),
   'health-condition': tr('健康狀況', 'Health condition'), 'care-guide': tr('照護指南', 'Care guide'), 'scientific-research': tr('科學研究', 'Scientific research'),
+  'historical-event': tr('歷史事件', 'Historical event'), 'historical-person': tr('歷史人物', 'Historical person'), 'historical-polity': tr('歷史政權', 'Historical polity'), dynasty: tr('朝代', 'Dynasty'),
+  civilization: tr('文明', 'Civilization'), 'historical-period': tr('歷史時期', 'Historical period'), 'historical-place': tr('歷史地點', 'Historical place'), 'historical-route': tr('歷史路線', 'Historical route'), 'historical-boundary': tr('歷史疆界', 'Historical boundary'),
 }
 export const EVIDENCE_LABELS: Record<EvidenceLevel, { name: string; hint: string }> = {
   established: { name: tr('已有充分證據', 'Well established'), hint: tr('多項獨立研究一致支持', 'Independent studies agree') },
@@ -35,7 +37,15 @@ export const SCIENCE_LEVELS: readonly Level[] = [
   { level: 4, name: tr('深入研究', 'Going Deeper'), en: 'Going Deeper', hint: tr('研究結果、例外與未解問題', 'Findings, exceptions and open questions') },
   { level: 5, name: tr('延伸閱讀', 'Further Reading'), en: 'Further Reading', hint: tr('常見迷思與延伸問題', 'Common myths and further questions') },
 ]
-export const levelsFor = (type: KnowledgeType): readonly Level[] => (isScience(type) ? SCIENCE_LEVELS : LEVELS)
+/** 歷史類的五層閱讀結構 */
+export const HISTORY_LEVELS: readonly Level[] = [
+  { level: 1, name: tr('30 秒認識', '30-Second Version'), en: '30-Second Version', hint: tr('何時、何地、為什麼重要', 'When, where and why it matters') },
+  { level: 2, name: tr('歷史背景', 'Background'), en: 'Background', hint: tr('當時的局勢與成因', 'The situation that led to it') },
+  { level: 3, name: tr('詳細歷程', 'What Happened'), en: 'What Happened', hint: tr('主要階段與關鍵轉折', 'Main stages and turning points') },
+  { level: 4, name: tr('深入分析', 'Analysis'), en: 'Analysis', hint: tr('影響、不同觀點與史料限制', 'Effects, competing views and limits of the sources') },
+  { level: 5, name: tr('延伸探索', 'Explore Further'), en: 'Explore Further', hint: tr('相關事件、人物與資料', 'Related events, people and sources') },
+]
+export const levelsFor = (type: KnowledgeType): readonly Level[] => (isScience(type) ? SCIENCE_LEVELS : isHistory(type) ? HISTORY_LEVELS : LEVELS)
 
 /** 介面通用的 metadata 欄位名稱；沒有列在這裡的欄位（例如複雜度）有自己的顯示方式 */
 export const METADATA_LABELS: Record<string, string> = {

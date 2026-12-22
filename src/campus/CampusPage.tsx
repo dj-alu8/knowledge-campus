@@ -1,3 +1,4 @@
+import { isHistory } from '@/core/schema'
 import { language, subtitle, tr } from '@/core/i18n'
 import { ArrowRight, ChevronDown, Clock, Minus, Plus, Scan, Sprout, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
@@ -38,6 +39,7 @@ function Preview({ b, onClose, onEnter }: { b: Building; onClose: () => void; on
     library: [[tr('館藏', 'Collections'), collections.length], [tr('書籍', 'Books'), published.length], [tr('領域', 'Domains'), new Set(collections.map((c) => c.domain)).size]],
     studio: [[tr('自建書籍', 'Your books'), [...bookById.values()].filter((x) => x.origin === 'custom').length], [tr('草稿', 'Drafts'), drafts.length]],
     'cat-academy': [[tr('貓咪之書', 'Cat books'), catBooks(published).length], [tr('書架', 'Shelves'), collections.find((c) => c.id === CAT_COLLECTION)?.shelves.length ?? 0]],
+    museum: [[tr('歷史條目', 'Entries'), published.filter((x) => isHistory(x.type)).length], [tr('事件', 'Events'), published.filter((x) => x.type === 'historical-event').length]],
     laboratory: [[tr('互動實驗', 'Experiments'), pluginIds.length]],
     study: [[tr('收藏', 'Favorites'), userData.favorites.length], [tr('已讀完', 'Finished'), published.filter((x) => isCompleted(x.id)).length], [tr('筆記', 'Notes'), userData.notes.length]],
   }

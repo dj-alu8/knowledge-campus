@@ -232,7 +232,7 @@ function buildItems(growth: Growth, onSelect: (id: string) => void): Item[] {
   }))
   plantTrees().forEach((s, i) => items.push(at(`t${i}`, s.x, s.y, <Tree {...s} color={GREENS[Math.floor(s.hue * GREENS.length)]} />)))
   // 每一個知識領域，廣場旁就多一棵開花的樹
-  const blossom: [number, number][] = [[14.2, 15.2], [15.4, 13.6], [20.6, 13.4], [22.3, 15.6], [13.6, 20.6], [20.8, 11.6], [15.3, 11.4], [20.8, 9.6]]
+  const blossom: [number, number][] = [[14.2, 15.2], [15.4, 13.6], [15.3, 11.4], [13.6, 20.6], [27, 13.2], [15.3, 9.2], [27, 16.1], [15.4, 7]]
   range(Math.min(growth.domains, blossom.length)).forEach((i) => items.push(at(`b${i}`, ...blossom[i], <Tree x={blossom[i][0]} y={blossom[i][1]} size={1.1} kind="round" color={BLOSSOM[i]} sway={i < 3} />)))
   const lamps: [number, number][] = [[16.5, 5], [19.5, 8], [16.5, 11], [5, 16.5], [12.4, 16.5], [23.4, 16.5], [28, 16.5], [34, 19.5], [7, 19.5], [16.5, 26], [19.5, 29], [16.5, 33.4], [23, 36.7], [30, 36.7]]
   lamps.forEach(([x, y], i) => items.push(at(`l${i}`, x, y, <Lamp x={x} y={y} />, 0.12)))

@@ -94,10 +94,10 @@ export function MarkdownEditor({ value, onChange, bookId }: { value: string; onC
   )
 }
 
-export function BookPicker({ title, exclude, onPick, onClose }: { title: string; exclude?: string; onPick: (b: BookSummary) => void; onClose: () => void }) {
+export function BookPicker({ title, exclude, filter, onPick, onClose }: { title: string; exclude?: string; filter?: (b: BookSummary) => boolean; onPick: (b: BookSummary) => void; onClose: () => void }) {
   const { books } = useStore()
   const [q, setQ] = useState('')
-  const shown = books.filter((b) => b.id !== exclude && `${b.title} ${b.englishTitle}`.toLowerCase().includes(q.trim().toLowerCase())).slice(0, 50)
+  const shown = books.filter((b) => b.id !== exclude && (!filter || filter(b)) && `${b.title} ${b.englishTitle}`.toLowerCase().includes(q.trim().toLowerCase())).slice(0, 50)
   return (
     <Dialog label={title} onClose={onClose}>
       <DialogHeader title={title} onClose={onClose} />

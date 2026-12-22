@@ -19,7 +19,7 @@ test('切換為英文後仍在原頁，重新整理後保留，並可切回中�
 test('英文模式下主要頁面與書籍沒有殘留中文', async ({ page }) => {
   await page.goto('/')
   await switchToEnglish(page)
-  for (const path of ['/', '/library', '/library/algorithm', '/book/dijkstra', '/book/tarjan-scc', '/study', '/studio', '/studio/new', '/studio/import', '/studio/collections', '/studio/tags', '/studio/edit/kmp']) {
+  for (const path of ['/', '/library', '/library/algorithm', '/book/dijkstra', '/book/tarjan-scc', '/study', '/studio', '/studio/new', '/studio/import', '/studio/collections', '/studio/tags', '/studio/edit/kmp', '/library/world-history', '/book/roman-empire', '/museum', '/museum?region=japan&y=1550', '/museum?e=black-death', '/museum/compare', '/museum/graph/world-war-i', '/museum/sources', '/studio/new?type=historical-event']) {
     await page.goto(`/#${path}`)
     await expect(page.getByRole('heading').first()).toBeAttached()
     if (path.startsWith('/book')) await page.getByRole('button', { name: 'Expand all' }).click()
@@ -32,7 +32,7 @@ test('英文模式下主要頁面與書籍沒有殘留中文', async ({ page }) 
           ? ['aria-label', 'title', 'placeholder', 'alt'].map((a) => n.getAttribute(a) ?? '')
           : [n.nodeValue ?? '']
         const el = n instanceof Element ? n : n.parentElement!
-        if (!el.closest('[lang="zh-Hant"], script, style')) out.push(...texts.filter((t) => new RegExp(re).test(t)))
+        if (!el.closest('[lang="zh-Hant"], [data-original-name], script, style')) out.push(...texts.filter((t) => new RegExp(re).test(t)))
       }
       return out
     }, HAN.source)

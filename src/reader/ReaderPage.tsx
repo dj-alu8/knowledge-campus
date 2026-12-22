@@ -13,6 +13,7 @@ import { useBook, useStore } from '@/data/store'
 import { Markdown } from '@/markdown/Markdown'
 import { References, RelatedBooks } from './BookFooter'
 import { Evidence, Facts, VetNotice } from './Science'
+import { HistoryCard } from './HistoryCard'
 import { SidePanel, type PanelTab } from './SidePanel'
 
 const VisualizationPlayer = lazy(() => import('@/viz/VisualizationPlayer'))
@@ -126,8 +127,9 @@ function Reader({ book }: { book: KnowledgeBook }) {
             <div><dt className="text-ink-3">{tr('類型', 'Type')}</dt><dd>{TYPE_LABELS[book.type]}</dd></div>
             {([[tr('最佳', 'Best'), time.best], [tr('平均', 'Average'), time.average], [tr('最壞', 'Worst'), time.worst], [tr('空間', 'Space'), spaceComplexity(book)]] as const).map(([k, v]) => v && <div key={k}><dt className="text-ink-3">{k}</dt><dd className="font-medium">{v}</dd></div>)}
           </dl>
-          {book.summary && <p className="mt-5 text-ink-2">{book.summary}</p>}
+          {book.summary && ![book.coreIdea, book.chapters[0]?.content].some((x) => x?.trim() === book.summary.trim()) && <p className="mt-5 text-ink-2">{book.summary}</p>}
           {book.tags.length > 0 && <div className="mt-3 flex flex-wrap gap-1.5">{book.tags.map((t) => <Link key={t} to={`/library?tag=${encodeURIComponent(t)}`} className="chip hover:text-ink">{t}</Link>)}</div>}
+          <HistoryCard book={book} />
           <VetNotice book={book} />
           <Facts book={book} />
           <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-ink-2">
