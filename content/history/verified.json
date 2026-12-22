@@ -4,6 +4,12 @@
   "enwiki": "Cuneiform",
   "zhwiki": "楔形文字"
  },
+ "unification-of-egypt": {
+  "q": "Q189582",
+  "enwiki": "Narmer",
+  "zhwiki": "那尔迈",
+  "text": true
+ },
  "great-pyramid-of-giza": {
   "q": "Q37200",
   "enwiki": "Great Pyramid of Giza",
@@ -968,6 +974,197 @@
   "dates": true,
   "place": true
  },
+ "ezana-conversion": {
+  "q": "Q379898",
+  "enwiki": "Ezana of Axum",
+  "zhwiki": "阿克蘇姆的埃扎納"
+ },
+ "mansa-musa-pilgrimage": {
+  "q": "Q309333",
+  "enwiki": "Mansa Musa",
+  "zhwiki": "曼萨·穆萨",
+  "text": true
+ },
+ "battle-of-tondibi": {
+  "q": "Q589285",
+  "enwiki": "Battle of Tondibi",
+  "dates": true
+ },
+ "berlin-conference": {
+  "q": "Q13582",
+  "enwiki": "Berlin Conference",
+  "zhwiki": "柏林西非會議",
+  "dates": true,
+  "place": true
+ },
+ "battle-of-adwa": {
+  "q": "Q302519",
+  "enwiki": "Battle of Adwa",
+  "zhwiki": "阿杜瓦战役",
+  "dates": true,
+  "place": true
+ },
+ "ghana-independence": {
+  "q": "Q117",
+  "enwiki": "Ghana",
+  "zhwiki": "加纳",
+  "dates": true
+ },
+ "south-africa-election-1994": {
+  "q": "Q957012",
+  "enwiki": "1994 South African general election",
+  "zhwiki": "1994年南非大選",
+  "dates": true
+ },
+ "kalinga-war": {
+  "q": "Q714557",
+  "enwiki": "Kalinga War",
+  "zhwiki": "羯陵伽战争",
+  "dates": true
+ },
+ "first-battle-of-panipat": {
+  "q": "Q605321",
+  "enwiki": "First Battle of Panipat",
+  "zhwiki": "第一次帕尼帕特之戰",
+  "dates": true,
+  "place": true
+ },
+ "battle-of-plassey": {
+  "q": "Q203233",
+  "enwiki": "Battle of Plassey",
+  "zhwiki": "普拉西之戰",
+  "dates": true,
+  "place": true
+ },
+ "indian-rebellion-of-1857": {
+  "q": "Q129864",
+  "enwiki": "Indian Rebellion of 1857",
+  "zhwiki": "印度民族起义",
+  "dates": true
+ },
+ "partition-of-india": {
+  "q": "Q129053",
+  "enwiki": "Partition of India",
+  "zhwiki": "印巴分治",
+  "dates": true
+ },
+ "battle-of-bach-dang-1288": {
+  "q": "Q1369379",
+  "enwiki": "Battle of Bạch Đằng (1288)",
+  "zhwiki": "白藤江之战 (1288年)",
+  "dates": true,
+  "place": true
+ },
+ "capture-of-malacca-1511": {
+  "q": "Q4110453",
+  "enwiki": "Capture of Malacca (1511)",
+  "zhwiki": "马六甲围城战 (1511年)",
+  "dates": true,
+  "place": true
+ },
+ "fall-of-ayutthaya": {
+  "q": "Q31307",
+  "enwiki": "Burmese–Siamese War (1765–1767)",
+  "zhwiki": "暹緬戰爭 (1765年–1767年)",
+  "text": true
+ },
+ "philippine-declaration-of-independence": {
+  "q": "Q69772",
+  "enwiki": "Philippine Declaration of Independence",
+  "zhwiki": "菲律賓獨立宣言",
+  "dates": true
+ },
+ "indonesian-independence": {
+  "q": "Q1661772",
+  "enwiki": "Proclamation of Indonesian Independence",
+  "zhwiki": "印度尼西亞獨立宣言",
+  "dates": true
+ },
+ "battle-of-dien-bien-phu": {
+  "q": "Q604897",
+  "enwiki": "Battle of Dien Bien Phu",
+  "zhwiki": "奠邊府戰役",
+  "dates": true,
+  "place": true
+ },
+ "fall-of-saigon": {
+  "q": "Q482456",
+  "enwiki": "Fall of Saigon",
+  "zhwiki": "四三〇事件",
+  "dates": true,
+  "place": true
+ },
+ "haitian-revolution": {
+  "q": "Q689128",
+  "enwiki": "Haitian Revolution",
+  "zhwiki": "海地革命",
+  "dates": true
+ },
+ "battle-of-ayacucho": {
+  "q": "Q934157",
+  "enwiki": "Battle of Ayacucho",
+  "zhwiki": "阿亚库乔战役",
+  "dates": true,
+  "place": true
+ },
+ "american-civil-war": {
+  "q": "Q8676",
+  "enwiki": "American Civil War",
+  "zhwiki": "南北战争",
+  "dates": true
+ },
+ "mexican-revolution": {
+  "q": "Q214426",
+  "enwiki": "Mexican Revolution",
+  "zhwiki": "墨西哥革命",
+  "dates": true
+ },
+ "cuban-missile-crisis": {
+  "q": "Q128160",
+  "enwiki": "Cuban Missile Crisis",
+  "zhwiki": "古巴导弹危机",
+  "dates": true,
+  "place": true
+ },
+ "christianization-of-kievan-rus": {
+  "q": "Q573211",
+  "enwiki": "Christianization of Kievan Rus'",
+  "zhwiki": "基輔羅斯的基督教化",
+  "dates": true
+ },
+ "mongol-siege-of-kyiv": {
+  "q": "Q815162",
+  "enwiki": "Siege of Kiev (1240)",
+  "zhwiki": "乞瓦之战",
+  "dates": true,
+  "place": true
+ },
+ "emancipation-of-serfs-russia": {
+  "q": "Q1192212",
+  "enwiki": "Emancipation reform of 1861",
+  "zhwiki": "1861年俄國農奴制度改革",
+  "dates": true
+ },
+ "battle-of-ankara": {
+  "q": "Q209387",
+  "enwiki": "Battle of Ankara",
+  "zhwiki": "安卡拉之战",
+  "dates": true,
+  "place": true
+ },
+ "first-fleet": {
+  "q": "Q1419429",
+  "enwiki": "First Fleet",
+  "zhwiki": "第一艦隊 (大不列顛王國)",
+  "text": true
+ },
+ "treaty-of-waitangi": {
+  "q": "Q472802",
+  "enwiki": "Treaty of Waitangi",
+  "zhwiki": "懷唐伊條約",
+  "dates": true,
+  "place": true
+ },
  "khufu": {
   "q": "Q161904",
   "enwiki": "Khufu",
@@ -1664,6 +1861,195 @@
   "zhwiki": "马里帝国",
   "dates": true
  },
+ "kingdom-of-kush": {
+  "q": "Q241790",
+  "enwiki": "Kingdom of Kush",
+  "zhwiki": "庫施王國",
+  "text": true
+ },
+ "kingdom-of-aksum": {
+  "q": "Q139377",
+  "enwiki": "Kingdom of Aksum",
+  "zhwiki": "阿克苏姆王国"
+ },
+ "ghana-empire": {
+  "q": "Q206789",
+  "enwiki": "Ghana Empire",
+  "zhwiki": "迦納帝國"
+ },
+ "songhai-empire": {
+  "q": "Q202687",
+  "enwiki": "Songhai Empire",
+  "zhwiki": "桑海帝国",
+  "dates": true
+ },
+ "kingdom-of-kongo": {
+  "q": "Q796583",
+  "enwiki": "Kingdom of Kongo",
+  "zhwiki": "刚果王国",
+  "dates": true
+ },
+ "ethiopian-empire": {
+  "q": "Q207521",
+  "enwiki": "Ethiopian Empire",
+  "zhwiki": "埃塞俄比亚帝国",
+  "dates": true
+ },
+ "fatimid-caliphate": {
+  "q": "Q160307",
+  "enwiki": "Fatimid Caliphate",
+  "zhwiki": "法蒂玛哈里发国",
+  "dates": true
+ },
+ "mamluk-sultanate": {
+  "q": "Q282428",
+  "enwiki": "Mamluk Sultanate",
+  "zhwiki": "馬木留克蘇丹國",
+  "dates": true
+ },
+ "kushan-empire": {
+  "q": "Q25979",
+  "enwiki": "Kushan Empire",
+  "zhwiki": "貴霜帝國",
+  "dates": true
+ },
+ "gupta-empire": {
+  "q": "Q11774",
+  "enwiki": "Gupta Empire",
+  "zhwiki": "笈多王朝",
+  "dates": true
+ },
+ "chola-empire": {
+  "q": "Q6806806",
+  "enwiki": "Chola Empire",
+  "dates": true
+ },
+ "delhi-sultanate": {
+  "q": "Q229411",
+  "enwiki": "Delhi Sultanate",
+  "zhwiki": "德里蘇丹國",
+  "dates": true
+ },
+ "vijayanagara-empire": {
+  "q": "Q167639",
+  "enwiki": "Vijayanagara Empire",
+  "zhwiki": "毗奢耶那伽罗帝国",
+  "dates": true
+ },
+ "mughal-empire": {
+  "q": "Q33296",
+  "enwiki": "Mughal Empire",
+  "zhwiki": "莫卧儿帝国",
+  "dates": true
+ },
+ "maratha-empire": {
+  "q": "Q83618",
+  "enwiki": "Maratha Empire",
+  "zhwiki": "馬拉塔帝國",
+  "dates": true
+ },
+ "british-raj": {
+  "q": "Q129286",
+  "enwiki": "British Raj",
+  "zhwiki": "英属印度",
+  "dates": true
+ },
+ "srivijaya": {
+  "q": "Q234197",
+  "enwiki": "Srivijaya",
+  "zhwiki": "三佛齐",
+  "dates": true
+ },
+ "khmer-empire": {
+  "q": "Q201705",
+  "enwiki": "Khmer Empire",
+  "zhwiki": "高棉帝国",
+  "dates": true
+ },
+ "pagan-kingdom": {
+  "q": "Q888574",
+  "enwiki": "Pagan Kingdom",
+  "zhwiki": "蒲甘王國",
+  "dates": true
+ },
+ "dai-viet": {
+  "q": "Q430309",
+  "enwiki": "Đại Việt",
+  "zhwiki": "大越",
+  "dates": true
+ },
+ "majapahit": {
+  "q": "Q49326",
+  "enwiki": "Majapahit",
+  "zhwiki": "满者伯夷",
+  "dates": true
+ },
+ "ayutthaya-kingdom": {
+  "q": "Q841364",
+  "enwiki": "Ayutthaya Kingdom",
+  "zhwiki": "阿瑜陀耶王国",
+  "dates": true
+ },
+ "malacca-sultanate": {
+  "q": "Q46652",
+  "enwiki": "Malacca Sultanate",
+  "zhwiki": "马六甲苏丹国",
+  "dates": true
+ },
+ "timurid-empire": {
+  "q": "Q484195",
+  "enwiki": "Timurid Empire",
+  "zhwiki": "帖木儿帝国",
+  "dates": true
+ },
+ "kievan-rus": {
+  "q": "Q1108445",
+  "enwiki": "Kievan Rus'",
+  "zhwiki": "基辅罗斯",
+  "dates": true
+ },
+ "tsardom-of-russia": {
+  "q": "Q186096",
+  "enwiki": "Tsardom of Russia",
+  "zhwiki": "俄罗斯沙皇国",
+  "dates": true
+ },
+ "kingdom-of-france": {
+  "q": "Q70972",
+  "enwiki": "Kingdom of France",
+  "zhwiki": "法蘭西王國",
+  "dates": true
+ },
+ "austria-hungary": {
+  "q": "Q28513",
+  "enwiki": "Austria-Hungary",
+  "zhwiki": "奥匈帝国",
+  "dates": true
+ },
+ "united-states": {
+  "q": "Q30",
+  "enwiki": "United States",
+  "zhwiki": "美国",
+  "dates": true
+ },
+ "gran-colombia": {
+  "q": "Q199821",
+  "enwiki": "Gran Colombia",
+  "zhwiki": "大哥倫比亞",
+  "dates": true
+ },
+ "empire-of-brazil": {
+  "q": "Q217230",
+  "enwiki": "Empire of Brazil",
+  "zhwiki": "巴西帝國",
+  "dates": true
+ },
+ "hawaiian-kingdom": {
+  "q": "Q156418",
+  "enwiki": "Hawaiian Kingdom",
+  "zhwiki": "夏威夷王國",
+  "text": true
+ },
  "taiwan-prehistory": {
   "q": "Q709357",
   "enwiki": "Prehistory of Taiwan",
@@ -2356,6 +2742,290 @@
   "zhwiki": "威尼斯",
   "place": true,
   "text": true
+ },
+ "nanjing-city": {
+  "q": "Q16666",
+  "enwiki": "Nanjing",
+  "zhwiki": "南京市",
+  "place": true,
+  "text": true
+ },
+ "hangzhou-city": {
+  "q": "Q4970",
+  "enwiki": "Hangzhou",
+  "zhwiki": "杭州市",
+  "place": true,
+  "text": true
+ },
+ "guangzhou-city": {
+  "q": "Q16572",
+  "enwiki": "Guangzhou",
+  "zhwiki": "广州市",
+  "place": true,
+  "text": true
+ },
+ "taipei-city": {
+  "q": "Q1867",
+  "enwiki": "Taipei",
+  "zhwiki": "臺北市",
+  "place": true,
+  "text": true
+ },
+ "nagasaki-city": {
+  "q": "Q38234",
+  "enwiki": "Nagasaki",
+  "zhwiki": "长崎市",
+  "place": true,
+  "text": true
+ },
+ "kaesong-city": {
+  "q": "Q109079",
+  "enwiki": "Kaesong",
+  "zhwiki": "開城市",
+  "place": true,
+  "text": true
+ },
+ "london-city": {
+  "q": "Q84",
+  "enwiki": "London",
+  "zhwiki": "伦敦",
+  "dates": true,
+  "place": true
+ },
+ "paris-city": {
+  "q": "Q90",
+  "enwiki": "Paris",
+  "zhwiki": "巴黎",
+  "place": true,
+  "text": true
+ },
+ "cordoba-city": {
+  "q": "Q5818",
+  "enwiki": "Córdoba, Spain",
+  "zhwiki": "科爾多瓦 (西班牙)",
+  "place": true
+ },
+ "lisbon-city": {
+  "q": "Q597",
+  "enwiki": "Lisbon",
+  "zhwiki": "里斯本",
+  "place": true
+ },
+ "vienna-city": {
+  "q": "Q1741",
+  "enwiki": "Vienna",
+  "zhwiki": "維也納",
+  "place": true,
+  "text": true
+ },
+ "berlin-city": {
+  "q": "Q64",
+  "enwiki": "Berlin",
+  "zhwiki": "柏林",
+  "place": true,
+  "text": true
+ },
+ "kyiv-city": {
+  "q": "Q1899",
+  "enwiki": "Kyiv",
+  "zhwiki": "基輔",
+  "place": true,
+  "text": true
+ },
+ "moscow-city": {
+  "q": "Q649",
+  "enwiki": "Moscow",
+  "zhwiki": "莫斯科",
+  "place": true,
+  "text": true
+ },
+ "saint-petersburg-city": {
+  "q": "Q656",
+  "enwiki": "Saint Petersburg",
+  "zhwiki": "圣彼得堡",
+  "dates": true,
+  "place": true
+ },
+ "nineveh-city": {
+  "q": "Q5680",
+  "enwiki": "Nineveh",
+  "zhwiki": "尼尼微",
+  "place": true
+ },
+ "damascus-city": {
+  "q": "Q3766",
+  "enwiki": "Damascus",
+  "zhwiki": "大马士革",
+  "place": true
+ },
+ "mecca-city": {
+  "q": "Q5806",
+  "enwiki": "Mecca",
+  "zhwiki": "麥加",
+  "place": true
+ },
+ "isfahan-city": {
+  "q": "Q42053",
+  "enwiki": "Isfahan",
+  "zhwiki": "伊斯法罕",
+  "place": true,
+  "text": true
+ },
+ "cairo-city": {
+  "q": "Q85",
+  "enwiki": "Cairo",
+  "zhwiki": "开罗",
+  "place": true,
+  "text": true
+ },
+ "aksum-city": {
+  "q": "Q5832",
+  "enwiki": "Axum",
+  "zhwiki": "阿克蘇姆",
+  "place": true
+ },
+ "timbuktu-city": {
+  "q": "Q9427",
+  "enwiki": "Timbuktu",
+  "zhwiki": "通布图",
+  "place": true
+ },
+ "great-zimbabwe-city": {
+  "q": "Q209217",
+  "enwiki": "Great Zimbabwe",
+  "zhwiki": "大津巴布韦",
+  "place": true
+ },
+ "kilwa-city": {
+  "q": "Q1741475",
+  "enwiki": "Kilwa Kisiwani",
+  "zhwiki": "基尔瓦基斯瓦尼",
+  "dates": true,
+  "place": true
+ },
+ "mohenjo-daro-city": {
+  "q": "Q5725",
+  "enwiki": "Mohenjo-daro",
+  "zhwiki": "摩亨佐-达罗",
+  "place": true
+ },
+ "pataliputra-city": {
+  "q": "Q389755",
+  "enwiki": "Pataliputra",
+  "zhwiki": "巴連弗邑",
+  "dates": true,
+  "place": true
+ },
+ "delhi-city": {
+  "q": "Q1353",
+  "enwiki": "Delhi",
+  "zhwiki": "德里",
+  "place": true,
+  "text": true
+ },
+ "vijayanagara-city": {
+  "q": "Q26732",
+  "enwiki": "Hampi",
+  "zhwiki": "亨比",
+  "place": true,
+  "text": true
+ },
+ "angkor-city": {
+  "q": "Q163607",
+  "enwiki": "Angkor",
+  "zhwiki": "吴哥古迹",
+  "place": true,
+  "text": true
+ },
+ "bagan-city": {
+  "q": "Q29317",
+  "enwiki": "Bagan",
+  "zhwiki": "蒲甘",
+  "place": true,
+  "text": true
+ },
+ "ayutthaya-city": {
+  "q": "Q203370",
+  "enwiki": "Phra Nakhon Si Ayutthaya (city)",
+  "zhwiki": "大城 (泰国)",
+  "dates": true,
+  "place": true
+ },
+ "malacca-city": {
+  "q": "Q61089",
+  "enwiki": "Malacca City",
+  "zhwiki": "马六甲市",
+  "dates": true,
+  "place": true
+ },
+ "hanoi-city": {
+  "q": "Q1858",
+  "enwiki": "Hanoi",
+  "zhwiki": "河內市",
+  "dates": true,
+  "place": true
+ },
+ "manila-city": {
+  "q": "Q1461",
+  "enwiki": "Manila",
+  "zhwiki": "马尼拉",
+  "dates": true,
+  "place": true
+ },
+ "bukhara-city": {
+  "q": "Q5764",
+  "enwiki": "Bukhara",
+  "zhwiki": "布哈拉",
+  "place": true
+ },
+ "teotihuacan-city": {
+  "q": "Q172613",
+  "enwiki": "Teotihuacan",
+  "zhwiki": "特奧蒂瓦坎",
+  "place": true,
+  "text": true
+ },
+ "tikal-city": {
+  "q": "Q181172",
+  "enwiki": "Tikal",
+  "zhwiki": "蒂卡尔",
+  "dates": true,
+  "place": true
+ },
+ "tenochtitlan-city": {
+  "q": "Q13695",
+  "enwiki": "Tenochtitlan",
+  "zhwiki": "特諾奇提特蘭",
+  "dates": true,
+  "place": true
+ },
+ "cusco-city": {
+  "q": "Q5582862",
+  "enwiki": "Cusco",
+  "zhwiki": "庫斯科",
+  "dates": true,
+  "place": true
+ },
+ "new-york-city": {
+  "q": "Q60",
+  "enwiki": "New York City",
+  "zhwiki": "纽约",
+  "dates": true,
+  "place": true
+ },
+ "nan-madol-city": {
+  "q": "Q846967",
+  "enwiki": "Nan Madol",
+  "zhwiki": "南馬都爾",
+  "place": true,
+  "text": true
+ },
+ "sydney-city": {
+  "q": "Q3130",
+  "enwiki": "Sydney",
+  "zhwiki": "悉尼",
+  "dates": true,
+  "place": true
  },
  "silk-road": {
   "q": "Q36288",

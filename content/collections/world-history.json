@@ -115,6 +115,48 @@
       "name": "埃及",
       "englishName": "Egypt",
       "description": "從早王朝到近現代的埃及。"
+    },
+    {
+      "id": "world-history/africa",
+      "name": "非洲",
+      "englishName": "Africa",
+      "description": "非洲相關的時期、事件與人物。"
+    },
+    {
+      "id": "world-history/south-asia",
+      "name": "南亞",
+      "englishName": "South Asia",
+      "description": "南亞相關的時期、事件與人物。"
+    },
+    {
+      "id": "world-history/southeast-asia",
+      "name": "東南亞",
+      "englishName": "Southeast Asia",
+      "description": "東南亞相關的時期、事件與人物。"
+    },
+    {
+      "id": "world-history/central-asia",
+      "name": "中亞",
+      "englishName": "Central Asia",
+      "description": "中亞相關的時期、事件與人物。"
+    },
+    {
+      "id": "world-history/russia",
+      "name": "俄羅斯與北亞",
+      "englishName": "Russia and North Asia",
+      "description": "俄羅斯與北亞相關的時期、事件與人物。"
+    },
+    {
+      "id": "world-history/americas",
+      "name": "美洲",
+      "englishName": "The Americas",
+      "description": "美洲相關的時期、事件與人物。"
+    },
+    {
+      "id": "world-history/oceania",
+      "name": "大洋洲",
+      "englishName": "Oceania",
+      "description": "大洋洲相關的時期、事件與人物。"
     }
   ]
 }

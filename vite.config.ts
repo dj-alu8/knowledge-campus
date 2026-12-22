@@ -10,7 +10,8 @@ export default defineConfig({
   base: './',
   plugins: [knowledgeContent(), accountApi(), react(), tailwindcss()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-  build: { target: 'es2022', chunkSizeWarningLimit: 900 },
+  // 最大的區塊是各語言的內容摘要（壓縮後約 190 kB），只載入目前語言的那一份
+  build: { target: 'es2022', chunkSizeWarningLimit: 1200 },
   test: {
     include: ['tests/unit/**/*.test.ts'],
     environment: 'node',

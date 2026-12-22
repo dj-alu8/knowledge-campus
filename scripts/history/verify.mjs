@@ -43,7 +43,7 @@ for (const e of rows) {
 }
 // 第二層：Wikidata 沒有年代或定義不同時，改看維基百科條目內文是否寫有同一個開始年與結束年
 // 逐筆看過上下文後，年份只是碰巧出現在內文、並不支持該條目的，不列為已確認
-const COINCIDENCE = new Set(['xiongnu', 'european-integration', 'modern-middle-east', 'maya-civilization'])
+const COINCIDENCE = new Set(['xiongnu', 'european-integration', 'modern-middle-east', 'maya-civilization', 'aksum-city', 'nineveh-city'])
 const pending = rows.filter((e) => out[e.id] && !out[e.id].dates)
 const text = await extracts(pending.map((e) => out[e.id].enwiki))
 const context = []

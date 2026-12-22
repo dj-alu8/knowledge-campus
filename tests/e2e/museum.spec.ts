@@ -159,3 +159,12 @@ test('點選城市顯示目前年份的情況，並隨年份更新', async ({ pa
   await page.getByRole('button', { name: /成周/ }).click()
   await expect(now).toContainText('西元前')
 })
+
+test('城市只列出實際相關的政權，不列同一洲的其他國家', async ({ page }) => {
+  await page.goto('/#/museum?e=timbuktu-city&y=1500')
+  await ready(page)
+  const now = page.getByTestId('place-now')
+  await expect(now).toContainText('學術與手抄本')
+  await expect(now.getByRole('button', { name: '桑海帝國' })).toBeVisible()
+  await expect(now).not.toContainText('剛果王國')
+})

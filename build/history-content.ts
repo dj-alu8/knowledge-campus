@@ -50,7 +50,7 @@ const yearEn = (d: string | number) => { const y = parseHistoryDate(d)!.year; re
 /** verify.mjs 的輸出：Wikidata 項目，以及哪些欄位已比對相符 */
 interface Verified { q: string; enwiki?: string; zhwiki?: string; dates?: boolean; text?: boolean; place?: boolean }
 
-export const REGION_SHELVES = ['taiwan', 'china', 'japan', 'korea', 'mongolia', 'europe', 'greece', 'rome', 'middle-east', 'egypt']
+export const REGION_SHELVES = ['taiwan', 'china', 'japan', 'korea', 'mongolia', 'europe', 'greece', 'rome', 'middle-east', 'egypt', 'africa', 'south-asia', 'southeast-asia', 'central-asia', 'russia', 'americas', 'oceania']
 
 const TAGS: Partial<Record<KnowledgeType, [string, string]>> = {
   'historical-event': ['歷史事件', 'historical event'], 'historical-person': ['歷史人物', 'historical person'], 'historical-polity': ['政權', 'polity'], dynasty: ['朝代', 'dynasty'],

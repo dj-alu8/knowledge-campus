@@ -159,7 +159,11 @@ export function EntityPanel({ index, e, year, heldBy, onOpen, onRegion, onLocate
   const long = e.type !== 'historical-event' && e.type !== 'historical-person' && e.endYear - e.startYear > 60
   const contemporaries = index.getContemporaryEvents(e.id, undefined, 8, long && alive ? year : undefined)
   const region = e.regionIds[0]
-  const periods = place && region ? index.getHistoryByRegion(region).timeline.filter((p) => p.startYear <= year && p.endYear >= year) : []
+  // 同一地區（例如整個非洲）可能同時有許多政權：只列出疆界涵蓋此地，或資料中明確相關的政權
+  const heldKeys = new Set(heldBy.flatMap((b) => [b.key, ...b.parents]))
+  const linked = new Set([...(e.meta.polityIds ?? []), ...(e.meta.civilizationIds ?? [])])
+  const applies = (p: HistoryEntity) => p.type === 'historical-period' || (heldKeys.size > 0 && p.meta.geometryRefs?.length ? p.meta.geometryRefs.some((k) => heldKeys.has(k)) : linked.has(p.id))
+  const periods = place && region ? index.getHistoryByRegion(region).timeline.filter((p) => p.startYear <= year && p.endYear >= year && applies(p)) : []
   const around = place && region ? index.getEventsAround(year, region) : []
   const here = place && e.coords ? index.near(e.coords, 0.6).filter((x) => x.type === 'historical-event').sort((a, b) => a.start - b.start) : []
   const stage = place ? stageAt(e.meta.stages, year) : undefined

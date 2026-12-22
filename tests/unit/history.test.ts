@@ -87,6 +87,11 @@ describe('內建歷史資料', () => {
     expect(stageAt(stages, 1800)?.text).toContain('清代')
     expect(stageAt(stages, 400)).toBeUndefined()
   })
+  it('每個地區都有城市、政權與事件', () => {
+    for (const r of history.regions) for (const type of ['historical-place', 'historical-event'] as const) {
+      expect(index.entities.some((e) => e.type === type && e.regionIds.includes(r.id)), `${r.id} ${type}`).toBe(true)
+    }
+  })
   it('因果關係的方向不違反時間：結果不會早於原因開始', () => {
     for (const e of index.edges) {
       if (!['causes', 'contributes-to'].includes(e.type)) continue
