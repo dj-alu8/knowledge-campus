@@ -161,6 +161,19 @@ lastReviewed: 2026-12-20
 
 也可以在網站的內容工作室新增同樣七種類型，或以 JSON 批次匯入。
 
+## Linux 核心原始碼
+
+`linux-*` 書籍全部以同一個版本為準（目前是 **v7.4**，x86-64），不混用版本。唯一的例外是 `linux-cfs`：CFS 在 6.6 被取代，所以固定在 v6.5，並在書中註明。
+
+- 第一次提到的函式或結構連到 Elixir 的定義行：``[`pick_eevdf`](https://elixir.bootlin.com/linux/v7.4/source/kernel/sched/fair.c#L1132)``。連結文字必須出現在那一行。
+- 摘錄用 `c` 程式碼區塊，第一行固定為 `/* 檔案:行號 · Linux v7.4 · GPL-2.0 */`，內容逐字取自原始碼；省略處寫 `/* … */`，不可改寫或自行補註解。
+- 書中可執行的 Python 與 JavaScript 是簡化模型，要說明省略了什麼；JavaScript 範例加進 `tests/unit/linux-books.test.ts`。
+- 沒有執行過的指令不要附上看似真實的輸出。
+
+查證：從 kernel.org 下載並解壓縮原始碼（放在專案外），執行 `node scripts/linux/verify-source.mjs <v7.4 資料夾> <v6.5 資料夾>`。
+
+升級版本時，把連結與摘錄標頭的版本一起換掉，加上 `--fix` 調整連結行號，再逐一處理列出的摘錄；機制若已改變要改寫內文。最後更新 `linux-books.test.ts` 的版本。
+
 ## Markdown 語法
 
 - 表格、清單等 GFM 語法；行內公式 `$O(n)$`，獨立公式 `$$…$$`。表格內的公式不要用 `|`（會被當成欄位分隔），絕對值寫成 `\lvert x \rvert`。

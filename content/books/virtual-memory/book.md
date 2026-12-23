@@ -20,13 +20,14 @@ relationships:
   - { type: related, targetId: process-and-thread, note: "每個行程有自己的頁表" }
   - { type: related, targetId: hash-table, note: "同樣以查表換取快速對應" }
   - { type: related, targetId: memory-allocation, note: "在虛擬位址空間裡再切成小塊" }
+  - { type: used-by, targetId: linux-page-fault, note: "Linux 如何處理一次缺頁" }
 references:
   - { title: "Virtual Memory", authors: "Peter J. Denning", year: 1970, source: "ACM Computing Surveys 2(3), 153–189", url: "https://doi.org/10.1145/356571.356573", verified: true }
   - { title: "One-Level Storage System", authors: "T. Kilburn, D. B. G. Edwards, M. J. Lanigan, F. H. Sumner", year: 1962, source: "IRE Transactions on Electronic Computers EC-11(2), 223–235", url: "https://doi.org/10.1109/TEC.1962.5219356", verified: true }
   - { title: "Operating Systems: Three Easy Pieces", authors: "Remzi H. Arpaci-Dusseau, Andrea C. Arpaci-Dusseau", year: 2018, source: "Arpaci-Dusseau Books", url: "https://pages.cs.wisc.edu/~remzi/OSTEP/", verified: true }
 status: published
 createdAt: 2026-12-23
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 schemaVersion: 1
 ---
 

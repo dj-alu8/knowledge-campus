@@ -11,6 +11,7 @@ relationships:
   synchronization: { note: "Threads sharing data need coordination" }
   virtual-memory: { note: "Makes each process believe it has memory to itself" }
   stack: { note: "Every thread has its own call stack" }
+  linux-process: { note: "How Linux implements processes and threads with task_struct and clone" }
 ---
 
 # Quick Insight {#quick-insight level=1}

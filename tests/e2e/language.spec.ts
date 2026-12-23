@@ -43,7 +43,8 @@ test('英文模式下主要頁面與書籍沒有殘留中文', async ({ page }) 
 })
 
 test('英文搜尋可用英文內文或中文書名找到書', async ({ page }) => {
-  await page.goto('/#/library')
+  // 不從圖書館開始：Playwright 的無障礙快照要走訪背後上千本書的封面，有時超過 15 秒
+  await page.goto('/#/study')
   await switchToEnglish(page)
   for (const query of ['Dijkstra', '最短路徑']) {
     await page.keyboard.press('Control+k')

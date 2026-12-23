@@ -3,7 +3,7 @@
   "name": "作業系統",
   "englishName": "Operating System",
   "icon": "⚙️",
-  "description": "行程、記憶體、檔案系統與排程。",
+  "description": "行程、記憶體、檔案系統與排程，以及 Linux 核心的實際機制。",
   "color": "#4f6d8f",
   "domain": "系統",
   "order": 30,
@@ -24,6 +24,42 @@
       "id": "operating-system/file-system",
       "name": "檔案系統",
       "englishName": "File Systems",
+      "description": ""
+    },
+    {
+      "id": "operating-system/linux-core",
+      "name": "Linux 核心：總覽與行程",
+      "englishName": "Linux Kernel: Overview & Processes",
+      "description": ""
+    },
+    {
+      "id": "operating-system/linux-concurrency",
+      "name": "Linux 核心：同步與中斷",
+      "englishName": "Linux Kernel: Synchronization & Interrupts",
+      "description": ""
+    },
+    {
+      "id": "operating-system/linux-memory",
+      "name": "Linux 核心：記憶體",
+      "englishName": "Linux Kernel: Memory",
+      "description": ""
+    },
+    {
+      "id": "operating-system/linux-io",
+      "name": "Linux 核心：檔案、I/O 與網路",
+      "englishName": "Linux Kernel: Files, I/O & Networking",
+      "description": ""
+    },
+    {
+      "id": "operating-system/linux-isolation",
+      "name": "Linux 核心：隔離與擴充",
+      "englishName": "Linux Kernel: Isolation & Extension",
+      "description": ""
+    },
+    {
+      "id": "operating-system/linux-tracing",
+      "name": "Linux 核心：追蹤與觀測",
+      "englishName": "Linux Kernel: Tracing & Observability",
       "description": ""
     }
   ]

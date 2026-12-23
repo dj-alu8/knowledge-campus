@@ -10,6 +10,8 @@ relationships:
   process-and-thread: { note: "Coordination is needed because threads share memory" }
   deadlock: { note: "Locks waiting for each other bring everything to a halt" }
   queue: { note: "Producers and consumers cooperate through a bounded queue" }
+  linux-locking: { note: "Spinlocks and mutexes in the kernel, and when each fits" }
+  linux-rcu: { note: "A method that makes reading almost free" }
 ---
 
 # Quick Insight {#quick-insight level=1}

@@ -11,6 +11,8 @@ relationships:
   queue: { note: "Round robin is a queue that goes round and round" }
   binary-heap: { note: "Picks the next job by priority" }
   synchronization: { note: "A lock holder that never gets scheduled delays more important work" }
+  linux-cfs: { note: "The fair scheduler of Linux up to 6.5" }
+  linux-scheduler: { note: "EEVDF, the scheduler Linux actually uses" }
 ---
 
 # Quick Insight {#quick-insight level=1}
@@ -126,7 +128,7 @@ A **multi-level feedback queue** infers it from behaviour. New jobs start at the
 
 ## Modern Linux
 
-For many years Linux used CFS, which aims to give each task a fair share of time. From version 6.6 it has been moving to EEVDF, also based on fairness, which lets tasks that want shorter slices run sooner.
+For many years Linux used [[linux-cfs|CFS]], which aims to give each task a fair share of time. From version 6.6 it has been moving to [[linux-scheduler|EEVDF]], also based on fairness, which lets tasks that want shorter slices run sooner.
 
 # Implementation {#implementation level=5}
 

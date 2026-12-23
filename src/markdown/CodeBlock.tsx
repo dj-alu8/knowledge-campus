@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { toast } from '@/app/ui'
 import { highlight } from './highlight'
 
-const NAMES: Record<string, string> = { cpp: 'C++', 'c++': 'C++', python: 'Python', py: 'Python', javascript: 'JavaScript', js: 'JavaScript', typescript: 'TypeScript', ts: 'TypeScript', text: tr('文字', 'Text'), '': tr('文字', 'Text'), pseudocode: tr('虛擬碼', 'Pseudocode') }
+const NAMES: Record<string, string> = { c: 'C', cpp: 'C++', 'c++': 'C++', python: 'Python', py: 'Python', javascript: 'JavaScript', js: 'JavaScript', typescript: 'TypeScript', ts: 'TypeScript', text: tr('文字', 'Text'), '': tr('文字', 'Text'), pseudocode: tr('虛擬碼', 'Pseudocode') }
 const nameOf = (lang: string) => NAMES[lang] ?? lang
 
 function CopyButton({ code }: { code: string }) {

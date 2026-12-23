@@ -65,6 +65,7 @@
 - **交通資料**：也是書，欄位在 `metadata`（`src/core/traffic.ts`）；內建資料寫在 `content/traffic/`，由 `build/traffic-content.ts` 產生中英文書籍，格式見 `CONTENT_GUIDE.md`「交通資料」。查詢一律經過 `src/atlas/engine.ts` 的 `TrafficIndex`。沒有官方來源的一律 `pending`，不得猜測；各州或省不同的規則不寫成全國規則。
 - **標誌圖檔**：只能由 `scripts/traffic/download.mjs` 下載到 `public/traffic/signs/`，並在 `assets.json` 留下作者與授權；自繪的圖一律標示「示意圖」。不要調快下載間隔。
 - **測驗題**：`src/atlas/quiz.ts` 由已查證的資料自動出題；作答紀錄存在使用者資料的 `quiz`。
+- **Linux 核心書籍**：`linux-*` 固定在 v7.4（`linux-cfs` 為 v6.5），連結與摘錄必須能以 `scripts/linux/verify-source.mjs` 對照原始碼，格式見 `CONTENT_GUIDE.md`「Linux 核心原始碼」。
 - **互動實驗室**：`/laboratory` 自動列出所有動畫外掛。
 - **封面圖樣**：`src/covers/generate.ts` 的 `MOTIFS`，只能使用傳入的亂數，結果必須固定。
 

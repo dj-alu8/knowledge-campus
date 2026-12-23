@@ -11,6 +11,7 @@ relationships:
   queue: { note: "FIFO is simply a queue" }
   linked-list: { note: "A doubly linked list with a hash table gives an O(1) LRU" }
   hash-table: { note: "Quickly finds whether a page is present" }
+  linux-page-reclaim: { note: "How Linux really chooses pages when memory runs low" }
 ---
 
 # Quick Insight {#quick-insight level=1}

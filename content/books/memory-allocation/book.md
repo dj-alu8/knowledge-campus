@@ -19,13 +19,15 @@ relationships:
   - { type: related, targetId: linked-list, note: "空閒區塊常串成鏈結串列" }
   - { type: related, targetId: virtual-memory, note: "向核心要到的是整頁，再由配置器細分" }
   - { type: related, targetId: dynamic-array, note: "擴充容量時需要重新配置" }
+  - { type: used-by, targetId: linux-page-allocator, note: "核心以夥伴系統配置連續的頁" }
+  - { type: used-by, targetId: linux-slab, note: "核心如何配置小物件" }
 references:
   - { title: "A Fast Storage Allocator", authors: "Kenneth C. Knowlton", year: 1965, source: "Communications of the ACM 8(10), 623–624", url: "https://doi.org/10.1145/365628.365655", verified: true }
   - { title: "Dynamic Storage Allocation: A Survey and Critical Review", authors: "Paul R. Wilson, Mark S. Johnstone, Michael Neely, David Boles", year: 1995, source: "Lecture Notes in Computer Science (IWMM 95), 1–116", url: "https://doi.org/10.1007/3-540-60368-9_19", verified: true }
   - { title: "Operating Systems: Three Easy Pieces", authors: "Remzi H. Arpaci-Dusseau, Andrea C. Arpaci-Dusseau", year: 2018, source: "Arpaci-Dusseau Books", url: "https://pages.cs.wisc.edu/~remzi/OSTEP/", verified: true }
 status: published
 createdAt: 2026-12-23
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 schemaVersion: 1
 ---
 

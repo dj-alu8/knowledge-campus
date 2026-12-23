@@ -20,6 +20,8 @@ relationships:
   - { type: related, targetId: b-tree, note: "許多檔案系統以 B 樹家族索引目錄與區塊" }
   - { type: related, targetId: page-replacement, note: "常用的區塊留在記憶體中快取" }
   - { type: related, targetId: virtual-memory, note: "檔案可以直接對應到記憶體" }
+  - { type: used-by, targetId: linux-vfs, note: "Linux 讓所有檔案系統共用一套介面" }
+  - { type: used-by, targetId: linux-page-cache, note: "讀過的檔案內容留在記憶體中" }
 references:
   - { title: "A Fast File System for UNIX", authors: "Marshall K. McKusick, William N. Joy, Samuel J. Leffler, Robert S. Fabry", year: 1984, source: "ACM Transactions on Computer Systems 2(3), 181–197", url: "https://doi.org/10.1145/989.990", verified: true }
   - { title: "The Design and Implementation of a Log-Structured File System", authors: "Mendel Rosenblum, John K. Ousterhout", year: 1992, source: "ACM Transactions on Computer Systems 10(1), 26–52", url: "https://doi.org/10.1145/146941.146943", verified: true }
@@ -27,7 +29,7 @@ references:
   - { title: "Operating Systems: Three Easy Pieces", authors: "Remzi H. Arpaci-Dusseau, Andrea C. Arpaci-Dusseau", year: 2018, source: "Arpaci-Dusseau Books", url: "https://pages.cs.wisc.edu/~remzi/OSTEP/", verified: true }
 status: published
 createdAt: 2026-12-23
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 schemaVersion: 1
 ---
 

@@ -20,6 +20,7 @@ relationships:
   - { type: related, targetId: queue, note: "FIFO 就是一條佇列" }
   - { type: related, targetId: linked-list, note: "雙向鏈結串列加雜湊表可做出 O(1) 的 LRU" }
   - { type: related, targetId: hash-table, note: "快速查出某一頁在不在" }
+  - { type: used-by, targetId: linux-page-reclaim, note: "Linux 記憶體不足時實際如何挑選頁" }
 references:
   - { title: "A Study of Replacement Algorithms for a Virtual-Storage Computer", authors: "L. A. Belady", year: 1966, source: "IBM Systems Journal 5(2), 78–101", url: "https://doi.org/10.1147/sj.52.0078", verified: true }
   - { title: "An Anomaly in Space-Time Characteristics of Certain Programs Running in a Paging Machine", authors: "L. A. Belady, R. A. Nelson, G. S. Shedler", year: 1969, source: "Communications of the ACM 12(6), 349–353", url: "https://doi.org/10.1145/363011.363155", verified: true }
@@ -28,7 +29,7 @@ references:
 visualization: { pluginId: page-replacement, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-23
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 schemaVersion: 1
 ---
 

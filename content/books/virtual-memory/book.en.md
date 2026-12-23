@@ -11,6 +11,7 @@ relationships:
   process-and-thread: { note: "Each process has its own page table" }
   hash-table: { note: "Also maps quickly by table lookup" }
   memory-allocation: { note: "Divides the virtual address space into smaller blocks" }
+  linux-page-fault: { note: "How Linux handles one page fault" }
 ---
 
 # Quick Insight {#quick-insight level=1}

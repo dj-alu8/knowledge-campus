@@ -20,12 +20,13 @@ relationships:
   - { type: used-by, targetId: synchronization, note: "執行緒共用資料時需要協調" }
   - { type: related, targetId: virtual-memory, note: "讓每個行程以為自己獨占記憶體" }
   - { type: related, targetId: stack, note: "每個執行緒都有自己的呼叫堆疊" }
+  - { type: used-by, targetId: linux-process, note: "Linux 如何以 task_struct 與 clone 實作行程與執行緒" }
 references:
   - { title: "The UNIX Time-Sharing System", authors: "Dennis M. Ritchie, Ken Thompson", year: 1974, source: "Communications of the ACM 17(7), 365–375", url: "https://doi.org/10.1145/361011.361061", verified: true }
   - { title: "Operating Systems: Three Easy Pieces", authors: "Remzi H. Arpaci-Dusseau, Andrea C. Arpaci-Dusseau", year: 2018, source: "Arpaci-Dusseau Books", url: "https://pages.cs.wisc.edu/~remzi/OSTEP/", verified: true }
 status: published
 createdAt: 2026-12-23
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 schemaVersion: 1
 ---
 

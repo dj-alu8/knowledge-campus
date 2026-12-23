@@ -19,13 +19,15 @@ relationships:
   - { type: prerequisite, targetId: process-and-thread, note: "執行緒共用記憶體，才需要協調" }
   - { type: related, targetId: deadlock, note: "多個鎖互相等待時會卡死" }
   - { type: related, targetId: queue, note: "生產者與消費者以有上限的佇列合作" }
+  - { type: used-by, targetId: linux-locking, note: "核心中的自旋鎖、互斥鎖與它們的取捨" }
+  - { type: used-by, targetId: linux-rcu, note: "讓讀取者幾乎不付代價的作法" }
 references:
   - { title: "Solution of a Problem in Concurrent Programming Control", authors: "Edsger W. Dijkstra", year: 1965, source: "Communications of the ACM 8(9), 569", url: "https://doi.org/10.1145/365559.365617", verified: true }
   - { title: "Monitors: An Operating System Structuring Concept", authors: "C. A. R. Hoare", year: 1974, source: "Communications of the ACM 17(10), 549–557", url: "https://doi.org/10.1145/355620.361161", verified: true }
   - { title: "Operating Systems: Three Easy Pieces", authors: "Remzi H. Arpaci-Dusseau, Andrea C. Arpaci-Dusseau", year: 2018, source: "Arpaci-Dusseau Books", url: "https://pages.cs.wisc.edu/~remzi/OSTEP/", verified: true }
 status: published
 createdAt: 2026-12-23
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 schemaVersion: 1
 ---
 

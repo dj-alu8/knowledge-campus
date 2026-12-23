@@ -5,8 +5,11 @@ import bfs from '@/viz/plugins/bfs'
 import bigO from '@/viz/plugins/big-o-notation'
 import searchTree from '@/viz/plugins/binary-search-tree'
 import bubbleSort from '@/viz/plugins/bubble-sort'
+import buddyAllocator from '@/viz/plugins/buddy-allocator'
+import cfs from '@/viz/plugins/cfs'
 import cpuScheduling from '@/viz/plugins/cpu-scheduling'
 import dfs from '@/viz/plugins/dfs'
+import eevdf from '@/viz/plugins/eevdf'
 import fibonacci from '@/viz/plugins/fibonacci-dp'
 import floydWarshall from '@/viz/plugins/floyd-warshall'
 import hashTable from '@/viz/plugins/hash-table'
@@ -22,6 +25,7 @@ import prim from '@/viz/plugins/prim'
 import recursion from '@/viz/plugins/recursion'
 import selectionSort from '@/viz/plugins/selection-sort'
 import tarjan from '@/viz/plugins/tarjan-scc'
+import { loader } from './book-code'
 import type { Edge, GraphInput } from '@/viz/shared'
 import type { ArrayView, GraphView, GridView, VizPlugin } from '@/viz/types'
 
@@ -36,7 +40,7 @@ const SEEDS = Array.from({ length: 80 }, (_, i) => i + 1)
 const inputs = <I,>(p: VizPlugin<I>) => [p.parse(p.defaultInput), ...SEEDS.map((s) => p.parse(p.randomInput(rng(s))))]
 const last = <I,>(p: VizPlugin<I>, input: I) => p.run(input).at(-1)!
 
-const all = [aStar, bellmanFord, bfs, bigO, bubbleSort, cpuScheduling, dfs, fibonacci, floydWarshall, hashTable, heapSort, insertionSort, kadane, kmp, kruskal, linearSearch, mergeSort, pageReplacement, prim, recursion, searchTree, selectionSort, tarjan] as VizPlugin<unknown>[]
+const all = [aStar, bellmanFord, bfs, bigO, bubbleSort, buddyAllocator, cfs, cpuScheduling, dfs, eevdf, fibonacci, floydWarshall, hashTable, heapSort, insertionSort, kadane, kmp, kruskal, linearSearch, mergeSort, pageReplacement, prim, recursion, searchTree, selectionSort, tarjan] as VizPlugin<unknown>[]
 
 describe('演算法動畫外掛', () => {
   it.each(all)('$id 的每一步都對應到程式碼，且有說明', (p) => {
@@ -272,6 +276,62 @@ describe('演算法動畫外掛', () => {
       }
       expect(Object.values(last(cpuScheduling, input).variables).slice(0, jobs.length)).toEqual(finish)
     }
+  })
+
+  it('EEVDF 的執行順序與以大整數逐一檢查落後量的模擬一致', () => {
+    for (const s of SEEDS) {
+      const input = eevdf.parse({ ...eevdf.randomInput(rng(s)), picks: '20' })
+      const { tasks } = input
+      // 虛擬時間先乘上所有權重的乘積，就不會有小數
+      const scale = tasks.reduce((p, t) => p * BigInt(t.weight), 1n)
+      const step = tasks.map((t) => (BigInt(t.slice) * scale) / BigInt(t.weight))
+      const total = tasks.reduce((a, t) => a + BigInt(t.weight), 0n)
+      const v = tasks.map(() => 0n), order: string[] = []
+      while (order.length < 20) {
+        const sum = tasks.reduce((a, t, i) => a + BigInt(t.weight) * v[i], 0n)
+        const [i] = tasks.map((_, k) => k).filter((k) => sum - v[k] * total >= 0n).sort((a, b) => Number(v[a] + step[a] - v[b] - step[b]) || a - b)
+        v[i] += step[i]
+        order.push(tasks[i].name)
+      }
+      expect(last(eevdf, input).aside!.items).toEqual(order)
+    }
+  })
+
+  it('CFS 與 EEVDF 的比較：CFS 與書中的程式一致，EEVDF 與獨立的示範一致', () => {
+    const book = loader('book.md')('linux-cfs', ['cfs'])
+    for (const s of SEEDS) {
+      const input = cfs.parse(cfs.randomInput(rng(s)))
+      const { tasks, latency } = input
+      const rows = (last(cfs, input).view as GridView).cells
+      const line = (from: number) => Array.from({ length: 24 }, (_, c) => rows.slice(from, from + tasks.length).findIndex((row) => row[c].text === '■'))
+      expect(line(0)).toEqual(book.cfs(tasks.map((t) => t.weight), 24, latency))
+      const order = last(eevdf, eevdf.parse({ tasks: tasks.map((t) => `${t.name}:${t.weight}:${t.slice}`).join(), picks: '20' })).aside!.items
+      const ticks = order.flatMap((name) => { const i = tasks.findIndex((t) => t.name === name); return Array<number>(tasks[i].slice).fill(i) }).slice(0, 24)
+      expect(line(tasks.length).slice(0, ticks.length)).toEqual(ticks)
+    }
+  })
+
+  it('夥伴系統：使用中與空閒的區塊恰好鋪滿所有頁，空閒的夥伴一定已合併', () => {
+    for (const s of SEEDS) {
+      const input = buddyAllocator.parse(buddyAllocator.randomInput(rng(s)))
+      for (const step of buddyAllocator.run(input).filter((x) => ['give', 'fail', 'put', 'end'].includes(x.code))) {
+        const { cells } = step.view as GridView
+        const lists = cells.slice(0, -1), owner = cells.at(-1)!.map((c) => c.text)
+        expect(owner.map((o, c) => (o ? 1 : 0) + lists.filter((row) => row[c].text).length)).toEqual(Array(16).fill(1))
+        lists.slice(1).forEach((row, k) => {
+          const size = 2 ** (3 - k)
+          for (let c = 0; c < 16; c += 2 * size) expect(row[c].text === '■' && row[c + size].text === '■').toBe(false)
+        })
+        // 拿到的是不小於需求的最小 2 的次方，而且起點對齊
+        for (const name of new Set(owner.filter(Boolean))) {
+          const need = input.operations.find((o) => o.name === name && o.size)!.size, got = owner.filter((o) => o === name).length
+          expect(got >= need && got < 2 * need && Number.isInteger(Math.log2(got))).toBe(true)
+          expect(owner.indexOf(name) % got).toBe(0)
+        }
+      }
+    }
+    expect((last(buddyAllocator, buddyAllocator.parse(buddyAllocator.defaultInput)).view as GridView).cells[0].map((c) => c.text)).toEqual(['■', ...Array(15).fill('─')])
+    expect(() => buddyAllocator.parse({ operations: 'A:1, -A, -A' })).toThrow()
   })
 
   it('頁面置換：重現 Belady 異常，且 OPT 不輸任何方法', () => {

@@ -10,6 +10,8 @@ relationships:
   linked-list: { note: "Free blocks are often linked in a list" }
   virtual-memory: { note: "The kernel hands out whole pages and the allocator subdivides them" }
   dynamic-array: { note: "Growing requires a new allocation" }
+  linux-page-allocator: { note: "The kernel allocates contiguous pages with the buddy system" }
+  linux-slab: { note: "How the kernel allocates small objects" }
 ---
 
 # Quick Insight {#quick-insight level=1}

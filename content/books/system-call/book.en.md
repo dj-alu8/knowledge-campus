@@ -10,6 +10,7 @@ relationships:
   process-and-thread: { note: "Creating and ending processes are system calls" }
   file-system: { note: "open, read and write are the interface of a file system" }
   virtual-memory: { note: "Memory protection keeps programs from modifying the kernel" }
+  linux-system-call: { note: "Follows one call line by line through Linux v7.4" }
 ---
 
 # Quick Insight {#quick-insight level=1}

@@ -11,6 +11,8 @@ relationships:
   b-tree: { note: "Many file systems index directories and blocks with the B-tree family" }
   page-replacement: { note: "Frequently used blocks are cached in memory" }
   virtual-memory: { note: "Files can be mapped directly into memory" }
+  linux-vfs: { note: "Linux gives every file system one shared interface" }
+  linux-page-cache: { note: "File contents already read stay in memory" }
 ---
 
 # Quick Insight {#quick-insight level=1}

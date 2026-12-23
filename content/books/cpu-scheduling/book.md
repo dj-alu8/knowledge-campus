@@ -20,6 +20,8 @@ relationships:
   - { type: prerequisite, targetId: queue, note: "輪轉就是一條循環的佇列" }
   - { type: related, targetId: binary-heap, note: "依優先順序挑選下一個工作" }
   - { type: related, targetId: synchronization, note: "持有鎖的工作若排不到，會拖住更重要的工作" }
+  - { type: used-by, targetId: linux-cfs, note: "Linux 6.5 以前的公平排程器" }
+  - { type: used-by, targetId: linux-scheduler, note: "Linux 實際使用的 EEVDF 排程器" }
 references:
   - { title: "Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment", authors: "C. L. Liu, James W. Layland", year: 1973, source: "Journal of the ACM 20(1), 46–61", url: "https://doi.org/10.1145/321738.321743", verified: true }
   - { title: "An Experimental Time-Sharing System", authors: "Fernando J. Corbató, Marjorie Merwin-Daggett, Robert C. Daley", year: 1962, source: "AIEE-IRE '62 (Spring), 335", url: "https://doi.org/10.1145/1460833.1460871", verified: true }
@@ -28,7 +30,7 @@ references:
 visualization: { pluginId: cpu-scheduling, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-23
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 schemaVersion: 1
 ---
 
@@ -145,7 +147,7 @@ FCFS 讓只需 1 單位的 P3 等了 6 單位。輪轉（時間片 2）讓它在
 
 ## 現代 Linux
 
-Linux 長年使用 CFS，追求每個工作分到公平的時間比例。自 6.6 版起逐步改用 EEVDF，同樣以公平為基礎，並讓需要較短時間片的工作能更早執行。
+Linux 長年使用 [[linux-cfs|CFS]]，追求每個工作分到公平的時間比例。自 6.6 版起逐步改用 [[linux-scheduler|EEVDF]]，同樣以公平為基礎，並讓需要較短時間片的工作能更早執行。
 
 # 程式實作 {#implementation level=5}
 
