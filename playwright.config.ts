@@ -8,6 +8,8 @@ const channel = process.env.PW_CHANNEL ?? 'chrome'
 export default defineConfig({
   testDir: 'tests/e2e',
   timeout: 60_000,
+  // CI 與忙碌的電腦第一次載入地圖資料可能超過預設的 5 秒
+  expect: { timeout: 15_000 },
   fullyParallel: true,
   workers: 3,
   reporter: 'list',

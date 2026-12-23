@@ -11,6 +11,9 @@ export { regions, tours }
 /** 延後寫入網址前確認還在同一頁：前往新頁時，舊頁在新頁載入完成前仍會掛載，此時改寫網址會把人拉回來 */
 export const stillAt = (path: string): boolean => window.location.hash.replace(/^#/, '').split('?')[0] === path
 
+/** 目前網址的查詢參數。react-router 的 setParams(old) 給的是上次繪製時的值，重繪前連續更新會蓋掉前一次，所以從網址重新讀取 */
+export const liveParams = (): URLSearchParams => new URLSearchParams(window.location.hash.split('?')[1] ?? '')
+
 export function useHistoryIndex(): HistoryIndex {
   const { published } = useStore()
   return useMemo(() => new HistoryIndex(published, regions), [published])

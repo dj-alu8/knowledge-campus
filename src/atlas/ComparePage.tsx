@@ -5,6 +5,7 @@ import { Link, useSearchParams } from 'react-router'
 import { useTitle } from '@/app/ui'
 import { tr } from '@/core/i18n'
 import { PERMISSION_LABELS, ROAD_CLASSES, ROAD_CLASS_LABELS, SIDE_LABELS, SIGNAL_KINDS, SIGNAL_KIND_LABELS, SIGN_COLOR_LABELS, SIGN_SHAPE_LABELS, SIGN_STANDARD_LABELS, TRAITS, type SignalKind, type Trait } from '@/core/traffic'
+import { liveParams } from '@/history/useHistory'
 import { SignalPlayer } from './blocks'
 import { Status, TrafficFrame } from './common'
 import type { TrafficCountry, TrafficIndex } from './engine'
@@ -26,7 +27,7 @@ export default function ComparePage() {
   const mode: Mode = (params.get('mode') ?? '') in MODES ? (params.get('mode') as Mode) : 'country'
   const asked = (params.get('c') ?? 'TWN,JPN,GBR').split(',')
   const chosen = [...new Set(asked)].flatMap((c) => ix.countryByCode.get(c) ?? []).slice(0, MAX)
-  const set = (patch: Record<string, string>) => setParams((old) => { const n = new URLSearchParams(old); for (const [k, v] of Object.entries(patch)) n.set(k, v); return n }, { replace: true })
+  const set = (patch: Record<string, string>) => setParams(() => { const n = liveParams(); for (const [k, v] of Object.entries(patch)) n.set(k, v); return n }, { replace: true })
   const setCodes = (codes: string[]) => set({ c: codes.join(',') })
 
   const semantics = useMemo(() => ix.semanticsWith(2), [ix])

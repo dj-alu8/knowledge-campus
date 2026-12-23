@@ -4,7 +4,7 @@ import { expect, openSearch, switchToEnglish, test } from './helpers'
 
 const ready = async (page: Page) => {
   await expect(page.getByRole('button', { name: '放大', exact: true })).toBeVisible()
-  await expect(page.locator('canvas').first()).toBeVisible()
+  await expect(page.locator('canvas').first()).toBeVisible({ timeout: 20_000 })
 }
 /** 地圖中心與縮放（世界座標） */
 const view = (page: Page) => page.evaluate(() => {
@@ -42,6 +42,21 @@ test('世界知識地圖：從校園進入，切換主題、搜尋國家並比�
   await expect(table).toContainText('日本')
   await expect(table).toContainText('英國')
   await expect(page.getByTestId('difference-summary')).toContainText('速度單位')
+})
+
+test('畫面重繪前連續操作，前一個選擇不會被蓋掉', async ({ page }) => {
+  await page.goto('/#/atlas?c=JPN')
+  await ready(page)
+  await expect(page.getByTestId('country-panel').getByRole('button', { name: '加入比較' })).toBeVisible()
+  await page.evaluate(() => {
+    const click = [...document.querySelectorAll<HTMLButtonElement>('[data-testid=country-panel] button')].find((b) => b.textContent === '加入比較')!
+    const theme = document.querySelector<HTMLSelectElement>('select[aria-label=地圖主題]')!
+    click.click()
+    theme.value = 'unit'
+    theme.dispatchEvent(new Event('change', { bubbles: true }))
+  })
+  await expect(page.getByTestId('theme-value')).toContainText('km/h')
+  await expect(page.getByTestId('compare-tray')).toContainText('日本')
 })
 
 test('年份只在有可靠紀錄的主題出現，瑞典 1967 年前後不同', async ({ page }) => {

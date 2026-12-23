@@ -8,6 +8,7 @@ import { tr } from '@/core/i18n'
 import { QUIZ_LEVELS, QUIZ_MODES, SIGN_CATEGORIES, SIGN_CATEGORY_LABELS } from '@/core/traffic'
 import { DIFFICULTY_LABELS } from '@/core/labels'
 import { useStore } from '@/data/store'
+import { liveParams } from '@/history/useHistory'
 import { Disclaimer, TrafficTabs } from './common'
 import type { TrafficIndex } from './engine'
 import { assetUrl, MarkingFigure, SignalFigure, SignImage } from './figures'
@@ -27,7 +28,7 @@ export default function ArenaPage() {
   const [round, setRound] = useState<Question[] | null>(null)
   const get = (k: string) => params.get(k) || undefined
   const filter: QuizFilter = { mode: QUIZ_MODES.find((m) => m === get('mode')), level: QUIZ_LEVELS.find((l) => l === get('level')), country: get('country'), region: get('region'), category: get('category') }
-  const set = (k: string, v: string) => setParams((old) => { const n = new URLSearchParams(old); n.set('topic', 'traffic'); if (v) n.set(k, v); else n.delete(k); return n }, { replace: true })
+  const set = (k: string, v: string) => setParams(() => { const n = liveParams(); n.set('topic', 'traffic'); if (v) n.set(k, v); else n.delete(k); return n }, { replace: true })
   const available = bank.pool(filter).length
   const records = userData.quiz
   const wrong = records.filter((r) => r.wrong && bank.candidates.some((c) => c.key === r.key))

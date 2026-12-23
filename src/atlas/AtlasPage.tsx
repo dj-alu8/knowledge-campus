@@ -9,7 +9,7 @@ import { language, tr } from '@/core/i18n'
 import { useStore } from '@/data/store'
 import { boxToBbox, type Country } from '@/history/geo'
 import { MapCanvas, UNKNOWN_COLOR, type CountryFill, type MapHandle, type Pick } from '@/history/MapCanvas'
-import { stillAt, useBaseMap } from '@/history/useHistory'
+import { liveParams, stillAt, useBaseMap } from '@/history/useHistory'
 import type { Layer } from '@/history/style'
 import { LayerSwitcher, TrafficTabs } from './common'
 import { ATLAS_LAYERS, CONTINENTS, type ThematicLayer } from './layers'
@@ -54,8 +54,8 @@ function Atlas({ layer }: { layer: AnyLayer }) {
   }, [])
   const set = useCallback((patch: Record<string, string | undefined>) => {
     if (!stillAt('/atlas')) return
-    setParams((old) => {
-      const next = new URLSearchParams(old)
+    setParams(() => {
+      const next = liveParams()
       for (const [k, v] of Object.entries(patch)) if (v) next.set(k, v); else next.delete(k)
       return next
     }, { replace: true })
@@ -105,7 +105,10 @@ function Atlas({ layer }: { layer: AnyLayer }) {
     if (box) map.current?.fit(box)
     else map.current?.world()
   }
-  const compare = (id: string) => set({ compare: (comparing.includes(id) ? comparing.filter((x) => x !== id) : [...comparing, id].slice(-layer.compare.max)).join(',') })
+  const compare = (id: string) => {
+    const now = (liveParams().get('compare') ?? '').split(',').filter(Boolean)
+    set({ compare: (now.includes(id) ? now.filter((x) => x !== id) : [...now, id].slice(-layer.compare.max)).join(',') })
+  }
 
   const events = useMemo(() => theme.timeline?.events(data).sort((a, b) => a.date.localeCompare(b.date)) ?? [], [theme, data])
   const nearby = year === undefined ? [] : events.filter((e) => Number(e.date.slice(0, 4)) === year)

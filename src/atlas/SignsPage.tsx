@@ -5,6 +5,7 @@ import { Link, useSearchParams } from 'react-router'
 import { Empty, useDebounced, useTitle } from '@/app/ui'
 import { tr } from '@/core/i18n'
 import { SIGN_CATEGORIES, SIGN_CATEGORY_LABELS, SIGN_SHAPES, SIGN_SHAPE_LABELS } from '@/core/traffic'
+import { liveParams } from '@/history/useHistory'
 import { Status, TrafficFrame } from './common'
 import { filterSigns, type SignEntry, type TrafficIndex } from './engine'
 import { Flag, SignImage } from './figures'
@@ -16,7 +17,7 @@ export default function SignsPage() {
   const ix = useTraffic()
   const [params, setParams] = useSearchParams()
   const get = (k: string) => params.get(k) ?? ''
-  const set = (k: string, v: string) => setParams((old) => { const n = new URLSearchParams(old); if (v) n.set(k, v); else n.delete(k); return n }, { replace: true })
+  const set = (k: string, v: string) => setParams(() => { const n = liveParams(); if (v) n.set(k, v); else n.delete(k); return n }, { replace: true })
   const [text, setText] = useState(get('q'))
   const q = useDebounced(text, 150)
   const [limit, setLimit] = useState(PAGE)
