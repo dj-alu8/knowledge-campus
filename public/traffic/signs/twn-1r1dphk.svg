@@ -1,0 +1,14 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+	<title>新增專案</title>
+	<style>
+		.s0 { fill: #003f7f } 
+		.s1 { fill: #ffffff;stroke: #ffffff;stroke-miterlimit:10;stroke-width: .5 } 
+	</style>
+	<path id="Background" class="s0" d=""/>
+	<path id="形狀 1" fill-rule="evenodd" class="s0" d="m400 800c-221.2 0-400-178.8-400-400 0-221.2 178.8-400 400-400 221.2 0 400 178.8 400 400 0 221.2-178.8 400-400 400z"/>
+	<g id="HATCH 1 ">
+		<path id="&lt;Path&gt;" class="s1" d="m600.9 386.5c-90.7-8.5-180.6-39.9-267.8-93.7v107.1 107.1c87.2-53.8 177.1-85.2 267.8-93.7h133.9v-26.8z"/>
+		<path id="&lt;Path&gt;" class="s1" d="m168.9 599.8l13.3-119.3 71.5 90.7 9.8-105.8 35.7 38.3-41.4-57.4-10.6 103-71-90.8-14.5 124.3-41.7-26.7z"/>
+		<path id="&lt;Path&gt;" class="s1" d="m257.8 353.5l41.4-57.4-35.7 38.3-9.8-105.8-71.5 90.7-13.3-119.3-48.9 43.7 41.7-26.7 14.5 124.2 71-90.7z"/>
+	</g>
+</svg>

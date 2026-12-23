@@ -1,0 +1,23 @@
+[
+  {"country":"TWN","code":"flag","file":"Flag of the Republic of China.svg"},
+  {"country":"JPN","code":"flag","file":"Flag of Japan.svg"},
+  {"country":"KOR","code":"flag","file":"Flag of South Korea.svg"},
+  {"country":"CHN","code":"flag","file":"Flag of the People's Republic of China.svg"},
+  {"country":"HKG","code":"flag","file":"Flag of Hong Kong.svg"},
+  {"country":"SGP","code":"flag","file":"Flag of Singapore.svg"},
+  {"country":"THA","code":"flag","file":"Flag of Thailand.svg"},
+  {"country":"VNM","code":"flag","file":"Flag of Vietnam.svg"},
+  {"country":"MYS","code":"flag","file":"Flag of Malaysia.svg"},
+  {"country":"GBR","code":"flag","file":"Flag of the United Kingdom.svg"},
+  {"country":"FRA","code":"flag","file":"Flag of France.svg"},
+  {"country":"DEU","code":"flag","file":"Flag of Germany.svg"},
+  {"country":"ITA","code":"flag","file":"Flag of Italy.svg"},
+  {"country":"CZE","code":"flag","file":"Flag of the Czech Republic.svg"},
+  {"country":"CHE","code":"flag","file":"Flag of Switzerland.svg"},
+  {"country":"NLD","code":"flag","file":"Flag of the Netherlands.svg"},
+  {"country":"USA","code":"flag","file":"Flag of the United States.svg"},
+  {"country":"CAN","code":"flag","file":"Flag of Canada (Pantone).svg"},
+  {"country":"BRA","code":"flag","file":"Flag of Brazil.svg"},
+  {"country":"AUS","code":"flag","file":"Flag of Australia.svg"},
+  {"country":"NZL","code":"flag","file":"Flag of New Zealand.svg"}
+]

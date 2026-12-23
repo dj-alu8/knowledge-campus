@@ -1,0 +1,404 @@
+# 交通號誌。lamps：由左至右或由上至下的「代號:顏色[:形狀]」；代號以 ~ 開頭（在 phases 的 lit）表示閃爍。
+# phases：[亮燈, 示範秒數, 中文名, 英文名, 中文含義, 英文含義, 中文行動, 英文行動]。秒數只供示範。
+# 真實秒數依路口設計，本檔不提供。
+signals:
+  # ---------- 臺灣 ----------
+  - c: TWN
+    key: vehicle
+    kind: vehicle
+    zh: 行車管制號誌
+    en: Vehicle signal
+    layout: horizontal
+    lamps: "r:red y:yellow g:green"
+    src: [tw-sign, 第 206、212 條]
+    timing: [順序為綠、黃、紅，紅燈之後直接變綠燈，不會再亮黃燈；紅燈與黃燈不得同時亮。, "The order is green, yellow, red. Red changes straight to green, and red and yellow never show together."]
+    phases:
+      - [g, 5, 圓形綠燈, Circular green, 可以直行或左右轉。, You may go straight or turn., 轉彎時讓對向直行車與行人先行。, "When turning, let oncoming traffic and pedestrians go first."]
+      - [y, 2, 圓形黃燈, Circular yellow, 警告紅燈即將亮起，屆時就失去通行路權。, A warning that red is about to show and your right to go will end., 減速，準備在停止線前停車。, Slow down and prepare to stop at the line.]
+      - [r, 5, 圓形紅燈, Circular red, 禁止通行，不得超越停止線或進入路口。, No entry. Do not pass the stop line or enter the junction., 完全停車。沒有綠色箭頭或准許標誌時，不能紅燈右轉。, "Stop fully. Without a green arrow or a sign allowing it, you may not turn right on red."]
+  - c: TWN
+    key: arrow
+    kind: arrow
+    zh: 箭頭綠燈
+    en: Green arrow signal
+    layout: horizontal
+    lamps: "r:red y:yellow l:green:left s:green:straight t:green:right"
+    src: [tw-sign, 第 203、206 條]
+    phases:
+      - ["r l", 4, 紅燈加左轉箭頭, Red with left arrow, 只准依箭頭方向左轉，其他方向仍為紅燈。, Only the arrow direction may go. All others are still on red., 只有左轉車可以前進。, Go only if you are turning left.]
+      - ["r s t", 4, 紅燈加直行與右轉箭頭, Red with straight and right arrows, 可以直行與右轉，不能左轉。, "You may go straight or right, but not left.", 左轉車繼續等候。, Left-turning traffic keeps waiting.]
+      - [y, 2, 圓形黃燈, Circular yellow, 箭頭綠燈即將結束。, The green arrows are ending., 準備停車。, Prepare to stop.]
+      - [r, 3, 圓形紅燈, Circular red, 所有方向禁止通行。, No movement may go., 在停止線前停車。, Stop at the line.]
+  - c: TWN
+    key: flashing
+    kind: flashing
+    zh: 閃光號誌
+    en: Flashing signal
+    layout: vertical
+    lamps: "r:red y:yellow"
+    src: [tw-sign, 第 211 條]
+    phases:
+      - ["~y", 5, 閃光黃燈, Flashing yellow, 警告，應減速接近並注意安全。, "A warning. Slow down and take care.", 減速，小心通過。, Slow down and pass with care.]
+      - ["~r", 5, 閃光紅燈, Flashing red, 與停車再開標誌相同。, The same as a stop sign., 先停車，讓幹線道車先行，安全後才通過。, "Stop first, let main-road traffic go, then go on when it is safe."]
+  - c: TWN
+    key: pedestrian
+    kind: pedestrian
+    zh: 行人專用號誌
+    en: Pedestrian signal
+    layout: vertical
+    lamps: "r:red:stand g:green:walk"
+    src: [tw-sign, 第 207 條]
+    phases:
+      - [g, 5, 綠色行走行人, Green walking person, 行人可以穿越道路。, Pedestrians may cross., 確認車輛已停下再走。, Check that vehicles have stopped before you walk.]
+      - ["~g", 3, 閃光綠燈, Flashing green, 警告剩餘時間不多，還沒開始的行人不要進入。, Time is running out. Do not start crossing., 已在路上的行人快速通過或到分隔島等候。, "If you are already crossing, finish quickly or wait on the island."]
+      - [r, 5, 紅色站立行人, Red standing person, 行人禁止進入道路。, Pedestrians may not enter the road., 在人行道等候。, Wait on the pavement.]
+  - c: TWN
+    key: lane
+    kind: lane
+    zh: 車道管制號誌
+    en: Lane-control signal
+    layout: horizontal
+    lamps: "x:red:cross y:yellow:diagonal g:green:down"
+    src: [tw-sign, 第 208 條]
+    phases:
+      - [g, 4, 綠色向下箭頭, Green down arrow, 這個車道可以行駛。, This lane is open., 可以行駛這個車道。, You may use this lane.]
+      - [y, 3, 黃色斜箭頭, Yellow diagonal arrow, 這個車道即將關閉。, This lane is about to close., 盡快變換到箭頭所指的車道。, Move to the lane the arrow points to.]
+      - [x, 4, 紅色叉形, Red cross, 這個車道禁止通行。, This lane is closed., 不要駛入這個車道。, Do not enter this lane.]
+  - c: TWN
+    key: railway
+    kind: railway
+    zh: 鐵路平交道號誌
+    en: Railway crossing signal
+    layout: horizontal
+    lamps: "a:red b:red"
+    src: [tw-sign, 第 209 條]
+    phases:
+      - ["~a ~b", 6, 雙閃紅燈交替閃爍, Alternating flashing red, 火車即將通過，禁止進入平交道。, A train is coming. Do not enter the crossing., 停在停止線前，直到紅燈熄滅、柵欄完全升起。, Stop at the line until the lights go out and the barrier is fully up.]
+      - ["", 4, 燈號熄滅, Lights off, 沒有列車接近的警告。, No warning of a train., 仍要確認兩側安全並有足夠空間再通過。, Still check both ways and make sure there is room to clear the crossing.]
+
+  # ---------- 日本 ----------
+  - c: JPN
+    key: vehicle
+    kind: vehicle
+    zh: 車輛號誌
+    en: Vehicle signal
+    layout: horizontal
+    lamps: "g:green y:yellow r:red"
+    src: [jp-order, 第二条・第三条]
+    timing: [橫式由右至左為紅、黃、綠，直式由上而下為紅、黃、綠；順序為綠、黃、紅。, "Horizontal heads run red, yellow, green from the right, and vertical ones from the top. The order is green, yellow, red."]
+    phases:
+      - [g, 5, 青色燈火, Green light, 汽車可以直行、左轉或右轉。, Cars may go straight or turn left or right., 右轉時讓對向直行與左轉車先行。, "When turning right, let oncoming traffic go first."]
+      - [y, 2, 黃色燈火, Yellow light, 不得越過停止位置；已接近而無法安全停下時除外。, Do not pass the stopping position unless you are too close to stop safely., 能安全停下就停車。, Stop if you can do so safely.]
+      - [r, 5, 紅色燈火, Red light, 不得越過停止位置。, Do not pass the stopping position., 停車。左轉也必須等綠燈或箭頭。, "Stop. Turning left also needs a green light or an arrow."]
+  - c: JPN
+    key: arrow
+    kind: arrow
+    zh: 青色箭頭號誌
+    en: Green arrow signal
+    layout: horizontal
+    lamps: "g:green y:yellow r:red l:green:left s:green:straight t:green:right"
+    src: [jp-order, 第二条]
+    phases:
+      - ["r l s", 4, 紅燈加左轉與直行箭頭, Red with left and straight arrows, 紅燈時仍可依箭頭方向行進。, "Even on red, you may go where the arrows point.", 只能直行或左轉。, Go straight or left only.]
+      - [y, 2, 黃色燈火, Yellow light, 箭頭即將結束，不得越過停止位置。, The arrows are ending. Do not pass the stopping position., 準備停車。, Prepare to stop.]
+      - ["r t", 4, 紅燈加右轉箭頭, Red with right arrow, 可以右轉，也可以在有標示的地方迴轉。, "You may turn right, and make a U-turn where it is allowed.", 只有右轉車可以前進。, Go only if you are turning right.]
+      - [r, 3, 紅色燈火, Red light, 所有方向停止。, All directions stop., 停車等候。, Stop and wait.]
+  - c: JPN
+    key: flashing
+    kind: flashing
+    zh: 閃爍號誌
+    en: Flashing signal
+    layout: horizontal
+    lamps: "g:green y:yellow r:red"
+    src: [jp-order, 第二条]
+    phases:
+      - ["~y", 5, 黃燈閃爍, Flashing yellow, 注意其他交通即可行進。, You may go on while watching other traffic., 減速並注意左右來車。, Slow down and look both ways.]
+      - ["~r", 5, 紅燈閃爍, Flashing red, 必須在停止位置暫停。, You must stop at the stopping position., 完全停車，確認安全後再走。, "Stop fully, then go on when it is safe."]
+  - c: JPN
+    key: pedestrian
+    kind: pedestrian
+    zh: 行人號誌
+    en: Pedestrian signal
+    layout: vertical
+    lamps: "r:red:stand g:green:walk"
+    src: [jp-order, 第二条]
+    phases:
+      - [g, 5, 青色行人, Green person, 行人可以前進。, Pedestrians may go., 確認左右安全後穿越。, Check both ways and cross.]
+      - ["~g", 3, 青色行人閃爍, Flashing green person, 不得開始穿越；正在穿越的要快速通過或折返。, "Do not start. If you are crossing, finish quickly or turn back.", 還沒走就停下。, Stay on the pavement if you have not started.]
+      - [r, 5, 紅色行人, Red person, 行人不得穿越。, Pedestrians may not cross., 在人行道等候。, Wait on the pavement.]
+  - c: JPN
+    key: tram
+    kind: bus
+    zh: 路面電車黃色箭頭
+    en: Yellow tram arrow
+    layout: horizontal
+    lamps: "g:green y:yellow r:red t:yellow:straight"
+    src: [jp-order, 第二条]
+    phases:
+      - ["r t", 5, 紅燈加黃色箭頭, Red with yellow arrow, 只有路面電車可以依箭頭行進。, Only trams may follow the arrow., 汽車仍是紅燈，不可前進。, Cars are still on red and must not go.]
+      - [r, 4, 紅色燈火, Red light, 電車與汽車都要停止。, Trams and cars both stop., 停車等候。, Stop and wait.]
+
+  # ---------- 韓國 ----------
+  - c: KOR
+    key: vehicle
+    kind: vehicle
+    zh: 車輛號誌
+    en: Vehicle signal
+    layout: horizontal
+    lamps: "r:red y:yellow g:green"
+    src: [kr-signal, 별표 2 차량신호등]
+    phases:
+      - [g, 5, 圓形綠燈, Circular green, 可以直行或右轉；有非保護左轉標誌或標示時可以左轉。, You may go straight or right. Left turns are allowed only where an unprotected-left sign or marking is shown., 沒有非保護左轉標誌時，不要在圓形綠燈左轉。, Do not turn left on a circular green without that sign.]
+      - [y, 2, 圓形黃燈, Circular yellow, 必須在停止線或路口前停車；已進入路口的要盡快離開。, "Stop before the line or junction. If you are already in the junction, clear it quickly.", 停車；右轉時不得妨礙行人。, "Stop. If you turn right, do not obstruct pedestrians."]
+      - [r, 5, 圓形紅燈, Circular red, 必須停車。停車後，不妨礙依號誌行進的車輛時可以右轉。, "You must stop. After stopping you may turn right without obstructing traffic that has the signal.", 先完全停車再右轉；右轉號誌為紅燈時不能右轉。, "Stop fully before turning right, and do not turn if a right-turn signal is red."]
+  - c: KOR
+    key: arrow
+    kind: arrow
+    zh: 左轉箭頭號誌
+    en: Left arrow signal
+    layout: horizontal
+    lamps: "r:red y:yellow l:green:left g:green"
+    src: [kr-signal, 별표 2 차량신호등]
+    phases:
+      - ["r l", 4, 紅燈加左轉箭頭, Red with left arrow, 可以依箭頭方向左轉。, You may turn left with the arrow., 直行車繼續等候。, Traffic going straight keeps waiting.]
+      - [y, 2, 圓形黃燈, Circular yellow, 在停止線前停車。, Stop before the line., 停車。, Stop.]
+      - [g, 4, 圓形綠燈, Circular green, 可以直行或右轉。, You may go straight or right., 左轉車等候下一次左轉箭頭。, Left-turning traffic waits for the next arrow.]
+      - [r, 3, 圓形紅燈, Circular red, 必須停車。, You must stop., 停在停止線前。, Stop at the line.]
+  - c: KOR
+    key: flashing
+    kind: flashing
+    zh: 閃爍號誌
+    en: Flashing signal
+    layout: horizontal
+    lamps: "r:red y:yellow g:green"
+    src: [kr-signal, 별표 2 차량신호등]
+    phases:
+      - ["~y", 5, 黃燈閃爍, Flashing yellow, 注意其他交通與標誌即可行進。, You may go on while watching other traffic and signs., 減速，小心通過。, Slow down and pass with care.]
+      - ["~r", 5, 紅燈閃爍, Flashing red, 在停止線或路口前暫停，再注意其他交通行進。, "Stop before the line or junction, then go on with care.", 完全停車後再走。, Stop fully before going on.]
+  - c: KOR
+    key: pedestrian
+    kind: pedestrian
+    zh: 行人號誌
+    en: Pedestrian signal
+    layout: vertical
+    lamps: "r:red:stand g:green:walk"
+    src: [kr-signal, 별표 2 보행신호등]
+    phases:
+      - [g, 5, 綠燈, Green, 行人可以穿越行人穿越道。, Pedestrians may use the crossing., 確認車輛已停下再走。, Check that vehicles have stopped before you walk.]
+      - ["~g", 3, 綠燈閃爍, Flashing green, 不得開始穿越；正在穿越的要快速走完或返回人行道。, "Do not start. If you are crossing, finish quickly or go back.", 還沒走就停下。, Stay on the pavement if you have not started.]
+      - [r, 5, 紅燈, Red, 行人不得穿越。, Pedestrians may not cross., 在人行道等候。, Wait on the pavement.]
+  - c: KOR
+    key: lane
+    kind: lane
+    zh: 車道號誌
+    en: Lane-control signal
+    layout: horizontal
+    lamps: "x:red:cross g:green:down"
+    src: [kr-signal, 별표 2 사각형 등화]
+    phases:
+      - [g, 4, 綠色向下箭頭, Green down arrow, 可以行駛箭頭所指的車道。, You may use the lane the arrow points to., 可以行駛這個車道。, You may use this lane.]
+      - ["~x", 3, 紅色叉形閃爍, Flashing red cross, 不得駛入；已在車道內的要盡快離開。, "Do not enter. If you are in it, leave quickly.", 盡快變換到開放的車道。, Move to an open lane.]
+      - [x, 4, 紅色叉形, Red cross, 不得行駛這個車道。, You may not use this lane., 不要駛入。, Do not enter.]
+  - c: KOR
+    key: bicycle
+    kind: bicycle
+    zh: 自行車穿越號誌
+    en: Bicycle crossing signal
+    layout: vertical
+    lamps: "r:red:bicycle g:green:bicycle"
+    src: [kr-signal, 별표 2 자전거횡단신호등]
+    phases:
+      - [g, 5, 綠燈, Green, 自行車可以穿越自行車穿越道。, Bicycles may cross on the bicycle crossing., 確認安全後穿越。, Cross when it is safe.]
+      - ["~g", 3, 綠燈閃爍, Flashing green, 不得開始穿越；正在穿越的要快速通過或返回。, "Do not start. If you are crossing, finish quickly or go back.", 還沒走就停下。, Wait if you have not started.]
+      - [r, 5, 紅燈, Red, 自行車不得穿越。, Bicycles may not cross., 停車等候。, Stop and wait.]
+
+  # ---------- 英國 ----------
+  - c: GBR
+    key: vehicle
+    kind: vehicle
+    zh: 車輛號誌
+    en: Vehicle signal
+    layout: vertical
+    lamps: "r:red y:yellow g:green"
+    src: [gb-code, Light signals controlling traffic]
+    timing: [順序為紅、紅加黃、綠、黃、紅；紅加黃仍然是停車。, "The order is red, red and amber, green, amber, red. Red and amber still means stop."]
+    phases:
+      - [r, 5, 紅燈, Red, 停車，在停止線後等候。, Stop. Wait behind the stop line., 停在線後。沒有綠色箭頭就不能轉彎。, "Wait behind the line. Without a green arrow, you may not turn."]
+      - ["r y", 2, 紅燈加黃燈, Red and amber, 仍然代表停車，綠燈亮之前不得通過或起步。, Also means stop. Do not pass through or start until green shows., 準備起步，但還不能走。, "Get ready, but do not go yet."]
+      - [g, 5, 綠燈, Green, 道路淨空時可以前進。, You may go on if the way is clear., 轉彎時特別注意並讓穿越的行人先行。, "Take special care when turning, and give way to pedestrians who are crossing."]
+      - [y, 2, 黃燈, Amber, 在停止線前停車；已經越線或太近、停車會造成事故時才可以繼續。, "Stop at the line. Go on only if you have crossed it, or are so close that stopping might cause an accident.", 能安全停下就停車。, Stop if you can do so safely.]
+  - c: GBR
+    key: arrow
+    kind: arrow
+    zh: 綠色箭頭
+    en: Green filter arrow
+    layout: vertical
+    lamps: "r:red y:yellow l:green:left"
+    src: [gb-code, Light signals controlling traffic]
+    phases:
+      - ["r l", 5, 紅燈加左轉箭頭, Red with left arrow, 不論其他燈號為何，都可以依箭頭方向行進。, "You may go in the direction of the arrow, whatever other lights are showing.", 只有要往箭頭方向的車可以走。, Go only if you are heading that way.]
+      - [r, 4, 紅燈, Red, 停車。, Stop., 在停止線後等候。, Wait behind the line.]
+  - c: GBR
+    key: pedestrian
+    kind: pedestrian
+    zh: 行人號誌
+    en: Pedestrian signal
+    layout: vertical
+    lamps: "r:red:stand g:green:walk"
+    src: [gb-code, Rule 21]
+    status: pending
+    phases:
+      - [g, 5, 綠色行人, Green figure, 安全時可以穿越。, "You may cross, if it is safe.", 確認車輛已停下再走。, Check that the traffic has stopped.]
+      - ["", 3, 燈號熄滅, No figure shown, 綠色行人熄滅後不要開始穿越；已在路上的有時間走完。, "Do not start once the green figure goes out. If you are already crossing, you have time to finish.", 還沒走就停下。, Wait if you have not started.]
+      - [r, 5, 紅色行人, Red figure, 不要穿越。, Do not cross., 在人行道等候。, Wait on the pavement.]
+  - c: GBR
+    key: lane
+    kind: lane
+    zh: 車道管制號誌
+    en: Lane-control signal
+    layout: horizontal
+    lamps: "x:red:cross d:white:diagonal g:green:down"
+    src: [gb-code, Light signals controlling traffic]
+    phases:
+      - [g, 4, 綠色向下箭頭, Green down arrow, 這個車道開放給面對號誌的車輛。, The lane is open to traffic facing the signal., 可以行駛這個車道。, You may use this lane.]
+      - [d, 3, 白色斜箭頭, White diagonal arrow, 變換到箭頭所指的車道。, Move over into the lane shown., 安全後變換車道。, Change lanes when it is safe.]
+      - [x, 4, 紅色叉形, Red cross, 這個車道對面對號誌的車輛關閉。, The lane is closed to traffic facing the signal., 不要駛入這個車道。, Do not use this lane.]
+  - c: GBR
+    key: railway
+    kind: railway
+    zh: 交替閃爍紅燈
+    en: Alternately flashing red lights
+    layout: horizontal
+    lamps: "a:red b:red"
+    src: [gb-code, Light signals controlling traffic]
+    phases:
+      - ["~a ~b", 6, 紅燈交替閃爍, Red lights flash alternately, 必須停車。用於平交道、開合橋、機場與消防站等處。, "You must stop. Used at level crossings, lifting bridges, airfields and fire stations.", 停在線後，直到燈號熄滅。, Stop behind the line until the lights go out.]
+      - ["", 4, 燈號熄滅, Lights off, 停止要求解除。, The order to stop has ended., 確認前方淨空後再通過。, Go on once the way is clear.]
+
+  # ---------- 美國 ----------
+  - c: USA
+    key: vehicle
+    kind: vehicle
+    zh: 車輛號誌
+    en: Vehicle signal
+    layout: vertical
+    lamps: "r:red y:yellow g:green"
+    src: [us-sign, Section 4A.03]
+    timing: [順序為綠、黃、紅；紅燈變綠燈前不得亮黃燈。, "The order is green, yellow, red. Yellow may not show before red changes to green."]
+    phases:
+      - [g, 5, 圓形綠燈, Circular green, 可以直行或轉彎，除非標誌或號誌限制。, You may go straight or turn unless a sign or signal limits it., 讓路口內的車輛與行人先行；左轉要讓對向來車。, "Yield to vehicles and pedestrians in the junction, and to oncoming traffic when you turn left."]
+      - [y, 2, 圓形黃燈, Circular yellow, 警告綠燈即將結束，紅燈隨後亮起。, A warning that green is ending and red will follow., 準備停車；黃燈的法律細節由各州規定。, Prepare to stop. State law sets the exact rule for yellow.]
+      - [r, 5, 圓形紅燈, Circular red, 必須在停止線前停車。, You must stop at the stop line., 停車後可以右轉，除非標誌禁止；要讓行人與其他車輛先行。, "After stopping you may turn right unless a sign forbids it. Yield to pedestrians and other traffic."]
+  - c: USA
+    key: arrow
+    kind: arrow
+    zh: 左轉箭頭號誌
+    en: Left-turn arrow signal
+    layout: vertical
+    lamps: "r:red:left y:yellow:left f:yellow:left g:green:left"
+    src: [us-sign, Sections 4A.03–4A.04]
+    phases:
+      - [g, 4, 綠色左轉箭頭, Green left arrow, 可以依箭頭方向轉彎。, You may turn in the direction of the arrow., 讓路口內的行人與車輛先行。, Yield to people and vehicles already in the junction.]
+      - [y, 2, 黃色左轉箭頭, Steady yellow left arrow, 箭頭所指方向的通行即將結束。, The turn is ending., 準備停車。, Prepare to stop.]
+      - ["~f", 4, 黃色箭頭閃爍, Flashing yellow left arrow, 可以小心轉彎，但沒有保護。, "You may turn with care, but the turn is not protected.", 讓對向來車與行人先行。, Yield to oncoming traffic and pedestrians.]
+      - [r, 4, 紅色左轉箭頭, Red left arrow, 不得依箭頭方向轉彎。, You may not make the turn shown., 停車等候。, Stop and wait.]
+  - c: USA
+    key: flashing
+    kind: flashing
+    zh: 閃爍號誌
+    en: Flashing signal
+    layout: vertical
+    lamps: "r:red y:yellow g:green"
+    src: [us-sign, Section 4A.04]
+    phases:
+      - ["~y", 5, 黃燈閃爍, Flashing yellow, 可以小心通過。, You may go on with caution., 減速並注意左右來車。, Slow down and look both ways.]
+      - ["~r", 5, 紅燈閃爍, Flashing red, 與 STOP 標誌的規則相同。, The same rules as a STOP sign., 完全停車，再依優先順序通過。, "Stop fully, then go when it is your turn."]
+  - c: USA
+    key: pedestrian
+    kind: pedestrian
+    zh: 行人號誌
+    en: Pedestrian signal
+    layout: vertical
+    lamps: "r:red:stand w:white:walk"
+    src: [us-sign, Section 4A.06]
+    phases:
+      - [w, 5, 白色行走行人, Walking person, 可以開始穿越，但可能與轉彎車輛相遇。, "You may start to cross, though turning vehicles may be in your way.", 讓已在路口內的車輛先離開。, Let vehicles already in the junction clear first.]
+      - ["~r", 4, 手掌閃爍, Flashing upraised hand, 不得開始穿越；已開始的繼續走到對面。, "Do not start. If you have started, keep going to the far side.", 還沒走就停下。, Wait if you have not started.]
+      - [r, 5, 手掌恆亮, Steady upraised hand, 不得進入道路。, Do not enter the road., 在路邊等候。, Wait at the kerb.]
+    timing: [真實號誌的「不可行走」是橙色手掌，模擬器以站立行人代替。, "The real “don’t walk” symbol is an orange hand. The simulator shows a standing person instead."]
+  - c: USA
+    key: lane
+    kind: lane
+    zh: 車道管制號誌
+    en: Lane-use control signal
+    layout: horizontal
+    lamps: "x:red:cross y:yellow:cross g:green:down"
+    src: [us-sign, Chapter 4T]
+    phases:
+      - [g, 4, 綠色向下箭頭, Green down arrow, 這個車道開放行駛。, The lane is open., 可以行駛這個車道。, You may use this lane.]
+      - [y, 3, 黃色叉形, Yellow X, 這個車道即將關閉。, The lane is about to close., 盡快離開這個車道。, Leave this lane soon.]
+      - [x, 4, 紅色叉形, Red X, 這個車道關閉。, The lane is closed., 不要駛入。, Do not enter.]
+
+  # ---------- 德國 ----------
+  - c: DEU
+    key: vehicle
+    kind: vehicle
+    zh: 車輛號誌
+    en: Vehicle signal
+    layout: vertical
+    lamps: "r:red y:yellow g:green"
+    src: [de-rule, § 37 Abs. 2]
+    timing: [順序為綠、黃、紅、紅加黃、綠。, "The order is green, yellow, red, red and yellow, green."]
+    phases:
+      - [g, 5, 綠燈, Green, 道路開放通行。, The way is open., 轉彎時讓對向直行車與穿越的行人先行。, "When turning, let oncoming traffic and crossing pedestrians go first."]
+      - [y, 2, 黃燈, Yellow, 在路口前等候下一個燈號。, Wait at the junction for the next signal., 停車。, Stop.]
+      - [r, 5, 紅燈, Red, 在路口前停車。, Stop before the junction., 只有設置綠色箭頭牌時，停車後才能右轉。, You may turn right after stopping only where a green arrow plate is fitted.]
+      - ["r y", 1.5, 紅燈加黃燈, Red and yellow, 綠燈即將亮起，仍要等候。, Green is about to show. Keep waiting., 準備起步，但還不能走。, "Get ready, but do not go yet."]
+  - c: DEU
+    key: pedestrian
+    kind: pedestrian
+    zh: 行人號誌
+    en: Pedestrian signal
+    layout: vertical
+    lamps: "r:red:stand g:green:walk"
+    src: [de-rule, § 37 Abs. 2]
+    timing: [行人號誌的順序是綠、紅、綠，沒有黃燈。, "Pedestrian signals go green, red, green, with no yellow."]
+    phases:
+      - [g, 5, 綠燈, Green, 行人可以穿越。, Pedestrians may cross., 確認安全後穿越。, Cross when it is safe.]
+      - [r, 5, 紅燈, Red, 不得開始穿越；途中變紅燈時應迅速走完。, "Do not start. If it turns red while you are crossing, finish quickly.", 在人行道等候。, Wait on the pavement.]
+
+  # ---------- 中國 ----------
+  - c: CHN
+    key: vehicle
+    kind: vehicle
+    zh: 機動車號誌
+    en: Vehicle signal
+    layout: vertical
+    lamps: "r:red y:yellow g:green"
+    src: [cn-rule, 第三十八条]
+    phases:
+      - [g, 5, 綠燈, Green, 准許通行；轉彎車不得妨礙放行的直行車與行人。, You may go. Turning traffic must not obstruct straight traffic or pedestrians that have the signal., 轉彎時讓直行車與行人先行。, "When turning, let straight traffic and pedestrians go first."]
+      - [y, 2, 黃燈, Yellow, 已越過停止線的車輛可以繼續通行。, Vehicles already past the stop line may go on., 還沒越線的車要停車。, Stop if you have not crossed the line.]
+      - [r, 5, 紅燈, Red, 禁止通行。不妨礙放行車輛與行人時可以右轉。, No entry. You may turn right without obstructing vehicles or pedestrians that have the signal., 右轉車小心通過，其他車停車。, "Right-turning vehicles go with care, and all others stop."]
+  - c: CHN
+    key: lane
+    kind: lane
+    zh: 車道號誌
+    en: Lane signal
+    layout: horizontal
+    lamps: "x:red:cross g:green:down"
+    src: [cn-rule, 第四十条]
+    phases:
+      - [g, 4, 綠色箭頭, Green arrow, 准許這個車道的車輛依指示方向通行。, Vehicles in this lane may go as shown., 可以行駛。, You may go.]
+      - [x, 4, 紅色叉形, Red cross, 禁止這個車道的車輛通行。, Vehicles in this lane may not go., 停車或變換車道。, Stop or change lanes.]
+  - c: CHN
+    key: railway
+    kind: railway
+    zh: 平交道號誌
+    en: Railway crossing signal
+    layout: horizontal
+    lamps: "a:red b:red"
+    src: [cn-rule, 第四十三条]
+    phases:
+      - ["~a ~b", 6, 兩個紅燈交替閃爍, Two alternating red lights, 禁止車輛與行人通行；只亮一個紅燈也一樣。, Vehicles and pedestrians may not cross. A single red light means the same., 停車等候。, Stop and wait.]
+      - ["", 4, 紅燈熄滅, Lights off, 允許車輛與行人通行。, Vehicles and pedestrians may cross., 確認安全後通過。, Cross when it is safe.]

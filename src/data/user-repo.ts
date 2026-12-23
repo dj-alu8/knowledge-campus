@@ -1,4 +1,5 @@
 import { randomSuffix } from '@/core/ids'
+import { recordAnswer } from '@/core/quiz-record'
 import { watchTables, type CampusDB } from './db'
 import type { Note, Progress, UserData, UserDataRepository } from './repository'
 
@@ -9,10 +10,10 @@ export class DexieUserDataRepository implements UserDataRepository {
   constructor(private readonly db: CampusDB) {}
 
   async getAll(): Promise<UserData> {
-    const [favorites, progress, bookmarks, notes] = await Promise.all([
-      this.db.favorites.toArray(), this.db.progress.toArray(), this.db.bookmarks.toArray(), this.db.notes.toArray(),
+    const [favorites, progress, bookmarks, notes, quiz] = await Promise.all([
+      this.db.favorites.toArray(), this.db.progress.toArray(), this.db.bookmarks.toArray(), this.db.notes.toArray(), this.db.quiz.toArray(),
     ])
-    return { favorites, progress, bookmarks, notes }
+    return { favorites, progress, bookmarks, notes, quiz }
   }
 
   async toggleFavorite(bookId: string): Promise<boolean> {
@@ -54,6 +55,14 @@ export class DexieUserDataRepository implements UserDataRepository {
 
   async deleteNote(id: string) {
     await this.db.notes.delete(id)
+  }
+
+  async answerQuiz(key: string, correct: boolean) {
+    await this.db.transaction('rw', this.db.quiz, async () => void (await this.db.quiz.put(recordAnswer(await this.db.quiz.get(key), key, correct, now()))))
+  }
+
+  async resetQuiz() {
+    await this.db.quiz.clear()
   }
 
   subscribe(listener: () => void) {

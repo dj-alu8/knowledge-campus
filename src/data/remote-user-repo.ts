@@ -13,6 +13,8 @@ type Op =
   | { op: 'toggleBookmark'; bookId: string; chapterId: string; label: string }
   | { op: 'putNote'; note: Note }
   | { op: 'deleteNote'; id: string }
+  | { op: 'answerQuiz'; key: string; correct: boolean }
+  | { op: 'resetQuiz' }
   | { op: 'import'; mode: 'merge' | 'replace'; data: UserData }
 
 /** 已登入時的個人資料：存在本機伺服器上的帳號裡，手機與電腦登入同一帳號會看到同一份 */
@@ -68,6 +70,14 @@ export class RemoteUserDataRepository implements UserDataRepository {
     await this.run({ op: 'deleteNote', id })
   }
 
+  async answerQuiz(key: string, correct: boolean) {
+    await this.run({ op: 'answerQuiz', key, correct })
+  }
+
+  async resetQuiz() {
+    await this.run({ op: 'resetQuiz' })
+  }
+
   async importData(data: UserData, mode: 'merge' | 'replace') {
     await this.run({ op: 'import', mode, data })
   }
@@ -109,7 +119,7 @@ export class AccountBackupService implements BackupService {
 
   async restoreBackup(backup: Backup, mode: 'merge' | 'replace') {
     // 瀏覽器裡的訪客資料不屬於這個帳號，取代模式時原樣保留
-    const keep = mode === 'replace' ? await this.guest.getAll() : { favorites: [], progress: [], bookmarks: [], notes: [] }
+    const keep = mode === 'replace' ? await this.guest.getAll() : { favorites: [], progress: [], bookmarks: [], notes: [], quiz: [] }
     await this.local.restoreBackup({ ...backup, userData: keep }, mode)
     await this.account.importData(backup.userData, mode)
   }

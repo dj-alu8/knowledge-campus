@@ -1,5 +1,6 @@
 /**
- * 歷史地圖。底圖、疆界與標籤畫在 canvas；事件標記是真正的按鈕，因此可用鍵盤與螢幕閱讀器操作。
+ * 世界地圖。歷史圖層畫疆界與事件，其他知識圖層用 fills 為現代國家上色；兩者共用視野。
+ * 底圖、疆界與標籤畫在 canvas；事件標記是真正的按鈕，因此可用鍵盤與螢幕閱讀器操作。
  * 幾何只投影一次並存成 Path2D，縮放與平移只改變繪圖矩陣。
  */
 import { select } from 'd3-selection'
@@ -15,6 +16,8 @@ import { polityColor, PALETTES, type Layer, type MapStyle } from './style'
 
 export interface Pick { lonlat: [number, number]; country?: Country; boundaries: Boundary[] }
 export interface MapHandle { fit(b: Bbox, opts?: { maxZoom?: number }): void; zoomBy(f: number): void; world(): void }
+/** 為一個現代國家上色；faded 用於沒有查證紀錄的年份，dot 讓面積太小的國家仍看得見、點得到 */
+export interface CountryFill { color: string; faded?: boolean; dot?: boolean }
 export interface Outline { boundary: Boundary; dash: 'start' | 'end' }
 
 interface Props {
@@ -38,7 +41,15 @@ interface Props {
   onEntity(id: string): void
   /** 同一地點有多筆資料，再放大也分不開 */
   onMany(items: HistoryEntity[]): void
+  /** 主題地圖：國家代碼 → 顏色；沒有列出的國家畫成 unknown 的灰色 */
+  fills?: ReadonlyMap<string, CountryFill>
+  /** 滑鼠停留時的說明；省略時顯示疆界與現代國名 */
+  describe?(p: Pick): string
+  label?: string
 }
+export const UNKNOWN_COLOR = '#c6c8c2'
+/** 圖層與頁面之間共用的視野：世界座標中心與縮放倍率 */
+let lastView: { x: number; y: number; k: number } | null = null
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
@@ -86,6 +97,8 @@ export function MapCanvas(props: Props) {
       .on('start', (e: D3ZoomEvent<HTMLDivElement, unknown>) => { if (e.sourceEvent) cancelAnimationFrame(flight.current) })
       .on('zoom', (e: D3ZoomEvent<HTMLDivElement, unknown>) => {
         t.current = e.transform
+        const { w, h } = size.current
+        if (w) lastView = { x: e.transform.invertX(w / 2), y: e.transform.invertY(h / 2), k: e.transform.k }
         const p = pins.current
         if (p) {
           p.style.transform = `translate(${e.transform.x}px, ${e.transform.y}px)`
@@ -108,9 +121,10 @@ export function MapCanvas(props: Props) {
       canvas.current!.height = Math.round(h * dpr)
       z.extent([[0, 0], [w, h]]).scaleExtent([minK(), 90]).translateExtent([[0, 0], [WORLD_W, WORLD_H]])
       if (first) {
-        const k = Math.max(w / WORLD_W, h / WORLD_H)
-        // 預設以歐亞非為中心；手機畫面較窄時裁掉兩側海洋
-        const [cx, cy] = project(w < 700 ? 60 : 30, 25)
+        const cover = Math.max(w / WORLD_W, h / WORLD_H)
+        // 切換圖層時保留位置與縮放；否則以歐亞非為中心，手機畫面較窄時裁掉兩側海洋
+        const at = project(w < 700 ? 60 : 30, 25)
+        const { x: cx, y: cy, k } = lastView ?? { x: at[0], y: at[1], k: cover }
         z.transform(sel, zoomIdentity.translate(w / 2 - cx * k, h / 2 - cy * k).scale(k))
       } else z.translateBy(sel, (w - old.w) / 2 / t.current.k, (h - old.h) / 2 / t.current.k)
       redraw()
@@ -177,7 +191,9 @@ export function MapCanvas(props: Props) {
     const r = box.current!.getBoundingClientRect()
     const x = t.current.invertX(clientX - r.left), y = t.current.invertY(clientY - r.top)
     const rows = layers.has('polities') ? boundariesAt(visibleBoundaries(boundaries, detailed(t.current.k)), x, y) : []
-    return { lonlat: unproject(x, y), country: countryAt(base, x, y), boundaries: rows }
+    const { fills } = scene.current
+    const near = fills && base.countries.find((c) => fills.get(c.id)?.dot && isDot(c, t.current.k) && Math.hypot(c.at[0] - x, c.at[1] - y) * t.current.k < 9)
+    return { lonlat: unproject(x, y), country: near || countryAt(base, x, y), boundaries: rows }
   }
 
   const onMove = (e: React.PointerEvent) => {
@@ -192,7 +208,7 @@ export function MapCanvas(props: Props) {
       hover.current = { boundary: b, country: p.country }
       redraw()
     }
-    const text = [b?.title, p.country && tr(`今 ${p.country.name}`, `today ${p.country.name}`)].filter(Boolean).join(' · ')
+    const text = props.describe ? props.describe(p) : [b?.title, p.country && tr(`今 ${p.country.name}`, `today ${p.country.name}`)].filter(Boolean).join(' · ')
     el.hidden = !text
     el.textContent = text
     const r = box.current!.getBoundingClientRect()
@@ -225,7 +241,7 @@ export function MapCanvas(props: Props) {
       ref={box}
       tabIndex={0}
       role="application"
-      aria-label={tr(`歷史地圖，${formatYear(props.year)}。方向鍵移動，加減號縮放；事件標記可用 Tab 選取。`, `Historical map, ${formatYear(props.year)}. Arrow keys pan, plus and minus zoom; use Tab to reach event markers.`)}
+      aria-label={props.label ?? tr(`歷史地圖，${formatYear(props.year)}。方向鍵移動，加減號縮放；事件標記可用 Tab 選取。`, `Historical map, ${formatYear(props.year)}. Arrow keys pan, plus and minus zoom; use Tab to reach event markers.`)}
       className="absolute inset-0 cursor-grab touch-none overflow-hidden outline-offset-[-3px] active:cursor-grabbing"
       onPointerMove={onMove}
       onPointerLeave={onLeave}
@@ -238,6 +254,8 @@ export function MapCanvas(props: Props) {
     </div>
   )
 }
+/** 畫面上不到 7 像素寬的國家改畫圓點 */
+const isDot = (c: Country, k: number) => Math.max(c.shape.box[2] - c.shape.box[0], c.shape.box[3] - c.shape.box[1]) * k < 7
 const pickView = (z: ZoomTransform) => ({ k: z.k, x: z.x, y: z.y })
 
 /** 標記圖層：容器跟著地圖平移，個別標記的位置由 CSS 變數 --k 換算 */
@@ -300,6 +318,14 @@ function paint(ctx: CanvasRenderingContext2D, s: Props, t: ZoomTransform, { w, h
   ctx.fillStyle = p.land
   ctx.fill(base.land)
 
+  if (s.fills) for (const c of base.countries) {
+    if (!seen(c.shape.box)) continue
+    const f = s.fills.get(c.id)
+    ctx.globalAlpha = f?.faded ? 0.38 : 1
+    ctx.fillStyle = f?.color ?? UNKNOWN_COLOR
+    ctx.fill(c.shape.path, 'evenodd')
+  }
+  ctx.globalAlpha = 1
   const rows = layers.has('polities') ? visibleBoundaries(s.boundaries, detailed).filter((b) => seen(b.shape.box)) : []
   const strong = (b: Boundary) => s.highlight.has(b.key) || b.parents.some((x) => s.highlight.has(x))
   for (const b of [...rows].sort((a, c) => c.shape.area - a.shape.area)) {
@@ -320,10 +346,20 @@ function paint(ctx: CanvasRenderingContext2D, s: Props, t: ZoomTransform, { w, h
   ctx.fillStyle = p.lake
   ctx.fill(base.lakes)
   for (const b of rows) stroke(b.shape.path, strong(b) ? p.accent : p.border, strong(b) ? 1.8 : 0.9, b.book ? [5, 3] : [])
-  if (layers.has('modern')) stroke(base.borders, p.label, 0.7, [2, 3])
+  if (s.fills) stroke(base.borders, '#ffffff', 0.8)
+  else if (layers.has('modern')) stroke(base.borders, p.label, 0.7, [2, 3])
   stroke(base.coast, p.coast, 0.8)
   for (const c of base.countries) if (s.countries.has(c.id) && seen(c.shape.box)) stroke(c.shape.path, p.accent, 1.4, [6, 3])
   for (const o of s.outlines) stroke(o.boundary.shape.path, p.accent, 2, o.dash === 'start' ? [7, 5] : [1.5, 4])
+  if (s.fills) for (const c of base.countries) {
+    const f = s.fills.get(c.id)
+    if (!f?.dot || !isDot(c, k)) continue
+    const dot = new Path2D()
+    dot.arc(c.at[0], c.at[1], 4.5 * px, 0, 7)
+    ctx.fillStyle = f.color
+    ctx.fill(dot)
+    stroke(dot, s.countries.has(c.id) ? p.accent : '#ffffff', 1.5)
+  }
   const target = hover.boundary ?? hover.country
   if (target) {
     ctx.fillStyle = p.label

@@ -1,5 +1,6 @@
 import { tr } from '@/core/i18n'
 import Dexie, { liveQuery, type Table } from 'dexie'
+import type { QuizRecord } from '@/core/quiz-record'
 import type { Collection, KnowledgeBook } from '@/core/schema'
 import type { Bookmark, Draft, Favorite, Note, Progress } from './repository'
 
@@ -15,6 +16,7 @@ export class CampusDB extends Dexie {
   progress!: Table<Progress, string>
   bookmarks!: Table<Bookmark, string>
   notes!: Table<Note, string>
+  quiz!: Table<QuizRecord, string>
 
   constructor(name = 'knowledge-campus') {
     super(name)
@@ -23,13 +25,14 @@ export class CampusDB extends Dexie {
       books: 'id', overrides: 'id', collections: 'id', deleted: 'id', drafts: 'id',
       favorites: 'bookId', progress: 'bookId', bookmarks: 'id, bookId', notes: 'id, bookId',
     })
+    this.version(2).stores({ quiz: 'key' })
   }
 
   get knowledgeTables() {
     return [this.books, this.overrides, this.collections, this.deleted, this.drafts]
   }
   get userTables() {
-    return [this.favorites, this.progress, this.bookmarks, this.notes]
+    return [this.favorites, this.progress, this.bookmarks, this.notes, this.quiz]
   }
 }
 

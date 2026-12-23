@@ -4,6 +4,7 @@
  */
 import { historyMetadata } from './history.ts'
 import { tr } from './i18n.ts'
+import { markingMetadata, profileMetadata, quizMetadata, regulationMetadata, ruleMetadata, signalMetadata, signMetadata } from './traffic.ts'
 import { z } from 'zod'
 
 export const SCHEMA_VERSION = 1
@@ -15,6 +16,7 @@ export const KNOWLEDGE_TYPES = [
   'anatomy', 'physiology', 'nutrition', 'health-condition', 'care-guide', 'scientific-research',
   'historical-event', 'historical-person', 'historical-polity', 'dynasty', 'civilization', 'historical-period',
   'historical-place', 'historical-route', 'historical-boundary',
+  'traffic-profile', 'traffic-sign', 'traffic-signal', 'road-marking', 'traffic-rule', 'traffic-regulation', 'quiz-question',
 ] as const
 export type KnowledgeType = (typeof KNOWLEDGE_TYPES)[number]
 
@@ -32,6 +34,13 @@ export const HISTORY_TYPES = [
 ] as const satisfies readonly KnowledgeType[]
 export type HistoryType = (typeof HISTORY_TYPES)[number]
 export const isHistory = (type: KnowledgeType): type is HistoryType => (HISTORY_TYPES as readonly KnowledgeType[]).includes(type)
+
+/** 交通類知識：metadata 帶有國家與查證狀態，會自動出現在世界交通圖鑑、比較與測驗 */
+export const TRAFFIC_TYPES = [
+  'traffic-profile', 'traffic-sign', 'traffic-signal', 'road-marking', 'traffic-rule', 'traffic-regulation', 'quiz-question',
+] as const satisfies readonly KnowledgeType[]
+export type TrafficType = (typeof TRAFFIC_TYPES)[number]
+export const isTraffic = (type: KnowledgeType): type is TrafficType => (TRAFFIC_TYPES as readonly KnowledgeType[]).includes(type)
 
 /** 說法的可信程度，由強到弱；迷思是已知不正確或過度簡化的說法 */
 export const EVIDENCE_LEVELS = ['established', 'supported', 'hypothesis', 'myth'] as const
@@ -177,6 +186,8 @@ export const METADATA_SCHEMAS = {
   'scientific-research': z.looseObject({ authors: list, year: z.number().int().optional(), venue: text, doi: text, question: text, method: text, findings: list, limitations: list }),
   'historical-event': historyMetadata, 'historical-person': historyMetadata, 'historical-polity': historyMetadata, dynasty: historyMetadata, civilization: historyMetadata,
   'historical-period': historyMetadata, 'historical-place': historyMetadata, 'historical-route': historyMetadata, 'historical-boundary': historyMetadata,
+  'traffic-profile': profileMetadata, 'traffic-sign': signMetadata, 'traffic-signal': signalMetadata, 'road-marking': markingMetadata,
+  'traffic-rule': ruleMetadata, 'traffic-regulation': regulationMetadata, 'quiz-question': quizMetadata,
 } satisfies Record<KnowledgeType, z.ZodType>
 
 const bookObject = z.object({

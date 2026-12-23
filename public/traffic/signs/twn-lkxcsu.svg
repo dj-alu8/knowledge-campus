@@ -1,0 +1,10 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1000" width="1500" height="1000">
+	<title>新增專案</title>
+	<style>
+		.s0 { fill: #ffffff;stroke: #000000;stroke-miterlimit:10;stroke-width: 10 } 
+		.s1 { fill: #990000 } 
+	</style>
+	<path id="Background" fill-rule="evenodd" class="s0" d="m30 0h1440c16.6 0 30 13.4 30 30v940c0 16.6-13.4 30-30 30h-1440c-16.6 0-30-13.4-30-30v-940c0-16.6 13.4-30 30-30z"/>
+	<path id="形狀 1" fill-rule="evenodd" class="s1" d="m263.3 153l1026.7 601.2-53.3 93.7-1026.7-601.2z"/>
+	<path id="形狀 2" fill-rule="evenodd" class="s1" d="m1293.8 252.5l-1034 588.5-54.5-93.1 1034-588.5z"/>
+</svg>

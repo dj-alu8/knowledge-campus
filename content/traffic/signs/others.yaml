@@ -1,0 +1,359 @@
+# 其餘國家的核心標誌。格式見 tw.yaml；檔名一律寫完整名稱（可省略 .svg 前的 prefix）。
+# 沒有逐一對照官方文件的國家，標誌狀態為 pending（待查證），不會出現在駕駛判斷題。
+- country: DEU
+  prefix: "Zeichen "
+  defaults: {warning: [triangle-up, white red black], prohibitory: [circle, white red black], regulatory: [circle, white red black], mandatory: [circle, blue white], information: [square, blue white], direction: [rectangle, yellow black]}
+  signs:
+    - ["206", "206", stop, Halt. Vorfahrt gewähren., {shape: octagon, colors: red white}]
+    - ["205", "205 - Vorfahrt gewähren! StVO 1970", give-way, Vorfahrt gewähren., {shape: triangle-down, colors: white red}]
+    - ["306", "306 - Vorfahrtstraße, StVO 1970", priority-road, Vorfahrtstraße, {shape: diamond, colors: white yellow black}]
+    - ["308", "308 - Vorrang vor dem Gegenverkehr, StVO 1992", priority-over-oncoming, Vorrang vor dem Gegenverkehr, {shape: square, colors: blue white red}]
+    - ["102", "102 - Kreuzung oder Einmündung mit Vorfahrt von rechts, StVO 1970", priority-from-right, Kreuzung oder Einmündung, {local: true}]
+    - ["267", "267 - Verbot der Einfahrt, StVO 1970", no-entry, Verbot der Einfahrt, {colors: red white}]
+    - ["250", "250 - Verbot für Fahrzeuge aller Art, StVO 1970", road-closed-vehicles, Verbot für Fahrzeuge aller Art, {colors: white red}]
+    - ["274", "274-60 - Zulässige Höchstgeschwindigkeit, StVO 2017", speed-limit, Zulässige Höchstgeschwindigkeit]
+    - ["274.1", "274.1 - Beginn einer Tempo 30-Zone, StVO 2013", speed-zone, Beginn einer Tempo 30-Zone, {shape: square, colors: white red black}]
+    - ["276", "276 - Überholverbot für Kraftfahrzeuge aller Art, StVO 1992", no-overtaking, Überholverbot für Kraftfahrzeuge aller Art]
+    - ["283", "283 - Absolutes Haltverbot, StVO 2017", no-stopping, Absolutes Haltverbot, {shape: circle, colors: blue red}]
+    - ["286", "286-50 - Eingeschränktes Halteverbot (ohne Richtungspfeil), StVO 1992", no-parking, Eingeschränktes Haltverbot, {shape: circle, colors: blue red, meaning: [不得停留超過三分鐘；上下車與裝卸貨除外。, "You may not stop for longer than three minutes, except to let people in or out or to load."]}]
+    - ["215", "215 - Kreisverkehr, StVO 2000", roundabout, Kreisverkehr]
+    - ["237", "237 - Sonderweg Radfahrer, StVO 1992", bicycles-only, Radweg, {shape: circle, colors: blue white}]
+    - ["244.1", "244.1 - Beginn einer Fahrradstraße, StVO 2013", bicycles-only, Beginn einer Fahrradstraße, {zh: 自行車街起點, en: Start of bicycle street, cat: local, shape: square, colors: white blue, meaning: [自行車街以自行車為主，其他車輛只有在附牌允許時才能進入。, Cyclists come first here. Other vehicles may enter only where a plate allows it.]}]
+    - ["314", "314 - Parken, StVO 2017", parking, Parken, {shape: square, colors: blue white}]
+    - ["325.1", "325.1 - Beginn eines verkehrsberuhigten Bereichs, StVO 2013", residential-zone, Beginn eines verkehrsberuhigten Bereichs, {shape: rectangle, colors: blue white}]
+    - ["330.1", "330.1 - Autobahn, StVO 2013", motorway, Autobahn, {shape: rectangle, colors: blue white}]
+    - ["101-11", "101-11 - Fußgängerüberweg, StVO 2017", pedestrian-crossing-ahead, Fußgängerüberweg, {shape: triangle-up, colors: white red black}]
+    - ["136", "136-10 - Kinder, Aufstellung rechts, StVO 1992", children, Kinder, {shape: triangle-up, colors: white red black}]
+    - ["131", "131 - Lichtzeichenanlage, StVO 1970", signal-ahead, Lichtzeichenanlage]
+    - ["114", "114 - Schleuder- oder Rutschgefahr, StVO 2013", slippery-road, Schleuder- oder Rutschgefahr]
+    - ["123", "123 - Arbeitsstelle, StVO 2013", road-works, Arbeitsstelle, {shape: triangle-up, colors: white red black}]
+    - ["151", "151 - Bahnübergang, StVO 2013", level-crossing-ahead, Bahnübergang, {shape: triangle-up, colors: white red black}]
+    - ["142", "142-10 - Wildwechsel, Aufstellung rechts, StVO 1992", wild-animals, Wildwechsel, {shape: triangle-up, colors: white red black}]
+
+- country: CHN
+  prefix: "CN road sign "
+  defaults: {warning: [triangle-up, yellow black], prohibitory: [circle, white red black], regulatory: [circle, white red black], mandatory: [circle, blue white], information: [square, blue white]}
+  signs:
+    - [禁1, 禁 1, stop, 停车让行, {zh: 停車讓行, shape: octagon, colors: red white}]
+    - [禁2, 禁 2, give-way, 减速让行, {zh: 減速讓行, shape: triangle-down, colors: white red black}]
+    - [禁5, 禁 5, no-entry, 禁止驶入, {colors: red white}]
+    - [禁21, 禁 21, no-pedestrians, 禁止行人进入, {shape: circle, colors: white red black}]
+    - [禁28, China road sign 禁 28.svg, no-u-turn, 禁止掉头]
+    - [禁29, China road sign 禁 29.svg, no-overtaking, 禁止超车]
+    - [禁31, China road sign 禁 31.svg, no-stopping, 禁止停车, {zh: 禁止停車（含臨時停車）, shape: circle, colors: blue red}]
+    - [禁32, China road sign 禁 32.svg, no-parking, 禁止长时停车, {zh: 禁止長時停車, shape: circle, colors: blue red}]
+    - [禁39, 禁 39-50, speed-limit, 限制速度]
+    - [示9, 示 9, roundabout, 环岛行驶]
+    - [示13, China road sign 示 13.svg, one-way, 单行路, {shape: square, colors: blue white}]
+    - [警10, 警 10-1, pedestrian-crossing-ahead, 注意行人, {shape: triangle-up, colors: yellow black}]
+    - [警11, 警 11-1, children, 注意儿童, {shape: triangle-up, colors: yellow black}]
+    - [警17, 警 17, signal-ahead, 注意信号灯]
+    - [警-易滑, China road sign 警 17.svg, slippery-road, 易滑, {slug: w-slippery}]
+    - [警29, 警 29, level-crossing-gated, 有人看守铁路道口, {shape: triangle-up, colors: yellow black}]
+    - [警36, 警 36, road-works, 施工, {shape: triangle-up, colors: yellow black}]
+
+- country: HKG
+  prefix: "HK traffic sign "
+  defaults: {warning: [triangle-up, white red black], prohibitory: [circle, white red black], regulatory: [circle, white red black], mandatory: [circle, blue white], information: [square, blue white]}
+  signs:
+    - ["101", "101", stop, 停, {zh: 停車及讓路, en: Stop and give way, shape: octagon, colors: red white}]
+    - ["102", "102", give-way, 讓, {shape: triangle-down, colors: white red black}]
+    - ["115", "115", no-entry, 不准駛入, {colors: red white}]
+    - ["133", "133", no-u-turn, 不准掉頭]
+    - ["134", "134", no-pedestrians, 行人不准進入, {shape: circle, colors: white red black}]
+    - ["139", "139", no-overtaking, 不准超車]
+    - ["174", "174", speed-limit, 車速限制]
+    - ["182", "182", one-way, 單程路, {shape: rectangle, colors: blue white}]
+    - ["183", "183", no-stopping, 不准停車, {shape: circle, colors: blue red}]
+    - ["286", "286", no-parking, 不准泊車, {shape: circle, colors: blue red}]
+    - ["353", "353", motorway, 快速公路, {en: Expressway, shape: rectangle, colors: green white}]
+    - ["409", "409", signal-ahead, 前面有交通燈]
+    - ["425", "425", roundabout-ahead, 前面有迴旋處]
+    - ["461", "461", pedestrian-crossing-ahead, 前面有行人過路處, {shape: triangle-up, colors: white red black}]
+    - ["463", "463", children, 前面有兒童, {shape: triangle-up, colors: white red black}]
+    - ["489", "489", slippery-road, 前面路滑]
+    - ["491", "491", road-works, 前面道路工程, {shape: triangle-up, colors: white red black}]
+    - ["524", "524", tram-crossing, 前面有輕便鐵路車輛或電車, {cat: local, shape: triangle-up, colors: white red black}]
+
+- country: SGP
+  prefix: "Singapore road sign - "
+  defaults: {warning: [triangle-up, white red black], prohibitory: [circle, white red black], regulatory: [circle, white red black], mandatory: [circle, blue white], information: [square, blue white]}
+  signs:
+    - [stop, Mandatory - Stop, stop, STOP, {shape: octagon, colors: red white}]
+    - [give-way, Mandatory - Give way, give-way, GIVE WAY, {shape: triangle-down, colors: white red black}]
+    - [no-entry, Prohibitory - No entry, no-entry, null, {colors: red white}]
+    - [no-right-turn, Prohibitory - No right turn, no-right-turn]
+    - [no-overtaking, Prohibitory - No overtaking, no-overtaking]
+    - [no-stopping, Prohibitory - No stopping, no-stopping, null, {shape: circle, colors: blue red}]
+    - [speed-limit, Prohibitory - Speed limit 50, speed-limit]
+    - [height-limit, Prohibitory - Height limit, height-limit]
+    - [u-turn, Informatory - U-Turn permitted, u-turn-permitted, U-TURN, {cat: local, en: U-turn permitted, meaning: [只有設置這面標誌的地點才能迴轉。, U-turns are made only where this sign is displayed.], shape: square, colors: blue white}]
+    - [one-way, Informatory - One way street to the left, one-way, ONE WAY, {shape: rectangle, colors: blue white}]
+    - [pedestrian-crossing, Informatory - Pedestrian crossing, pedestrian-crossing, null, {shape: square, colors: blue white}]
+    - [roundabout-ahead, Warning - Roundabout, roundabout-ahead]
+    - [signals-ahead, Warning - Traffic signals, signal-ahead]
+    - [slippery-road, Warning - Slippery road, slippery-road]
+    - [children, Warning - Children, children, null, {shape: triangle-up, colors: white red black}]
+    - [two-way, Warning - Two way traffic, two-way-traffic]
+
+- country: THA
+  prefix: "Thailand road sign "
+  defaults: {warning: [diamond, yellow black], prohibitory: [circle, white red black], regulatory: [circle, white red black], mandatory: [circle, blue white], information: [square, blue white]}
+  signs:
+    - [บ-1, บ-1, stop, หยุด, {shape: octagon, colors: red white}]
+    - [บ-2, บ-2, give-way, ให้ทาง, {shape: triangle-down, colors: white red black}]
+    - [บ-3, บ-3, give-way-oncoming, null, {shape: circle, colors: white red black}]
+    - [บ-4, บ-4, no-overtaking, ห้ามแซง]
+    - [บ-5, บ-5, no-entry, ห้ามเข้า, {colors: red white}]
+    - [บ-28, บ-28, no-pedestrians, null, {shape: circle, colors: white red black}]
+    - [บ-29, บ-29, no-parking, ห้ามจอดรถ, {shape: circle, colors: blue red}]
+    - [บ-30, บ-30, no-stopping, ห้ามหยุดรถ, {shape: circle, colors: blue red}]
+    - [บ-32, บ-32-50, speed-limit]
+    - [บ-48, บ-48, roundabout, วงเวียน]
+    - [ต-21, ต-21, roundabout-ahead]
+    - [ต-29, ต-29, level-crossing-gated, null, {shape: diamond, colors: yellow black}]
+    - [ต-38, ต-38, slippery-road]
+    - [ต-53, ต-53, signal-ahead]
+    - [ต-56, ต-56, pedestrian-crossing-ahead, null, {shape: diamond, colors: yellow black}]
+    - [ต-57, ต-57, children, null, {shape: diamond, colors: yellow black}]
+    - [ต-ช้าง, ต-ระวังช้างป่า, wild-animals, null, {slug: w-elephant, zh: 當心野生大象, en: Wild elephants, cat: local, shape: diamond, colors: yellow black}]
+
+- country: VNM
+  prefix: "Vietnam road sign "
+  defaults: {warning: [triangle-up, yellow red black], prohibitory: [circle, white red black], regulatory: [circle, white red black], mandatory: [circle, blue white], information: [square, blue white]}
+  signs:
+    - [R.122, P122, stop, null, {shape: octagon, colors: red white}]
+    - [W.208, W208, give-way, null, {shape: triangle-down, colors: yellow red}]
+    - [P.112, P112, no-pedestrians, null, {shape: circle, colors: white red black}]
+    - [P.127, P127-50, speed-limit]
+    - [P.125, P.125 (QCVN 41-2019-BGTVT), no-overtaking]
+    - [P.130, P130, no-stopping, null, {shape: circle, colors: blue red}]
+    - [P.131a, P131a, no-parking, null, {shape: circle, colors: blue red}]
+    - [R.303, R303, roundabout]
+    - [I.423a, I423a, pedestrian-crossing, null, {shape: square, colors: blue white}]
+    - [W.204, W204, two-way-traffic]
+    - [W.206, W206, roundabout-ahead]
+    - [W.209, W209, signal-ahead]
+    - [W.210, W210, level-crossing-gated, null, {shape: triangle-up, colors: yellow red black}]
+    - [W.222a, W222a, slippery-road]
+    - [W.224, W224, pedestrian-crossing-ahead, null, {shape: triangle-up, colors: yellow red black}]
+    - [W.225, W225, children, null, {shape: triangle-up, colors: yellow red black}]
+    - [W.230, W230, domestic-animals, null, {shape: triangle-up, colors: yellow red black}]
+
+- country: MYS
+  prefix: "Malaysia road sign "
+  defaults: {warning: [diamond, yellow black], prohibitory: [circle, white red black], regulatory: [circle, white red black], mandatory: [circle, blue white], information: [square, blue white]}
+  signs:
+    - [RP1, RP1, stop, BERHENTI, {shape: octagon, colors: red white}]
+    - [RP13, RP13, give-way, BERI LALUAN, {shape: triangle-down, colors: white red black}]
+    - [RP4, RP4, no-entry, null, {colors: red white}]
+    - [RP3, RP3, no-u-turn]
+    - [RP7a, RP7a-60, speed-limit]
+    - [RP10, RP10, no-parking, null, {shape: circle, colors: blue red}]
+    - [RP11, RP11, no-stopping, null, {shape: circle, colors: blue red}]
+    - [RP17, RP17, no-overtaking]
+    - [RM2c, RM2c, motorcycle-lane, null, {zh: 機車專用, en: Motorcycles only, cat: local, shape: circle, colors: blue white, meaning: [只供機車通行。, Only motorcycles may use it.]}]
+    - [WD13, WD13, slippery-road]
+    - [WD15, WD15, children, null, {shape: diamond, colors: yellow black}]
+    - [WD18, WD18, stop-ahead]
+    - [WD22, WD22, signal-ahead]
+    - [WD31, WD31, roundabout-ahead]
+    - [WD37, WD37, two-way-traffic]
+    - [T1, T1, road-works, null, {shape: diamond, colors: orange black}]
+
+- country: FRA
+  prefix: "France road sign "
+  defaults: {warning: [triangle-up, white red black], prohibitory: [circle, white red black], regulatory: [circle, white red black], mandatory: [circle, blue white], information: [square, blue white]}
+  signs:
+    - [AB4, AB4, stop, STOP, {shape: octagon, colors: red white}]
+    - [AB3a, AB3a, give-way, Cédez le passage, {shape: triangle-down, colors: white red}]
+    - [AB6, AB6, priority-road, Route à caractère prioritaire, {shape: diamond, colors: white yellow black}]
+    - [AB1, AB1, priority-from-right, Priorité à droite, {local: true}]
+    - [B1, B1, no-entry, Sens interdit, {colors: red white}]
+    - [B3, B3, no-overtaking]
+    - [B14, B14 (50), speed-limit]
+    - [B6d, B6d, no-stopping, null, {shape: circle, colors: blue red}]
+    - [B54, B54, pedestrians-only, null, {zh: 行人區, en: Pedestrian area, shape: square, colors: blue white}]
+    - [C12, C12, one-way, null, {shape: square, colors: blue white}]
+    - [C20a, C20a, pedestrian-crossing, null, {shape: square, colors: blue white}]
+    - [AB25, France Road Sign AB25.svg, roundabout-ahead]
+    - [A4, A4, slippery-road]
+    - [A7, A7, level-crossing-gated, null, {shape: triangle-up, colors: white red black}]
+    - [A13a, A13a, children, null, {shape: triangle-up, colors: white red black}]
+    - [A13b, A13b, pedestrian-crossing-ahead, null, {shape: triangle-up, colors: white red black}]
+    - [A17, A17, signal-ahead]
+    - [A18, A18, two-way-traffic]
+
+- country: ITA
+  prefix: "Italian traffic signs - "
+  defaults: {warning: [triangle-up, white red black], prohibitory: [circle, white red black], regulatory: [circle, white red black], mandatory: [circle, blue white], information: [square, blue white]}
+  signs:
+    - [stop, fermarsi e dare precedenza - stop, stop, Fermarsi e dare precedenza, {shape: octagon, colors: red white}]
+    - [dare-precedenza, dare precedenza, give-way, Dare precedenza, {shape: triangle-down, colors: white red}]
+    - [senso-vietato, senso vietato, no-entry, Senso vietato, {colors: red white}]
+    - [divieto-di-sorpasso, divieto di sorpasso, no-overtaking, Divieto di sorpasso]
+    - [limite-di-velocita, limite di velocità 50, speed-limit, Limite massimo di velocità]
+    - [divieto-di-sosta, divieto di sosta, no-parking, Divieto di sosta, {shape: circle, colors: blue red}]
+    - [divieto-di-fermata, divieto di fermata, no-stopping, Divieto di fermata, {shape: circle, colors: blue red}]
+    - [passo-carrabile, passo carrabile, no-parking, Passo carrabile, {zh: 車輛出入口禁止停車, en: Vehicle entrance (no parking), cat: local, shape: rectangle, colors: white blue red, meaning: [這裡是車輛出入口，任何時間都不得停車。, This is a vehicle entrance. Parking is not allowed at any time.]}]
+    - [rotatoria, rotatoria, roundabout, Rotatoria]
+    - [attraversamento-pedonale, attraversamento pedonale, pedestrian-crossing, Attraversamento pedonale, {shape: square, colors: blue white}]
+    - [inizio-autostrada, inizio autostrada, motorway, Inizio autostrada, {shape: square, colors: green white}]
+    - [attraversamento-pericoloso, attraversamento pericoloso, pedestrian-crossing-ahead, null, {shape: triangle-up, colors: white red black}]
+    - [bambini, bambini, children, Bambini, {shape: triangle-up, colors: white red black}]
+    - [semaforo, semaforo verticale, signal-ahead, Semaforo]
+    - [strada-sdrucciolevole, strada sdrucciolevole, slippery-road, Strada sdrucciolevole]
+    - [lavori, lavori, road-works, Lavori, {shape: triangle-up, colors: yellow red black}]
+    - [circolazione-rotatoria, circolazione rotatoria, roundabout-ahead, Circolazione rotatoria]
+
+- country: CZE
+  prefix: "Czech Republic road sign "
+  defaults: {warning: [triangle-up, white red black], prohibitory: [circle, white red black], regulatory: [circle, white red black], mandatory: [circle, blue white], information: [square, blue white]}
+  signs:
+    - [P 6, P 6, stop, "Stůj, dej přednost v jízdě!", {shape: octagon, colors: red white}]
+    - [P 4, P 4, give-way, "Dej přednost v jízdě!", {shape: triangle-down, colors: white red}]
+    - [P 5, P05 CZ.svg, tram-crossing, "Dej přednost v jízdě tramvaji!", {zh: 讓電車先行, en: Give way to trams, cat: local, shape: triangle-down, colors: white red black, meaning: [必須讓路面電車先行。, You must give way to trams.]}]
+    - [B 2, CZ road sign B-2.svg, no-entry, Zákaz vjezdu všech vozidel, {colors: red white}]
+    - [B 20a, CZ road sign B-20a (80).svg, speed-limit, Nejvyšší dovolená rychlost]
+    - [B 21a, CZ road sign B-21a.svg, no-overtaking, Zákaz předjíždění]
+    - [B 28, CZ road sign B-28.svg, no-stopping, Zákaz zastavení, {shape: circle, colors: blue red}]
+    - [B 29, CZ road sign B-29.svg, no-parking, Zákaz stání, {shape: circle, colors: blue red}]
+    - [C 1, CZ road sign C01.svg, roundabout, Kruhový objezd]
+    - [IP 6, CZ road sign IP-6.svg, pedestrian-crossing, Přechod pro chodce, {shape: square, colors: blue white}]
+    - [A 4, A 4, roundabout-ahead]
+    - [A 8, A 8, slippery-road]
+    - [A 10, A 10, signal-ahead, Světelné signály]
+    - [A 11, A 11, pedestrian-crossing-ahead, "Pozor, přechod pro chodce", {shape: triangle-up, colors: white red black}]
+    - [A 12b, A 12, children, Děti, {shape: triangle-up, colors: white red black}]
+    - [A 15, A 15, road-works, Práce, {shape: triangle-up, colors: white red black}]
+    - [A 29, A 29, level-crossing-gated, null, {shape: triangle-up, colors: white red black}]
+
+- country: CHE
+  prefix: "CH-"
+  defaults: {warning: [triangle-up, white red black], prohibitory: [circle, white red black], regulatory: [circle, white red black], mandatory: [circle, blue white], information: [square, blue white]}
+  signs:
+    - ["3.01", Vortrittssignal-Stop, stop, Stop, {shape: octagon, colors: red white}]
+    - ["3.02", Vortrittssignal-Kein Vortritt, give-way, Kein Vortritt, {shape: triangle-down, colors: white red}]
+    - ["2.02", Vorschriftssignal-Einfahrt verboten, no-entry, Einfahrt verboten, {colors: red white}]
+    - ["2.30", Vorschriftssignal-Höchstgeschwindigkeit, speed-limit, Höchstgeschwindigkeit]
+    - ["2.44", Vorschriftssignal-Überholen verboten, no-overtaking, Überholen verboten]
+    - ["2.48", Vorschriftssignal-Schneeketten obligatorisch, tyre-chains, Schneeketten obligatorisch, {cat: local, shape: circle, colors: blue white}]
+    - ["2.49", Vorschriftssignal-Halten verboten, no-stopping, Halten verboten, {shape: circle, colors: blue red}]
+    - ["2.50", Vorschriftssignal-Parkieren verboten, no-parking, Parkieren verboten, {shape: circle, colors: blue red}]
+    - ["2.41.1", Vorschriftssignal-Kreisverkehrsplatz, roundabout, Kreisverkehrsplatz]
+    - ["2.59.5", Vorschriftssignal-Begegnungszone-1, residential-zone, Begegnungszone, {zh: 相遇區, en: Encounter zone, cat: local, shape: square, colors: blue white, meaning: [行人在整個路面有優先權，速限 20 公里。, Pedestrians have priority on the whole surface and the limit is 20 km/h.]}]
+    - ["4.11", Hinweissignal-Standort eines Fussgängerstreifens, pedestrian-crossing, Standort eines Fussgängerstreifens, {shape: square, colors: blue white}]
+    - ["1.05", Gefahrensignal-Schleudergefahr, slippery-road, Schleudergefahr]
+    - ["1.14", Gefahrensignal-Baustelle, road-works, Baustelle, {shape: triangle-up, colors: white red black}]
+    - ["1.15", Gefahrensignal-Schranken, level-crossing-gated, Schranken, {shape: triangle-up, colors: white red black}]
+    - ["1.22", Gefahrensignal-Fussgaengerstreifen, pedestrian-crossing-ahead, Fussgängerstreifen, {shape: triangle-up, colors: white red black}]
+    - ["1.23", Gefahrensignal-Kinder, children, Kinder, {shape: triangle-up, colors: white red black}]
+    - ["1.27", Gefahrensignal-Lichtsignale, signal-ahead, Lichtsignale]
+
+- country: NLD
+  prefix: "Nederlands verkeersbord "
+  defaults: {warning: [triangle-up, white red black], prohibitory: [circle, white red black], regulatory: [circle, white red black], mandatory: [circle, blue white], information: [square, blue white]}
+  signs:
+    - [B7, B7, stop, null, {shape: octagon, colors: red white}]
+    - [B6, B6 2023, give-way, null, {shape: triangle-down, colors: white red}]
+    - [B1, B1 2023, priority-road, Voorrangsweg, {shape: diamond, colors: white yellow}]
+    - [C2, C2 2023, no-entry, null, {colors: red white}]
+    - [A1, A1 2023, speed-limit]
+    - [F1, F1 2023, no-overtaking]
+    - [F7, F7 2023, no-u-turn]
+    - [E1, E1 2023, no-parking, null, {shape: circle, colors: blue red}]
+    - [E2, E2 2023, no-stopping, null, {shape: circle, colors: blue red}]
+    - [D1, NL verkeersbord D1.svg, roundabout]
+    - [G1, G1, motorway, Autosnelweg, {shape: square, colors: blue white}]
+    - [L2, L2, pedestrian-crossing, null, {shape: square, colors: blue white}]
+    - [J9, J9 2023, roundabout-ahead]
+    - [J10, J10 2023, level-crossing-gated, null, {shape: triangle-up, colors: white red black}]
+    - [J16, J16 2023, road-works, null, {shape: triangle-up, colors: white red black}]
+    - [J20, J20 2023, slippery-road]
+    - [J21, J21 2023, children, null, {shape: triangle-up, colors: white red black}]
+    - [J22, J22 2023, pedestrian-crossing-ahead, null, {shape: triangle-up, colors: white red black}]
+    - [J32, J32 2023, signal-ahead]
+
+- country: CAN
+  prefix: "CA-MUTCDC "
+  defaults: {warning: [diamond, yellow black], prohibitory: [square, white red black], regulatory: [rectangle, white black], mandatory: [square, white green black], information: [rectangle, blue white]}
+  signs:
+    - [RA-1, Canada Stop sign.svg, stop, STOP, {shape: octagon, colors: red white}]
+    - [RA-1-QC, Arret Quebec.svg, stop, ARRÊT, {zh: 停車再開（魁北克）, en: Stop (Quebec), cat: local, jur: Québec, shape: octagon, colors: red white}]
+    - [RA-2, RA-002, give-way, null, {shape: triangle-down, colors: white red}]
+    - [RA-4, RA-004-R, pedestrian-crossing, null, {shape: rectangle, colors: white black}]
+    - [RA-6, RA-006, level-crossing, null, {shape: crossbuck, colors: white red}]
+    - [RB-1, Generic Canadian Speed Limit Sign.svg, speed-limit, MAXIMUM, {shape: rectangle, colors: white black}]
+    - [RB-23, RB-023, no-entry, null, {shape: square, colors: white red}]
+    - [R-117, CA-BC road sign R-117-R.svg, no-turn-on-red, null, {zh: 紅燈禁止右轉（卑詩省）, en: No right turn on red (British Columbia), cat: local, jur: British Columbia, shape: rectangle, colors: white red black}]
+    - [WA-18, WA-018, level-crossing-ahead, null, {shape: diamond, colors: yellow black}]
+    - [WB-1, WB-001, stop-ahead]
+    - [WB-2, WB-002, yield-ahead]
+    - [WC-1, WC-001, school-zone, null, {shape: pentagon, colors: fluorescent black}]
+    - [WC-2, WC-002-R, pedestrian-crossing-ahead, null, {shape: diamond, colors: yellow black}]
+    - [WC-14, Ontario Wc-12.svg, wild-animals, null, {zh: 當心駝鹿, en: Moose, cat: local, jur: Ontario, shape: diamond, colors: yellow black}]
+
+- country: BRA
+  prefix: "Brasil "
+  defaults: {warning: [diamond, yellow black], prohibitory: [circle, white red black], regulatory: [circle, white red black], mandatory: [circle, white red black], information: [square, blue white]}
+  signs:
+    - [R-1, R-1, stop, PARE, {shape: octagon, colors: red white}]
+    - [R-2, BR road sign R-2.svg, give-way, null, {shape: triangle-down, colors: white red}]
+    - [R-3, R-3, no-entry, null, {colors: white red black}]
+    - [R-5a, R-5a, no-u-turn, null]
+    - [R-6a, R-6a, no-parking, null, {shape: circle, colors: white red black}]
+    - [R-6c, R-6c, no-stopping, null, {shape: circle, colors: white red black}]
+    - [R-7, R-7, no-overtaking]
+    - [R-19, R-19 (80), speed-limit]
+    - [R-24a, R-24a, one-way, null, {shape: circle, colors: white red black}]
+    - [R-28, R-28, two-way-traffic, null, {cat: regulatory, shape: circle, colors: white red black}]
+    - [R-33, R-33, roundabout]
+    - [A-12, A-12, roundabout-ahead]
+    - [A-14, A-14, signal-ahead]
+    - [A-15, A-15, stop-ahead]
+    - [A-24, A-24, road-works, null, {shape: diamond, colors: orange black}]
+    - [A-28, A-28, slippery-road]
+    - [A-32b, A-32b, pedestrian-crossing-ahead, null, {shape: diamond, colors: yellow black}]
+    - [A-33a, A-33a, children, null, {zh: 學校區域, en: School area, shape: diamond, colors: yellow black}]
+
+- country: AUS
+  prefix: "Australia road sign "
+  defaults: {warning: [diamond, yellow black], prohibitory: [square, white red black], regulatory: [rectangle, white red black], mandatory: [rectangle, white black], information: [rectangle, green white]}
+  signs:
+    - [R1-1, R1-1, stop, STOP, {shape: octagon, colors: red white}]
+    - [R1-2, R1-2, give-way, GIVE WAY, {shape: triangle-down, colors: white red black}]
+    - [R1-3, R1-3, give-way, null, {zh: 圓環讓路, en: Give way at roundabout, cat: local, shape: triangle-down, colors: white red black, meaning: [進入圓環前要讓圓環內的車輛先行。, Give way to vehicles in the roundabout before you enter.]}]
+    - [R2-4, R2-4, no-entry, NO ENTRY, {shape: square, colors: white red black}]
+    - [R2-5, R2-5, no-u-turn]
+    - [R2-20, R2-20, no-turn-on-red, LEFT TURN ON RED PERMITTED AFTER STOPPING, {zh: 停車後准許紅燈左轉, en: Left turn on red permitted after stopping, cat: local, shape: rectangle, colors: white black, meaning: [有這面標誌時，紅燈停車確認安全後可以左轉。, "Where this sign is shown, you may turn left on red after stopping, if it is safe."], action: [先在停止線完全停車，讓行人與橫向車輛先行。, "Stop fully at the line first, and give way to pedestrians and crossing traffic."]}]
+    - [R3-1, R3-1, pedestrian-crossing, null, {shape: circle, colors: yellow black}]
+    - [R4-1, R4-1 (50), speed-limit, null, {shape: rectangle, colors: white red black}]
+    - [R5-35, R5-35, no-stopping, NO STOPPING, {shape: rectangle, colors: white red}]
+    - [R5-40, R5-40, no-parking, NO PARKING, {shape: rectangle, colors: white red}]
+    - [R6-24, R6-24, level-crossing, RAILWAY CROSSING, {shape: crossbuck, colors: white black}]
+    - [R6-29, R6-29, keep-right-except-pass, KEEP LEFT UNLESS OVERTAKING, {zh: 除超車外靠左行駛, en: Keep left unless overtaking, shape: rectangle, colors: white black, meaning: [平時應行駛左側車道，只有超車才使用右側車道。, "Stay in the left lane, and use the right lane only for overtaking."], action: [超車後回到左側車道。, Return to the left lane after overtaking.]}]
+    - [W2-7, W2-7, roundabout-ahead]
+    - [W3-1, W3-1, stop-ahead]
+    - [W3-3, AU road sign W3-3-1.svg, signal-ahead]
+    - [W5-20, W5-20, slippery-road]
+
+- country: NZL
+  prefix: "New Zealand road sign "
+  defaults: {warning: [diamond, yellow black], prohibitory: [circle, white red black], regulatory: [circle, white red black], mandatory: [circle, blue white], information: [rectangle, blue white]}
+  signs:
+    - [R2-1, NZ road sign R2-1.svg, stop, STOP, {shape: octagon, colors: red white}]
+    - [R2-2, R2-2, give-way, GIVE WAY, {shape: triangle-down, colors: white red black}]
+    - [R2-3, R2-3, give-way, null, {zh: 圓環讓路, en: Give way at roundabout, cat: local, shape: triangle-down, colors: white red black, meaning: [進入圓環前要讓右方來車先行。, Give way to vehicles coming from your right at the roundabout.]}]
+    - [R3-4, NZ road sign R3-4.svg, no-entry, null, {colors: red white}]
+    - [R3-3, NZ road sign R3-3.svg, no-u-turn]
+    - [R3-13, R3-13, keep-left]
+    - [R1-1, NZ road sign R1-1-50.svg, speed-limit]
+    - [R6-10, NZ road sign R6-10.svg, no-stopping, null, {shape: circle, colors: white red black}]
+    - [R7-1, R7-1 (small), keep-right-except-pass, KEEP LEFT UNLESS PASSING, {zh: 除超車外靠左行駛, en: Keep left unless passing, shape: rectangle, colors: white black, meaning: [平時應行駛左側車道，只有超車才使用右側車道。, "Stay in the left lane, and use the right lane only for passing."], action: [超車後回到左側車道。, Return to the left lane after passing.]}]
+    - [W10-1, NZ road sign W10-1.svg, stop-ahead]
+    - [W10-4, NZ road sign W10-4.svg, signal-ahead]
+    - [W11-1, W11-1, roundabout-ahead]
+    - [W14-2, NZ road sign W14-2.svg, two-way-traffic]
+    - [W14-7, W14-7, slippery-road]
+    - [W16-2, NZ road sign W16-2-FYG.svg, pedestrian-crossing-ahead, null, {shape: diamond, colors: fluorescent black}]
+    - [W16-4, NZ road sign W16-4-FYG.svg, children, null, {shape: diamond, colors: fluorescent black}]

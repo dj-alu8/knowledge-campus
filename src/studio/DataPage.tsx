@@ -3,6 +3,7 @@ import { Download, HardDrive } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { toast, toastError } from '@/app/ui'
+import { isTraffic } from '@/core/schema'
 import { useStore } from '@/data/store'
 import { StudioLayout } from './StudioLayout'
 
@@ -30,6 +31,7 @@ export default function DataPage() {
     downloadMarkdownZip((await knowledge.export(ids)).books)
   })
   const all = books.map((b) => b.id)
+  const traffic = books.filter((b) => isTraffic(b.type)).map((b) => b.id)
   return (
     <StudioLayout title={tr('備份與匯出', 'Backup and export')}>
       <section className="flex gap-4 rounded-2xl bg-brass-soft p-5">
@@ -45,6 +47,8 @@ export default function DataPage() {
           <button type="button" className="btn" onClick={markdown(all)}>{tr('全部書籍，Markdown（', 'All books, Markdown (')}{all.length}{tr('）', ')')}</button><button type="button" className="btn" onClick={bundle(all)}>{tr('全部書籍，JSON（', 'All books, JSON (')}{all.length}{tr('）', ')')}</button>
           <button type="button" className="btn" disabled={!own.length} onClick={markdown(own.map((b) => b.id))}>{tr('自建與修改過的，Markdown（', 'Yours and edited, Markdown (')}{own.length}{tr('）', ')')}</button><button type="button" className="btn" disabled={!own.length} onClick={bundle(own.map((b) => b.id))}>{tr('自建與修改過的，JSON（', 'Yours and edited, JSON (')}{own.length}{tr('）', ')')}</button>
         </div></section>
+      <section className="mt-8"><h2 className="text-xl">{tr('交通資料', 'Traffic data')}</h2><p className="mt-1 text-ink-2">{tr('國家檔案、標誌、號誌、標線、規則、法規版本與測驗題放在同一個 JSON 檔。修改後從「匯入」載入，地圖、圖鑑與測驗會自動更新。', 'Country profiles, signs, signals, markings, rules, regulation versions and quiz questions in one JSON file. Edit it and load it from Import; the map, encyclopedia and quiz update by themselves.')}</p>
+        <div className="mt-3 flex flex-wrap gap-2"><button type="button" className="btn" onClick={bundle(traffic)}>{tr(`匯出全部交通資料，JSON（${traffic.length}）`, `Export all traffic data, JSON (${traffic.length})`)}</button><Link to="/studio/import" className="btn">{tr('匯入 JSON', 'Import JSON')}</Link></div></section>
     </StudioLayout>
   )
 }

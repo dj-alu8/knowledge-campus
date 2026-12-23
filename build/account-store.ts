@@ -7,6 +7,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 import { z } from 'zod'
+import { recordAnswer } from '../src/core/quiz-record.ts'
 
 const scrypt = promisify(scryptCb) as (password: string, salt: Buffer, keylen: number) => Promise<Buffer>
 
@@ -20,8 +21,10 @@ export const progressSchema = z.object({
 })
 export const bookmarkSchema = z.object({ id: str, bookId: id, chapterId: str, label: str, createdAt: str })
 export const noteSchema = z.object({ id: str, bookId: id, chapterId: str.optional(), content: z.string().max(500_000), createdAt: str, updatedAt: str })
+export const quizSchema = z.object({ key: str, seen: z.number().int().min(0), correct: z.number().int().min(0), wrong: z.boolean(), lastAt: str })
 export const userDataSchema = z.object({
   favorites: z.array(favoriteSchema), progress: z.array(progressSchema), bookmarks: z.array(bookmarkSchema), notes: z.array(noteSchema),
+  quiz: z.array(quizSchema).default([]),
 })
 export type UserData = z.infer<typeof userDataSchema>
 
@@ -33,6 +36,8 @@ export const opSchema = z.discriminatedUnion('op', [
   z.object({ op: z.literal('toggleBookmark'), bookId: id, chapterId: str, label: str }),
   z.object({ op: z.literal('putNote'), note: noteSchema }),
   z.object({ op: z.literal('deleteNote'), id: str }),
+  z.object({ op: z.literal('answerQuiz'), key: str, correct: z.boolean() }),
+  z.object({ op: z.literal('resetQuiz') }),
   /** merge：同一筆以較新的為準並保留其餘；replace：整份取代 */
   z.object({ op: z.literal('import'), mode: z.enum(['merge', 'replace']), data: userDataSchema }),
 ])
@@ -49,7 +54,7 @@ interface AccountsFile { accounts: Account[]; sessions: Session[] }
 interface UserFile { revision: number; data: UserData }
 
 export const SESSION_DAYS = 30
-const empty = (): UserData => ({ favorites: [], progress: [], bookmarks: [], notes: [] })
+const empty = (): UserData => ({ favorites: [], progress: [], bookmarks: [], notes: [], quiz: [] })
 const sha256 = (s: string) => createHash('sha256').update(s).digest('hex')
 const now = () => new Date().toISOString()
 const newId = () => `${Date.now().toString(36)}-${randomBytes(4).toString('hex')}`
@@ -91,7 +96,11 @@ export class AccountStore {
   }
 
   private accounts = () => this.read<AccountsFile>('accounts.json', () => ({ accounts: [], sessions: [] }))
-  private userFile = (userId: string) => this.read<UserFile>(`users/${userId}.json`, () => ({ revision: 0, data: empty() }))
+  /** 較早建立的帳號檔案沒有新的欄位，以空白補上 */
+  private userFile = async (userId: string): Promise<UserFile> => {
+    const file = await this.read<UserFile>(`users/${userId}.json`, () => ({ revision: 0, data: empty() }))
+    return { ...file, data: { ...empty(), ...file.data } }
+  }
 
   private static async hash(password: string, salt: Buffer) {
     return scrypt(password, salt, 64)
@@ -208,6 +217,14 @@ export function applyOp(data: UserData, op: Op): unknown {
     case 'deleteNote':
       data.notes = data.notes.filter((n) => n.id !== op.id)
       return null
+    case 'answerQuiz': {
+      const old = data.quiz.find((q) => q.key === op.key)
+      data.quiz = upsert(data.quiz, recordAnswer(old, op.key, op.correct, now()), (q) => q.key === op.key)
+      return null
+    }
+    case 'resetQuiz':
+      data.quiz = []
+      return null
     case 'import': {
       if (op.mode === 'replace') {
         Object.assign(data, structuredClone(op.data))
@@ -226,6 +243,7 @@ export function applyOp(data: UserData, op: Op): unknown {
       // 書籤以「書＋章節」判斷是否重複
       data.bookmarks = merge(data.bookmarks, op.data.bookmarks, (b) => `${b.bookId}#${b.chapterId}`, (b) => b.createdAt)
       data.notes = merge(data.notes, op.data.notes, (n) => n.id, (n) => n.updatedAt)
+      data.quiz = merge(data.quiz, op.data.quiz, (q) => q.key, (q) => q.lastAt)
       return null
     }
   }

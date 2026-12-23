@@ -16,3 +16,10 @@ declare module 'virtual:kc/history' {
   export const regions: Region[]
   export const tours: Tour[]
 }
+declare module 'virtual:kc/traffic' {
+  import type { CountryInfo, SignCategory, WorldEntry } from '@/core/traffic'
+  export const countries: (CountryInfo & { englishName: string })[]
+  export const semantics: Record<string, [SignCategory, string, string, string, string, string[]]>
+  export const markingKinds: Record<string, [string, string]>
+  export const world: Record<string, WorldEntry>
+}

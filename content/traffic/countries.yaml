@@ -1,0 +1,366 @@
+# 官方資料來源。鍵會在其他檔案引用；[原文名稱, 英文名稱, 網址]
+sources:
+  tw-sign: [道路交通標誌標線號誌設置規則, "Rules for Road Traffic Signs, Markings and Signals (Taiwan)", "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0040014"]
+  tw-rule: [道路交通安全規則, Road Traffic Safety Rules (Taiwan), "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0040013"]
+  jp-sign: [道路標識、区画線及び道路標示に関する命令, "Order on Road Signs, Lane Markings and Road Markings (Japan)", "https://laws.e-gov.go.jp/law/335M50004002003"]
+  jp-order: [道路交通法施行令, Road Traffic Act Enforcement Order (Japan), "https://laws.e-gov.go.jp/law/335CO0000000270"]
+  jp-act: [道路交通法, Road Traffic Act (Japan), "https://laws.e-gov.go.jp/law/335AC0000000105"]
+  kr-sign: [도로교통법 시행규칙 별표 6 (안전표지), "Enforcement Rules of the Road Traffic Act, Annex 6: Safety signs (South Korea)", "https://www.law.go.kr/LSW/lsBylContentsInfoR.do?bylSeq=18676917&lsiSeq=292555"]
+  kr-signal: [도로교통법 시행규칙 별표 2 (신호기 신호의 뜻), "Enforcement Rules of the Road Traffic Act, Annex 2: Meaning of signals (South Korea)", "https://www.law.go.kr/LSW/lsBylContentsInfoR.do?bylSeq=18676909&lsiSeq=292555"]
+  kr-rule: [도로교통법 시행규칙, Enforcement Rules of the Road Traffic Act (South Korea), "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292555"]
+  gb-sign: [The Traffic Signs Regulations and General Directions 2016, The Traffic Signs Regulations and General Directions 2016, "https://www.legislation.gov.uk/uksi/2016/362/contents/made"]
+  gb-code: [The Highway Code, The Highway Code, "https://www.gov.uk/guidance/the-highway-code"]
+  us-sign: ["Manual on Uniform Traffic Control Devices, 11th Edition", "Manual on Uniform Traffic Control Devices, 11th Edition", "https://mutcd.fhwa.dot.gov/kno_11th_Edition.htm"]
+  de-rule: [Straßenverkehrs-Ordnung (StVO), German Road Traffic Regulations (StVO), "https://www.gesetze-im-internet.de/stvo_2013/BJNR036710013.html"]
+  cn-rule: [中华人民共和国道路交通安全法实施条例, Regulations for the Implementation of the Road Traffic Safety Law (China), "https://www.gov.cn/gongbao/content/2004/content_62772.htm"]
+  br-rule: [Código de Trânsito Brasileiro (Lei nº 9.503/1997), Brazilian Traffic Code (Law 9.503/1997), "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm"]
+  ca-bc: ["Motor Vehicle Act (British Columbia)", "Motor Vehicle Act (British Columbia)", "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96318_05"]
+  au-nsw: [Speed limits (NSW Government), Speed limits (NSW Government), "https://www.nsw.gov.au/driving-boating-and-transport/driving-nsw/roads-safety-and-rules/safe-driving/speed-limits-and-cameras/speed-limits"]
+  hk-info: [Road Users' Code (Transport Department), "Road Users' Code (Transport Department, Hong Kong)", "https://www.td.gov.hk/en/road_safety/road_users_code/index.html"]
+  ch-info: [Driving over the speed limit (ch.ch), "Driving over the speed limit (ch.ch, Swiss authorities)", "https://www.ch.ch/en/vehicles-and-traffic/how-to-behave-in-road-traffic/traffic-regulations/driving-over-the-speed-limit"]
+  eu-info: [Going Abroad (European Commission), Going Abroad (European Commission), "https://road-safety.transport.ec.europa.eu/"]
+  un-sign: [Convention on Road Signs and Signals (UN Treaty Collection XI-B-20), Convention on Road Signs and Signals (UN Treaty Collection XI-B-20), "https://treaties.un.org/Pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-20&chapter=11"]
+  wikidata: [Wikidata P1622（行駛方向，CC0）, "Wikidata P1622 (driving side, CC0)", "https://www.wikidata.org/wiki/Property:P1622"]
+
+# 行駛方向與公約狀態一律取自 world.json，不在這裡重複。
+# limits：[道路, 數值, 中文說明, 英文說明, 來源鍵, 條文, 適用區域]；沒有來源鍵的一律標示待查證
+countries:
+  - code: TWN
+    iso2: TW
+    zh: 臺灣
+    en: Taiwan
+    native: 臺灣
+    langs: [[華語, 台語, 客語, 原住民族語], [Mandarin, Taiwanese, Hakka, Indigenous languages]]
+    continent: asia
+    unit: km/h
+    standard: vienna-like
+    std: [警告標誌採白底紅邊三角形，禁制標誌採圓形，樣式接近維也納公約；施工標誌採橙底菱形。, "Warning signs are white triangles with a red border and prohibitory signs are round, close to the Vienna style. Work-zone signs are orange diamonds."]
+    traits: {centreLine: yellow, signalOrder: direct, turnOnRed: sign-only}
+    level: full
+    sources: [tw-sign, tw-rule]
+    limits:
+      - [urban, 50, 沒有速限標誌或標線的一般道路。, General roads without speed signs or markings., tw-rule, 第 93 條]
+      - [residential, 30, 沒有劃設車道線、行車分向線或分向限制線的道路。, Roads without lane lines or centre lines., tw-rule, 第 93 條]
+      - [other, 40, 慢車道。, Slow lanes., tw-rule, 第 93 條]
+      - [motorway, null, 依路段標誌，各路段不同。, Set by signs on each section.]
+    s: [靠右行駛，速限以公里計。機車有兩段式左轉與機慢車停等區等特有規定，紅燈時沒有箭頭或標誌就不能右轉。, "Drives on the right, in km/h. Motorcycles have special rules such as two-stage left turns and waiting boxes, and there is no right turn on red without an arrow or a sign."]
+  - code: JPN
+    iso2: JP
+    zh: 日本
+    en: Japan
+    native: 日本
+    langs: [[日語], [Japanese]]
+    continent: asia
+    unit: km/h
+    standard: own
+    std: [警告標誌是黃底黑邊菱形，禁制標誌是紅邊圓形，停車標誌是紅底白字的倒三角形。, "Warning signs are yellow diamonds, prohibitory signs are round with a red border, and the stop sign is a red triangle pointing down."]
+    traits: {signalOrder: direct, turnOnRed: sign-only}
+    level: full
+    sources: [jp-sign, jp-order, jp-act]
+    limits:
+      - [urban, 60, 有中央線或車道線、中央分隔，或汽車專用的一般道路。, "General roads with a centre line or lanes, with a physical divider, or for motor vehicles only.", jp-order, 第十一条第一号]
+      - [residential, 30, 其他一般道路，包括沒有中央線的生活道路；2026 年 9 月 1 日起施行。, "Other general roads, including local streets without a centre line, since 1 September 2026.", jp-order, 第十一条第二号]
+      - [motorway, null, 高速自動車國道本線依車種與標誌而定。, Depends on the vehicle type and the signs on national expressways.]
+    s: [靠左行駛，停車標誌是倒三角形而不是八角形。青燈代表可以前進，紅燈時只能依青色箭頭行進。, "Drives on the left. The stop sign is a triangle pointing down rather than an octagon, and on red you may go only where a green arrow points."]
+  - code: KOR
+    iso2: KR
+    zh: 韓國
+    en: South Korea
+    native: 대한민국
+    langs: [[韓語], [Korean]]
+    continent: asia
+    unit: km/h
+    standard: own
+    std: [警告標誌是黃底紅邊三角形，禁制標誌是紅邊圓形；簽署了維也納公約，但尚未批准。, "Warning signs are yellow triangles with a red border and prohibitory signs are round with a red border. The Vienna Convention is signed but not ratified."]
+    traits: {centreLine: yellow, turnOnRed: allowed}
+    level: full
+    sources: [kr-sign, kr-signal, kr-rule]
+    limits:
+      - [urban, 50, 住宅、商業與工業地區的一般道路；經指定的路段為 60。, "General roads in residential, commercial and industrial areas; 60 on designated sections.", kr-rule, 제19조제1항제1호가목]
+      - [rural, 60, 其他一般道路。, Other general roads., kr-rule, 제19조제1항제1호나목]
+      - [dual, 80, 單向兩車道以上的一般道路。, General roads with two or more lanes each way., kr-rule, 제19조제1항제1호나목]
+      - [expressway, 90, 汽車專用道路，最低速限 30。, "Motor-vehicle-only roads, with a minimum of 30.", kr-rule, 제19조제1항제2호]
+      - [motorway, 100, 單向兩車道以上的高速公路，最低 50；經指定的路段為 120，單向一車道為 80。, "Expressways with two or more lanes each way, with a minimum of 50. Designated sections allow 120, and single-lane ones 80.", kr-rule, 제19조제1항제3호]
+    s: [靠右行駛。左轉通常要等左轉箭頭，或在有「非保護左轉」標誌的路口趁綠燈左轉。紅燈停車後可以右轉，除非右轉號誌是紅燈。, "Drives on the right. Left turns normally need an arrow, or an unprotected-left sign with a green light. You may turn right on red after stopping, unless a right-turn signal is red."]
+  - code: USA
+    iso2: US
+    zh: 美國
+    en: United States
+    native: United States
+    langs: [[英語], [English]]
+    continent: americas
+    unit: mph
+    standard: mutcd
+    std: [聯邦標準 MUTCD 規定標誌、標線與號誌的樣式；警告標誌是黃底菱形，多數規範標誌是白底長方形文字牌。, "The federal MUTCD sets the look of signs, markings and signals. Warning signs are yellow diamonds, and most regulatory signs are white rectangles with words."]
+    traits: {centreLine: yellow, signalOrder: direct, turnOnRed: allowed}
+    level: full
+    sources: [us-sign]
+    limits:
+      - [other, null, 速限由各州與地方訂定，沒有全國統一的數字；請看當地標誌。, "Limits are set by each state and locality. There is no single national figure, so follow the posted signs."]
+    note: [標誌與標線有全國標準，但速限、停車與行人規定由各州法律決定，這裡不提供單一的全國規則。, "Signs and markings follow a national standard, but speed limits, parking and pedestrian rules come from state law, so no single national rule is given here."]
+    s: [靠右行駛，速限以英里計。圓形紅燈停車後通常可以右轉，除非標誌禁止；細節由各州法律規定。, "Drives on the right, in miles per hour. You may usually turn right on a circular red after stopping unless a sign forbids it. State law sets the details."]
+  - code: GBR
+    iso2: GB
+    zh: 英國
+    en: United Kingdom
+    native: United Kingdom
+    langs: [[英語, 威爾斯語, 蘇格蘭蓋爾語], [English, Welsh, Scottish Gaelic]]
+    continent: europe
+    unit: mph
+    standard: vienna-like
+    std: [簽署但尚未批准維也納公約，樣式大致相同；警告標誌是紅邊三角形。標誌規範適用於英格蘭、威爾斯與蘇格蘭，北愛爾蘭另有規定。, "The Vienna Convention is signed but not ratified, and signs look much the same. Warning signs are red-bordered triangles. The sign regulations cover England, Wales and Scotland; Northern Ireland has its own."]
+    traits: {centreLine: white, signalOrder: red-amber, turnOnRed: sign-only}
+    level: full
+    sources: [gb-sign, gb-code]
+    limits:
+      - [urban, 30, 有路燈的市區道路，除非標誌另有指示。, Built-up areas with street lights unless signs show otherwise., gb-code, Rule 124]
+      - [urban, 20, 威爾斯的市區道路。, Built-up areas in Wales., gb-code, Rule 124, Wales]
+      - [rural, 60, 小客車在雙向單線道路。, Cars on single carriageways., gb-code, Rule 124]
+      - [dual, 70, 小客車在分隔車道。, Cars on dual carriageways., gb-code, Rule 124]
+      - [motorway, 70, 小客車在高速公路。, Cars on motorways., gb-code, Rule 124]
+    s: [靠左行駛，速限以英里計。紅燈變綠燈前會先亮「紅加黃」，圓環要讓右方來車。, "Drives on the left, in miles per hour. Red and amber show together before green, and at roundabouts you give way to traffic from the right."]
+  - code: DEU
+    iso2: DE
+    zh: 德國
+    en: Germany
+    native: Deutschland
+    langs: [[德語], [German]]
+    continent: europe
+    unit: km/h
+    standard: vienna
+    traits: {centreLine: white, signalOrder: red-amber, turnOnRed: sign-only}
+    level: partial
+    sources: [de-rule]
+    limits:
+      - [urban, 50, 市區內。, In built-up areas., de-rule, § 3 Abs. 3]
+      - [rural, 100, 小客車在市區以外。, Cars outside built-up areas., de-rule, § 3 Abs. 3]
+      - [motorway, null, 沒有一般速限；建議速度為 130，許多路段另有速限標誌。, "No general limit. The recommended speed is 130, and many sections have posted limits."]
+    s: [靠右行駛。沒有標誌的路口讓右方先行，紅燈只有在設有綠色箭頭牌時，停車後才能右轉。, "Drives on the right. At unmarked junctions traffic from the right goes first, and you may turn right on red only after stopping where a green arrow plate is fitted."]
+  - code: CHN
+    iso2: CN
+    zh: 中國
+    en: China
+    native: 中国
+    langs: [[華語], [Mandarin]]
+    continent: asia
+    unit: km/h
+    standard: own
+    std: [警告標誌是黃底黑邊三角形，停車標誌是八角形。, Warning signs are yellow triangles with a black border and the stop sign is an octagon.]
+    traits: {turnOnRed: allowed}
+    level: core
+    sources: [cn-rule]
+    limits:
+      - [residential, 30, 沒有中心線的城市道路；公路為 40。, City streets without a centre line; 40 on highways., cn-rule, 第四十五条]
+      - [urban, 50, 同方向只有一條車道的城市道路；公路為 70。, City roads with one lane each way; 70 on highways., cn-rule, 第四十五条]
+      - [motorway, 120, 小型載客汽車的最高速限，高速公路最低速度為 60。, "Maximum for small passenger vehicles, with a minimum of 60 on expressways.", cn-rule, 第七十八条]
+    s: [靠右行駛。紅燈時，在不妨礙放行的車輛與行人的情況下可以右轉。, "Drives on the right. On red you may turn right as long as you do not obstruct the vehicles and pedestrians that have the green."]
+  - code: HKG
+    iso2: HK
+    zh: 香港
+    en: Hong Kong
+    native: 香港
+    langs: [[粵語, 英語], [Cantonese, English]]
+    continent: asia
+    unit: km/h
+    standard: vienna-like
+    traits: {}
+    level: core
+    sources: [hk-info]
+    limits:
+      - [urban, 50, 除非標誌另有指示。, Unless signs show otherwise., hk-info, "Cap. 374, s. 40"]
+    s: [靠左行駛，標誌多為中英對照，樣式接近英國。, "Drives on the left. Signs are mostly bilingual in Chinese and English, and look close to British ones."]
+  - code: SGP
+    iso2: SG
+    zh: 新加坡
+    en: Singapore
+    native: Singapore
+    langs: [[英語, 華語, 馬來語, 坦米爾語], [English, Mandarin, Malay, Tamil]]
+    continent: asia
+    unit: km/h
+    standard: vienna-like
+    level: core
+    s: [靠左行駛，樣式接近英國。只有設置「准許迴轉」標誌的地點才能迴轉（待查證）。, "Drives on the left, with signs close to the British style. U-turns are made only where a sign permits them (not yet verified)."]
+  - code: THA
+    iso2: TH
+    zh: 泰國
+    en: Thailand
+    native: ประเทศไทย
+    langs: [[泰語], [Thai]]
+    continent: asia
+    unit: km/h
+    standard: own
+    std: [簽署但尚未批准維也納公約；警告標誌採黃底菱形。, The Vienna Convention is signed but not ratified. Warning signs are yellow diamonds.]
+    level: core
+    s: [靠左行駛，警告標誌是黃底菱形，禁制標誌是紅邊圓形。, "Drives on the left. Warning signs are yellow diamonds and prohibitory signs are round with a red border."]
+  - code: VNM
+    iso2: VN
+    zh: 越南
+    en: Vietnam
+    native: Việt Nam
+    langs: [[越南語], [Vietnamese]]
+    continent: asia
+    unit: km/h
+    standard: vienna
+    level: core
+    s: [靠右行駛，2014 年加入維也納公約，警告標誌是黃底紅邊三角形。, "Drives on the right. It joined the Vienna Convention in 2014, and warning signs are yellow triangles with a red border."]
+  - code: MYS
+    iso2: MY
+    zh: 馬來西亞
+    en: Malaysia
+    native: Malaysia
+    langs: [[馬來語], [Malay]]
+    continent: asia
+    unit: km/h
+    standard: own
+    std: [警告標誌採黃底菱形，禁制標誌採紅邊圓形。, Warning signs are yellow diamonds and prohibitory signs are round with a red border.]
+    level: core
+    s: [靠左行駛，停車標誌寫的是馬來文 BERHENTI，部分公路設有機車專用道。, "Drives on the left. The stop sign reads BERHENTI in Malay, and some highways have motorcycle lanes."]
+  - code: FRA
+    iso2: FR
+    zh: 法國
+    en: France
+    native: France
+    langs: [[法語], [French]]
+    continent: europe
+    unit: km/h
+    standard: vienna
+    level: core
+    sources: [eu-info]
+    limits:
+      - [urban, 50, 市區內。, In built-up areas., eu-info]
+      - [rural, 80, 雙向單線道路；部分路段標示 90。, Two-way roads without a divider; some sections are signed at 90., eu-info]
+      - [dual, 110, 下雨時降低。, Lower in rain., eu-info]
+      - [motorway, 130, 下雨時降低；能見度低於 50 公尺時為 50。, Lower in rain; 50 when visibility is under 50 m., eu-info]
+    s: [靠右行駛。沒有標誌的路口讓右方先行。, Drives on the right. At unmarked junctions traffic from the right goes first.]
+  - code: ITA
+    iso2: IT
+    zh: 義大利
+    en: Italy
+    native: Italia
+    langs: [[義大利語], [Italian]]
+    continent: europe
+    unit: km/h
+    standard: vienna
+    level: core
+    sources: [eu-info]
+    limits:
+      - [urban, 50, 市區內。, In built-up areas., eu-info]
+      - [rural, 90, 市區以外的次要道路。, Secondary roads outside built-up areas., eu-info]
+      - [motorway, 130, 高速公路。, Motorways., eu-info]
+    s: [靠右行駛，高速公路標誌是綠底，藍底用於其他主要道路。, "Drives on the right. Motorway signs are green, while blue is used on other main roads."]
+  - code: CZE
+    iso2: CZ
+    zh: 捷克
+    en: Czechia
+    native: Česko
+    langs: [[捷克語], [Czech]]
+    continent: europe
+    unit: km/h
+    standard: vienna
+    level: core
+    sources: [eu-info]
+    limits:
+      - [urban, 50, 市區內。, In built-up areas., eu-info]
+      - [rural, 90, 市區以外。, Outside built-up areas., eu-info]
+      - [expressway, 110, 汽車專用道路。, Roads for motor vehicles., eu-info]
+      - [motorway, 130, 市區內的高速公路為 80。, 80 on motorways inside built-up areas., eu-info]
+    s: [靠右行駛，城市裡有路面電車，並有要求讓電車先行的專用標誌。, "Drives on the right. Cities have trams, with a dedicated sign telling drivers to give way to them."]
+  - code: CHE
+    iso2: CH
+    zh: 瑞士
+    en: Switzerland
+    native: Schweiz / Suisse / Svizzera / Svizra
+    langs: [[德語, 法語, 義大利語, 羅曼什語], [German, French, Italian, Romansh]]
+    continent: europe
+    unit: km/h
+    standard: vienna
+    level: core
+    sources: [ch-info]
+    limits:
+      - [urban, 50, 市區內。, In built-up areas., ch-info]
+      - [rural, 80, 市區以外的主要與次要道路。, Main and minor roads outside built-up areas., ch-info]
+      - [expressway, 100, 快速公路。, Expressways., ch-info]
+      - [motorway, 120, 高速公路。, Motorways., ch-info]
+    s: [靠右行駛，設有行人優先的「相遇區」，山區有必須加掛雪鏈的標誌。, "Drives on the right. It has encounter zones where pedestrians have priority, and signs that make snow chains compulsory in the mountains."]
+  - code: NLD
+    iso2: NL
+    zh: 荷蘭
+    en: Netherlands
+    native: Nederland
+    langs: [[荷蘭語], [Dutch]]
+    continent: europe
+    unit: km/h
+    standard: vienna
+    level: core
+    sources: [eu-info]
+    limits:
+      - [urban, 50, 市區內。, In built-up areas., eu-info]
+      - [rural, 80, 市區以外。, Outside built-up areas., eu-info]
+      - [motorway, null, 日間與夜間速限不同，請看標誌。, "Limits differ between day and night, so check the signs."]
+    s: [靠右行駛，自行車專用道與自行車標誌很常見。, "Drives on the right, with cycle paths and cycle signs almost everywhere."]
+  - code: CAN
+    iso2: CA
+    zh: 加拿大
+    en: Canada
+    native: Canada
+    langs: [[英語, 法語], [English, French]]
+    continent: americas
+    unit: km/h
+    standard: mutcd-like
+    std: [標誌樣式接近美國 MUTCD，但速限以公里計，魁北克使用法文標誌。, "Signs are close to the US MUTCD, but limits are in km/h and Quebec uses French signs."]
+    traits: {turnOnRed: varies}
+    level: core
+    sources: [ca-bc]
+    limits:
+      - [urban, 50, 卑詩省市區內。, In municipalities in British Columbia., ca-bc, s. 146, British Columbia]
+      - [rural, 80, 卑詩省市區以外。, Outside municipalities in British Columbia., ca-bc, s. 146, British Columbia]
+    note: [交通規則由各省訂定。這裡的速限只適用卑詩省，其他省份待查證。, "Traffic rules are set by each province. The limits here apply to British Columbia only; other provinces are not yet verified."]
+    s: [靠右行駛，速限以公里計。交通規則由各省訂定，紅燈右轉的規定也不完全相同。, "Drives on the right, in km/h. Each province sets its own rules, including those for turning right on red."]
+  - code: BRA
+    iso2: BR
+    zh: 巴西
+    en: Brazil
+    native: Brasil
+    langs: [[葡萄牙語], [Portuguese]]
+    continent: americas
+    unit: km/h
+    standard: own
+    std: [簽署但尚未批准維也納公約；警告標誌採黃底菱形，規範標誌採紅邊圓形。, The Vienna Convention is signed but not ratified. Warning signs are yellow diamonds and regulatory signs are round with a red border.]
+    traits: {turnOnRed: sign-only}
+    level: core
+    sources: [br-rule]
+    limits:
+      - [urban, 60, 市區主要道路；快速道路 80，集散道路 40，地方道路 30。, "Urban arterial roads; 80 on urban expressways, 40 on collector roads and 30 on local streets.", br-rule, Art. 61]
+      - [rural, 100, 小客車在單車道公路。, Cars on undivided highways., br-rule, Art. 61]
+      - [dual, 110, 小客車在分隔公路。, Cars on divided highways., br-rule, Art. 61]
+    s: [靠右行駛，停車標誌寫的是 PARE。紅燈右轉只限設有准許標誌的地點。, "Drives on the right. The stop sign reads PARE, and turning right on red is allowed only where a sign permits it."]
+  - code: AUS
+    iso2: AU
+    zh: 澳洲
+    en: Australia
+    native: Australia
+    langs: [[英語], [English]]
+    continent: oceania
+    unit: km/h
+    standard: mutcd-like
+    std: [警告標誌是黃底菱形，接近美國樣式；規範標誌混合圓形與文字牌。, "Warning signs are yellow diamonds close to the US style, while regulatory signs mix roundels and word panels."]
+    traits: {}
+    level: core
+    sources: [au-nsw]
+    limits:
+      - [urban, 50, 新南威爾斯州市區內。, Built-up areas in New South Wales., au-nsw, null, New South Wales]
+      - [rural, 100, 新南威爾斯州其他道路。, Other roads in New South Wales., au-nsw, null, New South Wales]
+    note: [各州與領地自行訂定規則。這裡的速限只適用新南威爾斯州。, States and territories set their own rules. The limits here apply to New South Wales only.]
+    s: [靠左行駛。標誌結合美式菱形警告標誌與圓形速限標誌，並有當地動物的警告標誌。, "Drives on the left. Signs combine American-style diamond warnings with round speed limits, plus warnings for local animals."]
+  - code: NZL
+    iso2: NZ
+    zh: 紐西蘭
+    en: New Zealand
+    native: New Zealand / Aotearoa
+    langs: [[英語, 毛利語, 紐西蘭手語], [English, Māori, New Zealand Sign Language]]
+    continent: oceania
+    unit: km/h
+    standard: own
+    std: [警告標誌是黃底菱形，禁制標誌是紅邊圓形。, Warning signs are yellow diamonds and prohibitory signs are round with a red border.]
+    level: core
+    s: [靠左行駛，警告標誌是黃底菱形，圓環設有專用的讓路標誌。, "Drives on the left. Warning signs are yellow diamonds, and roundabouts have their own give-way sign."]

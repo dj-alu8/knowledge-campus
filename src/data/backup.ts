@@ -37,6 +37,8 @@ const backupSchema = z.object({
     })),
     bookmarks: z.array(z.object({ id: str, bookId: id, chapterId: str, label: str, createdAt: str })),
     notes: z.array(z.object({ id: str, bookId: id, chapterId: str.optional(), content: z.string().max(500_000), createdAt: str, updatedAt: str })),
+    // 較早的備份沒有測驗紀錄
+    quiz: z.array(z.object({ key: str, seen: z.number().int().min(0), correct: z.number().int().min(0), wrong: z.boolean(), lastAt: str })).default([]),
   }),
 })
 
@@ -68,6 +70,7 @@ export class DexieBackupService implements BackupService {
         progress: await db.progress.toArray(),
         bookmarks: await db.bookmarks.toArray(),
         notes: await db.notes.toArray(),
+        quiz: await db.quiz.toArray(),
       },
     }))
   }
@@ -81,7 +84,7 @@ export class DexieBackupService implements BackupService {
         db.books.bulkPut(data.customBooks), db.overrides.bulkPut(data.overrides), db.collections.bulkPut(data.collections),
         db.deleted.bulkPut(data.deleted), db.drafts.bulkPut(data.drafts),
         db.favorites.bulkPut(data.userData.favorites), db.progress.bulkPut(data.userData.progress),
-        db.bookmarks.bulkPut(data.userData.bookmarks), db.notes.bulkPut(data.userData.notes),
+        db.bookmarks.bulkPut(data.userData.bookmarks), db.notes.bulkPut(data.userData.notes), db.quiz.bulkPut(data.userData.quiz),
       ])
     })
   }

@@ -1,0 +1,54 @@
+{
+  "id": "world-traffic",
+  "name": "世界交通",
+  "englishName": "World Traffic",
+  "icon": "🚦",
+  "description": "各國的交通標誌、號誌、標線與規則。每一筆都標示官方來源與查證狀態；內容只供學習，實際駕駛請遵守當地最新法規與現場指示。",
+  "color": "#2f6f8f",
+  "domain": "社會科學",
+  "order": 40,
+  "shelves": [
+    {
+      "id": "world-traffic/countries",
+      "name": "國家交通檔案",
+      "englishName": "Country Profiles",
+      "description": "行駛方向、速限、標誌體系與各地特色。"
+    },
+    {
+      "id": "world-traffic/signs",
+      "name": "交通標誌",
+      "englishName": "Traffic Signs",
+      "description": "各國標誌的圖樣、含義與駕駛該做的事。"
+    },
+    {
+      "id": "world-traffic/signals",
+      "name": "交通號誌",
+      "englishName": "Traffic Signals",
+      "description": "各國燈號的順序與法律意義。"
+    },
+    {
+      "id": "world-traffic/markings",
+      "name": "道路標線",
+      "englishName": "Road Markings",
+      "description": "可不可以跨越、可不可以停車。"
+    },
+    {
+      "id": "world-traffic/rules",
+      "name": "交通規則",
+      "englishName": "Traffic Rules",
+      "description": "優先權、轉彎、行人與停車規定。"
+    },
+    {
+      "id": "world-traffic/regulations",
+      "name": "法規版本",
+      "englishName": "Regulation Versions",
+      "description": "各國現行法規的版本與生效日期。"
+    },
+    {
+      "id": "world-traffic/quiz",
+      "name": "測驗題",
+      "englishName": "Quiz Questions",
+      "description": "挑戰競技場使用的情境題。"
+    }
+  ]
+}

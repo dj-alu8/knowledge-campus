@@ -1,6 +1,6 @@
 /** 各 Knowledge Type 的預設章節模板；可自由增刪，未填寫的章節不會阻擋發布。 */
 import { tr } from './i18n.ts'
-import { HISTORY_LEVELS, SCIENCE_LEVELS } from './labels.ts'
+import { HISTORY_LEVELS, SCIENCE_LEVELS, TRAFFIC_LEVELS } from './labels.ts'
 import type { Chapter, KnowledgeType } from './schema.ts'
 
 const c = (id: string, title: string, level: number, headings: string[]): Chapter => ({
@@ -34,6 +34,13 @@ const history = (course: string[]): Chapter[] => {
   ]
   return HISTORY_LEVELS.map((l, i) => c(HISTORY_CHAPTER_IDS[i], l.name, l.level, headings[i]))
 }
+/** 交通類的結構化資料在 metadata，章節只放補充說明；章節 ID 與內建資料產生器一致 */
+export const TRAFFIC_CHAPTER_IDS = ['at-a-glance', 'what-to-do', 'rules', 'around-the-world', 'sources'] as const
+const traffic = (glance: string[], action: string[], rules: string[]): Chapter[] => {
+  const headings = [glance, action, rules, [tr('與其他國家的差異', 'How other countries differ')], [tr('官方依據', 'Official basis'), tr('尚未確認之處', 'What is still unconfirmed')]]
+  return TRAFFIC_LEVELS.map((l, i) => c(TRAFFIC_CHAPTER_IDS[i], l.name, l.level, headings[i]))
+}
+const exceptions = tr('例外', 'Exceptions'), scope = tr('適用範圍', 'Scope')
 const observe = tr('你可能看過', 'You may have seen'), why = tr('為什麼會這樣', 'Why it happens')
 const evidence = tr('研究發現', 'What studies found'), open = tr('例外與未解問題', 'Exceptions and open questions')
 
@@ -82,6 +89,13 @@ export const CHAPTER_TEMPLATES: Record<KnowledgeType, Chapter[]> = {
   'historical-place': history([tr('歷史沿革', 'Through the ages')]),
   'historical-route': history([tr('路線與站點', 'Route and stops'), tr('時代變化', 'Change over time')]),
   'historical-boundary': [c('notes', tr('疆界說明', 'About this boundary'), 1, [tr('繪製依據', 'Basis'), tr('不確定之處', 'Uncertainties')])],
+  'traffic-profile': traffic([tr('重點差異', 'Key differences')], [tr('上路前要知道的事', 'Before you drive')], [tr('速限', 'Speed limits'), tr('優先權', 'Priority'), scope]),
+  'traffic-sign': traffic([tr('標誌含義', 'Meaning')], [tr('駕駛該做什麼', 'What drivers should do')], [scope, exceptions]),
+  'traffic-signal': traffic([tr('燈號含義', 'Meaning')], [tr('駕駛該做什麼', 'What drivers should do')], [tr('燈號順序', 'Sequence'), exceptions]),
+  'road-marking': traffic([tr('標線含義', 'Meaning')], [tr('可以跨越嗎？', 'May you cross it?'), tr('可以停車嗎？', 'May you park?')], [scope, exceptions]),
+  'traffic-rule': traffic([tr('規定內容', 'The rule')], [tr('駕駛該做什麼', 'What drivers should do')], [scope, exceptions]),
+  'traffic-regulation': traffic([tr('這個版本是什麼', 'About this version')], [tr('主要變更', 'Main changes')], [scope]),
+  'quiz-question': [c('explanation', tr('解說', 'Explanation'), 1, [tr('為什麼是這個答案', 'Why this is the answer')])],
   'scientific-research': science([tr('研究問題', 'Research question'), tr('為什麼重要', 'Why it matters')], [tr('方法', 'Method'), tr('結果', 'Results')], [tr('限制', 'Limitations'), open]),
 }
 

@@ -7,7 +7,7 @@ import { parseMarkdownBook, serializeMarkdownBook } from '@/core/markdown-book'
 import { parseBook } from '@/core/migrate'
 import { collectionSchema, formatIssues, type Collection, type KnowledgeBook, type KnowledgeType } from '@/core/schema'
 import { isGeoJson, parseGeoJson } from '@/history/geojson'
-import { historyShelf, HISTORY_COLLECTION } from '@/core/history'
+import { shelfForType } from '@/core/shelves'
 import { parseBackup } from './backup'
 import type { Backup } from './repository'
 
@@ -16,13 +16,13 @@ const MAX_FILE_BYTES = 50 * 1024 * 1024
 export interface Candidate { source: string; book?: KnowledgeBook; errors: string[] }
 export interface ParsedImport { candidates: Candidate[]; collections: Collection[]; backup?: Backup }
 
-/** 沒有指定位置的歷史資料放進世界歷史館藏對應的書架，才會出現在圖書館 */
+/** 沒有指定位置的歷史與交通資料放進對應的館藏書架，才會出現在圖書館 */
 function shelved(raw: unknown): unknown {
   if (typeof raw !== 'object' || raw === null) return raw
   const b = raw as Record<string, unknown>
-  const shelf = historyShelf(String(b.type) as KnowledgeType)
+  const place = shelfForType(String(b.type) as KnowledgeType)
   const none = (v: unknown) => !Array.isArray(v) || !v.length
-  return shelf && none(b.collectionIds) && none(b.categoryIds) ? { ...b, collectionIds: [HISTORY_COLLECTION], categoryIds: [shelf] } : raw
+  return place && none(b.collectionIds) && none(b.categoryIds) ? { ...b, ...place } : raw
 }
 
 function candidate(source: string, raw: unknown): Candidate {

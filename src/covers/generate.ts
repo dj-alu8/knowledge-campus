@@ -7,6 +7,7 @@ import { seeded } from '@/core/random'
 import type { Shape } from '@/core/shapes'
 import { CAT_MOTIFS } from './cat-motifs'
 import { HISTORY_MOTIFS } from './history-motifs'
+import { TRAFFIC_MOTIFS } from './traffic-motifs'
 import type { BookSummary, KnowledgeType } from '../core/schema.ts'
 
 export interface Palette { name: string; bg: string; ink: string; main: string; pop: string; soft: string }
@@ -80,6 +81,7 @@ const matrix = (r: Rand, p: Palette, n: number, hot: (i: number, j: number) => n
 export const MOTIFS: Record<string, Motif> = {
   ...CAT_MOTIFS,
   ...HISTORY_MOTIFS,
+  ...TRAFFIC_MOTIFS,
   'sorting/bars': {
     label: tr('排序長條', 'Sorting bars'),
     draw: (r, p) => heights(r, 9).map((v, i) => bar(i, 9, v, v > 0.85 ? p.pop : p.main)),
@@ -405,6 +407,7 @@ const BY_TYPE: Record<KnowledgeType, string> = {
   anatomy: 'cat/portrait', physiology: 'bio/waves', nutrition: 'concept', 'health-condition': 'bio/waves', 'care-guide': 'paper', 'scientific-research': 'paper',
   'historical-event': 'history/scroll', 'historical-person': 'history/crown', 'historical-polity': 'history/crown', dynasty: 'history/crown', civilization: 'history/temple',
   'historical-period': 'history/strata', 'historical-place': 'history/temple', 'historical-route': 'history/route', 'historical-boundary': 'history/globe',
+  'traffic-profile': 'traffic/atlas', 'traffic-sign': 'traffic/sign', 'traffic-signal': 'traffic/light', 'road-marking': 'traffic/road', 'traffic-rule': 'traffic/road', 'traffic-regulation': 'paper', 'quiz-question': 'traffic/sign',
 }
 const BY_SHELF: [RegExp, string][] = [
   [/searching|two-pointers|sliding/, 'searching/bisect'], [/sorting/, 'sorting/bars'], [/shortest-path/, 'shortest-path/dijkstra'],

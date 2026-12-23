@@ -1,4 +1,5 @@
 /** 儲存層介面。UI 只依賴這裡；未來改接 SQLite / PostgreSQL / Supabase 時只需替換實作。 */
+import type { QuizRecord } from '@/core/quiz-record'
 import type { RelatedLink } from '@/core/relationships'
 import type { BookSummary, Collection, KnowledgeBook } from '@/core/schema'
 import type { SearchFilters, SearchHit } from '@/search/engine'
@@ -66,7 +67,7 @@ export interface Progress {
 }
 export interface Bookmark { id: string; bookId: string; chapterId: string; label: string; createdAt: string }
 export interface Note { id: string; bookId: string; chapterId?: string; content: string; createdAt: string; updatedAt: string }
-export interface UserData { favorites: Favorite[]; progress: Progress[]; bookmarks: Bookmark[]; notes: Note[] }
+export interface UserData { favorites: Favorite[]; progress: Progress[]; bookmarks: Bookmark[]; notes: Note[]; quiz: QuizRecord[] }
 
 /** 使用者資料與知識內容分開儲存，僅以 bookId 參照 */
 export interface UserDataRepository {
@@ -78,6 +79,10 @@ export interface UserDataRepository {
   toggleBookmark(bookId: string, chapterId: string, label: string): Promise<void>
   saveNote(note: Pick<Note, 'bookId' | 'content'> & Partial<Note>): Promise<Note>
   deleteNote(id: string): Promise<void>
+  /** 記錄一次作答；key 是題目的固定代碼 */
+  answerQuiz(key: string, correct: boolean): Promise<void>
+  /** 清除所有測驗紀錄 */
+  resetQuiz(): Promise<void>
   subscribe(listener: () => void): () => void
 }
 

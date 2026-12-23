@@ -1,3 +1,5 @@
+import { isTraffic } from '@/core/schema'
+import { VERBATIM_KEYS } from '@/core/traffic'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { loadContent } from '../../build/content-loader'
 import { isChinese, plural, tr } from '@/core/i18n'
@@ -50,13 +52,15 @@ describe('英文版書籍', () => {
     expect([...en.translated].sort()).toEqual(books.map((b) => b.id).sort())
     for (const b of books) {
       const e = en.books.find((x) => x.id === b.id)!
-      expect(HAN.test(JSON.stringify([e.title, e.summary, e.coreIdea, e.tags, e.metadata, e.chapters, e.relationships, e.evidence])), b.id).toBe(false)
+      // 官方編號、當地名稱與條文出處保留原文
+      const metadata = Object.fromEntries(Object.entries(e.metadata).filter(([k]) => !isTraffic(b.type) || !VERBATIM_KEYS.includes(k)))
+      expect(HAN.test(JSON.stringify([e.title, e.summary, e.coreIdea, e.tags, metadata, e.chapters, e.relationships, e.evidence])), b.id).toBe(false)
       expect({ ...e, title: 0, summary: 0, coreIdea: 0, tags: 0, metadata: 0, chapters: 0, relationships: 0, evidence: 0 })
         .toEqual({ ...b, title: 0, summary: 0, coreIdea: 0, tags: 0, metadata: 0, chapters: 0, relationships: 0, evidence: 0 })
       expect(e.relationships.map((r) => [r.type, r.targetId])).toEqual(b.relationships.map((r) => [r.type, r.targetId]))
       expect(e.evidence?.map((x) => x.level), b.id).toEqual(b.evidence?.map((x) => x.level))
       // 複雜度等不含文字的資料必須與中文版相同
-      for (const [k, v] of Object.entries(b.metadata)) if (!HAN.test(JSON.stringify(v))) expect(e.metadata[k], `${b.id}.${k}`).toEqual(v)
+      for (const [k, v] of Object.entries(b.metadata)) if (k !== 'officialSource' && !HAN.test(JSON.stringify(v))) expect(e.metadata[k], `${b.id}.${k}`).toEqual(v)
     }
     expect(en.collections.map((c) => c.id)).toEqual(collections.map((c) => c.id))
     for (const c of en.collections) expect(HAN.test(JSON.stringify([c.name, c.description, c.domain, c.shelves.map((s) => [s.name, s.description])])), c.id).toBe(false)

@@ -5,7 +5,7 @@
 import { tr } from '@/core/i18n'
 import type { ComponentType } from 'react'
 import type { Footprint } from './iso'
-import { AcademyModel, ArenaModel, GardenModel, LabModel, LectureModel, LibraryModel, MuseumModel, ResearchModel, StudioModel, StudyModel, type Growth } from './models'
+import { AcademyModel, ArenaModel, AtlasModel, GardenModel, LabModel, LectureModel, LibraryModel, MuseumModel, ResearchModel, StudioModel, StudyModel, type Growth } from './models'
 
 export interface Building {
   id: string
@@ -78,9 +78,13 @@ export const BUILDINGS: Building[] = [
     footprint: { x0: 4, y0: 21, x1: 10, y1: 26 }, height: 4, labelShift: 45, model: GardenModel,
   },
   {
-    id: 'arena', name: tr('挑戰競技場', 'Challenge Arena'), englishName: 'Challenge Arena', tagline: tr('練習與自我測驗', 'Practice and self-testing'), status: 'coming-soon', color: '#a8452c',
-    description: tr('用題目檢查自己是否真的理解，沒有體力限制，也不會強迫每天報到。', 'Use questions to check whether you really understand. No energy limits and no forced daily check-ins.'),
-    planned: [tr('依書籍產生的觀念題', 'Concept questions generated from books'), tr('追蹤步驟與預測結果', 'Trace the steps and predict the result'), tr('整理需要重讀的章節', 'Collect the chapters worth rereading')],
+    id: 'arena', name: tr('挑戰競技場', 'Challenge Arena'), englishName: 'Challenge Arena', tagline: tr('用交通標誌考考自己', 'Test yourself on traffic signs'), status: 'open', route: '/arena', color: '#a8452c',
+    description: tr('從標誌、號誌、標線與交通情境出題，只用查證過的資料。沒有體力限制，也不會強迫每天報到；答錯的題目隨時可以重做。', 'Questions on signs, signals, markings and road scenarios, using checked data only. No energy limits and no forced daily check-ins, and you can retry anything you got wrong.'),
     footprint: { x0: 22.3, y0: 20.3, x1: 29.7, y1: 27.7 }, height: 2.9, model: ArenaModel,
+  },
+  {
+    id: 'atlas', name: tr('世界知識地圖', 'World Atlas'), englishName: 'World Knowledge Atlas', tagline: tr('各國怎麼開車、怎麼過馬路', 'How each country drives and crosses the road'), status: 'open', route: '/atlas', color: '#2f7f8f',
+    description: tr('在同一張世界地圖上切換知識圖層。交通圖層收錄各國標誌、號誌、標線與規則，可以並排比較，也能看同一個意思在別的國家怎麼表示。', 'One world map with switchable layers of knowledge. The traffic layer covers signs, signals, markings and rules by country. Compare them side by side and see how others show the same meaning.'),
+    footprint: { x0: 11.2, y0: 32.8, x1: 15.4, y1: 36.4 }, height: 5.6, labelBelow: true, model: AtlasModel,
   },
 ]

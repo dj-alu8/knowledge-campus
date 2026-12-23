@@ -1,0 +1,13 @@
+{
+  "description": "Traffic signs, signals, markings and rules around the world, each with its official source and verification status. For learning only: when you drive, follow current local law and the signs on the road.",
+  "domain": "Social sciences",
+  "shelves": {
+    "world-traffic/countries": "Driving side, speed limits, sign systems and local features.",
+    "world-traffic/signs": "What signs look like, what they mean and what drivers should do.",
+    "world-traffic/signals": "Signal sequences and their legal meaning, country by country.",
+    "world-traffic/markings": "Whether you may cross them, and whether you may park.",
+    "world-traffic/rules": "Priority, turning, pedestrians and parking.",
+    "world-traffic/regulations": "Which version of the law applies, and since when.",
+    "world-traffic/quiz": "Scenario questions used in the Challenge Arena."
+  }
+}

@@ -402,3 +402,31 @@ export function AcademyModel() {
     </>
   )
 }
+
+/** 世界知識地圖：屋頂是地球儀，門前有一座紅綠燈 */
+export function AtlasModel() {
+  const t = useTone()
+  const wall = '#eef3ee', trim = '#2f7f8f'
+  const globe = iso(13.2, 34.5, 4), pole = iso(11.5, 36.95, 0)
+  return (
+    <>
+      <Box x={11.2} y={32.8} w={4.2} d={3.6} h={0.25} color="#cfc7b2" />
+      <Box x={11.4} y={33} z={0.25} w={3.8} d={3.2} h={2.1} color={wall} top={trim} />
+      <Left x={11.4} y={36.2} z={0.25}><Win u={0.3} v={0.55} w={1} h={1.1} /><Door u={1.55} w={0.75} h={1.6} color={trim} /><Win u={2.5} v={0.55} w={1} h={1.1} /><path d="M0 1.95H3.8" stroke={t.c(trim)} strokeWidth={0.14} /></Left>
+      <Right x={15.2} y={36.2} z={0.25}><Win u={0.35} v={0.55} w={1.05} h={1.1} /><Win u={1.75} v={0.55} w={1.05} h={1.1} /><path d="M0 1.95H3.2" stroke={t.c(trim)} strokeWidth={0.14} /></Right>
+      <Cylinder x={13.3} y={34.6} z={2.35} r={0.75} h={0.35} color="#c79a6b" />
+      <g transform={`translate(${globe.x} ${globe.y})`}>
+        <circle r={46} fill={t.c('#5aa6c4')} />
+        <path d="M-34 -24q14 -16 30 -14q4 10 -8 14q-2 10 -12 12q-8 10 -16 4q-2 -8 6 -16ZM-6 4q12 -6 20 4q2 14 -8 24q-6 6 -8 -8q-8 -8 -4 -20ZM16 -28q12 2 20 14q0 10 -10 8q-12 -6 -10 -22Z" fill={t.c('#7fb56b')} />
+        <path d="M0 -46A46 46 0 0 1 0 46A60 60 0 0 0 0 -46Z" fill="#0a2a3a" opacity={0.16} />
+        <path d="M-50 18A54 54 0 0 1 20 -51" fill="none" stroke={t.c('#d9a441')} strokeWidth={4} strokeLinecap="round" />
+        <path d="M-30 -20Q-26 -34 -12 -39" fill="none" stroke="#fff" strokeOpacity={t.night ? 0.2 : 0.5} strokeWidth={4} strokeLinecap="round" />
+      </g>
+      <g transform={`translate(${pole.x} ${pole.y})`}>
+        <path d="M0 0V-46" stroke={t.c('#4a5558')} strokeWidth={4} strokeLinecap="round" />
+        <rect x={-9} y={-90} width={18} height={46} rx={6} fill={t.c('#2a3235')} />
+        <circle cy={-80} r={5.4} fill="#e5483f" /><circle cy={-67} r={5.4} fill={t.c('#8a6d23')} /><circle cy={-54} r={5.4} fill={t.c('#24613f')} />
+      </g>
+    </>
+  )
+}

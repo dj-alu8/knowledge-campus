@@ -155,3 +155,8 @@ html:has(.campus-root) { scrollbar-gutter: auto; overflow: hidden; }
 .map-pin:hover, .map-pin:focus-visible { z-index: 3; filter: brightness(1.15); }
 .map-pin[data-selected] { z-index: 4; box-shadow: 0 0 0 4px rgb(196 138 44 / 0.75), 0 1px 4px rgb(0 0 0 / 0.5); }
 .map-pin-label { position: absolute; left: 14px; top: 50%; translate: 0 -50%; white-space: nowrap; font-size: 12px; font-weight: 600; color: #3a2a16; text-shadow: 0 0 3px #fff6e0, 0 0 3px #fff6e0, 0 0 2px #fff6e0, 0 1px 2px #fff6e0; }
+
+/* 閃光號誌：每秒一次；減少動態時改以虛線外框表示 */
+.lamp-flash { animation: lamp 1s steps(1) infinite; }
+@keyframes lamp { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.12; } }
+@media (prefers-reduced-motion: reduce) { .lamp-flash { animation: none; } }

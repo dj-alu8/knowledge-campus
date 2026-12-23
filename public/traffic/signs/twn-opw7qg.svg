@@ -1,0 +1,171 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+	<title>禁2</title>
+	<style>
+		.s0 { fill: #ffffff } 
+		.s1 { fill: #990000 } 
+		.s2 { fill: none;stroke: #000000;stroke-linecap: round;stroke-linejoin: round;stroke-width: .7 } 
+		.s3 { fill: #000000;stroke: #000000;stroke-linecap: round;stroke-linejoin: round;stroke-width: .7 } 
+		.s4 { fill: none;stroke: #808080;stroke-linecap: round;stroke-linejoin: round;stroke-width: .7 } 
+		.s5 { fill: #000000 } 
+		.s6 { fill: none;stroke: #990000;stroke-linecap: round;stroke-linejoin: round;stroke-width: .7 } 
+		.s7 { fill: #990000;stroke: #990000;stroke-linecap: round;stroke-linejoin: round;stroke-width: .7 } 
+	</style>
+	<path id="Path 1" fill-rule="evenodd" class="s0" d="m400 680c-154.8 0-280-125.2-280-280 0-154.8 125.2-280 280-280 154.8 0 280 125.2 280 280 0 154.8-125.2 280-280 280z"/>
+	<path id="&lt;Compound Path&gt;" fill-rule="evenodd" class="s1" d="m400 800.1c-221.2 0-400-178.9-400-400.1 0-221.2 178.8-400 400-400 221.2 0 400.1 178.8 400.1 400 0 221.2-178.9 400.1-400.1 400.1zm277-400.1c0-153.1-123.8-276.9-277-276.9-153.1 0-276.9 123.8-276.9 276.9 0 153.2 123.8 277 276.9 277 153.2 0 277-123.8 277-277z"/>
+	<path id="Path2" fill-rule="evenodd" class="s1" d="m221.5 168.6l409.4 409.4-52.3 52.4-409.5-409.4z"/>
+	<g id="Cars">
+		<g id="LINE 17 ">
+			<path id="&lt;Path&gt;" class="s2" d="m624.9 383.5l-21.2-46.4"/>
+		</g>
+		<g id="LINE 18 ">
+			<path id="&lt;Path&gt;" class="s2" d="m482.3 337.1l-21.3 46.4"/>
+		</g>
+		<g id="ARC 4 ">
+			<path id="&lt;Path&gt;" class="s3" d="m639.4 403.1c0-8.7-5.9-16.4-14.5-18.6"/>
+		</g>
+		<g id="ARC 5 ">
+			<path id="&lt;Path&gt;" class="s3" d="m461.1 384.5c-8.5 2.2-14.5 9.9-14.5 18.6"/>
+		</g>
+		<g id="LINE 19 ">
+			<path id="&lt;Path&gt;" class="s2" d="m486.1 462.4h-5.6"/>
+		</g>
+		<g id="LINE 20 ">
+			<path id="&lt;Path&gt;" class="s2" d="m492.4 436v20"/>
+		</g>
+		<g id="LINE 22 ">
+			<path id="&lt;Path&gt;" class="s2" d="m474.2 456v-20"/>
+		</g>
+		<g id="LINE 23 ">
+			<path id="&lt;Path&gt;" class="s2" d="m611.8 456v-20"/>
+		</g>
+		<g id="LINE 24 ">
+			<path id="&lt;Path&gt;" class="s2" d="m599.9 462.4h5.6"/>
+		</g>
+		<g id="LINE 25 ">
+			<path id="&lt;Path&gt;" class="s2" d="m593.5 436v20"/>
+		</g>
+		<g id="LINE 26 ">
+			<path id="&lt;Path&gt;" class="s2" d="m492.4 436h101.1"/>
+		</g>
+		<g id="LINE 29 ">
+			<path id="&lt;Path&gt;" class="s2" d="m482.3 337.1h121.4"/>
+		</g>
+		<g id="LINE 30 ">
+			<path id="&lt;Path&gt;" class="s4" d="m487.8 344.8h110.4"/>
+		</g>
+		<g id="LINE 31 ">
+			<path id="&lt;Path&gt;" class="s4" d="m470 383.7l17.8-38.9"/>
+		</g>
+		<g id="LINE 32 ">
+			<path id="&lt;Path&gt;" class="s4" d="m598.2 344.8l17.8 38.9"/>
+		</g>
+		<g id="LINE 33 ">
+			<path id="&lt;Path&gt;" class="s2" d="m487.8 344.8h110.4"/>
+		</g>
+		<g id="LINE 34 ">
+			<path id="&lt;Path&gt;" class="s2" d="m470 383.7l17.8-38.9"/>
+		</g>
+		<g id="ARC 7 ">
+			<path id="&lt;Path&gt;" class="s5" d="m616 384.7c-48.5-5.9-97.5-5.9-146 0"/>
+		</g>
+		<g id="LINE 35 ">
+			<path id="&lt;Path&gt;" class="s2" d="m598.2 344.8l17.8 38.9"/>
+		</g>
+		<g id="LINE 36 ">
+			<path id="&lt;Path&gt;" class="s2" d="m466.1 436h8.1"/>
+		</g>
+		<g id="LINE 37 ">
+			<path id="&lt;Path&gt;" class="s2" d="m611.8 436h8.9"/>
+		</g>
+		<g id="LINE 38 ">
+			<path id="&lt;Path&gt;" class="s2" d="m619.9 436h-8.1"/>
+		</g>
+		<g id="LINE 39 ">
+			<path id="&lt;Path&gt;" class="s2" d="m639.4 402.1l-13.8 30.2"/>
+		</g>
+		<g id="LINE 40 ">
+			<path id="&lt;Path&gt;" class="s2" d="m446.6 402.1l13.8 30.2"/>
+		</g>
+		<g id="ARC 8 ">
+			<path id="&lt;Path&gt;" class="s3" d="m605.5 461.4c3.5 0 6.3-2.9 6.3-6.4"/>
+		</g>
+		<g id="ARC 9 ">
+			<path id="&lt;Path&gt;" class="s3" d="m593.5 455c0 3.5 2.9 6.4 6.4 6.4"/>
+		</g>
+		<g id="ARC 10 ">
+			<path id="&lt;Path&gt;" class="s3" d="m486.1 461.4c3.5 0 6.3-2.9 6.3-6.4"/>
+		</g>
+		<g id="ARC 11 ">
+			<path id="&lt;Path&gt;" class="s3" d="m475.2 456c0 3.5 2.8 6.4 6.3 6.4"/>
+		</g>
+		<g id="ARC 12 ">
+			<path id="&lt;Path&gt;" class="s3" d="m460.4 432.3c1 2.3 3.2 3.7 5.7 3.7"/>
+		</g>
+		<g id="ARC 13 ">
+			<path id="&lt;Path&gt;" class="s3" d="m619.9 436c2.5 0 4.7-1.4 5.7-3.7"/>
+		</g>
+		<g id="HATCH 1 ">
+			<path id="&lt;Compound Path&gt;" fill-rule="evenodd" class="s5" d="m492.4 436v20l-6.3 6.4h-5.6l-6.3-6.4v-20h-8.1l-5.7-3.7-13.8-30.2 14.4-18.6 21.3-46.4h121.4l21.2 46.4 14.5 18.6-13.8 30.2-5.7 3.7h-8.1v20l-6.3 6.4h-5.6l-6.4-6.4v-20zm123.6-52.3l-17.8-38.9h-110.4l-17.8 38.9z"/>
+		</g>
+		<g id="HATCH 2 ">
+			<path id="&lt;Compound Path&gt;" fill-rule="evenodd" class="s1" d="m205.8 437.4v19.9l-6.3 6.4h-5.6l-6.3-6.4v-19.9h-8.1l-5.8-3.8-13.7-30.1 14.4-18.6 21.3-46.5h121.4l21.2 46.5 14.5 18.6-13.8 30.1-5.7 3.8h-8.1v19.9l-6.3 6.4h-5.6l-6.4-6.4v-19.9zm123.6-52.4l-17.8-38.9h-110.4l-17.8 38.9z"/>
+		</g>
+		<g id="LINE 42 ">
+			<path id="&lt;Path&gt;" class="s6" d="m317.1 338.4l21.2 46.5"/>
+		</g>
+		<g id="LINE 43 ">
+			<path id="&lt;Path&gt;" class="s6" d="m174.4 384.9l21.3-46.5"/>
+		</g>
+		<g id="ARC 14 ">
+			<path id="&lt;Path&gt;" class="s7" d="m174.4 385.9c-8.5 2.1-14.4 9.8-14.4 18.6"/>
+		</g>
+		<g id="ARC 15 ">
+			<path id="&lt;Path&gt;" class="s7" d="m351.8 403.5c0-8.8-6-16.5-14.5-18.6"/>
+		</g>
+		<g id="LINE 44 ">
+			<path id="&lt;Path&gt;" class="s6" d="m325.2 457.3v-19.9"/>
+		</g>
+		<g id="ARC 16 ">
+			<path id="&lt;Path&gt;" class="s7" d="m317.9 463.7c3.5 0 6.3-2.9 6.3-6.4"/>
+		</g>
+		<g id="ARC 17 ">
+			<path id="&lt;Path&gt;" class="s7" d="m307.9 457.3c0 3.5 2.9 6.4 6.4 6.4"/>
+		</g>
+		<g id="LINE 47 ">
+			<path id="&lt;Path&gt;" class="s6" d="m187.6 457.3v-19.9"/>
+		</g>
+		<g id="LINE 48 ">
+			<path id="&lt;Path&gt;" class="s6" d="m199.5 463.7h-5.6"/>
+		</g>
+		<g id="ARC 18 ">
+			<path id="&lt;Path&gt;" class="s7" d="m198.5 463.7c3.5 0 6.3-2.9 6.3-6.4"/>
+		</g>
+		<g id="ARC 19 ">
+			<path id="&lt;Path&gt;" class="s7" d="m188.6 457.3c0 3.5 2.8 6.4 6.3 6.4"/>
+		</g>
+		<g id="LINE 56 ">
+			<path id="&lt;Path&gt;" class="s6" d="m201.2 346.1l-17.8 38.9"/>
+		</g>
+		<g id="ARC 21 ">
+			<path id="&lt;Path&gt;" class="s1" d="m183.4 385c48.5-5.8 97.5-5.8 146 0"/>
+		</g>
+		<g id="LINE 57 ">
+			<path id="&lt;Path&gt;" class="s6" d="m329.4 385l-17.8-38.9"/>
+		</g>
+		<g id="LINE 58 ">
+			<path id="&lt;Path&gt;" class="s7" d="m333.3 437.4h-8.1"/>
+		</g>
+		<g id="LINE 59 ">
+			<path id="&lt;Path&gt;" class="s7" d="m187.6 437.4h-8.9"/>
+		</g>
+		<g id="LINE 60 ">
+			<path id="&lt;Path&gt;" class="s7" d="m179.5 437.4h8.1"/>
+		</g>
+		<g id="ARC 22 ">
+			<path id="&lt;Path&gt;" class="s7" d="m174.7 433.6c1.1 2.3 3.3 3.8 5.8 3.8"/>
+		</g>
+		<g id="ARC 23 ">
+			<path id="&lt;Path&gt;" class="s7" d="m332.3 437.4c2.5 0 4.7-1.5 5.7-3.8"/>
+		</g>
+	</g>
+</svg>

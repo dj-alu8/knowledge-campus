@@ -7,7 +7,7 @@ import { updateSettings, useSettings } from '@/app/settings'
 import { Dialog, DialogHeader, DifficultyMark, Empty, Loading, ProgressBar, toast, toastError, useTitle } from '@/app/ui'
 import { BookCover } from '@/covers/BookCover'
 import { levelsFor, spaceComplexity, timeComplexity, TYPE_LABELS, type Level } from '@/core/labels'
-import type { Chapter, KnowledgeBook } from '@/core/schema'
+import { isTraffic, type Chapter, type KnowledgeBook } from '@/core/schema'
 import type { Progress } from '@/data/repository'
 import { useBook, useStore } from '@/data/store'
 import { Markdown } from '@/markdown/Markdown'
@@ -16,6 +16,7 @@ import { Evidence, Facts, VetNotice } from './Science'
 import { HistoryCard } from './HistoryCard'
 import { SidePanel, type PanelTab } from './SidePanel'
 
+const TrafficCard = lazy(() => import('./TrafficCard'))
 const VisualizationPlayer = lazy(() => import('@/viz/VisualizationPlayer'))
 const WIDTHS = { narrow: '38rem', normal: '46rem', wide: '58rem' }
 const NEXT_WIDTH = { narrow: 'normal', normal: 'wide', wide: 'narrow' } as const
@@ -130,6 +131,7 @@ function Reader({ book }: { book: KnowledgeBook }) {
           {book.summary && ![book.coreIdea, book.chapters[0]?.content].some((x) => x?.trim() === book.summary.trim()) && <p className="mt-5 text-ink-2">{book.summary}</p>}
           {book.tags.length > 0 && <div className="mt-3 flex flex-wrap gap-1.5">{book.tags.map((t) => <Link key={t} to={`/library?tag=${encodeURIComponent(t)}`} className="chip hover:text-ink">{t}</Link>)}</div>}
           <HistoryCard book={book} />
+          {isTraffic(book.type) && <Suspense fallback={null}><TrafficCard book={book} /></Suspense>}
           <VetNotice book={book} />
           <Facts book={book} />
           <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-ink-2">

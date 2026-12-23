@@ -36,6 +36,7 @@ npm run dev
 - 在網站上：內容工作室 → 新增書籍，或匯入 Markdown／JSON／GeoJSON。
 - 在專案裡：新增 `content/books/<id>/book.md`（英文版為同資料夾的 `book.en.md`），不必修改任何程式碼。格式見 [CONTENT_GUIDE.md](CONTENT_GUIDE.md)。
 
+- 交通資料：在內容工作室新增交通類型，或匯出、修改後再匯入 JSON；內建資料在 `content/traffic/`。
 - 歷史資料：在世界歷史博物館的地圖上點選位置後新增，或匯入疆界、路線、地點的 GeoJSON；內建資料在 `content/history/`。
 
 ## 歷史地圖的資料來源
@@ -45,6 +46,14 @@ npm run dev
 - 中文名稱與年代核對：[Wikidata](https://www.wikidata.org/)，CC0。
 
 疆界是年份快照，不代表任何領土主張。完整的限制說明在網站的「世界歷史博物館 → 資料來源」。
+
+## 交通圖鑑的資料來源
+
+- 法規：各國官方條文，每筆資料都附來源、條文與查證日期；沒有對照過的標示「待查證」。
+- 行駛方向：[Wikidata](https://www.wikidata.org/)，CC0。維也納公約締約狀態：聯合國條約集。
+- 標誌與國旗圖檔：[Wikimedia Commons](https://commons.wikimedia.org/)，每張圖的作者與授權列在網站的「世界知識地圖 → 來源」與 `public/traffic/assets.json`。標示「示意圖」的是本專案自繪，不是官方圖樣。
+
+內容只供學習，實際駕駛請遵守當地最新法規與現場標誌。
 
 ## 部署到 GitHub Pages
 

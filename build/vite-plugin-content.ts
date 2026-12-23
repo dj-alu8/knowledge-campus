@@ -1,18 +1,19 @@
 import { resolve, sep } from 'node:path'
 import type { Plugin } from 'vite'
 import { plainText } from '../src/core/markdown-book.ts'
-import { isHistory, toSummary, type KnowledgeBook } from '../src/core/schema.ts'
+import { isHistory, isTraffic, toSummary, type KnowledgeBook } from '../src/core/schema.ts'
 import { loadContent, type LoadedContent } from './content-loader.ts'
 
 const PREFIX = '\0virtual:kc/'
-const packed = (b: KnowledgeBook) => isHistory(b.type)
+const packed = (b: KnowledgeBook) => isHistory(b.type) || isTraffic(b.type)
 
 /**
  * virtual:kc/assets            書籍圖片的網址
  * virtual:kc/<zh|en>/index     書目摘要 + 每本書的 lazy loader
  * virtual:kc/<zh|en>/book/<id> 單一書籍全文（各自成為一個 chunk）
- * virtual:kc/<zh|en>/pack/<type> 同一種歷史資料的全文；歷史條目短而多，合成一個 chunk
+ * virtual:kc/<zh|en>/pack/<type> 同一種歷史或交通資料的全文；條目短而多，合成一個 chunk
  * virtual:kc/history           歷史地圖的地區與播放設定
+ * virtual:kc/traffic           交通圖鑑的國家、標誌語意與全球資料
  * virtual:kc/<zh|en>/fulltext  全文搜尋索引，第一次搜尋時才載入
  */
 export function knowledgeContent(): Plugin {
@@ -49,11 +50,16 @@ export const assets = [${files.map(({ id, f }, i) => `{ bookId: ${JSON.stringify
       }
       if (lang === 'history') return `export const regions = ${JSON.stringify(loaded.history.regions)}
 export const tours = ${JSON.stringify(loaded.history.tours)}`
+      if (lang === 'traffic') return Object.entries(loaded.traffic).map(([k, v]) => `export const ${k} = ${JSON.stringify(v)}`).join('\n')
       if (key === 'index') {
-        const loaders = books.map((b) => `${JSON.stringify(b.id)}: () => import('virtual:kc/${lang}/${packed(b) ? `pack/${b.type}').then((m) => ({ default: m.default[${JSON.stringify(b.id)}] }))` : `book/${b.id}')`}`)
+        const types = [...new Set(books.filter(packed).map((b) => b.type))]
+        const loaders = books.filter((b) => !packed(b)).map((b) => `${JSON.stringify(b.id)}: () => import('virtual:kc/${lang}/book/${b.id}')`)
+        // 合併的條目很多，共用同一段載入程式，不逐本產生 import
         return `export const collections = ${JSON.stringify(collections)}
 export const books = ${JSON.stringify(books.map((b) => toSummary(b)))}
-export const loaders = { ${loaders.join(',\n')} }`
+const packs = { ${types.map((t) => `${JSON.stringify(t)}: () => import('virtual:kc/${lang}/pack/${t}')`).join(',\n')} }
+export const loaders = { ${loaders.join(',\n')} }
+for (const b of books) if (packs[b.type]) loaders[b.id] = () => packs[b.type]().then((m) => ({ default: m.default[b.id] }))`
       }
       if (key === 'fulltext') {
         const entries = books.map((b, i) => {

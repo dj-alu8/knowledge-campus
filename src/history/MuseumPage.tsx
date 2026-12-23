@@ -3,6 +3,7 @@ import { Clapperboard, Globe2, Info, Layers, Maximize, Minimize, Minus, Plus, Ro
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { TopBar } from '@/app/Shell'
+import { LayerSwitcher } from '@/atlas/common'
 import { Loading, useTitle } from '@/app/ui'
 import { formatYear, parseHistoryDate, parseYearInput, shortYear, stepYear, yearToText, type Tour } from '@/core/history'
 import { language, tr } from '@/core/i18n'
@@ -369,6 +370,7 @@ function Museum({ onWrite }: { onWrite(url: string): void }) {
           <div className="absolute left-3 top-3 z-20 flex w-[min(20rem,calc(100%-5rem))] flex-col gap-2">
             <MapSearch index={index} base={base} onHit={hit} />
             <div className="flex flex-wrap gap-1.5">
+              <LayerSwitcher current="history" />
               <select className="input min-h-9 w-auto max-w-[11rem] py-1 text-sm shadow-soft" aria-label={tr('前往地區', 'Go to region')} value={regionId ?? ''} onChange={(e) => (e.target.value ? goRegion(e.target.value) : (setPlace(null), map.current?.world()))}>
                 <option value="">{tr('全世界', 'Whole world')}</option>
                 {index.regions.map((r) => <option key={r.id} value={r.id}>{regionName(r)}</option>)}

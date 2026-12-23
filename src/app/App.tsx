@@ -13,6 +13,14 @@ const MuseumPage = lazy(() => import('@/history/MuseumPage'))
 const ComparePage = lazy(() => import('@/history/ComparePage'))
 const GraphPage = lazy(() => import('@/history/GraphPage'))
 const SourcesPage = lazy(() => import('@/history/SourcesPage'))
+const AtlasPage = lazy(() => import('@/atlas/AtlasPage'))
+const SignsPage = lazy(() => import('@/atlas/SignsPage'))
+const SignalsPage = lazy(() => import('@/atlas/SignalsPage'))
+const MarkingsPage = lazy(() => import('@/atlas/MarkingsPage'))
+const CountryPage = lazy(() => import('@/atlas/CountryPage'))
+const TrafficComparePage = lazy(() => import('@/atlas/ComparePage'))
+const TrafficSourcesPage = lazy(() => import('@/atlas/SourcesPage'))
+const ArenaPage = lazy(() => import('@/atlas/ArenaPage'))
 const StudyPage = lazy(() => import('@/study/StudyPage'))
 const HistoryPage = lazy(() => import('@/study/HistoryPage'))
 const AccountPage = lazy(() => import('@/study/AccountPage'))
@@ -63,6 +71,14 @@ export function App() {
             <Route path="museum/compare" element={<ComparePage />} />
             <Route path="museum/graph/:id" element={<GraphPage />} />
             <Route path="museum/sources" element={<SourcesPage />} />
+            <Route path="atlas" element={<AtlasPage />} />
+            <Route path="atlas/signs" element={<SignsPage />} />
+            <Route path="atlas/signals" element={<SignalsPage />} />
+            <Route path="atlas/markings" element={<MarkingsPage />} />
+            <Route path="atlas/country/:code" element={<CountryPage />} />
+            <Route path="atlas/compare" element={<TrafficComparePage />} />
+            <Route path="atlas/sources" element={<TrafficSourcesPage />} />
+            <Route path="arena" element={<ArenaPage />} />
             <Route path="study" element={<StudyPage />} />
             <Route path="history" element={<HistoryPage />} />
             <Route path="account" element={<AccountPage />} />

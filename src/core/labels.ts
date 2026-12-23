@@ -1,5 +1,5 @@
 import { tr } from './i18n.ts'
-import { isHistory, isScience, type Difficulty, type EvidenceLevel, type KnowledgeType } from './schema.ts'
+import { isHistory, isScience, isTraffic, type Difficulty, type EvidenceLevel, type KnowledgeType } from './schema.ts'
 
 export const TYPE_LABELS: Record<KnowledgeType, string> = {
   algorithm: tr('演算法', 'Algorithm'), concept: tr('概念', 'Concept'), 'data-structure': tr('資料結構', 'Data structure'), theory: tr('理論', 'Theory'),
@@ -9,6 +9,8 @@ export const TYPE_LABELS: Record<KnowledgeType, string> = {
   'health-condition': tr('健康狀況', 'Health condition'), 'care-guide': tr('照護指南', 'Care guide'), 'scientific-research': tr('科學研究', 'Scientific research'),
   'historical-event': tr('歷史事件', 'Historical event'), 'historical-person': tr('歷史人物', 'Historical person'), 'historical-polity': tr('歷史政權', 'Historical polity'), dynasty: tr('朝代', 'Dynasty'),
   civilization: tr('文明', 'Civilization'), 'historical-period': tr('歷史時期', 'Historical period'), 'historical-place': tr('歷史地點', 'Historical place'), 'historical-route': tr('歷史路線', 'Historical route'), 'historical-boundary': tr('歷史疆界', 'Historical boundary'),
+  'traffic-profile': tr('國家交通檔案', 'Country traffic profile'), 'traffic-sign': tr('交通標誌', 'Traffic sign'), 'traffic-signal': tr('交通號誌', 'Traffic signal'), 'road-marking': tr('道路標線', 'Road marking'),
+  'traffic-rule': tr('交通規則', 'Traffic rule'), 'traffic-regulation': tr('交通法規版本', 'Traffic regulation version'), 'quiz-question': tr('測驗題', 'Quiz question'),
 }
 export const EVIDENCE_LABELS: Record<EvidenceLevel, { name: string; hint: string }> = {
   established: { name: tr('已有充分證據', 'Well established'), hint: tr('多項獨立研究一致支持', 'Independent studies agree') },
@@ -45,7 +47,15 @@ export const HISTORY_LEVELS: readonly Level[] = [
   { level: 4, name: tr('深入分析', 'Analysis'), en: 'Analysis', hint: tr('影響、不同觀點與史料限制', 'Effects, competing views and limits of the sources') },
   { level: 5, name: tr('延伸探索', 'Explore Further'), en: 'Explore Further', hint: tr('相關事件、人物與資料', 'Related events, people and sources') },
 ]
-export const levelsFor = (type: KnowledgeType): readonly Level[] => (isScience(type) ? SCIENCE_LEVELS : isHistory(type) ? HISTORY_LEVELS : LEVELS)
+/** 交通類的五層閱讀結構 */
+export const TRAFFIC_LEVELS: readonly Level[] = [
+  { level: 1, name: tr('快速認識', 'At a Glance'), en: 'At a Glance', hint: tr('這是什麼意思', 'What it means') },
+  { level: 2, name: tr('該怎麼做', 'What to Do'), en: 'What to Do', hint: tr('駕駛人的應對', 'What drivers should do') },
+  { level: 3, name: tr('規定細節', 'The Rules'), en: 'The Rules', hint: tr('適用範圍與例外', 'Scope and exceptions') },
+  { level: 4, name: tr('各地差異', 'Around the World'), en: 'Around the World', hint: tr('其他國家怎麼做', 'How other countries do it') },
+  { level: 5, name: tr('來源與查證', 'Sources'), en: 'Sources', hint: tr('官方依據與查證日期', 'Official basis and check date') },
+]
+export const levelsFor = (type: KnowledgeType): readonly Level[] => (isScience(type) ? SCIENCE_LEVELS : isHistory(type) ? HISTORY_LEVELS : isTraffic(type) ? TRAFFIC_LEVELS : LEVELS)
 
 /** 介面通用的 metadata 欄位名稱；沒有列在這裡的欄位（例如複雜度）有自己的顯示方式 */
 export const METADATA_LABELS: Record<string, string> = {

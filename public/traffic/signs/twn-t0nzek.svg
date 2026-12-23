@@ -1,0 +1,11 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+	<title>新增專案</title>
+	<defs>
+		<image  width="400" height="600" id="img1" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAJYAQMAAAB2IiLLAAAAAXNSR0IB2cksfwAAAANQTFRFAD9/Px57SwAAAHRJREFUeJzty6EBAAAMAqD5/9O7wWKCTq4WRVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVEURVmVB87gAlk7ffIvAAAAAElFTkSuQmCC"/>
+	</defs>
+	<style>
+		.s0 { fill: #ffffff } 
+	</style>
+	<use id="Background" href="#img1" x="0" y="0"/>
+	<path id="P" fill-rule="evenodd" class="s0" d="m199.4 316h-73.6v252h-76.8v-536h160q63.2 0 101.6 39.2 39.2 39.2 39.2 104-0.8 57.6-38.4 99.2-36.8 41.6-112 41.6zm75.2-143.2q0-30.4-19.2-48-19.2-17.6-50.4-17.6h-79.2v132h79.2q28.8 0 48.8-19.2 20.8-19.2 20.8-47.2z"/>
+</svg>

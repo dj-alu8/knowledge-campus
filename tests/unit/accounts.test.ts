@@ -54,14 +54,14 @@ describe('本機帳號', () => {
     expect(mine.data.favorites).toHaveLength(1)
     expect(mine.data.bookmarks).toHaveLength(1)
     expect(mine.data.notes).toHaveLength(1)
-    expect((await store.getData(b!.id)).data).toEqual({ favorites: [], progress: [], bookmarks: [], notes: [] })
+    expect((await store.getData(b!.id)).data).toEqual({ favorites: [], progress: [], bookmarks: [], notes: [], quiz: [] })
 
     // 再按一次就取消
     await store.apply(a!.id, { op: 'toggleFavorite', bookId: 'cat-tongue' })
     await store.apply(a!.id, { op: 'toggleBookmark', bookId: 'cat-tongue', chapterId: 'intro', label: '導論' })
     await store.apply(a!.id, { op: 'deleteNote', id: 'n1' })
     await store.apply(a!.id, { op: 'resetProgress', bookId: 'binary-search' })
-    expect((await store.getData(a!.id)).data).toEqual({ favorites: [], progress: [], bookmarks: [], notes: [] })
+    expect((await store.getData(a!.id)).data).toEqual({ favorites: [], progress: [], bookmarks: [], notes: [], quiz: [] })
   })
 
   it('並發寫入不會互相覆蓋', async () => {
@@ -79,13 +79,13 @@ describe('本機帳號', () => {
     await store.apply(me!.id, { op: 'putProgress', progress: progress('shared', '2026-03-01T00:00:00.000Z', { completedAt: '2026-03-01T00:00:00.000Z' }) })
     await store.apply(me!.id, {
       op: 'import', mode: 'merge',
-      data: { favorites: [], bookmarks: [], notes: [], progress: [progress('shared', '2026-02-01T00:00:00.000Z'), progress('guest-book', '2026-02-01T00:00:00.000Z')] },
+      data: { favorites: [], bookmarks: [], notes: [], quiz: [], progress: [progress('shared', '2026-02-01T00:00:00.000Z'), progress('guest-book', '2026-02-01T00:00:00.000Z')] },
     })
     const merged = (await store.getData(me!.id)).data.progress
     expect(merged.map((p) => p.bookId).sort()).toEqual(['guest-book', 'old-book', 'shared'])
     expect(merged.find((p) => p.bookId === 'shared')?.completedAt).toBeDefined()
 
-    await store.apply(me!.id, { op: 'import', mode: 'replace', data: { favorites: [], bookmarks: [], notes: [], progress: [progress('only', '2026-04-01T00:00:00.000Z')] } })
+    await store.apply(me!.id, { op: 'import', mode: 'replace', data: { favorites: [], bookmarks: [], notes: [], quiz: [], progress: [progress('only', '2026-04-01T00:00:00.000Z')] } })
     expect((await store.getData(me!.id)).data.progress.map((p) => p.bookId)).toEqual(['only'])
   })
 

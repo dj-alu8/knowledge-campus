@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { loadHistory } from './history-content.ts'
+import { loadTraffic, type TrafficContent } from './traffic-content.ts'
 import type { Region, Tour } from '../src/core/history.ts'
 import { parseMarkdownBook } from '../src/core/markdown-book.ts'
 import { parseBook } from '../src/core/migrate.ts'
@@ -16,6 +17,8 @@ export interface LoadedContent {
   en: { books: KnowledgeBook[]; collections: Collection[]; translated: string[] }
   /** 歷史地圖專用的地區與播放設定；歷史實體本身已經在 books 裡 */
   history: { regions: Region[]; tours: Tour[] }
+  /** 交通圖鑑共用的國家、語意與全球資料；交通實體本身已經在 books 裡 */
+  traffic: Omit<TrafficContent, 'entries' | 'errors'>
   issues: Issue[]
   /** bookId → assets 目錄內的檔名 */
   assets: Record<string, string[]>
@@ -100,19 +103,22 @@ export function loadContent(root: string): LoadedContent {
   }
 
   const history = loadHistory(root)
-  history.errors.forEach((e) => error('history', e.where, e.message))
-  for (const { book, en } of history.entries) {
-    const r = parseBook(book)
-    if (!r.ok) {
-      r.errors.forEach((m) => error('invalid-metadata', `history#${book.id}`, m))
-      continue
+  const traffic = loadTraffic(root)
+  for (const [area, generated] of [['history', history], ['traffic', traffic]] as const) {
+    generated.errors.forEach((e) => error(area, e.where, e.message))
+    for (const { book, en } of generated.entries) {
+      const r = parseBook(book)
+      if (!r.ok) {
+        r.errors.forEach((m) => error('invalid-metadata', `${area}#${book.id}`, m))
+        continue
+      }
+      assets[book.id] = []
+      books.push(r.book)
+      const t = checkTranslation(r.book, en)
+      t.errors.forEach((m) => error('translation', `${area}#${book.id}`, m))
+      t.warnings.forEach((m) => warn(`${area}#${book.id}`, m))
+      if (t.translation && !t.errors.length) bookText.set(book.id, t.translation)
     }
-    assets[book.id] = []
-    books.push(r.book)
-    const t = checkTranslation(r.book, en)
-    t.errors.forEach((m) => error('translation', `history#${book.id}`, m))
-    t.warnings.forEach((m) => warn(`history#${book.id}`, m))
-    if (t.translation && !t.errors.length) bookText.set(book.id, t.translation)
   }
 
   const pluginIds = new Set(
@@ -132,5 +138,5 @@ export function loadContent(root: string): LoadedContent {
     for (const m of b.chapters.map((c) => c.content).join('\n').matchAll(/\.\/assets\/([\w.-]+)/g)) if (!assets[b.id].includes(m[1])) error('broken-reference', `books/${b.id}/book.en.md`, `找不到 assets/${m[1]}`)
   }
   for (const i of validateLibrary(en.books, en.collections, pluginIds)) if (!known.has(`${i.where}|${i.message}`)) issues.push({ ...i, where: `${i.where}（英文版）` })
-  return { books, collections, en, history: { regions: history.regions, tours: history.tours }, issues, assets }
+  return { books, collections, en, history: { regions: history.regions, tours: history.tours }, traffic: { countries: traffic.countries, semantics: traffic.semantics, markingKinds: traffic.markingKinds, world: traffic.world }, issues, assets }
 }

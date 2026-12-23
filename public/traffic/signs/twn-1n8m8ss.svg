@@ -1,0 +1,52 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+	<title>施3</title>
+	<style>
+		.s0 { fill: #ffbf00 } 
+		.s1 { fill: none;stroke: #000000;stroke-linecap: round;stroke-linejoin: round;stroke-width: 15 } 
+		.s2 { fill: #000000 } 
+		.s3 { fill: none;stroke: #000000;stroke-linecap: round;stroke-linejoin: round;stroke-width: .7 } 
+		.s4 { fill: #ffffff } 
+	</style>
+	<path id="&lt;Path&gt;" class="s0" d="m16.8 409.4l392.6-392.6c22.4-22.4 58.8-22.4 81.2 0l392.6 392.6c22.4 22.4 22.4 58.8 0 81.2l-392.6 392.6c-22.4 22.4-58.8 22.4-81.2 0l-392.6-392.6c-22.4-22.4-22.4-58.8 0-81.2z"/>
+	<path id="&lt;Path&gt;" class="s1" d="m423.4 34c14.8-14.8 38.9-14.8 53.7 0l389.3 389.4c14.9 14.8 14.9 38.9 0 53.7l-389.3 389.3c-14.8 14.9-38.9 14.9-53.7 0l-389.4-389.3c-14.8-14.8-14.8-38.9 0-53.7z"/>
+	<g id="Block">
+		<path id="&lt;Path&gt;" class="s2" d="m668.7 601.8v-303.8h-47.5v19h-341.7v-19h-47.5v303.8h47.5v-57h341.7v57z"/>
+		<g id="LWPOLYLINE 1 ">
+			<path id="&lt;Path&gt;" class="s3" d="m329.7 326.5h-50.2v50.2z"/>
+		</g>
+		<g id="SOLID">
+			<path id="&lt;Path&gt;" class="s4" d="m298.5 421.4h50.2l95-94.9z"/>
+			<path id="&lt;Path&gt;" class="s4" d="m299.5 421.4l145.2-94.9h-50.3z"/>
+		</g>
+		<g id="SOLID 1 ">
+			<path id="&lt;Path&gt;" class="s4" d="m508.3 326.5l-94.9 94.9h50.2z"/>
+			<path id="&lt;Path&gt;" class="s4" d="m507.3 326.5l-44.7 94.9 95-94.9z"/>
+		</g>
+		<g id="SOLID 2 ">
+			<path id="&lt;Path&gt;" class="s4" d="m621.2 326.5v50.2l-44.6 44.7z"/>
+			<path id="&lt;Path&gt;" class="s4" d="m622.2 326.5l-44.6 94.9h-50.3z"/>
+		</g>
+		<g id="LWPOLYLINE 2 ">
+			<path id="&lt;Path&gt;" class="s3" d="m279.5 519.1v-50.2h50.2z"/>
+		</g>
+		<g id="SOLID 3 ">
+			<path id="&lt;Path&gt;" class="s4" d="m393.4 468.9h50.3l-66.5 66.4z"/>
+			<path id="&lt;Path&gt;" class="s4" d="m394.4 468.9l-16.2 66.4h-50.3z"/>
+		</g>
+		<g id="SOLID 4 ">
+			<path id="&lt;Path&gt;" class="s4" d="m507.3 468.9h50.3l-66.5 66.4z"/>
+			<path id="&lt;Path&gt;" class="s4" d="m508.3 468.9l-16.2 66.4h-50.2z"/>
+		</g>
+		<g id="SOLID 5 ">
+			<path id="&lt;Path&gt;" class="s4" d="m621.2 468.9v50.2l-16.2 16.2z"/>
+			<path id="&lt;Path&gt;" class="s4" d="m622.2 468.9l-16.2 66.4h-50.2z"/>
+		</g>
+		<g id="HATCH 1 ">
+			<path id="&lt;Path&gt;" class="s4" d="m279.5 376.7v-50.2h50.2z"/>
+		</g>
+		<g id="HATCH 2 ">
+			<path id="&lt;Path&gt;" class="s4" d="m279.5 519.1l50.2-50.2h-50.2z"/>
+		</g>
+		<path id="形狀 1" fill-rule="evenodd" class="s4" d="m622 432v28h-343v-28z"/>
+	</g>
+</svg>

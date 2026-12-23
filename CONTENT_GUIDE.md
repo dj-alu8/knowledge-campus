@@ -141,6 +141,26 @@ lastReviewed: 2026-12-20
 
 在網站上新增：工作室 → 新增書籍 → 選擇歷史類型，或在博物館的地區面板按「在這個位置新增事件」。GeoJSON 匯入時，每個 Feature 的 `properties` 需要 `name`（或 `title`）與 `startDate`（或 `validFrom`），多邊形成為歷史疆界、線成為路線、點成為地點（有 `kind` 時為事件）。
 
+## 交通資料
+
+內建交通資料是 `content/traffic/` 的 YAML，建置時產生中英文兩版的書。每個檔案開頭的註解說明欄位順序。
+
+| 檔案 | 內容 |
+| --- | --- |
+| `countries.yaml` | 官方來源（`sources`）與國家檔案；速限沒有來源鍵就會標示待查證 |
+| `semantics.yaml` | 各國共用的標誌意義（semanticId）、應採取的行動與容易混淆的標誌 |
+| `signs/*.yaml` | 各國標誌：`[官方編號, Commons 檔名, semanticId, 官方名稱, {覆寫}]` |
+| `signals.yaml`、`markings.yaml`、`rules.yaml`、`regulations.yaml`、`quiz.yaml` | 號誌、標線、特殊規則、法規版本、情境題 |
+| `signs-checked.json`、`world.json`、`images.json` | 由 `scripts/traffic/` 產生，不要手動修改 |
+
+- 意義相同才能共用 semanticId；只是外形相似時寫在「容易混淆」。
+- 官方名稱用原文，不翻譯；編號有小數或前導零時要加引號。
+- 不知道的欄位留空，不要填推測值。各州或省不同時寫明適用區域。
+- 號誌秒數只供示範，介面會標示；不要寫成真實秒數。
+- 新增標誌後依序執行 `node scripts/traffic/check-signs.mjs`、`node scripts/traffic/verify.mjs`、`node scripts/traffic/download.mjs`，最後 `npm run validate`。
+
+也可以在網站的內容工作室新增同樣七種類型，或以 JSON 批次匯入。
+
 ## Markdown 語法
 
 - 表格、清單等 GFM 語法；行內公式 `$O(n)$`，獨立公式 `$$…$$`。
