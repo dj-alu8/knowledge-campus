@@ -1,23 +1,8 @@
 // 實際執行書中的 JavaScript 範例，與暴力解或標準做法比對。修改書中程式碼時，這裡會抓到錯誤。
-import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { loader, seeded } from './book-code'
 
-type Fn = (...args: any[]) => any
-
-const loader = (file: string) => (book: string, names: string[]): Record<string, Fn> => {
-  const md = readFileSync(`content/books/${book}/${file}`, 'utf8').replace(/\r\n/g, '\n')
-  const code = [...md.matchAll(/^```javascript\n([\s\S]*?)^```/gm)].map((m) => m[1]).join('\n')
-  return new Function(`${code}\nreturn { ${names.join(', ')} }`)()
-}
-
-// 固定種子，失敗時可以重現
-let seed = 20261220
-const rand = (lo: number, hi: number) => {
-  seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
-  return lo + (seed % 65521) % (hi - lo + 1)
-}
-const array = (n: number, lo = -9, hi = 9) => Array.from({ length: n }, () => rand(lo, hi))
-const sorted = (a: number[]) => [...a].sort((x, y) => x - y)
+const { rand, array, sorted } = seeded(20261220)
 const ROUNDS = 400
 
 describe.each(['book.md', 'book.en.md'])('書中的 JavaScript 範例（%s）', (file) => {

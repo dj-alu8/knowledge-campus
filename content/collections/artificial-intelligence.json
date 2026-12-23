@@ -19,6 +19,12 @@
       "name": "深度學習",
       "englishName": "Deep Learning",
       "description": ""
+    },
+    {
+      "id": "artificial-intelligence/search-reasoning",
+      "name": "搜尋與推理",
+      "englishName": "Search & Reasoning",
+      "description": ""
     }
   ]
 }

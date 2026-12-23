@@ -31,8 +31,7 @@ relationships:
   組合數學 Combinatorics:
     label: Combinatorics
     note: The product rule counts the possible genotypes
-  決策樹 Decision Tree:
-    label: Decision tree
+  decision-tree:
     note: Reading a coat is a tree of questions
 evidence:
   - claim: One appearance can come from many different genotypes.

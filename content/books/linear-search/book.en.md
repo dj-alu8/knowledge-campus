@@ -13,7 +13,7 @@ metadata:
 relationships:
   big-o-notation: { note: Understand the meaning of O(n) }
   binary-search: { note: Much faster when the data is already sorted }
-  雜湊表 Hash Table: { label: Hash Table, note: Trades extra space for average O(1) lookups }
+  hash-table: { note: Trades extra space for average O(1) lookups }
   快取區域性 Cache Locality: { label: Cache Locality, note: Explains why scanning small data sequentially is fast }
 ---
 

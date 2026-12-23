@@ -11,11 +11,11 @@ metadata:
   designParadigm: [Greedy]
   applications: [Road navigation, Network routing, Pathfinding in games, Scheduling and state space search]
 relationships:
-  圖 Graph: { label: Graph, note: Describes connections with nodes and edges }
-  優先佇列 Priority Queue: { label: Priority Queue, note: Quickly takes out the node with the smallest distance }
+  graph: { note: Describes connections with nodes and edges }
+  binary-heap: { note: Quickly takes out the node with the smallest distance }
   bfs: { note: Shortest paths in unweighted graphs are the starting point for understanding this algorithm }
   貪婪演算法 Greedy: { label: Greedy, note: Every step settles the best choice available }
-  A* 搜尋: { label: A* Search, note: Adds an estimate of the distance to the target to guide the search }
+  a-star-search: { note: Adds an estimate of the distance to the target to guide the search }
   prim: { note: 'Almost the same program, but compares edge weights instead of accumulated distances' }
   bellman-ford: { note: Handles negative edges and detects negative cycles }
   floyd-warshall: { note: Finds the shortest distances between all pairs at once }

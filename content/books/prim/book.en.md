@@ -11,8 +11,8 @@ metadata:
   designParadigm: [Greedy]
   applications: [Network cabling, Minimum connection of dense graphs, Maze generation]
 relationships:
-  優先佇列 Priority Queue: { label: Priority Queue, note: Quickly takes out the cheapest candidate edge }
-  圖 Graph: { label: Graph, note: Describes connections with nodes and edges }
+  binary-heap: { note: Quickly takes out the cheapest candidate edge }
+  graph: { note: Describes connections with nodes and edges }
   kruskal: { note: 'Sorts all edges first, then merges groups step by step' }
   dijkstra: { note: 'Almost the same program, but compares different keys' }
 ---

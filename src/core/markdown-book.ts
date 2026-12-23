@@ -68,7 +68,15 @@ export function plainText(markdown: string): string {
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[`*_#>|~$\\]+/g, ' ').replace(/\s+/g, ' ').trim()
 }
 
-export const WIKI_LINK = /\[\[([a-z0-9][a-z0-9-]*)(?:\|([^\]]+))?\]\]/g
+export const WIKI_LINK = /\[\[([a-z0-9][a-z0-9-]*)(?:\\?\|([^\]]+))?\]\]/g
+
+/** 表格以 | 分欄，會把 [[id|文字]] 切成兩格。渲染前替表格列中的連結加上跳脫字元，作者不必自己處理 */
+export function escapeTableLinks(markdown: string): string {
+  if (!/^\s*\|.*\[\[/m.test(markdown)) return markdown
+  return [...linesOutsideFences(markdown)]
+    .map(({ line, code }) => (code || !/^\s*\|/.test(line) ? line : line.replace(WIKI_LINK, (all, id: string, label?: string) => (label ? `[[${id}\\|${label}]]` : all))))
+    .join('\n')
+}
 
 export function extractWikiLinks(markdown: string): string[] {
   const out = new Set<string>()

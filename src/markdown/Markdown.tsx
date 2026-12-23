@@ -8,6 +8,7 @@ import rehypeKatex from 'rehype-katex'
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
+import { escapeTableLinks } from '@/core/markdown-book'
 import { resolveAsset } from '@/data/assets'
 import { useStore } from '@/data/store'
 import { CatFigures } from './CatFigures'
@@ -71,7 +72,7 @@ export const Markdown = memo(function Markdown({ children, bookId }: { children:
         urlTransform={urlTransform}
         components={map}
       >
-        {children}
+        {escapeTableLinks(children)}
       </ReactMarkdown>
     </div>
   )

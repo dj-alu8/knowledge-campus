@@ -22,11 +22,11 @@ metadata:
   implementations: [cpp, python, javascript]
   applications: [道路導航, 網路路由, 遊戲尋路, 排程與狀態空間搜尋]
 relationships:
-  - { type: prerequisite, label: 圖 Graph, note: 以節點與邊描述連接關係 }
-  - { type: prerequisite, label: 優先佇列 Priority Queue, note: 快速取出距離最小的節點 }
+  - { type: prerequisite, targetId: graph, note: 以節點與邊描述連接關係 }
+  - { type: prerequisite, targetId: binary-heap, note: 快速取出距離最小的節點 }
   - { type: prerequisite, targetId: bfs, note: 無權重圖的最短路徑是理解本演算法的起點 }
   - { type: related, label: 貪婪演算法 Greedy, note: 每一步都確定目前最好的選擇 }
-  - { type: related, label: A* 搜尋, note: 加入對終點距離的估計，引導搜尋方向 }
+  - { type: related, targetId: a-star-search, note: 加入對終點距離的估計，引導搜尋方向 }
   - { type: related, targetId: prim, note: 程式結構幾乎相同，但比較的是邊權重而非累積距離 }
   - { type: alternative, targetId: bellman-ford, note: 可以處理負權邊，並偵測負環 }
   - { type: alternative, targetId: floyd-warshall, note: 一次求出所有節點對的最短距離 }
@@ -38,7 +38,7 @@ references:
 visualization: { pluginId: dijkstra, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
-updatedAt: 2026-12-20
+updatedAt: 2026-12-23
 schemaVersion: 1
 ---
 

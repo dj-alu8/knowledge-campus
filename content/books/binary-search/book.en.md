@@ -14,7 +14,7 @@ relationships:
   big-o-notation: { note: Understand what O(log n) means }
   linear-search: { note: A better fit when the data is unsorted or very small }
   對數 Logarithm: { label: Logarithm, note: The number of repeated halvings is the base-2 logarithm }
-  二元搜尋樹 Binary Search Tree: { label: Binary Search Tree, note: Turns the halving idea into a structure that supports insertion and deletion }
+  binary-search-tree: { note: Turns the halving idea into a structure that supports insertion and deletion }
   對答案二分 Binary Search on Answer: { label: Binary Search on Answer, note: Searching a monotonic space of answers }
 ---
 

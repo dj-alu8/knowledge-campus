@@ -22,8 +22,8 @@ metadata:
   implementations: [cpp, python, javascript]
   applications: [網路與管線鋪設, 單一連結分群, 近似演算法]
 relationships:
-  - { type: prerequisite, label: 並查集 Disjoint Set Union, note: 快速判斷兩個節點是否已經相連 }
-  - { type: prerequisite, label: 圖 Graph, note: 以節點與邊描述連接關係 }
+  - { type: prerequisite, targetId: union-find, note: 快速判斷兩個節點是否已經相連 }
+  - { type: prerequisite, targetId: graph, note: 以節點與邊描述連接關係 }
   - { type: alternative, targetId: prim, note: 從一個節點逐步擴張，適合稠密圖 }
   - { type: related, targetId: merge-sort, note: 主要成本來自對邊排序 }
   - { type: related, label: 貪婪演算法 Greedy, note: 以交換論證證明局部選擇正確 }
@@ -32,7 +32,7 @@ references:
 visualization: { pluginId: kruskal, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
-updatedAt: 2026-12-20
+updatedAt: 2026-12-23
 schemaVersion: 1
 ---
 

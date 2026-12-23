@@ -11,8 +11,8 @@ metadata:
   designParadigm: [Graph traversal]
   applications: [Shortest path in a maze, Distance in social networks, Web crawlers, State space search]
 relationships:
-  佇列 Queue: { label: Queue, note: First-in first-out order is the key to correctness }
-  圖 Graph: { label: Graph, note: Describes connections with nodes and edges }
+  queue: { note: First-in first-out order is the key to correctness }
+  graph: { note: Describes connections with nodes and edges }
   dfs: { note: Goes all the way down before turning back; good for exploring structure }
   dijkstra: { note: Extends the same idea of expansion to nonnegative weights }
 ---

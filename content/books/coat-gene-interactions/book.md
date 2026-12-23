@@ -60,7 +60,7 @@ relationships:
     label: 組合數學 Combinatorics
     note: 用乘法原理計算基因型的總數
   - type: related
-    label: 決策樹 Decision Tree
+    targetId: decision-tree
     note: 毛色判讀就是一棵逐層提問的樹
 references:
   - title: A deletion at the X-linked ARHGAP36 gene locus is associated with the orange coloration of tortoiseshell and calico cats
@@ -117,7 +117,7 @@ visualization:
     locus: O
 status: published
 createdAt: 2026-12-20
-updatedAt: 2026-12-20
+updatedAt: 2026-12-23
 schemaVersion: 1
 ---
 

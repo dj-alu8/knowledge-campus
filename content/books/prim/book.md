@@ -22,8 +22,8 @@ metadata:
   implementations: [cpp, python, javascript]
   applications: [網路佈線, 稠密圖的最小連接, 迷宮生成]
 relationships:
-  - { type: prerequisite, label: 優先佇列 Priority Queue, note: 快速取出最便宜的候選邊 }
-  - { type: prerequisite, label: 圖 Graph, note: 以節點與邊描述連接關係 }
+  - { type: prerequisite, targetId: binary-heap, note: 快速取出最便宜的候選邊 }
+  - { type: prerequisite, targetId: graph, note: 以節點與邊描述連接關係 }
   - { type: alternative, targetId: kruskal, note: 先排序所有邊，再逐步合併群組 }
   - { type: related, targetId: dijkstra, note: 程式結構幾乎相同，但比較的鍵值不同 }
 references:
@@ -32,7 +32,7 @@ references:
 visualization: { pluginId: prim, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
-updatedAt: 2026-12-20
+updatedAt: 2026-12-23
 schemaVersion: 1
 ---
 

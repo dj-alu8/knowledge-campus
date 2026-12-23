@@ -11,12 +11,11 @@ metadata:
   designParadigm: [Selection sort, Assisted by a data structure]
   applications: [Systems that need a worst-case time guarantee, The fallback sort of Introsort, Finding the k largest]
 relationships:
-  二元堆積 Binary Heap: { label: Binary Heap, note: A complete binary tree stored in an array }
+  binary-heap: { note: A complete binary tree stored in an array }
   big-o-notation: { note: Understand the cost of building the heap and extracting from it }
   selection-sort: { note: 'Also selects the extreme value each time, but speeds it up with a heap' }
   quick-sort: { note: 'Usually faster on average, but O(n²) in the worst case' }
   merge-sort: { note: 'Stable, but needs O(n) extra space' }
-  優先佇列 Priority Queue: { label: Priority Queue, note: The most common use of a heap }
 ---
 
 # Quick Insight {#quick-insight level=1}

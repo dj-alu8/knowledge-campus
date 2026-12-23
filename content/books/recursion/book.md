@@ -22,7 +22,7 @@ metadata:
   implementations: [cpp, python, javascript]
   applications: [樹與圖的走訪, 分治演算法, 語法分析, 檔案系統走訪]
 relationships:
-  - { type: related, label: 呼叫堆疊 Call Stack, note: 電腦用它記住每一層做到哪裡 }
+  - { type: related, targetId: stack, note: 電腦用它記住每一層做到哪裡 }
   - { type: used-by, targetId: merge-sort, note: 對左右兩半遞迴排序 }
   - { type: used-by, targetId: quick-sort, note: 對 pivot 兩側遞迴排序 }
   - { type: used-by, targetId: dfs, note: 遞迴是深度優先最自然的寫法 }
@@ -33,7 +33,7 @@ references:
 visualization: { pluginId: recursion, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
-updatedAt: 2026-12-20
+updatedAt: 2026-12-23
 schemaVersion: 1
 ---
 

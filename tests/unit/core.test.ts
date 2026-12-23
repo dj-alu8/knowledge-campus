@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { buildSchemaFiles } from '../../build/schema-files'
 import { loadContent } from '../../build/content-loader'
 import { classifyComplexity } from '@/core/labels'
-import { extractWikiLinks, parseChapters, parseMarkdownBook, serializeMarkdownBook } from '@/core/markdown-book'
+import { escapeTableLinks, extractWikiLinks, parseChapters, parseMarkdownBook, serializeMarkdownBook } from '@/core/markdown-book'
 import { parseBook } from '@/core/migrate'
 import { collectRelated, findPrerequisiteCycle } from '@/core/relationships'
 import type { KnowledgeBook } from '@/core/schema'
@@ -28,6 +28,13 @@ describe('Markdown 書籍格式', () => {
   })
   it('程式碼中的 [[...]] 不視為內部連結', () => {
     expect(extractWikiLinks('見 [[a-b]] 與 [[c|標題]]，`[[x]]`\n```\nm[[y]]\n```')).toEqual(['a-b', 'c'])
+  })
+  it('表格中的內部連結不會被欄位分隔線切開', () => {
+    const md = '| [[a|甲]] | [[b]] |\n文字 [[c|丙]]\n```\n| [[d|丁]] |\n```'
+    const escaped = escapeTableLinks(md)
+    expect(escaped).toBe('| [[a\\|甲]] | [[b]] |\n文字 [[c|丙]]\n```\n| [[d|丁]] |\n```')
+    expect(escapeTableLinks(escaped)).toBe(escaped)
+    expect(extractWikiLinks(escaped)).toEqual(['a', 'b', 'c'])
   })
 })
 

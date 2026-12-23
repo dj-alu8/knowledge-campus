@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest'
+import aStar from '@/viz/plugins/a-star-search'
 import bellmanFord from '@/viz/plugins/bellman-ford'
 import bfs from '@/viz/plugins/bfs'
 import bigO from '@/viz/plugins/big-o-notation'
+import searchTree from '@/viz/plugins/binary-search-tree'
 import bubbleSort from '@/viz/plugins/bubble-sort'
+import cpuScheduling from '@/viz/plugins/cpu-scheduling'
 import dfs from '@/viz/plugins/dfs'
 import fibonacci from '@/viz/plugins/fibonacci-dp'
 import floydWarshall from '@/viz/plugins/floyd-warshall'
+import hashTable from '@/viz/plugins/hash-table'
 import heapSort from '@/viz/plugins/heap-sort'
 import insertionSort from '@/viz/plugins/insertion-sort'
 import kadane from '@/viz/plugins/kadane'
@@ -13,6 +17,7 @@ import kmp from '@/viz/plugins/kmp'
 import kruskal from '@/viz/plugins/kruskal'
 import linearSearch from '@/viz/plugins/linear-search'
 import mergeSort from '@/viz/plugins/merge-sort'
+import pageReplacement from '@/viz/plugins/page-replacement'
 import prim from '@/viz/plugins/prim'
 import recursion from '@/viz/plugins/recursion'
 import selectionSort from '@/viz/plugins/selection-sort'
@@ -31,7 +36,7 @@ const SEEDS = Array.from({ length: 80 }, (_, i) => i + 1)
 const inputs = <I,>(p: VizPlugin<I>) => [p.parse(p.defaultInput), ...SEEDS.map((s) => p.parse(p.randomInput(rng(s))))]
 const last = <I,>(p: VizPlugin<I>, input: I) => p.run(input).at(-1)!
 
-const all = [bellmanFord, bfs, bigO, bubbleSort, dfs, fibonacci, floydWarshall, heapSort, insertionSort, kadane, kmp, kruskal, linearSearch, mergeSort, prim, recursion, selectionSort, tarjan] as VizPlugin<unknown>[]
+const all = [aStar, bellmanFord, bfs, bigO, bubbleSort, cpuScheduling, dfs, fibonacci, floydWarshall, hashTable, heapSort, insertionSort, kadane, kmp, kruskal, linearSearch, mergeSort, pageReplacement, prim, recursion, searchTree, selectionSort, tarjan] as VizPlugin<unknown>[]
 
 describe('演算法動畫外掛', () => {
   it.each(all)('$id 的每一步都對應到程式碼，且有說明', (p) => {
@@ -203,5 +208,109 @@ describe('演算法動畫外掛', () => {
     const input = bigO.parse({ ns: '1, 4, 16, 999' })
     const grid = last(bigO, input).view as GridView
     input.forEach((n, i) => expect(grid.cells[i].map((c) => Number(c.text.replace(/,/g, '')))).toEqual([n, (n * (n - 1)) / 2, Math.floor(Math.log2(n)) + 1]))
+  })
+
+  it('雜湊表找到的結果正確，而且每個鍵都能沿探測路線找回', () => {
+    for (const input of inputs(hashTable)) {
+      const end = last(hashTable, input)
+      expect(end.code).toBe(input.keys.includes(input.find) ? 'found' : 'missing')
+      const slots = (end.view as GridView).cells[0].map((c) => c.text)
+      expect(slots.filter(Boolean).map(Number).sort((a, b) => a - b)).toEqual([...input.keys].sort((a, b) => a - b))
+      for (const k of input.keys) {
+        let i = k % input.size
+        while (slots[i] !== String(k)) { expect(slots[i]).not.toBe(''); i = (i + 1) % input.size }
+      }
+    }
+  })
+
+  it('二元搜尋樹的畫面符合「左小右大」，搜尋結果正確', () => {
+    for (const input of [...inputs(searchTree), searchTree.parse({ keys: '1,2,3,4,5,6,7,8,9,10', find: '11' })]) {
+      const end = last(searchTree, input)
+      expect(end.code).toBe(input.keys.includes(input.find) ? 'found' : 'missing')
+      const { nodes, edges } = end.view as GraphView
+      expect(edges).toHaveLength(input.keys.length - 1)
+      const at = new Map(nodes.map((n) => [n.id, n]))
+      const left = new Map<string, string>(), right = new Map<string, string>()
+      for (const e of edges) {
+        expect(at.get(e.to)!.y).toBeGreaterThan(at.get(e.from)!.y)
+        const side = Number(e.to) < Number(e.from) ? left : right
+        expect(side.has(e.from)).toBe(false)
+        side.set(e.from, e.to)
+      }
+      const walk = (id?: string): number[] => (id === undefined ? [] : [...walk(left.get(id)), Number(id), ...walk(right.get(id))])
+      expect(walk(String(input.keys[0]))).toEqual([...input.keys].sort((a, b) => a - b))
+      for (const a of nodes) {
+        expect(a.x).toBeGreaterThanOrEqual(53)
+        expect(a.x).toBeLessThanOrEqual(547)
+        for (const b of nodes) if (a !== b) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(46)
+      }
+    }
+  })
+
+  it('CPU 排程的完成時間與逐單位模擬一致', () => {
+    for (const s of SEEDS) for (const method of ['fcfs', 'sjf', 'rr']) {
+      const input = cpuScheduling.parse({ ...cpuScheduling.randomInput(rng(s)), method })
+      const { jobs, quantum } = input
+      const left = jobs.map((j) => j.burst), finish = jobs.map(() => 0)
+      const order = jobs.map((_, i) => i).sort((a, b) => jobs[a].arrival - jobs[b].arrival || a - b)
+      const ready: number[] = []
+      let running = -1, slice = 0
+      for (let t = 0; left.some(Boolean); t++) {
+        for (const i of order) if (jobs[i].arrival === t) ready.push(i)
+        if (running >= 0 && (!left[running] || (method === 'rr' && slice === quantum))) {
+          if (left[running]) ready.push(running)
+          running = -1
+        }
+        if (running < 0 && ready.length) {
+          if (method === 'sjf') ready.sort((a, b) => jobs[a].burst - jobs[b].burst || a - b)
+          running = ready.shift()!
+          slice = 0
+        }
+        if (running < 0) continue
+        slice++
+        if (!--left[running]) finish[running] = t + 1
+      }
+      expect(Object.values(last(cpuScheduling, input).variables).slice(0, jobs.length)).toEqual(finish)
+    }
+  })
+
+  it('頁面置換：重現 Belady 異常，且 OPT 不輸任何方法', () => {
+    const faults = (pages: string, frames: number, method: string) => Object.values(last(pageReplacement, pageReplacement.parse({ pages, frames: String(frames), method })).operations)[0]
+    const classic = pageReplacement.defaultInput.pages
+    expect([3, 4].map((k) => ['fifo', 'lru', 'opt'].map((m) => faults(classic, k, m)))).toEqual([[9, 10, 7], [10, 8, 6]])
+    for (const s of SEEDS) {
+      const { pages } = pageReplacement.randomInput(rng(s))
+      for (let k = 1; k <= 4; k++) {
+        const [fifo, lru, opt] = ['fifo', 'lru', 'opt'].map((m) => faults(pages, k, m))
+        // LRU 的參考答案：距離上次使用之間出現過至少 k 個不同的頁，就會缺頁
+        const list = pages.split(', ')
+        expect(lru).toBe(list.filter((p, t) => { const before = list.lastIndexOf(p, t - 1); return t === 0 || before < 0 || new Set(list.slice(before + 1, t)).size >= k }).length)
+        expect(opt).toBeLessThanOrEqual(Math.min(fifo, lru))
+        expect(faults(pages, k + 1, 'lru')).toBeLessThanOrEqual(lru)
+      }
+    }
+  })
+
+  it('A* 與 BFS 的最短路徑相同，展開的格子不多於 Dijkstra', () => {
+    for (const s of SEEDS) {
+      const raw = aStar.randomInput(rng(s))
+      const input = aStar.parse({ ...raw, method: 'astar' })
+      const dist = new Map([[input.start, 0]])
+      for (const q = [input.start]; q.length;) {
+        const p = q.shift()!, c = p % input.cols
+        for (const m of [p - input.cols, p + input.cols, c ? p - 1 : -1, c < input.cols - 1 ? p + 1 : -1]) {
+          if (m >= 0 && m < input.rows * input.cols && !input.walls.has(m) && !dist.has(m)) { dist.set(m, dist.get(p)! + 1); q.push(m) }
+        }
+      }
+      const end = last(aStar, input)
+      const path = (end.view as GridView).cells.flat().filter((c) => c.mark === 'done')
+      expect(end.code).toBe(dist.has(input.goal) ? 'found' : 'fail')
+      if (dist.has(input.goal)) expect(path).toHaveLength(dist.get(input.goal)! + 1)
+      const expanded = (x: typeof end) => Object.values(x.operations)[0]
+      expect(expanded(end)).toBeLessThanOrEqual(expanded(last(aStar, { ...input, estimate: false })))
+    }
+    // 書中的數字
+    const book = (method: string) => Object.values(last(aStar, aStar.parse({ ...aStar.defaultInput, method })).operations)[0]
+    expect([book('astar'), book('dijkstra')]).toEqual([19, 40])
   })
 })

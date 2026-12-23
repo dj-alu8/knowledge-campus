@@ -22,19 +22,18 @@ metadata:
   implementations: [cpp, python, javascript]
   applications: [需要最壞時間保證的系統, Introsort 的後備排序, 找出前 k 大]
 relationships:
-  - { type: prerequisite, label: 二元堆積 Binary Heap, note: 以陣列儲存的完全二元樹 }
+  - { type: prerequisite, targetId: binary-heap, note: 以陣列儲存的完全二元樹 }
   - { type: prerequisite, targetId: big-o-notation, note: 理解建堆與取出的成本 }
   - { type: derived-from, targetId: selection-sort, note: 同樣每次選出極值，但用堆積加速 }
   - { type: alternative, targetId: quick-sort, note: 平均通常較快，但最壞為 O(n²) }
   - { type: alternative, targetId: merge-sort, note: 穩定，但需要 O(n) 額外空間 }
-  - { type: related, label: 優先佇列 Priority Queue, note: 堆積最常見的用途 }
 references:
   - { title: 'Algorithm 232: Heapsort', authors: J. W. J. Williams, year: 1964, source: 'Communications of the ACM 7(6), 347–348', url: 'https://doi.org/10.1145/512274.3734138', verified: true }
   - { title: 'Introduction to Algorithms, 3rd edition (Chapter 6: Heapsort)', authors: 'Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein', year: 2009, source: MIT Press, url: 'https://openlibrary.org/books/OL23170657M', verified: true }
 visualization: { pluginId: heap-sort, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
-updatedAt: 2026-12-20
+updatedAt: 2026-12-23
 schemaVersion: 1
 ---
 

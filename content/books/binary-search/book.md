@@ -25,7 +25,7 @@ relationships:
   - { type: prerequisite, targetId: big-o-notation, note: 理解 O(log n) 代表什麼 }
   - { type: alternative, targetId: linear-search, note: 資料未排序或很小時更合適 }
   - { type: related, label: 對數 Logarithm, note: 反覆減半的次數就是以 2 為底的對數 }
-  - { type: related, label: 二元搜尋樹 Binary Search Tree, note: 把減半的想法變成可以動態增刪的結構 }
+  - { type: related, targetId: binary-search-tree, note: 把減半的想法變成可以動態增刪的結構 }
   - { type: application, label: 對答案二分 Binary Search on Answer, note: 在具單調性的答案空間上搜尋 }
 references:
   - { title: 'Programming pearls: Writing correct programs', authors: Jon Bentley, year: 1983, source: 'Communications of the ACM 26(12), 1040–1045', url: 'https://doi.org/10.1145/358476.358484', verified: true }
@@ -34,7 +34,7 @@ references:
 visualization: { pluginId: binary-search, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
-updatedAt: 2026-12-20
+updatedAt: 2026-12-23
 schemaVersion: 1
 ---
 

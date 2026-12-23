@@ -11,8 +11,8 @@ metadata:
   designParadigm: [Greedy]
   applications: [Laying networks and pipelines, Single-linkage clustering, Approximation algorithms]
 relationships:
-  並查集 Disjoint Set Union: { label: Disjoint Set Union, note: Quickly tells whether two nodes are already connected }
-  圖 Graph: { label: Graph, note: Describes connections with nodes and edges }
+  union-find: { note: Quickly tells whether two nodes are already connected }
+  graph: { note: Describes connections with nodes and edges }
   prim: { note: Expands step by step from one node; suited to dense graphs }
   merge-sort: { note: The main cost comes from sorting the edges }
   貪婪演算法 Greedy: { label: Greedy, note: An exchange argument proves the local choice correct }

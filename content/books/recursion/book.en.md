@@ -11,7 +11,7 @@ metadata:
   designParadigm: [Recursion]
   applications: [Traversing trees and graphs, Divide-and-conquer algorithms, Parsing, Walking a file system]
 relationships:
-  呼叫堆疊 Call Stack: { label: Call Stack, note: How the computer remembers where each level is }
+  stack: { note: How the computer remembers where each level is }
   merge-sort: { note: Recursively sorts the left and right halves }
   quick-sort: { note: Recursively sorts both sides of the pivot }
   dfs: { note: Recursion is the most natural way to write depth-first search }

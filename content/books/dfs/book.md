@@ -23,7 +23,7 @@ metadata:
   applications: [環偵測, 拓撲排序, 連通元件, 迷宮與組合搜尋]
 relationships:
   - { type: prerequisite, targetId: recursion, note: 最自然的寫法就是遞迴 }
-  - { type: prerequisite, label: 圖 Graph, note: 以節點與邊描述連接關係 }
+  - { type: prerequisite, targetId: graph, note: 以節點與邊描述連接關係 }
   - { type: alternative, targetId: bfs, note: 一層層往外走，能找到無權重最短路徑 }
   - { type: used-by, targetId: tarjan-scc, note: 在一次 DFS 中找出所有強連通元件 }
   - { type: application, label: 拓撲排序 Topological Sort, note: 完成順序反轉就是拓撲順序 }
@@ -32,7 +32,7 @@ references:
 visualization: { pluginId: dfs, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
-updatedAt: 2026-12-20
+updatedAt: 2026-12-23
 schemaVersion: 1
 ---
 

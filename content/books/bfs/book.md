@@ -22,8 +22,8 @@ metadata:
   implementations: [cpp, python, javascript]
   applications: [迷宮最短路徑, 社交網路的距離, 網頁爬蟲, 狀態空間搜尋]
 relationships:
-  - { type: prerequisite, label: 佇列 Queue, note: 先進先出的順序是正確性的關鍵 }
-  - { type: prerequisite, label: 圖 Graph, note: 以節點與邊描述連接關係 }
+  - { type: prerequisite, targetId: queue, note: 先進先出的順序是正確性的關鍵 }
+  - { type: prerequisite, targetId: graph, note: 以節點與邊描述連接關係 }
   - { type: alternative, targetId: dfs, note: 一路走到底再回頭，適合探索結構 }
   - { type: used-by, targetId: dijkstra, note: 把同樣的擴張概念推廣到非負權重 }
 references:
@@ -31,7 +31,7 @@ references:
 visualization: { pluginId: bfs, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-20
-updatedAt: 2026-12-20
+updatedAt: 2026-12-23
 schemaVersion: 1
 ---
 

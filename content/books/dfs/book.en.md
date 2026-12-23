@@ -12,7 +12,7 @@ metadata:
   applications: [Cycle detection, Topological sorting, Connected components, Mazes and combinatorial search]
 relationships:
   recursion: { note: Recursion is the most natural way to write it }
-  圖 Graph: { label: Graph, note: Describes connections with nodes and edges }
+  graph: { note: Describes connections with nodes and edges }
   bfs: { note: Expands layer by layer and finds unweighted shortest paths }
   tarjan-scc: { note: Finds all strongly connected components in a single DFS }
   拓撲排序 Topological Sort: { label: Topological Sort, note: The reversed finishing order is a topological order }
