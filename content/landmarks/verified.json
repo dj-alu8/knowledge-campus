@@ -1,4 +1,280 @@
 {
+ "great-zimbabwe": {
+  "q": "Q209217",
+  "enwiki": "Great Zimbabwe",
+  "zhwiki": "大津巴布韦",
+  "at": [
+   30.933,
+   -20.27
+  ],
+  "unesco": 364,
+  "site": "Great Zimbabwe National Monument",
+  "text": true
+ },
+ "karnak": {
+  "q": "Q522862",
+  "enwiki": "Karnak",
+  "zhwiki": "卡纳克神庙",
+  "at": [
+   32.6583,
+   25.7183
+  ],
+  "unesco": 87,
+  "site": "Ancient Thebes with its Necropolis",
+  "text": true
+ },
+ "valley-of-the-kings": {
+  "q": "Q133423",
+  "enwiki": "Valley of the Kings",
+  "zhwiki": "帝王谷",
+  "at": [
+   32.6024,
+   25.7403
+  ],
+  "unesco": 87,
+  "site": "Ancient Thebes with its Necropolis",
+  "text": true
+ },
+ "aksum-obelisk": {
+  "q": "Q2308606",
+  "enwiki": "Obelisk of Axum",
+  "zhwiki": "阿克苏姆方尖碑",
+  "at": [
+   38.7197,
+   14.1322
+  ],
+  "unesco": 15,
+  "site": "Aksum",
+  "text": true
+ },
+ "meroe-pyramids": {
+  "q": "Q5780",
+  "enwiki": "Meroë",
+  "zhwiki": "麦罗埃",
+  "at": [
+   33.7507,
+   16.9351
+  ],
+  "unesco": 1336,
+  "site": "Archaeological Sites of the Island of Meroe",
+  "text": true
+ },
+ "leptis-magna": {
+  "q": "Q191504",
+  "enwiki": "Leptis Magna",
+  "zhwiki": "大莱普提斯",
+  "at": [
+   14.2905,
+   32.6383
+  ],
+  "unesco": 183,
+  "site": "Archaeological Site of Leptis Magna",
+  "text": true
+ },
+ "timbuktu-old-city": {
+  "q": "Q9427",
+  "enwiki": "Timbuktu",
+  "zhwiki": "通布图",
+  "at": [
+   -2.9994,
+   16.7733
+  ],
+  "unesco": 119,
+  "site": "Timbuktu",
+  "text": true
+ },
+ "carthage-ruins": {
+  "q": "Q52284968",
+  "enwiki": "Archaeological site of Carthage",
+  "at": [
+   10.3308,
+   36.8579
+  ],
+  "unesco": 37,
+  "site": "Archaeological Site of Carthage",
+  "text": true
+ },
+ "el-jem-amphitheatre": {
+  "q": "Q2914326",
+  "enwiki": "Amphitheatre of El Jem",
+  "zhwiki": "埃尔杰姆圆形剧场",
+  "at": [
+   10.7069,
+   35.2964
+  ],
+  "unesco": 38,
+  "site": "Amphitheatre of El Jem",
+  "text": true
+ },
+ "ait-benhaddou": {
+  "q": "Q309436",
+  "enwiki": "Aït Benhaddou",
+  "zhwiki": "阿伊特本哈杜",
+  "at": [
+   -7.1333,
+   31.05
+  ],
+  "unesco": 444,
+  "site": "Ksar of Ait-Ben-Haddou",
+  "text": true
+ },
+ "fasil-ghebbi": {
+  "q": "Q464695",
+  "enwiki": "Fasil Ghebbi",
+  "zhwiki": "法西尔盖比",
+  "at": [
+   37.4697,
+   12.6081
+  ],
+  "unesco": 19,
+  "site": "Fasil Ghebbi, Gondar Region",
+  "text": true
+ },
+ "elmina-castle": {
+  "q": "Q55264655",
+  "enwiki": "Elmina Castle",
+  "zhwiki": "埃爾米納城堡",
+  "at": [
+   -1.3482,
+   5.0827
+  ],
+  "unesco": 34,
+  "site": "Forts and Castles, Volta, Greater Accra, Central and Western Regions",
+  "text": true
+ },
+ "suez-canal": {
+  "q": "Q899",
+  "enwiki": "Suez Canal",
+  "zhwiki": "苏伊士运河",
+  "at": [
+   32.3442,
+   30.705
+  ],
+  "text": true
+ },
+ "drakensberg": {
+  "q": "Q183295",
+  "enwiki": "Drakensberg",
+  "zhwiki": "德拉肯斯山脉",
+  "at": [
+   29.5333,
+   -29.3667
+  ],
+  "unesco": 985,
+  "site": "Maloti-Drakensberg Park",
+  "text": true
+ },
+ "simien-mountains": {
+  "q": "Q1982017",
+  "enwiki": "Simien Mountains",
+  "zhwiki": "瑟门山脉",
+  "at": [
+   38.4436,
+   13.4928
+  ],
+  "unesco": 9,
+  "site": "Simien National Park",
+  "text": true
+ },
+ "tassili-najjer": {
+  "q": "Q190048",
+  "enwiki": "Tassili n'Ajjer",
+  "zhwiki": "阿杰尔高原",
+  "at": [
+   9,
+   25.6667
+  ],
+  "unesco": 179,
+  "site": "Tassili n'Ajjer",
+  "text": true
+ },
+ "dallol": {
+  "q": "Q590742",
+  "enwiki": "Dallol (hydrothermal system)",
+  "zhwiki": "达洛尔火山",
+  "at": [
+   40.3,
+   14.2417
+  ],
+  "text": true
+ },
+ "mount-nyiragongo": {
+  "q": "Q214696",
+  "enwiki": "Mount Nyiragongo",
+  "zhwiki": "尼拉貢戈火山",
+  "at": [
+   29.25,
+   -1.5167
+  ],
+  "unesco": 63,
+  "site": "Virunga National Park",
+  "text": true
+ },
+ "mount-kenya": {
+  "q": "Q172070",
+  "enwiki": "Mount Kenya",
+  "zhwiki": "肯尼亚山",
+  "at": [
+   37.2,
+   -0.1
+  ],
+  "unesco": 800,
+  "site": "Mount Kenya National Park/Natural Forest",
+  "text": true
+ },
+ "lake-malawi": {
+  "q": "Q5532",
+  "enwiki": "Lake Malawi",
+  "zhwiki": "马拉维湖",
+  "at": [
+   34.3667,
+   -12.1833
+  ],
+  "unesco": 289,
+  "site": "Lake Malawi National Park",
+  "text": true
+ },
+ "tsingy-de-bemaraha": {
+  "q": "Q1969107",
+  "enwiki": "Tsingy de Bemaraha National Park",
+  "zhwiki": "貝馬拉哈國家公園",
+  "at": [
+   44.814,
+   -18.9006
+  ],
+  "unesco": 494,
+  "site": "Andrefana Dry Forests",
+  "text": true
+ },
+ "fish-river-canyon": {
+  "q": "Q1420196",
+  "enwiki": "Fish River Canyon",
+  "at": [
+   17.5786,
+   -27.7187
+  ],
+  "text": true
+ },
+ "avenue-of-the-baobabs": {
+  "q": "Q788084",
+  "enwiki": "Avenue of the Baobabs",
+  "zhwiki": "猴面包树大道",
+  "at": [
+   44.4183,
+   -20.2508
+  ],
+  "text": true
+ },
+ "richat-structure": {
+  "q": "Q744591",
+  "enwiki": "Richat Structure",
+  "zhwiki": "理查特結構",
+  "at": [
+   -11.402,
+   21.124
+  ],
+  "text": true
+ },
  "stonehenge": {
   "q": "Q39671",
   "enwiki": "Stonehenge",
@@ -897,6 +1173,223 @@
   ],
   "unesco": 1,
   "site": "Galápagos Islands",
+  "text": true
+ },
+ "nan-madol": {
+  "q": "Q846967",
+  "enwiki": "Nan Madol",
+  "zhwiki": "南馬都爾",
+  "at": [
+   158.3322,
+   6.8419
+  ],
+  "unesco": 1503,
+  "site": "Nan Madol: Ceremonial Centre of Eastern Micronesia",
+  "text": true
+ },
+ "haamonga-a-maui": {
+  "q": "Q1433433",
+  "enwiki": "Haʻamonga ʻa Maui",
+  "at": [
+   -175.0481,
+   -21.1367
+  ],
+  "text": true
+ },
+ "taputapuatea": {
+  "q": "Q3287362",
+  "enwiki": "Taputapuatea marae",
+  "at": [
+   -151.3592,
+   -16.8361
+  ],
+  "unesco": 1529,
+  "site": "Taputapuātea",
+  "text": true
+ },
+ "sydney-harbour-bridge": {
+  "q": "Q54495",
+  "enwiki": "Sydney Harbour Bridge",
+  "zhwiki": "雪梨海港大橋",
+  "at": [
+   151.2107,
+   -33.8522
+  ],
+  "text": true
+ },
+ "tongariro": {
+  "q": "Q202845",
+  "enwiki": "Tongariro National Park",
+  "zhwiki": "東格里羅國家公園",
+  "at": [
+   175.5833,
+   -39.2
+  ],
+  "unesco": 421,
+  "site": "Tongariro National Park",
+  "text": true
+ },
+ "aoraki-mount-cook": {
+  "q": "Q5059",
+  "enwiki": "Aoraki / Mount Cook",
+  "zhwiki": "奧拉基/庫克山",
+  "at": [
+   170.1419,
+   -43.595
+  ],
+  "unesco": 551,
+  "site": "Te Wahipounamu – South West New Zealand",
+  "text": true
+ },
+ "franz-josef-glacier": {
+  "q": "Q673150",
+  "enwiki": "Franz Josef Glacier",
+  "zhwiki": "法蘭士·約瑟夫冰川",
+  "at": [
+   170.2,
+   -43.475
+  ],
+  "unesco": 551,
+  "site": "Te Wahipounamu – South West New Zealand",
+  "text": true
+ },
+ "waitomo-caves": {
+  "q": "Q7960635",
+  "enwiki": "Waitomo Glowworm Cave",
+  "at": [
+   175.1036,
+   -38.2608
+  ],
+  "text": true
+ },
+ "wai-o-tapu": {
+  "q": "Q1139689",
+  "enwiki": "Waiotapu",
+  "zhwiki": "怀奥塔普",
+  "at": [
+   176.3697,
+   -38.3594
+  ],
+  "text": true
+ },
+ "blue-mountains": {
+  "q": "Q667529",
+  "enwiki": "Blue Mountains (New South Wales)",
+  "zhwiki": "藍山 (澳大利亞)",
+  "at": [
+   150.35,
+   -33.6
+  ],
+  "unesco": 917,
+  "site": "Greater Blue Mountains Area",
+  "text": true
+ },
+ "kakadu": {
+  "q": "Q189657",
+  "enwiki": "Kakadu National Park",
+  "zhwiki": "卡卡杜国家公园",
+  "at": [
+   132.5195,
+   -13.0055
+  ],
+  "unesco": 147,
+  "site": "Kakadu National Park",
+  "text": true
+ },
+ "purnululu": {
+  "q": "Q679568",
+  "enwiki": "Purnululu National Park",
+  "zhwiki": "波奴魯魯國家公園",
+  "at": [
+   128.5461,
+   -17.4488
+  ],
+  "unesco": 1094,
+  "site": "Purnululu National Park",
+  "text": true
+ },
+ "shark-bay": {
+  "q": "Q217487",
+  "enwiki": "Shark Bay",
+  "zhwiki": "鯊魚灣",
+  "at": [
+   113.942,
+   -25.7912
+  ],
+  "unesco": 578,
+  "site": "Shark Bay, Western Australia",
+  "text": true
+ },
+ "kgari": {
+  "q": "Q134905",
+  "enwiki": "K'gari",
+  "zhwiki": "弗雷澤島",
+  "at": [
+   153.15,
+   -25.24
+  ],
+  "unesco": 630,
+  "site": "K’gari",
+  "text": true
+ },
+ "lake-eyre": {
+  "q": "Q179970",
+  "enwiki": "Kati Thanda–Lake Eyre",
+  "zhwiki": "艾爾湖",
+  "at": [
+   137.2963,
+   -28.406
+  ],
+  "text": true
+ },
+ "wave-rock": {
+  "q": "Q1754627",
+  "enwiki": "Wave Rock",
+  "zhwiki": "波浪岩",
+  "at": [
+   118.8983,
+   -32.4439
+  ],
+  "text": true
+ },
+ "the-pinnacles": {
+  "q": "Q2415778",
+  "enwiki": "The Pinnacles (Western Australia)",
+  "at": [
+   115.1575,
+   -30.6058
+  ],
+  "text": true
+ },
+ "rock-islands-palau": {
+  "q": "Q1068224",
+  "enwiki": "Rock Islands",
+  "zhwiki": "罗克群岛",
+  "at": [
+   134.35,
+   7.25
+  ],
+  "unesco": 1386,
+  "site": "Rock Islands Southern Lagoon",
+  "text": true
+ },
+ "bora-bora": {
+  "q": "Q183113",
+  "enwiki": "Bora Bora",
+  "zhwiki": "博拉博拉島",
+  "at": [
+   -151.736,
+   -16.498
+  ],
+  "text": true
+ },
+ "mount-yasur": {
+  "q": "Q392766",
+  "enwiki": "Mount Yasur",
+  "at": [
+   169.4417,
+   -19.5333
+  ],
   "text": true
  },
  "iguazu-falls": {

@@ -1,5 +1,6 @@
-import { isTraffic } from '@/core/schema'
+import { isLandmark, isTraffic } from '@/core/schema'
 import { VERBATIM_KEYS } from '@/core/traffic'
+import { LANDMARK_VERBATIM } from '@/core/landmark'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { loadContent } from '../../build/content-loader'
 import { isChinese, plural, tr } from '@/core/i18n'
@@ -52,8 +53,8 @@ describe('英文版書籍', () => {
     expect([...en.translated].sort()).toEqual(books.map((b) => b.id).sort())
     for (const b of books) {
       const e = en.books.find((x) => x.id === b.id)!
-      // 官方編號、當地名稱與條文出處保留原文
-      const metadata = Object.fromEntries(Object.entries(e.metadata).filter(([k]) => !isTraffic(b.type) || !VERBATIM_KEYS.includes(k)))
+      // 官方編號、當地名稱、條文出處與照片作者保留原文
+      const metadata = Object.fromEntries(Object.entries(e.metadata).filter(([k]) => !(isTraffic(b.type) ? VERBATIM_KEYS : isLandmark(b.type) ? LANDMARK_VERBATIM : []).includes(k)))
       expect(HAN.test(JSON.stringify([e.title, e.summary, e.coreIdea, e.tags, metadata, e.chapters, e.relationships, e.evidence])), b.id).toBe(false)
       expect({ ...e, title: 0, summary: 0, coreIdea: 0, tags: 0, metadata: 0, chapters: 0, relationships: 0, evidence: 0 })
         .toEqual({ ...b, title: 0, summary: 0, coreIdea: 0, tags: 0, metadata: 0, chapters: 0, relationships: 0, evidence: 0 })

@@ -12,6 +12,7 @@ import { MapCanvas, type MapHandle } from '@/history/MapCanvas'
 import type { Layer } from '@/history/style'
 import { liveParams, stillAt, useBaseMap } from '@/history/useHistory'
 import { LayerSwitcher } from './common'
+import { LandmarkPhoto } from './LandmarkPhoto'
 import { countKinds, filterLandmarks, toLandmarks, type Landmark } from './landmarks'
 import { CONTINENT_BOX, CONTINENTS } from './layers'
 
@@ -163,6 +164,7 @@ function Detail({ l }: { l: Landmark }) {
         <div className="w-20 shrink-0"><BookCover book={l.book} /></div>
         <div className="min-w-0"><h2 className="text-2xl leading-tight">{l.title}</h2>{l.englishTitle !== l.title && <p className="mt-0.5 text-sm text-ink-2">{l.englishTitle}</p>}<p className="mt-1.5 text-sm text-ink-2"><span aria-hidden className="mr-2 inline-block size-3 rounded-full align-[-1px]" style={{ background: l.pin.color }} />{l.pin.note}</p></div>
       </div>
+      {l.photo && <LandmarkPhoto key={l.id} photo={l.photo} title={l.title} caption={l.photoCaption} className="mt-4" />}
       <p className="mt-4">{l.summary}</p>
       <dl className="mt-4 grid grid-cols-[6rem_minmax(0,1fr)] gap-x-3 gap-y-2 text-sm">
         {l.formed && <><dt className="text-ink-3">{isNatural(l.kind) ? tr('形成', 'Formed') : tr('年代', 'Date')}</dt><dd>{l.formed}</dd></>}

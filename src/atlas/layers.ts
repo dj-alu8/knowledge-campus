@@ -64,5 +64,5 @@ export const ATLAS_LAYERS: readonly AtlasLayer[] = [
   planned('economy', tr('經濟', 'Economy'), tr('產業與貨幣', 'Industries and currencies'), Coins),
   planned('transportation', tr('運輸', 'Transportation'), tr('鐵路、港口與航線', 'Railways, ports and air routes'), Bus),
 ]
-export const CONTINENT_BOX: Record<string, [number, number, number, number]> = { asia: [60, -10, 150, 52], europe: [-11, 36, 40, 64], americas: [-130, -45, -35, 60], oceania: [110, -48, 180, 0], africa: [-20, -35, 52, 37] }
+export const CONTINENT_BOX: Record<string, [number, number, number, number]> = { asia: [60, -10, 150, 52], europe: [-11, 36, 40, 64], americas: [-130, -45, -35, 60], oceania: [110, -48, 180, 12], africa: [-20, -35, 52, 37] }
 export const CONTINENTS: Record<string, string> = { asia: tr('亞洲', 'Asia'), europe: tr('歐洲', 'Europe'), americas: tr('美洲', 'Americas'), oceania: tr('大洋洲', 'Oceania'), africa: tr('非洲', 'Africa') }

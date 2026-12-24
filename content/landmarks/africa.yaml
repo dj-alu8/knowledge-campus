@@ -1,0 +1,532 @@
+# 世界景觀：非洲。格式見 CONTENT_GUIDE.md「景觀景點」；修改後執行 node scripts/landmarks/verify.mjs 重新核對。
+- id: great-zimbabwe
+  zh: 大辛巴威遺址
+  en: Great Zimbabwe Ruins
+  wiki: Great Zimbabwe
+  k: ancient
+  cont: africa
+  cc: [ZWE]
+  c: 辛巴威
+  C: Zimbabwe
+  i: 1
+  d: 11 至 15 世紀陸續建造
+  D: Built from the 11th to the 15th century
+  s: 辛巴威東南部丘陵上的石造古城，石牆不用灰漿砌成，國名「辛巴威」就來自這裡。
+  S: A stone city in the hills of south-eastern Zimbabwe, with walls laid without mortar. The country takes its name from it.
+  o: 紹納人的祖先約在西元 1000 年起定居於此，11 世紀開始建造石造建築，持續超過 300 年。居民以農耕和養牛為生，13 世紀起這裡成為大辛巴威王國的首都。城市在 16 或 17 世紀遭到廢棄。
+  O: Ancestral Shona people settled here from around 1000 AD. Stone building began in the 11th century and went on for more than 300 years. The people lived by farming and cattle, and from the 13th century the city was the capital of the Kingdom of Great Zimbabwe. It was abandoned in the 16th or 17th century.
+  l: 遺址分成山丘、山谷與大圍場三部分。大圍場的石牆高達 11 公尺，裡面有一座 9 公尺高的錐形塔。這裡還出土了八件皂石雕成的「辛巴威鳥」。
+  L: The site falls into the Hill Complex, the Valley Complex and the Great Enclosure. The walls of the Great Enclosure stand 11 m high and surround a conical tower 9 m tall. Eight carved soapstone “Zimbabwe Birds” were found here.
+  n: 殖民時期的政府不願承認這是非洲人自己建造的，還向考古學家施壓。各建築群的用途與人口數至今仍有不同看法，過去估計最多約 20,000 人，近年的研究認為不超過 10,000 人。
+  N: The colonial government refused to accept that Africans had built the city and put pressure on archaeologists. The purpose of each complex and the size of the population are still debated. Earlier estimates suggested about 20,000 people, while a recent study puts the peak at no more than 10,000.
+  rel:
+    related: [great-zimbabwe-city, victoria-falls]
+- id: karnak
+  zh: 卡納克神廟
+  en: Karnak Temple Complex
+  wiki: Karnak
+  k: ancient
+  also: [sacred]
+  cont: africa
+  cc: [EGY]
+  c: 埃及
+  C: Egypt
+  i: 1
+  d: 中王國時期動工，擴建到托勒密王朝
+  D: Begun in the Middle Kingdom and extended into the Ptolemaic period
+  s: 路克索附近的大型神廟群，主要供奉阿蒙神，是古城底比斯的宗教中心。
+  S: A vast group of temples near Luxor, dedicated above all to the god Amun and the religious heart of ancient Thebes.
+  o: 建造工程始於中王國的辛努塞爾特一世，之後歷代法老不斷加蓋，一直持續到托勒密王朝。現存建築大多屬於新王國時期。底比斯在第十一王朝以後地位上升，當地的阿蒙神也隨之成為重要的神，神廟規模因此越來越大。
+  O: Work began under Senusret I in the Middle Kingdom, and later pharaohs kept adding to it until the Ptolemaic period. Most of what stands today dates from the New Kingdom. Thebes rose in importance from the Eleventh Dynasty, its local god Amun rose with it, and the temple grew ever larger.
+  l: 多柱大廳有 134 根巨柱，排成 16 列，其中 12 根高達 21 公尺。站在柱間往上看，最能感受它的尺度。
+  L: The Great Hypostyle Hall holds 134 massive columns in 16 rows, and 12 of them are 21 m tall. Stand between them and look up to feel the scale.
+  n: 整個遺址分成四區，一般遊客看到的是最大的阿蒙-拉區，其他三區沒有對外開放。
+  N: The site has four main parts. Visitors normally see the largest, the Precinct of Amun-Re, while the other three are closed to the public.
+  rel:
+    related: [thebes-egypt, valley-of-the-kings, abu-simbel, new-kingdom-egypt]
+- id: valley-of-the-kings
+  zh: 帝王谷
+  en: Valley of the Kings
+  wiki: Valley of the Kings
+  k: ancient
+  cont: africa
+  cc: [EGY]
+  c: 埃及
+  C: Egypt
+  i: 1
+  d: 新王國時期，使用將近 500 年
+  D: Used for nearly 500 years in the New Kingdom
+  s: 尼羅河西岸的乾谷，新王國的法老與權貴在岩壁中開鑿陵墓。
+  S: A dry valley on the west bank of the Nile where pharaohs and nobles of the New Kingdom had tombs cut into the rock.
+  o: 第十八到第二十王朝的統治者不再建造金字塔，改在底比斯對岸的山谷中鑿墓。谷地上方的山峰形似金字塔，位置偏僻，也方便專責的警衛看守。山谷由石灰岩與較軟的泥灰岩構成，是更新世的降雨從高原切割出來的。
+  O: Rulers of the Eighteenth to Twentieth Dynasties gave up pyramids and cut tombs in a valley across the river from Thebes. The peak above it looks like a pyramid, and the isolated site was easier for the tomb police to guard. The valley is made of limestone with softer layers of marl and was carved out of the plateau by rain in the Pleistocene.
+  l: 目前已知 65 座墓與墓室。KV5 為拉美西斯二世的兒子們而建，有超過 120 個房間。壁畫描繪神話與來世的旅程。
+  L: The valley is known to hold 65 tombs and chambers. KV5, made for the sons of Ramesses II, has more than 120 rooms. Wall scenes show myths and beliefs about the afterlife.
+  n: 幾乎所有陵墓在古代就已遭盜掘。1922 年發現的圖坦卡門墓使這裡舉世聞名。偶發的山洪會把碎石沖進墓中，是保存上的難題。
+  N: Almost all the tombs were robbed in antiquity. The discovery of the tomb of Tutankhamun in 1922 made the valley world famous. Occasional flash floods wash debris into the tombs and make conservation difficult.
+  un: Karnak
+  rel:
+    related: [karnak, discovery-of-tutankhamun, ramesses-ii, giza-pyramid-complex]
+- id: aksum-obelisk
+  zh: 阿克蘇姆方尖碑
+  en: Obelisk of Axum
+  wiki: Obelisk of Axum
+  k: ancient
+  cont: africa
+  cc: [ETH]
+  c: 衣索比亞
+  C: Ethiopia
+  i: 2
+  d: 約西元 4 世紀
+  D: About the 4th century AD
+  s: 阿克蘇姆王國留下的巨石碑，高 24 公尺、重 160 公噸，曾被運往羅馬，後來歸還。
+  S: A giant stele of the Kingdom of Aksum, 24 m tall and weighing 160 tonnes, that was taken to Rome and later returned.
+  o: 這類石碑推測是地下墓室的標記，最大的屬於王室，表面刻有假門與多層假窗。立碑是阿克蘇姆很古老的習俗，最後一座大概是 4 世紀的埃扎納王石碑。
+  O: Steles of this kind are thought to mark underground burial chambers. The largest belonged to royal tombs and were carved with false doors and several storeys of false windows. Raising steles was a very old custom at Axum, and the last was probably that of King Ezana in the 4th century.
+  l: 碑身像一棟多層樓房，底部有兩扇假門，頂端是半圓形。附近的石碑區還有數百座較小、較粗糙的石碑可以對照。
+  L: The shaft looks like a tall building, with two false doors at the base and a semi-circular top. Hundreds of smaller and rougher steles stand in the fields nearby for comparison.
+  n: 義大利占領期間於 1937 年把它切成三段運到羅馬。碑體在 2005 年分批空運回國，2008 年重新立起。嚴格說來它是石碑，不是埃及式的方尖碑。
+  N: During the Italian occupation it was cut into three pieces and taken to Rome in 1937. The pieces were flown home in 2005 and the monument was raised again in 2008. Strictly speaking it is a stele, not an Egyptian obelisk.
+  un: Axum
+  rel:
+    related: [kingdom-of-aksum, ezana-conversion, lalibela-churches]
+- id: meroe-pyramids
+  zh: 麥羅埃金字塔
+  en: Pyramids of Meroë
+  wiki: Meroë
+  k: ancient
+  cont: africa
+  cc: [SDN]
+  c: 蘇丹
+  C: Sudan
+  i: 2
+  d: 約西元前 300 年至西元 350 年
+  D: About 300 BC to 350 AD
+  s: 蘇丹尼羅河東岸的庫施王國古都，留有超過兩百座努比亞式金字塔。
+  S: An ancient capital of the Kingdom of Kush on the east bank of the Nile in Sudan, with more than two hundred Nubian pyramids.
+  o: 庫施王國的都城原本在北方的納帕塔。埃及軍隊洗劫納帕塔後，國王阿斯佩爾塔可能在西元前 591 年前後南遷到麥羅埃。這裡靠近夏季降雨帶，有鐵礦與硬木，也通往紅海商路。王室墓地後來也移到這裡，歷代國王與王后葬在金字塔下。
+  O: The capital of Kush was first at Napata, farther north. King Aspelta moved it to Meroë, possibly about 591 BC, after an Egyptian army sacked Napata. Meroë lay on the edge of the summer rains, had iron ore and hardwood, and gave access to routes to the Red Sea. The royal cemetery later moved here too, and kings and queens were buried in its pyramids.
+  l: 金字塔分成三群，比例與埃及的不同，具有獨特的努比亞式外形。許多已經殘破。
+  L: The pyramids stand in three groups. Their size and proportions are distinctly Nubian and unlike those of Egypt. Many are in ruins.
+  rel:
+    related: [kingdom-of-kush, giza-pyramid-complex, abu-simbel]
+- id: leptis-magna
+  zh: 大萊普提斯
+  en: Leptis Magna
+  wiki: Leptis Magna
+  k: ancient
+  cont: africa
+  cc: [LBY]
+  c: 利比亞
+  C: Libya
+  i: 2
+  d: 西元前 7 世紀建城，塞維魯皇帝時期大幅擴建
+  D: Founded in the 7th century BC and greatly expanded under Septimius Severus
+  s: 利比亞海岸的古城，羅馬皇帝塞維魯的故鄉，是保存最好的羅馬遺址之一。
+  S: An ancient city on the Libyan coast, birthplace of the Roman emperor Septimius Severus and one of the best-preserved Roman sites.
+  o: 它最初是布匿人的聚落，布匿戰爭後逐漸納入羅馬的勢力。出身本地的塞維魯在 193 年成為皇帝後大力擴建。之後城市屢遭柏柏人襲擊，439 年落入汪達爾人手中，7 世紀遭到廢棄。沙丘把它掩埋起來，反而保存了建築。
+  O: It began as a Punic settlement and came under Roman influence after the Punic Wars. Septimius Severus, who was born here, became emperor in 193 and expanded the city on a grand scale. Berber raids later weakened it, the Vandals took it in 439, and it was abandoned in the 7th century. Sand dunes then buried and preserved its buildings.
+  l: 塞維魯凱旋門是最早出土的建築之一。1920 年代起，義大利考古學家把城市從沙中挖出。
+  L: The Arch of Septimius Severus was one of the first buildings uncovered. Italian archaeologists began digging the city out of the sand in the 1920s.
+  rel:
+    related: [roman-empire, carthage, el-jem-amphitheatre]
+- id: timbuktu-old-city
+  zh: 廷巴克圖古城
+  en: Old City of Timbuktu
+  wiki: Timbuktu
+  k: sacred
+  also: [ancient]
+  cont: africa
+  cc: [MLI]
+  c: 馬利
+  C: Mali
+  i: 1
+  d: 12 世紀初成為常年聚落
+  D: A permanent settlement from the early 12th century
+  s: 撒哈拉南緣的古城，靠鹽、黃金與象牙貿易致富，曾是伊斯蘭學術重鎮。
+  S: An old city on the southern edge of the Sahara that grew rich on salt, gold and ivory and became a centre of Islamic learning.
+  o: 它起初是季節性聚落，12 世紀初成為常年城鎮，14 世紀初併入馬利帝國。曼薩穆薩約在 1325 年到訪後，商路與學者都往這裡集中。1468 年桑海帝國將它納入版圖，1591 年摩洛哥軍隊又擊敗桑海。
+  O: It began as a seasonal camp, became permanent early in the 12th century and joined the Mali Empire early in the 14th. After Mansa Musa visited around 1325, trade and scholars gathered here. The Songhai Empire absorbed it in 1468, and a Moroccan army defeated the Songhai in 1591.
+  l: 城中有三座著名的清真寺：津加里貝爾、桑科雷與西迪·葉海亞。津加里貝爾清真寺建於 1327 年。
+  L: The city has three famous mosques, Djinguereber, Sankoré and Sidi Yahya. The Djinguereber Mosque was built in 1327.
+  n: 2012 年武裝團體占領城市並破壞聖陵，同年被列入瀕危世界遺產。戰火前已有約 28,000 份手稿被送往安全處。
+  N: Armed groups seized the city in 2012 and destroyed shrines, and it was placed on the List of World Heritage in Danger that year. About 28,000 manuscripts had been moved to safety before the attack on the library that held them.
+  rel:
+    related: [timbuktu-city, mali-empire, songhai-empire, mansa-musa-pilgrimage, great-mosque-of-djenne, trans-saharan-trade]
+- id: carthage-ruins
+  zh: 迦太基遺址
+  en: Archaeological Site of Carthage
+  wiki: Archaeological site of Carthage
+  k: ancient
+  cont: africa
+  cc: [TUN]
+  c: 突尼西亞
+  C: Tunisia
+  i: 2
+  d: 布匿時期建城，羅馬時期重建
+  D: A Punic city, rebuilt in Roman times
+  s: 突尼斯灣畔的古城遺址，曾是羅馬最大對手迦太基的首都。
+  S: The remains of an ancient city on the Gulf of Tunis, once the capital of Carthage, the great rival of Rome.
+  o: 迦太基位在地中海東西兩個海盆之間，三面環海，易守難攻，也利於貿易。它與羅馬的布匿戰爭從西元前 264 年打到前 146 年，最後城市被毀。羅馬人後來在原址重建，成為北非的重要城市。古城衰落後，大理石與石材長期被拆走。
+  O: Carthage stood where the two basins of the Mediterranean meet, with the sea on three sides, easy to defend and well placed for trade. The Punic Wars with Rome ran from 264 BC to 146 BC and ended with its destruction. The Romans later rebuilt the city, which became important again. After its decline, marble and stone were carried away for centuries.
+  l: 比爾薩山是布匿時代的城市中心。遺址中可以看到布匿時期的住宅區，羅馬時代則留下安東尼浴場。
+  L: Byrsa hill was the centre of the Punic city. Remains of a Punic residential quarter can be seen, and the Baths of Antoninus survive from Roman times.
+  n: 現代城市的擴張一度威脅遺址，聯合國教科文組織在 1972 至 1992 年間發起國際搶救行動。
+  N: The growth of the modern city threatened the remains, and UNESCO ran an international campaign to save them between 1972 and 1992.
+  rel:
+    related: [carthage-city, carthage, destruction-of-carthage, leptis-magna]
+- id: el-jem-amphitheatre
+  zh: 傑姆圓形競技場
+  en: Amphitheatre of El Jem
+  wiki: Amphitheatre of El Jem
+  k: ancient
+  cont: africa
+  cc: [TUN]
+  c: 突尼西亞
+  C: Tunisia
+  i: 3
+  d: 約西元 238 年
+  D: Around 238 AD
+  s: 突尼西亞的羅馬競技場，估計可容納 35,000 人，是世界上最大的競技場之一。
+  S: A Roman amphitheatre in Tunisia with an estimated capacity of 35,000, among the largest in the world.
+  o: 這裡古時是羅馬阿非利加行省的提斯德魯斯。競技場約建於 238 年，用來舉辦大型表演，是同一地點建造的第三座競技場。它建在平地上，由石塊砌成。
+  O: This was Thysdrus in the Roman province of Africa. The amphitheatre was built around 238 AD for public spectacles and is the third on the same site. It stands on flat ground and is made of stone blocks.
+  l: 長軸 148 公尺、短軸 122 公尺，外牆保存良好，可以和羅馬競技場比較。
+  L: It measures 148 m by 122 m, and its well-preserved walls invite comparison with the Colosseum in Rome.
+  n: 常有人說它由後來稱帝的總督戈爾迪安下令建造，但他在位只有幾週，這個說法並不可信。
+  N: It is often credited to the proconsul Gordian, who became emperor, but his reign lasted only a few weeks, so the claim is doubtful.
+  rel:
+    related: [colosseum, roman-empire, leptis-magna]
+- id: ait-benhaddou
+  zh: 艾本哈杜村
+  en: Aït Benhaddou
+  wiki: Aït Benhaddou
+  k: palace
+  cont: africa
+  cc: [MAR]
+  c: 摩洛哥
+  C: Morocco
+  i: 2
+  d: 11 世紀起設防，現存建築不早於 17 世紀
+  D: Fortified since the 11th century; present buildings no older than the 17th
+  s: 摩洛哥的夯土堡壘村落，位在撒哈拉通往馬拉喀什的古商道上。
+  S: A fortified village of rammed earth on the old caravan route between the Sahara and Marrakesh.
+  o: 這裡控制著翻越亞特拉斯山的少數通道之一，因此從 11 世紀起就有防禦工事。現存的建築推測都不早於 17 世紀，但沿用了幾百年來的工法。20 世紀商道失去重要性後，多數居民搬到河對岸的新村。
+  O: The site guarded one of the few routes across the Atlas Mountains and has been fortified since the 11th century. None of the present buildings is thought to be older than the 17th century, though they follow methods used for centuries. When the route lost its importance in the 20th century, most people moved to a new village across the river.
+  l: 房屋全用夯土、土磚與木材建成，塔樓上方有幾何圖案。山頂有一座大型防禦糧倉的遺跡。
+  L: The houses are built entirely of rammed earth, adobe, brick and wood, with geometric patterns on the upper walls. The remains of a large fortified granary crown the hill.
+  n: 許多電影與影集在這裡取景，包括《權力遊戲》。
+  N: Many films and series have been shot here, including Game of Thrones.
+  rel:
+    related: [trans-saharan-trade, alhambra, great-mosque-of-djenne]
+- id: fasil-ghebbi
+  zh: 法西爾蓋比皇城
+  en: Fasil Ghebbi
+  wiki: Fasil Ghebbi
+  k: palace
+  cont: africa
+  cc: [ETH]
+  c: 衣索比亞
+  C: Ethiopia
+  i: 3
+  d: 17 世紀由皇帝法西利德斯興建
+  D: Founded in the 17th century by Emperor Fasilides
+  s: 衣索比亞貢德爾的皇家城堡群，融合葡萄牙、印度與阿拉伯等建築元素。
+  S: A royal fortress in Gondar, Ethiopia, whose buildings mix Portuguese, Hindu and Arab influences.
+  o: 早期的衣索比亞皇帝沒有固定首都，帶著營帳在領土內巡行。法西利德斯打破這個傳統，在貢德爾定都並興建城堡。之後的皇帝陸續在同一片圍牆內加蓋自己的宮殿。
+  O: Earlier Ethiopian emperors had no fixed capital and moved through their lands with a camp of tents. Fasilides broke with this custom, founded Gondar as his capital and built a castle there. Later emperors added palaces of their own inside the same compound.
+  l: 圍牆內除了城堡，還有圖書館、宴會廳、馬廄與三座教堂。牆面以棕色玄武岩砌成，裝飾用當地的酒紅色凝灰岩。
+  L: Besides the castles, the compound holds a library, a banqueting hall, stables and three churches. The walls are brown basalt trimmed with wine-coloured local tuff.
+  rel:
+    related: [ethiopian-empire, lalibela-churches, simien-mountains]
+- id: elmina-castle
+  zh: 埃爾米納城堡
+  en: Elmina Castle
+  wiki: Elmina Castle
+  k: palace
+  cont: africa
+  cc: [GHA]
+  c: 迦納
+  C: Ghana
+  i: 2
+  d: 1482 年由葡萄牙人建造
+  D: Built by the Portuguese in 1482
+  s: 迦納海岸的葡萄牙城堡，撒哈拉以南現存最古老的歐洲建築，後來成為大西洋奴隸貿易的據點。
+  S: A Portuguese castle on the coast of Ghana, the oldest surviving European building in Sub-Saharan Africa and later a major stop in the Atlantic slave trade.
+  o: 葡萄牙人於 1482 年建造它，作為幾內亞灣的第一個貿易站。後來它成為大西洋奴隸貿易最重要的站點之一。荷蘭西印度公司在 1637 年奪下城堡，奴隸貿易在荷蘭統治下持續到 1814 年。1872 年轉歸英國，1957 年迦納獨立後由迦納管理。
+  O: The Portuguese built it in 1482 as the first trading post on the Gulf of Guinea. It later became one of the most important stops of the Atlantic slave trade. The Dutch West India Company captured it in 1637, and the trade went on under the Dutch until 1814. It passed to Britain in 1872 and to Ghana at independence in 1957.
+  l: 今天它是歷史遺址，也是許多非裔人士尋根與悼念的地方。參觀時可以留意貿易站與囚禁場所如何共存於同一座建築。
+  L: Today it is a historical site, and people of African descent come here to remember their ancestors. Notice how one building served both as a trading post and as a prison.
+  rel:
+    related: [portuguese-empire, ghana-independence]
+- id: suez-canal
+  zh: 蘇伊士運河
+  en: Suez Canal
+  wiki: Suez Canal
+  k: engineering
+  cont: africa
+  cc: [EGY]
+  c: 埃及
+  C: Egypt
+  i: 1
+  d: 1869 年 11 月 17 日通航
+  D: Opened on 17 November 1869
+  s: 連接地中海與紅海的人工水道，船隻不必再繞過非洲南端。
+  S: An artificial waterway joining the Mediterranean and the Red Sea, sparing ships the voyage around Africa.
+  o: 法國外交官雷賽布在 1858 年成立公司，隔年動工，1869 年通航。因為兩端海面沒有明顯落差，運河不需要船閘，海水可以自由流動。初建時長 164 公里、深 8 公尺，歷次擴建後長 193.3 公里、深 24 公尺。
+  O: The French diplomat Ferdinand de Lesseps formed a company in 1858, digging began the next year and the canal opened in 1869. It has no locks, and seawater flows freely through it. At first it was 164 km long and 8 m deep. After several enlargements it is 193.3 km long and 24 m deep.
+  l: 從岸邊看，巨大的貨輪像在沙漠中航行。
+  L: From the banks, huge cargo ships seem to sail through the desert.
+  n: 1967 年戰爭後運河關閉到 1975 年。2021 年貨輪長賜號擱淺，堵住整條航道。
+  N: The canal was closed from the war of 1967 until 1975. In 2021 the container ship Ever Given ran aground and blocked it completely.
+  rel:
+    related: [opening-of-suez-canal, suez-crisis, panama-canal]
+- id: drakensberg
+  zh: 龍山山脈
+  en: Drakensberg
+  wiki: Drakensberg
+  k: landform
+  cont: africa
+  cc: [ZAF, LSO]
+  c: 南非、賴索托
+  C: South Africa, Lesotho
+  i: 1
+  d: 玄武岩約 1.8 億年前噴發，之後崖壁逐漸後退
+  D: Basalt erupted about 180 million years ago; the cliffs have been retreating since the continent split
+  s: 南部非洲大斷崖的東段，綿延超過 1,000 公里，最高峰 3,482 公尺。
+  S: The eastern part of the Great Escarpment of southern Africa, more than 1,000 km long and 3,482 m at its highest.
+  o: 約 2 億年前，這裡在沙漠環境中堆積出砂岩；約 1.8 億年前，大量玄武岩熔岩覆蓋其上。岡瓦納大陸約在 1.5 億年前分裂，陸地邊緣隆起形成陡崖。此後侵蝕使崖壁從海岸逐漸往內陸後退，堅硬的玄武岩留在頂部形成高牆。
+  O: Sandstone was laid down here under desert conditions about 200 million years ago, and thick basalt lava covered it about 180 million years ago. When Gondwana broke up about 150 million years ago, the edge of the land bulged and formed steep walls. Erosion has since driven the cliffs inland from the coast, with hard basalt standing as a rampart on top.
+  l: 玄武岩下方較軟的砂岩有許多洞穴，保存了大量桑人岩畫。這一帶的岩畫估計有 35,000 至 40,000 幅。
+  L: Caves in the softer sandstone below the basalt shelter paintings by the San. This part of the range has between 35,000 and 40,000 works of rock art.
+  n: 南非語名稱意為「龍之山」，祖魯語則稱為 uKhahlamba。
+  N: The Afrikaans name means “Dragons’ Mountains”. In Zulu the range is uKhahlamba.
+  un: Maloti-Drakensberg Park
+  rel:
+    related: [table-mountain, simien-mountains, tassili-najjer]
+- id: simien-mountains
+  zh: 塞米恩山脈
+  en: Simien Mountains
+  wiki: Simien Mountains
+  k: volcano
+  also: [landform]
+  cont: africa
+  cc: [ETH]
+  c: 衣索比亞
+  C: Ethiopia
+  i: 2
+  d: 約 4,000 萬至 2,500 萬年前的熔岩堆積
+  D: Lava poured out between about 40 and 25 million years ago
+  s: 衣索比亞北部的高山，峭壁深谷由古老的盾狀火山侵蝕而成，最高峰 4,550 公尺。
+  S: High mountains in northern Ethiopia, cut from an ancient shield volcano into cliffs and deep valleys and reaching 4,550 m.
+  o: 在東非裂谷形成之前，大量玄武岩熔岩一層層湧出，堆成約 3,000 公尺厚的岩層，構成一座巨大的盾狀火山。後來流水與侵蝕把它切開，留下高原、尖峰與長長的斷崖。
+  O: Before the Rift Valley formed, basalt lava poured out in sheet after sheet, building a pile about 3,000 m thick and a huge shield volcano. Erosion then cut it apart into plateaus, pinnacles and a long escarpment.
+  l: 山中住著只分布在這裡的瓦利亞野山羊，也有以草為食的獅尾狒，以及少數衣索比亞狼。
+  L: The Walia ibex lives only here. The mountains are also home to the gelada, a primate that feeds on grass, and a few Ethiopian wolves.
+  n: 這裡是熱帶非洲少數固定降雪的地方之一。
+  N: This is one of the few places in tropical Africa where snow falls regularly.
+  un: Simien Mountains National Park
+  rel:
+    related: [drakensberg, fasil-ghebbi, mount-kilimanjaro]
+- id: tassili-najjer
+  zh: 阿傑爾高原
+  en: Tassili n'Ajjer
+  wiki: Tassili n'Ajjer
+  k: landform
+  also: [ancient]
+  cont: africa
+  cc: [DZA]
+  c: 阿爾及利亞
+  C: Algeria
+  i: 2
+  d: 砂岩高原長期侵蝕而成；岩畫多屬新石器時代
+  D: A sandstone plateau shaped by long erosion; much of the art is Neolithic
+  s: 撒哈拉中的砂岩高原，有成片石林、天然拱門，以及大量史前岩畫。
+  S: A sandstone plateau in the Sahara with forests of rock, natural arches and a wealth of prehistoric art.
+  o: 高原主要由砂岩構成。侵蝕把岩層切成石柱與深谷，東南部形成近 300 座天然石拱。岩石表面有一層金屬氧化物，稱為沙漠漆，使顏色從暗紅到近乎黑色。
+  O: The plateau is mostly sandstone. Erosion cut it into pillars and deep gorges and left nearly 300 natural arches in the south-east. A thin coat of metallic oxides called desert varnish colours the rock from dull red to near-black.
+  l: 目前已辨識約 15,000 幅圖像，畫著羚羊、鱷魚、牛群以及狩獵與舞蹈的人。這些動物說明撒哈拉過去比現在濕潤。
+  L: About 15,000 images have been identified, showing antelopes, crocodiles, cattle herds and people hunting and dancing. The animals point to a time when the Sahara was wetter.
+  n: 20 世紀中葉洛特的考察隊常受批評，被指為了描摹而使岩畫變亮，造成無法復原的褪色，也被指偽造部分圖像。
+  N: The expeditions led by Lhote have been heavily criticised for damaging paintings while tracing them and accused of faking some images.
+  rel:
+    related: [sahara, drakensberg, richat-structure]
+- id: dallol
+  zh: 達洛爾熱液區
+  en: Dallol
+  wiki: Dallol (hydrothermal system)
+  k: volcano
+  cont: africa
+  cc: [ETH]
+  c: 衣索比亞
+  C: Ethiopia
+  i: 2
+  d: 年代不明；最近一次形成火口的噴發在 1926 年
+  D: Age unknown; the latest crater-forming eruption was in 1926
+  s: 達納基爾窪地中的熱液區，黃綠色的強酸池與鹽柱像外星地表。
+  S: A hydrothermal field in the Danakil Depression whose yellow and green acid pools and salt pillars look like another planet.
+  o: 這裡的地下有海水蒸發留下的厚鹽層。玄武岩漿侵入鹽層，把它向上頂起，並加熱地下水。熱水溶解鹽與礦物後湧出地表，冷卻時沉澱成色彩鮮豔的結晶。1926 年的蒸氣噴發炸出一個直徑 30 公尺的火口。
+  O: Thick salt left by evaporated seawater lies underground here. Basaltic magma pushed into the salt, lifted it into a dome and heated the groundwater. The hot water dissolves salt and minerals, then drops them as bright crystals at the surface. A steam-driven eruption in 1926 blew out a crater 30 m across.
+  l: 黃色、赭色與棕色主要來自鐵等雜質，較老的泉口因氧化而變成深棕色。
+  L: Yellow, ochre and brown come from iron and other impurities. Older, inactive springs turn dark brown as they oxidise.
+  n: 這裡是地球上最熱、最乾燥的地方之一，池水的 pH 值小於 1，低於海平面約 125 公尺。
+  N: This is one of the hottest and driest places on Earth. The pools have pH values below 1, and the land lies about 125 m below sea level.
+  rel:
+    related: [yellowstone, wai-o-tapu, salar-de-uyuni]
+- id: mount-nyiragongo
+  zh: 尼拉貢戈火山
+  en: Mount Nyiragongo
+  wiki: Mount Nyiragongo
+  k: volcano
+  cont: africa
+  cc: [COD]
+  c: 剛果民主共和國
+  C: Democratic Republic of the Congo
+  i: 2
+  d: 活火山，最近一次大噴發在 2021 年
+  D: An active volcano that last had a major eruption in 2021
+  s: 維龍加山脈的活火山，高 3,470 公尺，火口常有熔岩湖。
+  S: An active volcano in the Virunga Mountains, 3,470 m high, whose crater often holds a lava lake.
+  o: 它位在東非裂谷的西支，地殼在這裡被拉開，岩漿得以上升。這座火山的熔岩含矽量極低，異常稀薄，可以高速流下山坡，也容易在火口積成熔岩湖。
+  O: It stands on the western branch of the East African Rift, where the crust is pulled apart and magma can rise. Its lava has very little silica and is unusually fluid, so it can race downhill and collect as a lake in the crater.
+  l: 主火口寬約兩公里，內壁有兩層冷卻的熔岩平台，標示熔岩湖過去的高度。
+  L: The main crater is about two kilometres wide. Two benches of cooled lava on its walls mark former levels of the lake.
+  n: 1977 年火口壁破裂，熔岩湖不到一小時就流光。2002 年與 2021 年的熔岩都逼近或流入戈馬市，2021 年至少造成 32 人死亡。
+  N: In 1977 the crater wall fractured and the lake drained in less than an hour. Lava reached the city of Goma in 2002, and the eruption of 2021 led to at least 32 deaths.
+  un: Virunga National Park
+  rel:
+    related: [kilauea, mount-kilimanjaro, mount-yasur]
+- id: mount-kenya
+  zh: 肯亞山
+  en: Mount Kenya
+  wiki: Mount Kenya
+  k: volcano
+  also: [landform]
+  cont: africa
+  cc: [KEN]
+  c: 肯亞
+  C: Kenya
+  i: 2
+  d: 上新世至更新世活動的火山，現已熄滅
+  D: Active in the Plio-Pleistocene and now extinct
+  s: 非洲第二高峰，海拔 5,199 公尺，是被冰川削尖的古老火山，國名也由此而來。
+  S: Africa’s second-highest mountain at 5,199 m, an old volcano sharpened by glaciers, which gave the country its name.
+  o: 東非裂谷張開約 300 萬年後，這座層狀火山開始形成，原本可能高達 7,000 公尺。熄滅後，它在冰河時期長期覆蓋冰帽，冰川磨掉山頂，留下由火山通道岩石構成的尖峰與放射狀山谷。
+  O: This stratovolcano rose about 3 million years after the East African Rift opened and may once have been 7,000 m high. After it died, an ice cap covered it for thousands of years. Glaciers wore away the summit and left jagged peaks and valleys that spread out like spokes.
+  l: 從山腳往上，會依序看到農田、森林與高山植被。冰川外側的冰磧堆標出古代冰川的範圍。
+  L: Climbing from the base, you pass farmland, forest and high-mountain plants. Ridges of moraine show how far the glaciers once reached.
+  n: 山上的冰川正快速退縮，預計不到 30 年就會消失。這座山離赤道只有約 16.5 公里。
+  N: The glaciers are shrinking fast and are expected to vanish in less than 30 years. The mountain is only 16.5 km from the equator.
+  un: Mount Kenya National Park
+  rel:
+    related: [mount-kilimanjaro, ngorongoro, simien-mountains]
+- id: lake-malawi
+  zh: 馬拉威湖
+  en: Lake Malawi
+  wiki: Lake Malawi
+  k: water
+  cont: africa
+  cc: [MWI, MOZ, TZA]
+  c: 馬拉威、莫三比克、坦尚尼亞
+  C: Malawi, Mozambique, Tanzania
+  i: 2
+  d: 湖盆約 860 萬年前開始形成
+  D: The basin began to form about 8.6 million years ago
+  s: 東非裂谷最南端的大湖，最深 706 公尺，魚類種數居全球湖泊之冠。
+  S: The southernmost great lake of the East African Rift, 706 m deep, with more species of fish than any other lake.
+  o: 非洲板塊正沿著東非裂谷分裂成兩塊，地面沉陷成狹長的谷地，積水成湖。湖盆約在 860 萬年前開始形成，約 450 萬年前首次出現深水環境。水位曾經大幅升降，有時幾乎乾涸。
+  O: The African plate is splitting in two along the rift, and the sinking ground left a long, narrow valley that filled with water. The basin began to form about 8.6 million years ago, and deep water first appeared about 4.5 million years ago. The level has swung widely since, and at times the lake almost dried out.
+  l: 湖中至少有 700 種慈鯛，由少數祖先快速分化而來，是研究演化的重要例子。
+  L: At least 700 species of cichlid live here. They evolved within the lake and are a classic case of rapid evolution.
+  n: 湖水長年分層，上下不混合。它在坦尚尼亞稱為尼亞薩湖。
+  N: The water stays in layers that do not mix. In Tanzania the lake is called Lake Nyasa.
+  un: Lake Malawi National Park
+  rel:
+    related: [lake-baikal, galapagos-islands, victoria-falls]
+- id: tsingy-de-bemaraha
+  zh: 貝馬拉哈石林
+  en: Tsingy de Bemaraha
+  wiki: Tsingy de Bemaraha National Park
+  k: karst
+  cont: africa
+  cc: [MDG]
+  c: 馬達加斯加
+  C: Madagascar
+  i: 2
+  d: 石灰岩高原受地下水與雨水長期溶蝕
+  D: Limestone plateaus long dissolved by groundwater and rain
+  s: 馬達加斯加西部的石灰岩針林，岩尖銳利密集，人幾乎無法行走。
+  S: A forest of limestone needles in western Madagascar, so sharp and dense that walking is almost impossible.
+  o: 地下水從下方掏空石灰岩高原，形成洞穴與裂隙。垂直與水平方向的侵蝕疊加起來，把岩體切成一片片細長的石針。
+  O: Groundwater undercut the limestone plateau and gouged out caves and fissures. Vertical and horizontal erosion then combined to slice the rock into slender blades and needles.
+  l: 同一根石針的頂端、側面與底部各有不同的生態，許多動植物只生活在其中很小的範圍。
+  L: The top, sides and base of a single needle form different habitats, and many plants and animals live only in one tiny niche.
+  n: 「Tsingy」是馬拉加斯語，可譯為「不能赤腳行走的地方」。
+  N: Tsingy is a Malagasy word that can be translated as “where one cannot walk barefoot”.
+  un: Tsingy de Bemaraha Strict Nature Reserve
+  rel:
+    related: [avenue-of-the-baobabs, wulingyuan, li-river]
+- id: fish-river-canyon
+  zh: 魚河峽谷
+  en: Fish River Canyon
+  wiki: Fish River Canyon
+  k: landform
+  cont: africa
+  cc: [NAM]
+  c: 納米比亞
+  C: Namibia
+  i: 2
+  d: 約 6.5 億年前出現地塹，約 6,000 萬年前起深切
+  D: A graben formed about 650 million years ago; deep cutting began about 60 million years ago
+  s: 非洲最大的峽谷，位在納米比亞南部，全長約 160 公里，最深 549 公尺。
+  S: The largest canyon in Africa, in southern Namibia, about 160 km long and 549 m deep at most.
+  o: 約 6.5 億年前，板塊運動使地面陷落成南北向的地塹，古魚河沿著它流動，切出較寬的上層峽谷。約 3 億年前的冰川又把它加深。約 6,000 萬年前非洲抬升，河流坡度變陡，便在堅硬的片麻岩中切出彎曲的下層峽谷。
+  O: About 650 million years ago plate movement dropped a strip of land into a north–south graben. The ancient Fish River followed it and wore out the broad upper canyon, and glaciers deepened it around 300 million years ago. When Africa rose about 60 million years ago, the river grew steeper and cut the winding lower canyon into hard gneiss.
+  l: 可以清楚分辨上下兩層峽谷。河流平時只剩一串狹長的水潭，夏末才常有洪水。
+  L: The upper and lower canyons are easy to tell apart. For most of the year the river is a chain of long pools, and it usually floods in late summer.
+  rel:
+    related: [grand-canyon, sossusvlei, taroko-gorge]
+- id: avenue-of-the-baobabs
+  zh: 猴麵包樹大道
+  en: Avenue of the Baobabs
+  wiki: Avenue of the Baobabs
+  k: ecosystem
+  cont: africa
+  cc: [MDG]
+  c: 馬達加斯加
+  C: Madagascar
+  i: 2
+  d: 原始森林砍伐後留下的大樹
+  D: Tall trees left after the forest around them was cleared
+  s: 馬達加斯加西部一段土路，兩旁立著約 30 公尺高的格蘭迪爾猴麵包樹。
+  S: A dirt road in western Madagascar lined with Grandidier’s baobabs about 30 m tall.
+  o: 這些樹原本不是孤立的，而是長在茂密的森林中。隨著人口增加，周圍的森林被砍伐成農地，只有猴麵包樹被當地人保留下來，因為它們受到敬重，也能提供食物與建材。
+  O: The trees did not always stand alone but grew in dense forest. As the population rose, the forest was cleared for farming. Local people spared the baobabs out of respect and for the food and building material they provide.
+  l: 約 260 公尺的路段旁有 20 至 25 棵大樹。西北方約 7 公里處還有兩棵著名的「戀人猴麵包樹」。
+  L: Some 20–25 large trees stand along a stretch of about 260 m. About 7 km to the north-west are the “Baobab Amoureux”, a well-known pair.
+  n: 這個樹種只生長在馬達加斯加。此地 2015 年起列為受保護的自然遺跡，但仍受到伐林、野火與水田排水的威脅。
+  N: The species grows only in Madagascar. The site has been a protected natural monument since 2015, but clearing, fires and run-off from rice fields still threaten the trees.
+  rel:
+    related: [tsingy-de-bemaraha, serengeti]
+- id: richat-structure
+  zh: 理查特結構（撒哈拉之眼）
+  en: Richat Structure (Eye of the Sahara)
+  wiki: Richat Structure
+  k: landform
+  cont: africa
+  cc: [MRT]
+  c: 茅利塔尼亞
+  C: Mauritania
+  i: 2
+  d: 約 1 億年前岩漿侵入，之後長期侵蝕
+  D: Magma intruded about 100 million years ago, followed by long erosion
+  s: 撒哈拉中直徑約 40 公里的同心圓地形，從太空看像一隻眼睛。
+  S: Concentric rings in the Sahara about 40 km across that look like an eye from space.
+  o: 地下的岩漿侵入沉積岩層，把它們頂成圓丘。圓丘頂部經長期侵蝕被削平，露出由老到新的岩層，最老的在中央。堅硬的石英岩較耐侵蝕，留下一圈圈山脊，較軟的岩層則成為低地。
+  O: Magma pushed up beneath layers of sedimentary rock and bent them into a dome. Long erosion planed off the top and exposed the layers as rings, with the oldest in the centre. Hard quartzite resisted and stands as circular ridges, while softer rock wore down into hollows.
+  l: 在地面上不容易看出全貌，要從高空或衛星影像才看得到完整的圓形。這裡也有大量舊石器時代的石器。
+  L: The pattern is hard to see from the ground and only appears whole from high above. The area is also rich in stone tools from the Palaeolithic.
+  n: 早期曾被認為是隕石坑，但 1960 年代的研究沒有找到撞擊的證據。
+  N: It was first taken for an impact crater, but studies in the 1960s found no significant evidence of one.
+  rel:
+    related: [sahara, tassili-najjer]

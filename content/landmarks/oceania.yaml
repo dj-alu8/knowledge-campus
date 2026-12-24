@@ -1,0 +1,447 @@
+# 世界景觀：大洋洲。格式見 CONTENT_GUIDE.md「景觀景點」；修改後執行 node scripts/landmarks/verify.mjs 重新核對。
+- id: nan-madol
+  zh: 南馬都爾遺址
+  en: Nan Madol Ruins
+  wiki: Nan Madol
+  k: ancient
+  cont: oceania
+  cc: [FSM]
+  c: 密克羅尼西亞聯邦
+  C: Federated States of Micronesia
+  i: 1
+  d: 巨石建築約始於 1180 至 1200 年
+  D: Megalithic building began about 1180–1200 AD
+  s: 波納佩島旁的水上石城，由 92 座人工小島與潮汐水道組成。
+  S: A stone city in the lagoon off Pohnpei, made of 92 artificial islets divided by tidal canals.
+  o: 這裡是紹德雷爾王朝的祭祀與政治中心，統治波納佩島直到約 1628 年。人工島的建造始於 8 或 9 世紀，約 1180 年起改用從島嶼另一側火山岩體運來的大型玄武岩。統治者要求地方首領住進城中，以便就近控制。
+  O: This was the ceremonial and political seat of the Saudeleur dynasty, which ruled Pohnpei until about 1628. Islet building had begun by the 8th or 9th century, and from around 1180 large basalt stones were brought from a volcanic plug on the other side of the island. The rulers made local chiefs live in the city so that they could be watched.
+  l: 最醒目的是王室墓島南道瓦斯，高牆環繞著陵墓。島與島之間隔著水道。
+  L: The most striking part is the royal burial islet of Nandauwas, where high walls surround the tombs. Canals run between the islets.
+  n: 當時的人如何搬運這些巨石，至今沒有定論。
+  N: Little can be verified about how the great stones were moved.
+  rel:
+    related: [nan-madol-city, moai, haamonga-a-maui]
+- id: haamonga-a-maui
+  zh: 毛伊的重擔（哈阿蒙加三石塔）
+  en: Haʻamonga ʻa Maui
+  wiki: Haʻamonga ʻa Maui
+  k: ancient
+  cont: oceania
+  cc: [TON]
+  c: 東加
+  C: Tonga
+  i: 2
+  d: 約西元 1200 年
+  D: Around 1200 AD
+  s: 東加塔布島上的珊瑚石灰岩巨石門，高 5.2 公尺，有「太平洋巨石陣」之稱。
+  S: A gateway of three coral limestone slabs on Tongatapu, 5.2 m high and sometimes called the “Stonehenge of the Pacific”.
+  o: 歷史研究認為它建於 1200 年前後，由第十一代東加王圖伊塔圖伊下令建造，很可能是王宮區的入口。據說兩根立柱代表他的兩個兒子，上方的橫石象徵兄弟間的連結。
+  O: Historians place it around 1200 AD, under Tuʻitātui, the eleventh king of Tonga, and it was most likely a gateway to the royal compound. The two uprights are said to stand for his two sons and the lintel for the bond between them.
+  l: 立柱頂端鑿有深槽，讓橫石嵌入。附近還有一塊石座，傳說國王背靠著它坐，就不怕有人從身後偷襲。
+  L: Deep slots cut into the tops of the uprights hold the lintel. Nearby is a stone throne. With his back against it, the king was believed to be safe from attack from behind.
+  n: 傳說這是英雄毛伊用巨大的獨木舟運來的，因為石頭重得不像凡人能搬動。
+  N: Tradition says that the hero Maui brought the stones in a giant canoe, since they seemed too large for mortals to handle.
+  rel:
+    related: [stonehenge, nan-madol, taputapuatea]
+- id: taputapuatea
+  zh: 塔普塔普阿泰聖地
+  en: Marae Taputapuatea
+  wiki: Taputapuatea marae
+  k: sacred
+  also: [ancient]
+  cont: oceania
+  cc: [PYF]
+  c: 法屬玻里尼西亞
+  C: French Polynesia
+  i: 2
+  d: 可能早在西元 1000 年創建，14 至 18 世紀擴建
+  D: Perhaps founded as early as AD 1000 and expanded between the 14th and 18th centuries
+  s: 賴阿特阿島海邊的祭祀聖地，曾是東玻里尼西亞的宗教中心。
+  S: A sacred site by the sea on Raiatea, once the religious centre of eastern Polynesia.
+  o: 這裡最早供奉創世神塔阿羅阿，後來改以掌管生死的奧羅為主。隨著奧羅信仰傳播，各島的祭司與航海者乘船前來聚會、學習，形成跨島的往來網絡。
+  O: The site was first dedicated to the creator Taʻaroa, and worship of ʻOro, the god of life and death, later took over. As his cult spread, it became the centre of a voyaging network, and priests and navigators from many islands came here to learn.
+  l: 主要的祭壇庭院以玄武岩鋪成，長 60 公尺、寬 44 公尺，一端是玄武岩與珊瑚石砌成的高台。
+  L: The main courtyard is paved with basalt and measures 44 by 60 m, with a platform of basalt and coral at one end.
+  n: 約 1763 年，波拉波拉的戰士洗劫了這裡。1769 年庫克船長的奮進號抵達，船上有出身當地的航海者圖帕伊亞。
+  N: Warriors from Bora Bora ransacked the site around 1763. Cook arrived on the Endeavour in 1769 with the navigator Tupaia on board.
+  rel:
+    related: [bora-bora, haamonga-a-maui, moai]
+- id: sydney-harbour-bridge
+  zh: 雪梨港灣大橋
+  en: Sydney Harbour Bridge
+  wiki: Sydney Harbour Bridge
+  k: modern
+  cont: oceania
+  cc: [AUS]
+  c: 澳洲
+  C: Australia
+  i: 2
+  d: 1932 年通車
+  D: Opened in 1932
+  s: 橫跨雪梨港的鋼拱橋，跨度 504 公尺，當地人暱稱「衣架」。
+  S: A steel arch bridge across Sydney Harbour with a span of 504 m, nicknamed “the Coathanger”.
+  o: 早在 1814 年就有人提議建橋。工程由新南威爾斯公共工程部的布拉德菲爾德主導，英國多爾曼·朗公司設計建造。拱的兩半從兩岸同時伸出，1930 年 8 月在中央會合，1932 年通車。
+  O: A bridge was reputedly proposed as early as 1814. John Bradfield of the New South Wales Department of Public Works directed the project, and the British firm Dorman Long designed and built it. The two halves of the arch grew out from each shore and met in the middle in August 1930. The bridge opened in 1932.
+  l: 全橋用了六百萬根鉚釘。兩端的橋塔高 89 公尺，以混凝土建造並貼上花崗岩。拱頂離水面 134 公尺。
+  L: Six million rivets hold the bridge together. The pylons at each end are 89 m high, made of concrete and faced with granite. The top of the arch is 134 m above the water.
+  rel:
+    related: [sydney-opera-house, golden-gate-bridge, sydney-city]
+- id: tongariro
+  zh: 東格里羅國家公園
+  en: Tongariro National Park
+  wiki: Tongariro National Park
+  k: volcano
+  cont: oceania
+  cc: [NZL]
+  c: 紐西蘭
+  C: New Zealand
+  i: 1
+  d: 太平洋板塊隱沒形成的活火山群
+  D: Active volcanoes fed by the sinking Pacific Plate
+  s: 紐西蘭北島中央的國家公園，三座活火山是毛利人的聖山。
+  S: A national park in the centre of New Zealand’s North Island, whose three active volcanoes are sacred to Māori.
+  o: 太平洋板塊在這裡沉入澳洲板塊下方，產生的岩漿形成一條通往薩摩亞、長達 2,500 公里的火山帶，東格里羅就在南端。1887 年，部落首領蒂修修把聖山交給王室，條件是設立保護區，由此產生紐西蘭第一座國家公園。
+  O: The Pacific Plate sinks beneath the Australian Plate here, and the resulting magma feeds a chain of volcanoes 2,500 km long that stretches towards Samoa. Tongariro lies at its southern end. In 1887 the chief Te Heuheu gave the sacred peaks to the Crown on condition that they be protected, which led to the country’s first national park.
+  l: 園內有魯阿佩胡、瑙魯霍伊與東格里羅三座火山。東格里羅越嶺步道常被列為世界最佳一日健行路線之一。
+  L: The volcanoes are Ruapehu, Ngauruhoe and Tongariro. The Tongariro Alpine Crossing is widely regarded as one of the world’s best one-day hikes.
+  n: 部分族人當時反對贈與，向國會請願主張土地屬於自己。園內許多山頂對毛利人是神聖的。
+  N: Not everyone agreed to the gift. Others petitioned Parliament, saying that most of the land was theirs. The summits are tapu, or sacred, to Māori.
+  rel:
+    related: [wai-o-tapu, aoraki-mount-cook, mount-fuji]
+- id: aoraki-mount-cook
+  zh: 奧拉基／庫克山
+  en: Aoraki / Mount Cook
+  wiki: Aoraki / Mount Cook
+  k: landform
+  cont: oceania
+  cc: [NZL]
+  c: 紐西蘭
+  C: New Zealand
+  i: 2
+  d: 板塊碰撞抬升，至今仍在上升
+  D: Raised by colliding plates and still rising
+  s: 紐西蘭最高峰，海拔 3,724 公尺，位於南島的南阿爾卑斯山。
+  S: New Zealand’s highest mountain, 3,724 m, in the Southern Alps of the South Island.
+  o: 太平洋板塊與印澳板塊在南島西側相撞，把地殼擠壓抬升成南阿爾卑斯山。庫克山至今平均每年仍上升約 7 公釐，但強勁的西風帶來大量雨雪，侵蝕也同樣猛烈。
+  O: The Pacific and Indo-Australian plates collide along the west of the South Island and push up the Southern Alps. Aoraki still rises about 7 mm a year on average, but powerful westerly winds bring severe weather, and erosion is just as strong.
+  l: 山峰有三個頂點，東側是塔斯曼冰川，西南側是胡克冰川。
+  L: The mountain has three summits, with the Tasman Glacier to the east and the Hooker Glacier to the south-west.
+  n: 1991 年的大規模岩冰崩塌與後續侵蝕，使山頂降低了約 40 公尺。1998 年起，正式名稱把毛利名放在英文名之前。
+  N: A great fall of rock and ice in 1991 took 10 m off the top, and erosion since has removed another 30 m. Since 1998 the official name has put the Māori name first.
+  un: Te Wahipounamu
+  rel:
+    related: [franz-josef-glacier, milford-sound, matterhorn]
+- id: franz-josef-glacier
+  zh: 法蘭士約瑟夫冰川
+  en: Franz Josef Glacier
+  wiki: Franz Josef Glacier
+  k: water
+  cont: oceania
+  cc: [NZL]
+  c: 紐西蘭
+  C: New Zealand
+  i: 2
+  d: 約 18,000 年前曾延伸到今日海岸
+  D: Reached the present coast about 18,000 years ago
+  s: 紐西蘭南島西岸的冰川，長約 12 公里，末端一路降到溫帶雨林附近。
+  S: A glacier about 12 km long on the west coast of New Zealand’s South Island that flows down almost to temperate rainforest.
+  o: 冰川上方是廣闊的積雪盆地，積雪超過 300 公尺厚。大量冰雪被擠進狹窄陡峭的山谷，下滑很快，來不及融化就到了低處。冰川會隨積雪與融水的消長而前進或後退。
+  O: At its head is a wide snowfield more than 300 m deep. It squeezes a great deal of ice into a steep, narrow valley, and the ice drops to low ground before it can melt. The glacier advances and retreats as the balance between snow and meltwater changes.
+  l: 冰川退後留下冰磧丘與冰穴湖。小鎮北方約 4 公里處的弧形丘陵，就是過去冰川末端的位置。
+  L: The retreating ice left moraines and kettle lakes. The curved ridge about 4 km north of the township marks a former end of the glacier.
+  n: 毛利名稱意為「希妮胡卡特蕾的眼淚」。傳說她的戀人遭雪崩捲走，她的淚水凍結成冰川。
+  N: The Māori name means “the tears of Hine Hukatere”. In the story her lover was swept away by an avalanche, and her tears froze to form the glacier.
+  un: Te Wahipounamu
+  rel:
+    related: [aoraki-mount-cook, milford-sound, perito-moreno-glacier]
+- id: waitomo-caves
+  zh: 懷托摩螢火蟲洞
+  en: Waitomo Glowworm Cave
+  wiki: Waitomo Glowworm Caves
+  k: karst
+  cont: oceania
+  cc: [NZL]
+  c: 紐西蘭
+  C: New Zealand
+  i: 1
+  d: 石灰岩約 3,000 萬年前沉積於海底
+  D: Limestone laid down on the seabed about 30 million years ago
+  s: 紐西蘭北島的石灰岩洞，洞頂的發光蕈蚋幼蟲像滿天星光。
+  S: A limestone cave on New Zealand’s North Island whose ceiling glitters with glowworms like a starry sky.
+  o: 約 3,000 萬年前這裡還是海底，珊瑚、貝殼、魚骨與微小生物的遺骸層層堆積，壓實成石灰岩，有些地方厚達 200 公尺以上。後來岩層露出海面，水沿著裂縫溶蝕，逐漸形成洞穴與鐘乳石。
+  O: About 30 million years ago this was the sea floor, where corals, shells, fish bones and tiny organisms piled up and were pressed into limestone, more than 200 m thick in places. After the rock rose above the sea, water dissolved it along cracks and formed caves and dripstone.
+  l: 遊客乘船從光點下方經過。發出藍綠光的是蕈蚋的幼蟲，牠們垂下黏絲捕捉小蟲。
+  L: Visitors glide under the lights by boat. The blue-green glow comes from the larvae of a fungus gnat, which let down sticky threads to catch small insects.
+  n: 1887 年，毛利人塔內·蒂諾勞與測量員梅斯乘木筏首次探勘洞穴。土地與洞穴在 1989 年歸還給原主的後代。
+  N: The Māori leader Tane Tinorau and the surveyor Fred Mace first explored the cave by raft in 1887. The land and cave were returned to descendants of the original owners in 1989.
+  un: none
+  rel:
+    related: [mammoth-cave, hang-son-doong, tongariro]
+- id: wai-o-tapu
+  zh: 懷奧塔普地熱區
+  en: Wai-O-Tapu
+  wiki: Waiotapu
+  k: volcano
+  cont: oceania
+  cc: [NZL]
+  c: 紐西蘭
+  C: New Zealand
+  i: 2
+  d: 陶波火山帶上的活躍地熱區
+  D: An active geothermal area in the Taupō Volcanic Zone
+  s: 羅托魯瓦南方的地熱區，以色彩鮮豔的熱泉聞名，毛利語意為「聖水」。
+  S: A geothermal area south of Rotorua known for its brightly coloured hot springs. The Māori name means “sacred waters”.
+  o: 這裡位在陶波火山帶，地下的熱源加熱地下水，熱水溶出岩石中的礦物再湧上地表。不同礦物沉澱後呈現不同顏色，蒸氣與酸性水則把岩石分解成泥漿池。
+  O: The area lies in the Taupō Volcanic Zone, where underground heat warms the groundwater. The hot water dissolves minerals from the rock and carries them to the surface, where they settle in different colours. Steam and acid break rock down into boiling mud.
+  l: 香檳池、調色盤與諾克斯夫人間歇泉是最知名的景點。
+  L: The best-known sights are the Champagne Pool, the Artist’s Palette and the Lady Knox Geyser.
+  n: 這裡是納提瓦奧阿族的故土，1931 年起列為風景保護區。
+  N: This was the homeland of the Ngāti Whaoa people and has been a scenic reserve since 1931.
+  rel:
+    related: [yellowstone, dallol, tongariro]
+- id: blue-mountains
+  zh: 藍山
+  en: Blue Mountains
+  wiki: Blue Mountains (New South Wales)
+  k: landform
+  also: [ecosystem]
+  cont: oceania
+  cc: [AUS]
+  c: 澳洲
+  C: Australia
+  i: 1
+  d: 砂岩高原抬升後被河流切割
+  D: A raised sandstone plateau cut by rivers
+  s: 雪梨西方的砂岩高原，尤加利森林上常籠罩著淡藍色霧靄。
+  S: A sandstone plateau west of Sydney whose eucalypt forests are often veiled in blue haze.
+  o: 二疊紀時這裡是淺海，河流帶來頁岩與泥岩；中生代的河流又堆積大量砂子，形成厚砂岩。地層抬升後，河流沿著裂隙向下切割，留下深谷與陡峭的崖壁。
+  O: In the Permian a shallow sea covered the region and rivers brought in shale and mudstone. In the Mesozoic, rivers dumped vast amounts of sand that became thick sandstone. Once the land rose, streams cut down into it and left deep valleys and steep cliffs.
+  l: 卡通巴附近的三姊妹岩是最常被拍攝的景點。偏遠山谷中還有稀有的瓦勒邁松，是岡瓦納時代植被的殘存。
+  L: The Three Sisters near Katoomba are among Australia’s most photographed landmarks. Remote valleys shelter the rare Wollemi pine, a relict of the vegetation of Gondwana.
+  n: 藍色一般認為來自大氣微粒對短波光的散射，尤加利樹散發的揮發物質可能有所影響。
+  N: The blue tint is believed to come from light scattered by particles in the air, and vapours given off by the eucalypts may add to it.
+  un: Greater Blue Mountains Area
+  rel:
+    related: [uluru, grand-canyon, sydney-opera-house]
+- id: kakadu
+  zh: 卡卡杜國家公園
+  en: Kakadu National Park
+  wiki: Kakadu National Park
+  k: ecosystem
+  also: [ancient]
+  cont: oceania
+  cc: [AUS]
+  c: 澳洲
+  C: Australia
+  i: 1
+  d: 斷崖源自約 1.4 億年前的海崖
+  D: Its escarpment began as sea cliffs about 140 million years ago
+  s: 澳洲北領地的國家公園，濕地、斷崖與原住民岩畫並存。
+  S: A national park in Australia’s Northern Territory that combines wetlands, a great escarpment and Aboriginal rock art.
+  o: 約 1.4 億年前，卡卡杜大部分地區是淺海，今天的斷崖當時是海邊的懸崖，阿納姆地則是高出海面的平台。海水退去後，斷崖綿延約 500 公里，崖下成為平原與濕地。
+  O: About 140 million years ago most of Kakadu lay under a shallow sea. Today’s escarpment was then a line of sea cliffs, and Arnhem Land was a flat plateau above the water. The cliffs now run for about 500 km, with lowlands and wetlands below them.
+  l: 園內登記的岩畫遺址超過 5,000 處，烏比爾與布倫古伊最著名，有些畫作可能有 20,000 年歷史。
+  L: More than 5,000 art sites have been recorded. Ubirr and Burrunguy are the best known, and some paintings may be up to 20,000 years old.
+  n: 原住民在此居住約 60,000 年，如今與政府共同管理公園。
+  N: Aboriginal people have lived here for around 60,000 years and now manage the park jointly with the government.
+  rel:
+    related: [uluru, tassili-najjer, okavango-delta]
+- id: purnululu
+  zh: 波奴魯魯（邦格爾邦格爾山）
+  en: Purnululu (Bungle Bungle Range)
+  wiki: Purnululu National Park
+  k: landform
+  also: [karst]
+  cont: oceania
+  cc: [AUS]
+  c: 澳洲
+  C: Australia
+  i: 2
+  d: 泥盆紀砂岩，約 2,000 萬年來侵蝕成圓丘
+  D: Devonian sandstone eroded into domes over about 20 million years
+  s: 西澳金伯利地區的砂岩圓丘群，橘灰相間的條紋像一座座蜂窩。
+  S: Sandstone domes in the Kimberley of Western Australia, striped in orange and grey like rows of beehives.
+  o: 這裡原本是泥盆紀的砂岩高原。約 2,000 萬年來，雨水、風與坡面流水逐漸帶走砂粒，把高原切成陡峭的圓頂石塔與深谷。確切的形成過程仍未完全明白。
+  O: This was once a plateau of Devonian sandstone. Over some 20 million years, rain, wind and running water carried off the grains and carved it into steep domed towers and deep gorges. How exactly they formed is not yet fully understood.
+  l: 條紋來自砂岩層的差異。灰色層較能保水，表面長著藍綠菌；橘色層太快乾，只剩氧化鐵的顏色。
+  L: The stripes reflect differences between layers. Grey bands hold moisture and grow a skin of cyanobacteria. Orange bands dry out too fast for them and show the colour of iron oxide.
+  n: 岩石內部很脆弱，靠表面的薄殼保護，踩踏會造成破壞。
+  N: The rock is fragile and is held together by its thin crust.
+  rel:
+    related: [zhangye-danxia, the-pinnacles, uluru]
+- id: shark-bay
+  zh: 鯊魚灣
+  en: Shark Bay
+  wiki: Shark Bay
+  k: coast
+  also: [ecosystem]
+  cont: oceania
+  cc: [AUS]
+  c: 澳洲
+  C: Australia
+  i: 1
+  d: 約 8,000 至 6,000 年前被海水淹沒
+  D: Flooded by the sea between about 8,000 and 6,000 years ago
+  s: 澳洲最西端的海灣，保存仍在生長的疊層石，也有世界最大的海草床。
+  S: A bay at the westernmost point of Australia with living stromatolites and the world’s largest area of seagrass.
+  o: 冰河期海面較低時，這裡大多是陸地；海面上升後，在約 8,000 至 6,000 年前淹成海灣。灣內蒸發旺盛、海水交換少，鹽度是外海的 1.5 至 2 倍。約 1,000 年前起，藍綠菌在哈美林池堆積出疊層石。
+  O: Most of the area was dry land until the rising sea flooded it between about 8,000 and 6,000 years ago. The water in the bay is now 1.5 to 2 times saltier than the ocean outside. About 1,000 years ago cyanobacteria began to build stromatolites in Hamelin Pool.
+  l: 疊層石看起來像普通的圓石，其實是微生物一層層堆出來的。同類化石最早可追溯到 35 億年前。海草床則養活大量儒艮。
+  L: Stromatolites look like ordinary rounded rocks but were built layer by layer by microbes. Fossil examples go back 3.5 billion years. The seagrass feeds a large population of dugongs.
+  un: Q38167074
+  rel:
+    related: [great-barrier-reef, kgari, the-pinnacles]
+- id: kgari
+  zh: 加里島（弗雷澤島）
+  en: K'gari (Fraser Island)
+  wiki: K'gari
+  k: coast
+  also: [ecosystem]
+  cont: oceania
+  cc: [AUS]
+  c: 澳洲
+  C: Australia
+  i: 2
+  d: 砂子約 75 萬年來逐漸堆積
+  D: Sand has been building up for about 750,000 years
+  s: 世界最大的沙島，面積 1,840 平方公里，位在澳洲昆士蘭外海。
+  S: The world’s largest sand island, 1,840 km² in area, off the coast of Queensland.
+  o: 強勁的沿岸流把砂子往北帶，遇到火山岩基底而停下，約 75 萬年來堆成島嶼。沙中有菌根真菌釋出養分，讓貧瘠的沙地也能長出雨林。島嶼原與大陸相連，海面上升後才分開。
+  O: A strong current carries sand north along the coast, and volcanic bedrock here caught it for about 750,000 years. Fungi living with plant roots release nutrients in the sand, so even rainforest can grow. The island was once joined to the mainland and was cut off by rising seas.
+  l: 同一座島上可以看到雨林、尤加利林、沼澤、沙丘與淡水湖。
+  L: Rainforest, eucalypt woodland, swamps, dunes and lakes all share one island.
+  n: 「K’gari」是布楚拉族語的「天堂」，2023 年恢復為正式名稱。舊名來自 1836 年遇難的船長弗雷澤。
+  N: K’gari means “paradise” in the Butchulla language and was restored as the official name in 2023. The former name came from Captain James Fraser, who died here after a shipwreck in 1836.
+  rel:
+    related: [great-barrier-reef, shark-bay, sossusvlei]
+- id: lake-eyre
+  zh: 艾爾湖（卡蒂薩恩達）
+  en: Kati Thanda–Lake Eyre
+  wiki: Kati Thanda–Lake Eyre
+  k: water
+  cont: oceania
+  cc: [AUS]
+  c: 澳洲
+  C: Australia
+  i: 2
+  d: 內陸盆地最低處的季節性鹽湖
+  D: An ephemeral salt lake at the bottom of an inland basin
+  s: 澳洲陸地最低點，海平面以下約 15 公尺，多數時候是一片乾涸的鹽殼。
+  S: The lowest natural point in Australia, about 15 m below sea level, and usually a dry crust of salt.
+  o: 這裡是一個沒有出海口的巨大內陸盆地，河水只能往最低處匯集。上游降下大雨時，洪水沿河道流進湖中；隨後在沙漠的高溫下蒸發，留下溶解的鹽分。反覆多次後，就形成厚厚的鹽殼。
+  O: The lake lies in a vast inland basin with no outlet to the sea, so rivers can only run to its lowest point. Floods from upstream fill it from time to time, then the desert heat evaporates the water and leaves the salt behind. Repeated over and over, this has built up a salt pan.
+  l: 1860 年到 2025 年間只完全注滿過三次。注滿時面積可達 9,500 平方公里，是澳洲最大的湖。
+  L: It filled completely only three times between 1860 and 2025. When full it covers up to 9,500 km² and is the largest lake in Australia.
+  n: 這裡是阿拉巴納族的傳統土地，2012 年改用雙名。
+  N: The lake is on the traditional land of the Arabana people and has had a dual name since 2012.
+  rel:
+    related: [salar-de-uyuni, dead-sea, uluru]
+- id: wave-rock
+  zh: 波浪岩
+  en: Wave Rock
+  wiki: Wave Rock
+  k: landform
+  cont: oceania
+  cc: [AUS]
+  c: 澳洲
+  C: Australia
+  i: 2
+  d: 花崗岩約 26.3 億年；岩丘約 1 億年前起逐漸形成
+  D: Granite 2.63 billion years old, shaped since the Cretaceous
+  s: 西澳的花崗岩壁，高約 15 公尺、長約 110 公尺，像一道將要拍下的巨浪。
+  S: A granite wall in Western Australia, about 15 m high and 110 m long, shaped like a breaking wave.
+  o: 它不是被海浪或風刻出來的。地下水長期在岩丘底部的土壤中風化花崗岩，把岩石腐蝕成向內凹的形狀。後來周圍鬆軟的風化物被沖走，凹面就露出地面。地質學家稱這種地形為「喇叭形坡面」。
+  O: Neither sea waves nor wind carved it. Groundwater in the soil around the foot of the hill slowly weathered the granite and hollowed it inward. When the loosened material was later washed away, the concave face was exposed. Geologists call this a flared slope.
+  l: 岩面上的紅、橘、黑色直條紋讓它更像流動的水。上方有一道攔水牆，會把雨水引到水庫。
+  L: Streaks of red, orange and black make it look like moving water. A wall above the wave guides rainwater into a reservoir.
+  rel:
+    related: [uluru, the-pinnacles, giants-causeway]
+- id: the-pinnacles
+  zh: 尖峰石陣
+  en: The Pinnacles
+  wiki: The Pinnacles (Western Australia)
+  k: karst
+  also: [ecosystem]
+  cont: oceania
+  cc: [AUS]
+  c: 澳洲
+  C: Australia
+  i: 2
+  d: 由貝殼砂形成的石灰岩，確切形成方式仍有爭論
+  D: Limestone made from shell sand; how the pillars formed is debated
+  s: 西澳南邦國家公園的黃沙上，立著數千根石灰岩柱，最高約 3.5 公尺。
+  S: Thousands of limestone pillars rising from yellow sand in Nambung National Park, Western Australia, the tallest about 3.5 m high.
+  o: 原料是貝殼碎成的石灰質砂，被風吹到內陸堆成沙丘，再膠結成石灰岩。至於石柱怎麼來的，主要有三種說法：石灰岩溶蝕後的殘餘；樹根周圍沉澱出堅硬的鈣質層；或植物根系主動使礦物聚集。之後風吹走周圍的沙，石柱才露出來。
+  O: The raw material was lime sand from broken seashells, blown inland into dunes and cemented into limestone. Three main theories explain the pillars. They may be remnants left when the rest dissolved, casts of hard calcrete formed around buried trees, or deposits built up by the action of plant roots. Wind then removed the loose sand around them.
+  l: 有些石柱頂端像蘑菇，因為上層的鈣質層比下方石灰岩更硬。許多石柱上看得到傾斜的紋理，記錄了古代風向的改變。
+  L: Some have mushroom tops because the calcrete cap is harder than the limestone below. Slanting layers in many pillars record changes in ancient winds.
+  un: none
+  rel:
+    related: [shark-bay, wave-rock, twelve-apostles]
+- id: rock-islands-palau
+  zh: 帛琉洛克群島
+  en: Rock Islands of Palau
+  wiki: Rock Islands
+  k: coast
+  also: [karst]
+  cont: oceania
+  cc: [PLW]
+  c: 帛琉
+  C: Palau
+  i: 1
+  d: 石灰岩島嶼長期受海水與生物侵蝕
+  D: Limestone islands long worn by the sea and its creatures
+  s: 帛琉南部潟湖中的數百座石灰岩小島，許多像漂在水上的蘑菇。
+  S: Several hundred small limestone islands in the southern lagoon of Palau, many shaped like floating mushrooms.
+  o: 這些島由石灰岩或珊瑚構成。海水不斷侵蝕潮間帶，海綿、貝類、海膽等生物啃食藻類時也會刮掉岩石，使島的底部往內凹，形成上寬下窄的外形。
+  O: The islands are made of limestone or coral. The sea wears away the rock between the tides, and a dense community of sponges, shellfish, snails and urchins helps to eat into it. The base narrows and leaves a mushroom shape.
+  l: 水母湖是島上眾多海水湖之一，住著幾種帛琉特有的無螫水母。這一帶也是著名的潛水地點。
+  L: Jellyfish Lake is one of many marine lakes on the islands and is home to stingless jellyfish found only in Palau. The area is also famous for diving.
+  un: Q17215490
+  rel:
+    related: [ha-long-bay, great-barrier-reef, bora-bora]
+- id: bora-bora
+  zh: 波拉波拉島
+  en: Bora Bora
+  wiki: Bora Bora
+  k: coast
+  also: [volcano]
+  cont: oceania
+  cc: [PYF]
+  c: 法屬玻里尼西亞
+  C: French Polynesia
+  i: 2
+  d: 死火山殘體，外圍有堡礁
+  D: The remains of an extinct volcano ringed by a barrier reef
+  s: 南太平洋的火山島，中央是陡峭山峰，外圍環繞著潟湖與珊瑚礁。
+  S: A volcanic island in the South Pacific with steep central peaks, encircled by a lagoon and a coral reef.
+  o: 島中央的奧特馬努山與帕希亞山是一座死火山的殘餘。一般認為，火山停止活動後會慢慢下沉，沿岸的珊瑚則持續往上生長，兩者之間便出現潟湖；波拉波拉正處在火山島變成環礁的中途。
+  O: Mount Otemanu and Mount Pahia in the centre are what remains of an extinct volcano. In the usual explanation, such an island slowly sinks while the coral around it keeps growing upward, and a lagoon opens between them. Bora Bora is part of the way from volcanic island to atoll.
+  l: 最高點奧特馬努山海拔 727 公尺。從高處可以看出山體、潟湖與礁石小島的同心排列。
+  L: The highest point, Mount Otemanu, reaches 727 m. From above, mountain, lagoon and reef islets lie one inside the other.
+  n: 這裡約在 3 世紀有玻里尼西亞人定居，1888 年遭法國兼併。二次大戰時美軍在此設立補給基地。
+  N: Polynesians settled the island around the 3rd century. France annexed it in 1888, and the United States used it as a supply base in the Second World War.
+  rel:
+    related: [taputapuatea, rock-islands-palau, great-blue-hole]
+- id: mount-yasur
+  zh: 亞蘇爾火山
+  en: Mount Yasur
+  wiki: Mount Yasur
+  k: volcano
+  cont: oceania
+  cc: [VUT]
+  c: 萬那杜
+  C: Vanuatu
+  i: 2
+  d: 幾百年來幾乎持續噴發
+  D: Erupting almost continuously for several hundred years
+  s: 萬那杜坦納島的活火山，高 361 公尺，常常一小時噴發數次。
+  S: An active volcano on Tanna Island, Vanuatu, 361 m high, that often erupts several times an hour.
+  o: 印澳板塊在這裡沉入太平洋板塊下方，產生的岩漿供應火山活動。岩漿中的氣泡在火口不斷爆開，形成規模小但頻繁的斯通波利式噴發，噴出的碎屑堆成幾乎寸草不生的火山錐。
+  O: The Indo-Australian Plate sinks beneath the Pacific Plate here and supplies magma to the volcano. Gas bursting through it causes small but frequent eruptions of the Strombolian type, and the debris has piled up into an almost bare cone.
+  l: 火口接近圓形，直徑約 400 公尺。夜間最容易看到熔岩噴濺的紅光。
+  L: The crater is nearly circular and about 400 m across. The glow is easiest to see at night.
+  n: 1774 年庫克船長據說就是被火山的光吸引而來。今天它是約翰·弗魯姆信仰的聖地。前往前應先查看當地的火山警戒等級。
+  N: Its glow is said to have drawn Captain Cook to the island in 1774. Today it is sacred to followers of the John Frum movement. Check the local alert level before a visit.
+  rel:
+    related: [kilauea, mount-nyiragongo, krakatoa]

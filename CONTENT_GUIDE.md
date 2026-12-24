@@ -181,6 +181,12 @@ lastReviewed: 2026-12-20
 - 核對的是數字，不是每一句話。成因或年代有不同說法時寫進「補充與爭議」。
 - 門票、開放時間、交通方式會很快過時，不收錄。
 
+照片取自 Wikimedia Commons，每個景點最多一張：
+
+1. 在 Commons 找照片，親眼確認拍的是該景點，授權是公有領域、CC0、CC BY 或 CC BY-SA。近代建築還要留意當地是否允許自由使用建築照片。
+2. 在 `scripts/landmarks/photo-picks.json` 填檔名；照片只拍到其中一部分時用 `zh`／`en` 說明。沒有合適的填 `null`，不要用其他地方代替。
+3. 執行 `node scripts/landmarks/photos.mjs`：下載、縮小成 WebP 放到 `public/landmarks/photos/`，並把作者、授權與出處寫入 `content/landmarks/photos.json`，不要手動修改。
+
 ## Linux 核心原始碼
 
 `linux-*` 書籍全部以同一個版本為準（目前是 **v7.4**，x86-64），不混用版本。唯一的例外是 `linux-cfs`：CFS 在 6.6 被取代，所以固定在 v6.5，並在書中註明。

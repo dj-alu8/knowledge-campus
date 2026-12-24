@@ -26,6 +26,21 @@ export const KIND_INFO: Record<LandmarkKind, { name: string; color: string }> = 
   engineering: { name: tr('水利與文化地景', 'Waterworks and cultural landscapes'), color: '#356b52' },
 }
 
+/** 語言無關的欄位：作者與授權名稱在兩種語言下都保留原文 */
+export const LANDMARK_VERBATIM: readonly string[] = ['photo']
+/** 照片檔只能是專案內的檔案，不接受外部網址 */
+export const landmarkPhoto = z.strictObject({
+  src: z.string().regex(/^landmarks\/photos\/[a-z0-9-]+\.webp$/, tr('照片必須是專案內的檔案', 'The photo must be a file in this project')),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  author: z.string().min(1).max(300),
+  licence: z.string().min(1).max(60),
+  licenceUrl: z.url({ protocol: /^https?$/ }).optional(),
+  /** 原始檔案頁 */
+  source: z.url({ protocol: /^https?$/ }),
+})
+export type LandmarkPhotoData = z.infer<typeof landmarkPhoto>
+
 const short = z.string().max(400).optional()
 export const landmarkMetadata = z.looseObject({
   kind: z.enum(LANDMARK_KINDS).optional(),
@@ -40,6 +55,9 @@ export const landmarkMetadata = z.looseObject({
   /** 聯合國教科文組織世界遺產編號 */
   unescoId: z.number().int().positive().optional(),
   importance: z.number().int().min(1).max(3).optional(),
+  photo: landmarkPhoto.optional(),
+  /** 照片拍到的是哪一部分；沒有時以景點名稱說明 */
+  photoCaption: short,
 })
 export type LandmarkMetadata = z.infer<typeof landmarkMetadata>
 export const landmarkShelf = (type: string): string | undefined => (type === 'landmark' ? `${LANDMARK_COLLECTION}/landform` : undefined)

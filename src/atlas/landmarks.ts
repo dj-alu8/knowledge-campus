@@ -1,6 +1,6 @@
 /** 景觀地圖的資料：由書籍的 metadata 取得，並負責篩選。 */
 import { language } from '@/core/i18n'
-import { KIND_INFO, LANDMARK_KINDS, landmarkMetadata, type LandmarkContinent, type LandmarkKind, type LandmarkMetadata } from '@/core/landmark'
+import { KIND_INFO, LANDMARK_KINDS, landmarkMetadata, type LandmarkPhotoData, type LandmarkContinent, type LandmarkKind, type LandmarkMetadata } from '@/core/landmark'
 import type { BookSummary } from '@/core/schema'
 import type { MapItem } from '@/history/markers'
 
@@ -14,6 +14,8 @@ export interface Landmark extends MapItem {
   codes: string[]
   formed?: string
   unescoId?: number
+  photo?: LandmarkPhotoData
+  photoCaption?: string
   pin: { color: string; note: string }
   book: BookSummary
 }
@@ -26,7 +28,7 @@ export function toLandmarks(books: readonly BookSummary[]): Landmark[] {
     const m: Partial<LandmarkMetadata> = landmarkMetadata.safeParse(b.metadata).data ?? {}
     return {
       id: b.id, slug: b.slug, type: b.type, title: b.title, englishTitle: b.englishTitle, summary: b.coreIdea || b.summary, book: b,
-      kind: m.kind, continent: m.continent, country: m.country ?? '', codes: m.countryCodes ?? [], formed: m.formed, unescoId: m.unescoId, coords: m.coordinates,
+      kind: m.kind, continent: m.continent, country: m.country ?? '', codes: m.countryCodes ?? [], formed: m.formed, unescoId: m.unescoId, photo: m.photo, photoCaption: m.photoCaption, coords: m.coordinates,
       importance: m.importance ?? 2, start: 0, pin: { color: m.kind ? KIND_INFO[m.kind].color : OTHER, note: [m.country, m.kind && KIND_INFO[m.kind].name].filter(Boolean).join(' · ') },
     }
   }).sort((a, b) => a.importance - b.importance || a.title.localeCompare(b.title, language === 'en' ? 'en' : 'zh-Hant'))

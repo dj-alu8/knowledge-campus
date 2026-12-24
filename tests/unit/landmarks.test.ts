@@ -1,8 +1,8 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { countKinds, filterLandmarks, formatLonLat, toLandmarks } from '@/atlas/landmarks'
 import { ATLAS_LAYERS } from '@/atlas/layers'
-import { LANDMARK_COLLECTION, LANDMARK_CONTINENTS, LANDMARK_KINDS, type LandmarkMetadata } from '@/core/landmark'
+import { LANDMARK_COLLECTION, LANDMARK_CONTINENTS, LANDMARK_KINDS, landmarkMetadata, type LandmarkMetadata } from '@/core/landmark'
 import { parseBook } from '@/core/migrate'
 import { toSummary } from '@/core/schema'
 import { MOTIFS, motifFor } from '@/covers/generate'
@@ -18,7 +18,7 @@ const countries = new Set((JSON.parse(readFileSync('public/history/base.json', '
 describe('世界景觀資料', () => {
   it('可以載入，每一筆都有座標、國家、中英文與來源', () => {
     expect(errors).toEqual([])
-    expect(books.length).toBeGreaterThanOrEqual(100)
+    expect(books.length).toBeGreaterThanOrEqual(149)
     for (const { book, en } of entries) {
       const m = book.metadata as LandmarkMetadata
       expect(m.coordinates, book.id).toHaveLength(2)
@@ -39,15 +39,37 @@ describe('世界景觀資料', () => {
       if (ref) expect(ref.title, b.id).not.toContain('World Heritage List (')
     }
   })
+  it('每個景點都決定過照片；照片有檔案、作者、自由授權與出處', () => {
+    const picks = JSON.parse(readFileSync('scripts/landmarks/photo-picks.json', 'utf8')) as Record<string, { file: string } | null>
+    const photos = JSON.parse(readFileSync('content/landmarks/photos.json', 'utf8')) as Record<string, { file: string; title: string }>
+    expect(Object.keys(picks).sort()).toEqual(books.map((b) => b.id).sort())
+    for (const { book, en } of entries) {
+      const { photo, photoCaption } = landmarkMetadata.parse(book.metadata)
+      expect(photos[book.id]?.title, book.id).toBe(picks[book.id]?.file)
+      expect(!!photo, book.id).toBe(!!picks[book.id])
+      if (!photo) continue
+      expect(photo.licence, book.id).toMatch(/^(public domain|cc0|cc by(-sa)? \d|no restrictions)/i)
+      expect(photo.source, book.id).toMatch(/^https:\/\/commons\.wikimedia\.org\//)
+      const size = statSync(`public/${photo.src}`).size
+      expect(size > 5_000 && size < 500_000, `${book.id} ${size}`).toBe(true)
+      expect(!!(en as { metadata: LandmarkMetadata }).metadata.photoCaption, book.id).toBe(!!photoCaption)
+    }
+    expect(readdirSync('public/landmarks/photos').sort()).toEqual(Object.values(photos).map((p) => p.file).sort())
+  })
+  it('照片只接受專案內的檔案', () => {
+    const ok = { src: 'landmarks/photos/x.webp', width: 1, height: 1, author: 'A', licence: 'CC0', source: 'https://example.org/' }
+    expect(landmarkMetadata.safeParse({ photo: ok }).success).toBe(true)
+    for (const bad of [{ src: 'https://example.org/x.webp' }, { src: 'landmarks/photos/../../x.webp' }, { source: 'javascript:alert(1)' }]) expect(landmarkMetadata.safeParse({ photo: { ...ok, ...bad } }).success).toBe(false)
+  })
   it('館藏的每個書架都有書', () => {
     const shelves = collection.shelves.map((s) => (s.id.includes('/') ? s.id : `${LANDMARK_COLLECTION}/${s.id}`))
     expect(shelves).toHaveLength(LANDMARK_KINDS.length + LANDMARK_CONTINENTS.length)
     for (const s of shelves) expect(books.some((b) => b.categoryIds.includes(s)), s).toBe(true)
   })
   it('座標大致落在標示的洲', () => {
-    const box = { asia: [25, -12, 150, 60], europe: [-25, 34, 60, 72], africa: [-20, -36, 52, 38], americas: [-170, -56, -30, 72], oceania: [110, -50, 180, 5] }
-    // 夏威夷屬大洋洲的火山島，復活節島位於東太平洋
-    for (const l of all.filter((x) => !['kilauea', 'moai'].includes(x.id))) {
+    const box = { asia: [25, -12, 150, 60], europe: [-25, 34, 60, 72], africa: [-20, -36, 52, 38], americas: [-170, -56, -30, 72], oceania: [110, -50, 180, 10] }
+    // 這些島嶼位在換日線以東
+    for (const l of all.filter((x) => !['kilauea', 'moai', 'haamonga-a-maui', 'taputapuatea', 'bora-bora'].includes(x.id))) {
       const [a, b, c, d] = box[l.continent!], [x, y] = l.coords!
       expect(x >= a && x <= c && y >= b && y <= d, `${l.id} ${l.continent} ${x},${y}`).toBe(true)
     }

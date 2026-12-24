@@ -63,7 +63,7 @@
 - **歷史疆界**：`scripts/history/` 離線產生 `public/history/`（流程：`download` → `build-boundaries` → `build-names` → `build-base` → `relief.py`；下載快取在 `.geo-cache/`）。疆界只能是有來源的年份版本，不得內插，也不得用現代國界代替。
 - **知識地圖圖層**：`src/atlas/layers.ts` 的 `ATLAS_LAYERS`。主題式圖層提供主題、圖例、面板與比較設定，地圖本身（`src/history/MapCanvas.tsx`）共用。
 - **交通資料**：也是書，欄位在 `metadata`（`src/core/traffic.ts`）；內建資料寫在 `content/traffic/`，由 `build/traffic-content.ts` 產生中英文書籍，格式見 `CONTENT_GUIDE.md`「交通資料」。查詢一律經過 `src/atlas/engine.ts` 的 `TrafficIndex`。沒有官方來源的一律 `pending`，不得猜測；各州或省不同的規則不寫成全國規則。
-- **世界景觀**：也是書（類型 `landmark`），欄位在 `metadata`（`src/core/landmark.ts`）；內建資料寫在 `content/landmarks/`，由 `build/landmark-content.ts` 產生中英文書籍，格式見 `CONTENT_GUIDE.md`「景觀景點」。修改後執行 `node scripts/landmarks/verify.mjs`。地圖在 `src/atlas/LandmarksPage.tsx`；其他圖層要在地圖上放標記時，提供符合 `MapItem`（`src/history/markers.ts`）的資料與 `pin`。
+- **世界景觀**：也是書（類型 `landmark`），欄位在 `metadata`（`src/core/landmark.ts`）；內建資料寫在 `content/landmarks/`，由 `build/landmark-content.ts` 產生中英文書籍，格式見 `CONTENT_GUIDE.md`「景觀景點」。修改後執行 `node scripts/landmarks/verify.mjs`。照片在 `scripts/landmarks/photo-picks.json` 選，由 `photos.mjs` 下載並記錄授權；只用確認過地點的自由授權照片。地圖在 `src/atlas/LandmarksPage.tsx`；其他圖層要在地圖上放標記時，提供符合 `MapItem`（`src/history/markers.ts`）的資料與 `pin`。
 - **標誌圖檔**：只能由 `scripts/traffic/download.mjs` 下載到 `public/traffic/signs/`，並在 `assets.json` 留下作者與授權；自繪的圖一律標示「示意圖」。不要調快下載間隔。
 - **測驗題**：`src/atlas/quiz.ts` 由已查證的資料自動出題；作答紀錄存在使用者資料的 `quiz`。
 - **Linux 核心書籍**：`linux-*` 固定在 v7.4（`linux-cfs` 為 v6.5），連結與摘錄必須能以 `scripts/linux/verify-source.mjs` 對照原始碼，格式見 `CONTENT_GUIDE.md`「Linux 核心原始碼」。

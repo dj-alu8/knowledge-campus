@@ -1,5 +1,6 @@
 /**
  * 世界景觀產生器：content/landmarks/*.yaml 的一筆資料就是一本書，中英文寫在同一筆。
+ * 照片與授權由 scripts/landmarks/photos.mjs 寫入 photos.json。
  * 座標、世界遺產編號與維基百科條目由 scripts/landmarks/verify.mjs 寫入 verified.json，不手動填寫。
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
@@ -38,6 +39,9 @@ type Entry = z.infer<typeof entrySchema>
 /** verify.mjs 的輸出；text 代表英文內文的數字都能在條目中找到 */
 interface Verified { q: string; enwiki: string; zhwiki?: string; at?: [number, number]; unesco?: number; site?: string; text?: boolean }
 
+/** photos.mjs 的輸出 */
+interface Photo { file: string; title: string; width: number; height: number; author: string; licence: string; licenceUrl?: string; source: string; checked: string; zh?: string; en?: string }
+
 export interface LandmarkContent {
   entries: { book: KnowledgeBook; en: unknown }[]
   errors: { where: string; message: string }[]
@@ -61,18 +65,21 @@ export function loadLandmarks(root: string): LandmarkContent {
   }
   const verifiedFile = join(dir, 'verified.json')
   const verified: Record<string, Verified> = existsSync(verifiedFile) ? JSON.parse(readFileSync(verifiedFile, 'utf8')) : {}
+  const photosFile = join(dir, 'photos.json')
+  const photos: Record<string, Photo> = existsSync(photosFile) ? JSON.parse(readFileSync(photosFile, 'utf8')) : {}
   const byId = new Map(all.map((e) => [e.id, e]))
   const entries = all.map((e) => {
     if (!e.n !== !e.N) errors.push({ where: `landmarks#${e.id}`, message: 'n 與 N 必須同時提供中文與英文' })
     if (!verified[e.id]?.at && !e.at) errors.push({ where: `landmarks#${e.id}`, message: '沒有座標；請先執行 node scripts/landmarks/verify.mjs' })
-    return build(e, verified[e.id], byId)
+    return build(e, verified[e.id], photos[e.id], byId)
   })
+  for (const id of Object.keys(photos)) if (!byId.has(id)) errors.push({ where: `landmarks/photos.json#${id}`, message: '沒有這個景點' })
   return { entries, errors }
 }
 
 const wikiUrl = (lang: string, page: string) => `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(page.replaceAll(' ', '_'))}`
 
-function build(e: Entry, v: Verified | undefined, byId: Map<string, Entry>): { book: KnowledgeBook; en: unknown } {
+function build(e: Entry, v: Verified | undefined, p: Photo | undefined, byId: Map<string, Entry>): { book: KnowledgeBook; en: unknown } {
   const natural = ['landform', 'volcano', 'water', 'coast', 'karst', 'ecosystem'].includes(e.k)
   const relationships = Object.entries(e.rel).flatMap(([type, ids]) => ids!.map((targetId) => ({ type: type as RelationType, targetId })))
   const chapters: { id: string; level: number; zh: [string, string]; en: [string, string] }[] = [
@@ -108,13 +115,15 @@ function build(e: Entry, v: Verified | undefined, byId: Map<string, Entry>): { b
     metadata: {
       kind: e.k, continent: e.cont, coordinates: v?.at ?? e.at, countryCodes: e.cc, country: e.c, formed: e.d, importance: e.i,
       ...(v?.unesco ? { unescoId: v.unesco } : {}),
+      ...(p ? { photo: { src: `landmarks/photos/${p.file}`, width: p.width, height: p.height, author: p.author, licence: p.licence, ...(p.licenceUrl ? { licenceUrl: p.licenceUrl } : {}), source: p.source } } : {}),
+      ...(p?.zh ? { photoCaption: p.zh } : {}),
     },
     relationships, references, lastReviewed: REVIEWED, status: 'published', createdAt: REVIEWED, updatedAt: REVIEWED, schemaVersion: 1,
   }
   const en = {
     id: e.id, title: e.en, summary: e.S, coreIdea: e.S.split(/(?<=[a-z0-9)”’]{2}[.!?]) (?=[A-Z])/)[0],
     tags: [natural ? 'nature' : 'culture', KIND_EN[e.k], ...e.C.split(', '), ...(heritage ? [heritage[1]] : [])],
-    metadata: { country: e.C, formed: e.D }, relationships: {},
+    metadata: { country: e.C, formed: e.D, ...(p?.en ? { photoCaption: p.en } : {}) }, relationships: {},
     chapters: chapters.map((c) => ({ id: c.id, level: c.level, title: c.en[0], content: c.en[1] })),
   }
   return { book, en }
