@@ -1,5 +1,5 @@
 import { tr } from './i18n.ts'
-import { isHistory, isScience, isTraffic, type Difficulty, type EvidenceLevel, type KnowledgeType } from './schema.ts'
+import { isHistory, isLandmark, isScience, isTraffic, type Difficulty, type EvidenceLevel, type KnowledgeType } from './schema.ts'
 
 export const TYPE_LABELS: Record<KnowledgeType, string> = {
   algorithm: tr('演算法', 'Algorithm'), concept: tr('概念', 'Concept'), 'data-structure': tr('資料結構', 'Data structure'), theory: tr('理論', 'Theory'),
@@ -11,6 +11,7 @@ export const TYPE_LABELS: Record<KnowledgeType, string> = {
   civilization: tr('文明', 'Civilization'), 'historical-period': tr('歷史時期', 'Historical period'), 'historical-place': tr('歷史地點', 'Historical place'), 'historical-route': tr('歷史路線', 'Historical route'), 'historical-boundary': tr('歷史疆界', 'Historical boundary'),
   'traffic-profile': tr('國家交通檔案', 'Country traffic profile'), 'traffic-sign': tr('交通標誌', 'Traffic sign'), 'traffic-signal': tr('交通號誌', 'Traffic signal'), 'road-marking': tr('道路標線', 'Road marking'),
   'traffic-rule': tr('交通規則', 'Traffic rule'), 'traffic-regulation': tr('交通法規版本', 'Traffic regulation version'), 'quiz-question': tr('測驗題', 'Quiz question'),
+  landmark: tr('景觀景點', 'Landmark'),
 }
 export const EVIDENCE_LABELS: Record<EvidenceLevel, { name: string; hint: string }> = {
   established: { name: tr('已有充分證據', 'Well established'), hint: tr('多項獨立研究一致支持', 'Independent studies agree') },
@@ -55,7 +56,15 @@ export const TRAFFIC_LEVELS: readonly Level[] = [
   { level: 4, name: tr('各地差異', 'Around the World'), en: 'Around the World', hint: tr('其他國家怎麼做', 'How other countries do it') },
   { level: 5, name: tr('來源與查證', 'Sources'), en: 'Sources', hint: tr('官方依據與查證日期', 'Official basis and check date') },
 ]
-export const levelsFor = (type: KnowledgeType): readonly Level[] => (isScience(type) ? SCIENCE_LEVELS : isHistory(type) ? HISTORY_LEVELS : isTraffic(type) ? TRAFFIC_LEVELS : LEVELS)
+/** 景觀景點的五層閱讀結構 */
+export const LANDMARK_LEVELS: readonly Level[] = [
+  { level: 1, name: tr('30 秒認識', '30-Second Version'), en: '30-Second Version', hint: tr('這是什麼、在哪裡', 'What it is and where') },
+  { level: 2, name: tr('成因或歷史', 'How It Came to Be'), en: 'How It Came to Be', hint: tr('自然景觀怎麼形成、建築怎麼建成', 'How nature shaped it, or how people built it') },
+  { level: 3, name: tr('值得看什麼', 'What to Look For'), en: 'What to Look For', hint: tr('現場可以留意的細節', 'Details to notice on site') },
+  { level: 4, name: tr('補充與爭議', 'Notes and Debates'), en: 'Notes and Debates', hint: tr('不同說法、保存與現況', 'Differing accounts, conservation and present state') },
+  { level: 5, name: tr('延伸探索', 'Explore Further'), en: 'Explore Further', hint: tr('相關的景點與歷史', 'Related landmarks and history') },
+]
+export const levelsFor = (type: KnowledgeType): readonly Level[] => (isScience(type) ? SCIENCE_LEVELS : isHistory(type) ? HISTORY_LEVELS : isTraffic(type) ? TRAFFIC_LEVELS : isLandmark(type) ? LANDMARK_LEVELS : LEVELS)
 
 /** 介面通用的 metadata 欄位名稱；沒有列在這裡的欄位（例如複雜度）有自己的顯示方式 */
 export const METADATA_LABELS: Record<string, string> = {

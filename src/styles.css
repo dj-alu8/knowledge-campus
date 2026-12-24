@@ -151,6 +151,8 @@ html:has(.campus-root) { scrollbar-gutter: auto; overflow: hidden; }
 .map-pin-conflict { --tone: #a8321c; border-color: transparent; background: none; box-shadow: none; }
 .map-pin-conflict::after { content: ''; position: absolute; inset: -1px; z-index: -1; rotate: 45deg; border: 2px solid #fffaf0; border-radius: 3px; background: var(--tone); box-shadow: 0 1px 3px rgb(0 0 0 / 0.45); }
 .map-pin-place { --tone: #2f5a72; border-radius: 3px; width: 11px; height: 11px; }
+.map-pin-landmark { width: 15px; height: 15px; }
+.map-pin-landmark[data-many] { --tone: #3a4a44; }
 .map-pin[data-many] { width: 24px; height: 24px; }
 .map-pin:hover, .map-pin:focus-visible { z-index: 3; filter: brightness(1.15); }
 .map-pin[data-selected] { z-index: 4; box-shadow: 0 0 0 4px rgb(196 138 44 / 0.75), 0 1px 4px rgb(0 0 0 / 0.5); }

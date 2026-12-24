@@ -6,6 +6,7 @@ import { COMPLEXITY_CLASSES, complexityLabel, DIFFICULTY_LABELS, headlineTime, T
 import { DIFFICULTIES, type Difficulty } from '@/core/schema'
 import { BookCover } from '@/covers/BookCover'
 import { useStore } from '@/data/store'
+import { groupByDomain } from '@/library/domains'
 import type { SearchHit } from '@/search/engine'
 import { Dialog, useDebounced } from './ui'
 
@@ -67,6 +68,7 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
   }
   const tags = useMemo(() => [...new Set(published.flatMap((b) => b.tags))].sort((a, b) => a.localeCompare(b, locale)), [published])
   const shelves = collections.find((c) => c.id === collectionId)?.shelves ?? []
+  const { groups, singles } = groupByDomain(collections)
 
   return (
     <Dialog label={tr('搜尋全部館藏', 'Search all collections')} onClose={onClose} className="mt-[8dvh] w-[min(94vw,42rem)]">
@@ -98,7 +100,7 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
         {showFilters && (
           <div className="grid grid-cols-2 gap-2 border-t border-line px-4 py-3 sm:grid-cols-3">
             <select className="input" aria-label={tr('館藏', 'Collection')} value={collectionId} onChange={(e) => { setCollection(e.target.value); setShelf('') }}>
-              <option value="">{tr('所有館藏', 'All collections')}</option>{collections.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              <option value="">{tr('所有館藏', 'All collections')}</option>{groups.map((g) => <optgroup key={g.domain} label={g.domain}>{g.collections.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</optgroup>)}{singles.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
             <select className="input" aria-label={tr('書架', 'Shelf')} value={shelfId} disabled={!collectionId} onChange={(e) => setShelf(e.target.value)}>
               <option value="">{tr('所有書架', 'All shelves')}</option>{shelves.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}

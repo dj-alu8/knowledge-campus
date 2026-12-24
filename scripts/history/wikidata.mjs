@@ -26,7 +26,7 @@ export async function entities(ids, name = 'wikidata') {
     for (const [q, e] of Object.entries(j.entities)) {
       const l = e.labels ?? {}
       const keep = {}
-      for (const p of ['P585', 'P580', 'P582', 'P571', 'P576', 'P569', 'P570', 'P625', 'P31']) if (e.claims?.[p]) keep[p] = e.claims[p].filter((x) => x.rank !== 'deprecated').map((x) => ({ v: x.mainsnak.datavalue?.value, r: x.rank }))
+      for (const p of ['P585', 'P580', 'P582', 'P571', 'P576', 'P569', 'P570', 'P625', 'P31', 'P757']) if (e.claims?.[p]) keep[p] = e.claims[p].filter((x) => x.rank !== 'deprecated').map((x) => ({ v: x.mainsnak.datavalue?.value, r: x.rank }))
       c.data[q] = { zh: (l['zh-tw'] ?? l['zh-hant'] ?? l['zh-hk'] ?? l.zh ?? l['zh-cn'])?.value, zhwiki: e.sitelinks?.zhwiki?.title, enwiki: e.sitelinks?.enwiki?.title, en: l.en?.value, claims: keep }
     }
     c.save()

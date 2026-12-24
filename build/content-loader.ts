@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { loadHistory } from './history-content.ts'
+import { loadLandmarks } from './landmark-content.ts'
 import { loadTraffic, type TrafficContent } from './traffic-content.ts'
 import type { Region, Tour } from '../src/core/history.ts'
 import { parseMarkdownBook } from '../src/core/markdown-book.ts'
@@ -104,7 +105,8 @@ export function loadContent(root: string): LoadedContent {
 
   const history = loadHistory(root)
   const traffic = loadTraffic(root)
-  for (const [area, generated] of [['history', history], ['traffic', traffic]] as const) {
+  const landmarks = loadLandmarks(root)
+  for (const [area, generated] of [['history', history], ['traffic', traffic], ['landmarks', landmarks]] as const) {
     generated.errors.forEach((e) => error(area, e.where, e.message))
     for (const { book, en } of generated.entries) {
       const r = parseBook(book)

@@ -9,9 +9,10 @@ import { memo, useCallback, useEffect, useImperativeHandle, useMemo, useRef, use
 import { formatYear } from '@/core/history'
 import { tr } from '@/core/i18n'
 import { boundariesAt, visibleBoundaries, type Boundary } from './boundaries'
-import { isConflictEvent, type HistoryEntity } from './engine'
+import type { HistoryEntity } from './engine'
+import { isConflict } from '@/core/history'
 import { countryAt, project, unproject, WORLD_BBOX, WORLD_H, WORLD_W, type BaseMap, type Bbox, type Country } from './geo'
-import { cluster, type Marker } from './markers'
+import { cluster, type MapItem, type Marker } from './markers'
 import { polityColor, PALETTES, type Layer, type MapStyle } from './style'
 
 export interface Pick { lonlat: [number, number]; country?: Country; boundaries: Boundary[] }
@@ -20,14 +21,14 @@ export interface MapHandle { fit(b: Bbox, opts?: { maxZoom?: number }): void; zo
 export interface CountryFill { color: string; faded?: boolean; dot?: boolean }
 export interface Outline { boundary: Boundary; dash: 'start' | 'end' }
 
-interface Props {
+interface Props<T extends MapItem = HistoryEntity> {
   ref?: Ref<MapHandle>
   base: BaseMap
   boundaries: Boundary[]
   year: number
   style: MapStyle
   layers: ReadonlySet<Layer>
-  markers: HistoryEntity[]
+  markers: T[]
   civilizations: HistoryEntity[]
   routes: HistoryEntity[]
   /** 強調的疆界名稱與國家代碼 */
@@ -40,7 +41,7 @@ interface Props {
   onPick(p: Pick): void
   onEntity(id: string): void
   /** 同一地點有多筆資料，再放大也分不開 */
-  onMany(items: HistoryEntity[]): void
+  onMany(items: T[]): void
   /** 主題地圖：國家代碼 → 顏色；沒有列出的國家畫成 unknown 的灰色 */
   fills?: ReadonlyMap<string, CountryFill>
   /** 滑鼠停留時的說明；省略時顯示疆界與現代國名 */
@@ -54,7 +55,7 @@ let lastView: { x: number; y: number; k: number } | null = null
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
 
-export function MapCanvas(props: Props) {
+export function MapCanvas<T extends MapItem = HistoryEntity>(props: Props<T>) {
   const { ref, base, boundaries, layers, markers, selectedId, onPick, onEntity, onMany } = props
   const box = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -231,7 +232,7 @@ export function MapCanvas(props: Props) {
   const zoomKey = (f: number) => flyTo(t.current.k * f, t.current.invertX((size.current.w - props.inset.right) / 2), t.current.invertY((size.current.h - props.inset.bottom) / 2), 200)
 
   const clusters = useMemo(() => cluster(markers, view, selectedId), [markers, view, selectedId])
-  const openCluster = useCallback((c: Marker) => {
+  const openCluster = useCallback((c: Marker<any>) => {
     const [x, y] = [c.x, c.y]
     flyTo(t.current.k * 2.4, x, y)
   }, [flyTo])
@@ -259,7 +260,7 @@ const isDot = (c: Country, k: number) => Math.max(c.shape.box[2] - c.shape.box[0
 const pickView = (z: ZoomTransform) => ({ k: z.k, x: z.x, y: z.y })
 
 /** 標記圖層：容器跟著地圖平移，個別標記的位置由 CSS 變數 --k 換算 */
-const Pins = memo(function Pins({ ref, clusters, selectedId, onEntity, onCluster, onMany }: { ref: Ref<HTMLDivElement>; clusters: Marker[]; selectedId?: string; onEntity(id: string): void; onCluster(c: Marker): void; onMany(items: HistoryEntity[]): void }) {
+const Pins = memo(function Pins({ ref, clusters, selectedId, onEntity, onCluster, onMany }: { ref: Ref<HTMLDivElement>; clusters: Marker[]; selectedId?: string; onEntity(id: string): void; onCluster(c: Marker): void; onMany(items: any[]): void }) {
   return (
     <div ref={ref} className="absolute left-0 top-0 size-0">
       {clusters.map((c) => {
@@ -267,7 +268,8 @@ const Pins = memo(function Pins({ ref, clusters, selectedId, onEntity, onCluster
         const many = c.items.length > 1
         const place = e.type === 'historical-place'
         const selected = c.items.some((x) => x.id === selectedId)
-        const tone = isConflictEvent(e) ? 'conflict' : place ? 'place' : 'event'
+        const tone = e.pin ? 'landmark' : e.type === 'historical-event' && isConflict(e.kind) ? 'conflict' : place ? 'place' : 'event'
+        const note = e.pin?.note ?? (e.startYear === undefined ? '' : formatYear(e.startYear))
         return (
           <button
             key={c.key}
@@ -275,9 +277,9 @@ const Pins = memo(function Pins({ ref, clusters, selectedId, onEntity, onCluster
             className={`map-pin map-pin-${tone}`}
             data-many={many || undefined}
             data-selected={selected || undefined}
-            style={{ transform: `translate(calc(var(--k) * ${c.x}px), calc(var(--k) * ${c.y}px)) translate(-50%, -50%)` }}
-            aria-label={many ? tr(`${c.items.length} 個項目：${c.items.slice(0, 3).map((x) => x.title).join('、')}`, `${c.items.length} items: ${c.items.slice(0, 3).map((x) => x.title).join(', ')}`) : `${e.title}, ${formatYear(e.startYear)}`}
-            title={many ? c.items.slice(0, 8).map((x) => x.title).join('\n') : `${e.title}（${formatYear(e.startYear)}）`}
+            style={{ transform: `translate(calc(var(--k) * ${c.x}px), calc(var(--k) * ${c.y}px)) translate(-50%, -50%)`, ...(e.pin && !many ? { '--tone': e.pin.color } : {}) } as React.CSSProperties}
+            aria-label={many ? tr(`${c.items.length} 個項目：${c.items.slice(0, 3).map((x) => x.title).join('、')}`, `${c.items.length} items: ${c.items.slice(0, 3).map((x) => x.title).join(', ')}`) : `${e.title}, ${note}`}
+            title={many ? c.items.slice(0, 8).map((x) => x.title).join('\n') : `${e.title}（${note}）`}
             onClick={() => (!many ? onEntity(e.id) : c.spread ? onCluster(c) : onMany(c.items))}
           >
             <span aria-hidden>{many ? c.items.length : ''}</span>
@@ -291,7 +293,7 @@ const Pins = memo(function Pins({ ref, clusters, selectedId, onEntity, onCluster
 
 /* ---------- 繪圖 ---------- */
 type Rect = [number, number, number, number]
-function paint(ctx: CanvasRenderingContext2D, s: Props, t: ZoomTransform, { w, h }: { w: number; h: number }, hover: { boundary?: Boundary; country?: Country }, detailed: boolean) {
+function paint(ctx: CanvasRenderingContext2D, s: Omit<Props<any>, 'ref'>, t: ZoomTransform, { w, h }: { w: number; h: number }, hover: { boundary?: Boundary; country?: Country }, detailed: boolean) {
   const dpr = ctx.canvas.width / w || 1
   const p = PALETTES[s.style]
   const { base, layers } = s

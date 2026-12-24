@@ -37,13 +37,14 @@ npm run dev
 - 在專案裡：新增 `content/books/<id>/book.md`（英文版為同資料夾的 `book.en.md`），不必修改任何程式碼。格式見 [CONTENT_GUIDE.md](CONTENT_GUIDE.md)。
 
 - 交通資料：在內容工作室新增交通類型，或匯出、修改後再匯入 JSON；內建資料在 `content/traffic/`。
+- 景觀景點：在內容工作室新增「景觀景點」類型並填入座標，就會出現在世界景觀地圖；內建資料在 `content/landmarks/`。
 - 歷史資料：在世界歷史博物館的地圖上點選位置後新增，或匯入疆界、路線、地點的 GeoJSON；內建資料在 `content/history/`。
 
 ## 歷史地圖的資料來源
 
 - 歷史疆界：[Cliopatria](https://doi.org/10.1038/s41597-025-04516-9) v0.2.2（Seshat: Global History Databank），CC BY 4.0。已移除關係類資料、化簡座標、依年代切塊並補上中文名稱。
 - 底圖與地形：[Natural Earth](https://www.naturalearthdata.com/)，公有領域。
-- 中文名稱與年代核對：[Wikidata](https://www.wikidata.org/)，CC0。
+- 中文名稱與年代核對：[Wikidata](https://www.wikidata.org/)，CC0。景觀的座標也取自 Wikidata，世界遺產編號與 [UNESCO 名錄](https://whc.unesco.org/en/list/) 核對。
 
 疆界是年份快照，不代表任何領土主張。完整的限制說明在網站的「世界歷史博物館 → 資料來源」。
 

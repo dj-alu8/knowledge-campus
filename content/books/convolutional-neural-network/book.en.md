@@ -9,7 +9,8 @@ metadata:
 relationships:
   neural-network: { note: "A convolutional layer is a special kind of layer" }
   backpropagation: { note: "Shared weights add up the gradients of all positions" }
-  transformer: { note: "Can also process images, by cutting them into patches" }
+  vision-transformer: { note: "Cuts images into patches for a Transformer" }
+  residual-network: { note: "Shortcuts allow much deeper networks" }
 ---
 
 # Quick Insight {#quick-insight level=1}
@@ -171,7 +172,7 @@ function outputSize(n, k, p = 0, s = 1) {
 
 - **LeNet-5** (1998): used by LeCun and others to recognize handwritten characters, it established the alternation of convolution and shrinking.
 - **AlexNet** (2012): reached a top-5 error of 15.3% in the ImageNet competition, against 26.2% for second place. It used ReLU, dropout and GPUs, and set off the deep learning boom.
-- Later **residual networks** used shortcut connections to make networks of a hundred layers and more trainable.
+- Later [[residual-network|residual networks]] used shortcut connections to make networks of a hundred layers and more trainable.
 
 ## Comparison
 
@@ -184,4 +185,6 @@ function outputSize(n, k, p = 0, s = 1) {
 ## What to read next
 
 - [[backpropagation|Backpropagation]]: how filters are learned.
+- [[residual-network|Residual networks]]: how to train over a hundred layers.
+- [[vision-transformer|Vision Transformers]]: doing without convolutions.
 - [[overfitting|Overfitting]]: why data augmentation is used.

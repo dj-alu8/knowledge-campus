@@ -1,0 +1,1208 @@
+{
+ "stonehenge": {
+  "q": "Q39671",
+  "enwiki": "Stonehenge",
+  "zhwiki": "巨石阵",
+  "at": [
+   -1.8261,
+   51.1789
+  ],
+  "unesco": 373,
+  "site": "Stonehenge, Avebury and Associated Sites",
+  "text": true
+ },
+ "giza-pyramid-complex": {
+  "q": "Q12508",
+  "enwiki": "Giza pyramid complex",
+  "zhwiki": "吉薩金字塔群",
+  "at": [
+   31.1328,
+   29.9761
+  ],
+  "unesco": 86,
+  "site": "Memphis and its Necropolis – the Pyramid Fields from Giza to Dahshur",
+  "text": true
+ },
+ "petra": {
+  "q": "Q5788",
+  "enwiki": "Petra",
+  "zhwiki": "佩特拉",
+  "at": [
+   35.4403,
+   30.3289
+  ],
+  "unesco": 326,
+  "site": "Petra",
+  "text": true
+ },
+ "machu-picchu": {
+  "q": "Q676203",
+  "enwiki": "Machu Picchu",
+  "zhwiki": "马丘比丘",
+  "at": [
+   -72.5456,
+   -13.1633
+  ],
+  "unesco": 274,
+  "site": "Historic Sanctuary of Machu Picchu",
+  "text": true
+ },
+ "chichen-itza": {
+  "q": "Q5859",
+  "enwiki": "Chichen Itza",
+  "zhwiki": "奇琴伊察",
+  "at": [
+   -88.5686,
+   20.6831
+  ],
+  "unesco": 483,
+  "site": "Pre-Hispanic City of Chichen-Itza",
+  "text": true
+ },
+ "parthenon": {
+  "q": "Q10288",
+  "enwiki": "Parthenon",
+  "zhwiki": "帕德嫩神廟",
+  "at": [
+   23.7266,
+   37.9715
+  ],
+  "unesco": 404,
+  "site": "Acropolis, Athens",
+  "text": true
+ },
+ "colosseum": {
+  "q": "Q10285",
+  "enwiki": "Colosseum",
+  "zhwiki": "罗马斗兽场",
+  "at": [
+   12.4922,
+   41.8903
+  ],
+  "unesco": 91,
+  "site": "Historic Centre of Rome, the Properties of the Holy See in that City Enjoying Extraterritorial Rights and San Paolo Fuori le Mura",
+  "text": true
+ },
+ "pompeii": {
+  "q": "Q43332",
+  "enwiki": "Pompeii",
+  "zhwiki": "庞贝",
+  "at": [
+   14.4897,
+   40.7506
+  ],
+  "unesco": 829,
+  "site": "Archaeological Areas of Pompei, Herculaneum and Torre Annunziata",
+  "text": true
+ },
+ "terracotta-army": {
+  "q": "Q47672",
+  "enwiki": "Terracotta Army",
+  "zhwiki": "秦始皇兵马俑",
+  "at": [
+   109.2731,
+   34.385
+  ],
+  "unesco": 441,
+  "site": "Mausoleum of the First Qin Emperor",
+  "text": true
+ },
+ "angkor-wat": {
+  "q": "Q43473",
+  "enwiki": "Angkor Wat",
+  "zhwiki": "吴哥窟",
+  "at": [
+   103.8667,
+   13.4125
+  ],
+  "unesco": 668,
+  "site": "Angkor",
+  "text": true
+ },
+ "borobudur": {
+  "q": "Q42798",
+  "enwiki": "Borobudur",
+  "zhwiki": "婆羅浮屠",
+  "at": [
+   110.2038,
+   -7.6079
+  ],
+  "unesco": 592,
+  "site": "Borobudur Temple Compounds",
+  "text": true
+ },
+ "moai": {
+  "q": "Q20350",
+  "enwiki": "Moai",
+  "zhwiki": "摩艾石像",
+  "unesco": 715,
+  "site": "Rapa Nui National Park",
+  "text": true
+ },
+ "nazca-lines": {
+  "q": "Q2620036",
+  "enwiki": "Nazca lines",
+  "zhwiki": "纳斯卡线条",
+  "at": [
+   -75.135,
+   -14.6975
+  ],
+  "unesco": 700,
+  "site": "Lines and Geoglyphs of Nasca and Palpa",
+  "text": true
+ },
+ "abu-simbel": {
+  "q": "Q134140",
+  "enwiki": "Abu Simbel",
+  "zhwiki": "阿布·辛拜勒神庙",
+  "at": [
+   31.6256,
+   22.3369
+  ],
+  "unesco": 88,
+  "site": "Nubian Monuments from Abu Simbel to Philae",
+  "text": true
+ },
+ "gobekli-tepe": {
+  "q": "Q214944",
+  "enwiki": "Göbekli Tepe",
+  "zhwiki": "哥贝克力石阵",
+  "at": [
+   38.9225,
+   37.2231
+  ],
+  "unesco": 1572,
+  "site": "Göbekli Tepe",
+  "text": true
+ },
+ "persepolis": {
+  "q": "Q129072",
+  "enwiki": "Persepolis",
+  "zhwiki": "波斯波利斯",
+  "at": [
+   52.89,
+   29.935
+  ],
+  "unesco": 114,
+  "site": "Persepolis",
+  "text": true
+ },
+ "lalibela-churches": {
+  "q": "Q642979",
+  "enwiki": "Rock-Hewn Churches, Lalibela",
+  "zhwiki": "拉利贝拉岩石教堂",
+  "at": [
+   39.0404,
+   12.0294
+  ],
+  "unesco": 18,
+  "site": "Rock-Hewn Churches, Lalibela",
+  "text": true
+ },
+ "sigiriya": {
+  "q": "Q272153",
+  "enwiki": "Sigiriya",
+  "zhwiki": "锡吉里耶",
+  "at": [
+   80.7597,
+   7.9569
+  ],
+  "unesco": 202,
+  "site": "Ancient City of Sigiriya",
+  "text": true
+ },
+ "mogao-caves": {
+  "q": "Q43286",
+  "enwiki": "Mogao Caves",
+  "zhwiki": "莫高窟",
+  "at": [
+   94.8042,
+   40.0372
+  ],
+  "unesco": 440,
+  "site": "Mogao Caves",
+  "text": true
+ },
+ "ajanta-caves": {
+  "q": "Q184427",
+  "enwiki": "Ajanta Caves",
+  "zhwiki": "阿旃陀石窟",
+  "at": [
+   75.7005,
+   20.5534
+  ],
+  "unesco": 242,
+  "site": "Ajanta Caves",
+  "text": true
+ },
+ "mesa-verde": {
+  "q": "Q237128",
+  "enwiki": "Mesa Verde National Park",
+  "zhwiki": "弗德台地国家公园",
+  "at": [
+   -108.4944,
+   37.2604
+  ],
+  "unesco": 27,
+  "site": "Mesa Verde National Park",
+  "text": true
+ },
+ "great-wall-of-china": {
+  "q": "Q12501",
+  "enwiki": "Great Wall of China",
+  "zhwiki": "长城",
+  "at": [
+   116.5644,
+   40.4314
+  ],
+  "unesco": 438,
+  "site": "The Great Wall",
+  "text": true
+ },
+ "dujiangyan": {
+  "q": "Q824157",
+  "enwiki": "Dujiangyan",
+  "zhwiki": "都江堰",
+  "at": [
+   103.6044,
+   31.0093
+  ],
+  "unesco": 1001,
+  "site": "Mount Qingcheng and the Dujiangyan Irrigation System",
+  "text": true
+ },
+ "banaue-rice-terraces": {
+  "q": "Q826551",
+  "enwiki": "Banaue Rice Terraces",
+  "zhwiki": "巴拿威梯田",
+  "at": [
+   121.1347,
+   16.9347
+  ],
+  "text": true
+ },
+ "west-lake": {
+  "q": "Q502371",
+  "enwiki": "West Lake",
+  "zhwiki": "西湖",
+  "at": [
+   120.1408,
+   30.2375
+  ],
+  "unesco": 1334,
+  "site": "West Lake Cultural Landscape of Hangzhou",
+  "text": true
+ },
+ "alishan": {
+  "q": "Q707585",
+  "enwiki": "Alishan National Scenic Area",
+  "zhwiki": "阿里山國家風景區",
+  "at": [
+   120.8,
+   23.5167
+  ],
+  "text": true
+ },
+ "kinderdijk": {
+  "q": "Q740066",
+  "enwiki": "Kinderdijk",
+  "zhwiki": "小孩堤防",
+  "at": [
+   4.6333,
+   51.8833
+  ],
+  "unesco": 818,
+  "site": "Mill Network at Kinderdijk-Elshout",
+  "text": true
+ },
+ "forbidden-city": {
+  "q": "Q80290",
+  "enwiki": "Forbidden City",
+  "zhwiki": "故宫",
+  "at": [
+   116.3908,
+   39.9158
+  ],
+  "unesco": 439,
+  "site": "Imperial Palaces of the Ming and Qing Dynasties in Beijing and Shenyang",
+  "text": true
+ },
+ "alhambra": {
+  "q": "Q47476",
+  "enwiki": "Alhambra",
+  "zhwiki": "阿尔罕布拉宫",
+  "at": [
+   -3.5882,
+   37.1763
+  ],
+  "unesco": 314,
+  "site": "Alhambra, Generalife and Albayzín, Granada",
+  "text": true
+ },
+ "palace-of-versailles": {
+  "q": "Q2946",
+  "enwiki": "Palace of Versailles",
+  "zhwiki": "凡尔赛宫",
+  "at": [
+   2.1203,
+   48.8047
+  ],
+  "unesco": 83,
+  "site": "Palace and Park of Versailles",
+  "text": true
+ },
+ "potala-palace": {
+  "q": "Q71229",
+  "enwiki": "Potala Palace",
+  "zhwiki": "布达拉宫",
+  "at": [
+   91.1169,
+   29.6578
+  ],
+  "unesco": 707,
+  "site": "Historic Ensemble of the Potala Palace, Lhasa",
+  "text": true
+ },
+ "himeji-castle": {
+  "q": "Q188754",
+  "enwiki": "Himeji Castle",
+  "zhwiki": "姬路城",
+  "at": [
+   134.6936,
+   34.8394
+  ],
+  "unesco": 661,
+  "site": "Himeji-jo",
+  "text": true
+ },
+ "mont-saint-michel": {
+  "q": "Q20892",
+  "enwiki": "Mont-Saint-Michel",
+  "zhwiki": "勒蒙-圣米歇尔",
+  "at": [
+   -1.5103,
+   48.6358
+  ],
+  "unesco": 80,
+  "site": "Mont-Saint-Michel and its Bay",
+  "text": true
+ },
+ "neuschwanstein-castle": {
+  "q": "Q4152",
+  "enwiki": "Neuschwanstein Castle",
+  "zhwiki": "新天鹅堡",
+  "at": [
+   10.7494,
+   47.5575
+  ],
+  "unesco": 1726,
+  "site": "The Palaces of King Ludwig II of Bavaria: Neuschwanstein, Linderhof, Schachen and Herrenchiemsee",
+  "text": true
+ },
+ "moscow-kremlin": {
+  "q": "Q133274",
+  "enwiki": "Kremlin",
+  "zhwiki": "克里姆林宫",
+  "at": [
+   37.6178,
+   55.7517
+  ],
+  "unesco": 545,
+  "site": "Kremlin and Red Square, Moscow",
+  "text": true
+ },
+ "taj-mahal": {
+  "q": "Q9141",
+  "enwiki": "Taj Mahal",
+  "zhwiki": "泰姬陵",
+  "at": [
+   78.0419,
+   27.175
+  ],
+  "unesco": 252,
+  "site": "Taj Mahal",
+  "text": true
+ },
+ "hagia-sophia": {
+  "q": "Q12506",
+  "enwiki": "Hagia Sophia",
+  "zhwiki": "阿亚索菲亚",
+  "at": [
+   28.98,
+   41.0083
+  ],
+  "unesco": 356,
+  "site": "Historic Areas of Istanbul",
+  "text": true
+ },
+ "notre-dame-de-paris": {
+  "q": "Q2981",
+  "enwiki": "Notre-Dame de Paris",
+  "zhwiki": "巴黎聖母院",
+  "at": [
+   2.3498,
+   48.853
+  ],
+  "unesco": 600,
+  "site": "Paris, Banks of the Seine",
+  "text": true
+ },
+ "sagrada-familia": {
+  "q": "Q48435",
+  "enwiki": "Sagrada Família",
+  "zhwiki": "圣家堂",
+  "at": [
+   2.1743,
+   41.4037
+  ],
+  "unesco": 320,
+  "site": "Works of Antoni Gaudí",
+  "text": true
+ },
+ "st-peters-basilica": {
+  "q": "Q12512",
+  "enwiki": "St. Peter's Basilica",
+  "zhwiki": "聖伯多祿大殿",
+  "at": [
+   12.4534,
+   41.9022
+  ],
+  "unesco": 286,
+  "site": "Vatican City",
+  "text": true
+ },
+ "itsukushima-shrine": {
+  "q": "Q191763",
+  "enwiki": "Itsukushima Shrine",
+  "zhwiki": "严岛神社",
+  "at": [
+   132.3201,
+   34.2958
+  ],
+  "unesco": 776,
+  "site": "Itsukushima Shinto Shrine",
+  "text": true
+ },
+ "shwedagon-pagoda": {
+  "q": "Q464535",
+  "enwiki": "Shwedagon Pagoda",
+  "zhwiki": "仰光大金寺",
+  "at": [
+   96.1494,
+   16.7983
+  ],
+  "text": true
+ },
+ "great-mosque-of-djenne": {
+  "q": "Q683632",
+  "enwiki": "Great Mosque of Djenné",
+  "zhwiki": "杰内大清真寺",
+  "at": [
+   -4.5556,
+   13.9053
+  ],
+  "unesco": 116,
+  "site": "Old Towns of Djenné",
+  "text": true
+ },
+ "leaning-tower-of-pisa": {
+  "q": "Q39054",
+  "enwiki": "Leaning Tower of Pisa",
+  "zhwiki": "比萨斜塔",
+  "at": [
+   10.3966,
+   43.723
+  ],
+  "unesco": 395,
+  "site": "Piazza del Duomo, Pisa",
+  "text": true
+ },
+ "eiffel-tower": {
+  "q": "Q243",
+  "enwiki": "Eiffel Tower",
+  "zhwiki": "艾菲爾鐵塔",
+  "at": [
+   2.2945,
+   48.8583
+  ],
+  "unesco": 600,
+  "site": "Paris, Banks of the Seine",
+  "text": true
+ },
+ "statue-of-liberty": {
+  "q": "Q9202",
+  "enwiki": "Statue of Liberty",
+  "zhwiki": "自由女神像",
+  "at": [
+   -74.0444,
+   40.6892
+  ],
+  "unesco": 307,
+  "site": "Statue of Liberty",
+  "text": true
+ },
+ "golden-gate-bridge": {
+  "q": "Q44440",
+  "enwiki": "Golden Gate Bridge",
+  "zhwiki": "金门大桥",
+  "at": [
+   -122.4786,
+   37.8197
+  ],
+  "text": true
+ },
+ "sydney-opera-house": {
+  "q": "Q45178",
+  "enwiki": "Sydney Opera House",
+  "zhwiki": "悉尼歌剧院",
+  "at": [
+   151.2149,
+   -33.8571
+  ],
+  "unesco": 166,
+  "site": "Sydney Opera House",
+  "text": true
+ },
+ "panama-canal": {
+  "q": "Q7350",
+  "enwiki": "Panama Canal",
+  "zhwiki": "巴拿马运河",
+  "at": [
+   -79.75,
+   9.12
+  ],
+  "text": true
+ },
+ "christ-the-redeemer": {
+  "q": "Q79961",
+  "enwiki": "Christ the Redeemer (statue)",
+  "zhwiki": "救世基督像",
+  "at": [
+   -43.2105,
+   -22.9519
+  ],
+  "text": true
+ },
+ "burj-khalifa": {
+  "q": "Q12495",
+  "enwiki": "Burj Khalifa",
+  "zhwiki": "哈利法塔",
+  "at": [
+   55.2742,
+   25.1972
+  ],
+  "text": true
+ },
+ "taipei-101": {
+  "q": "Q83101",
+  "enwiki": "Taipei 101",
+  "zhwiki": "台北101",
+  "at": [
+   121.5647,
+   25.0336
+  ],
+  "text": true
+ },
+ "grand-canyon": {
+  "q": "Q118841",
+  "enwiki": "Grand Canyon",
+  "zhwiki": "大峽谷",
+  "at": [
+   -112.0953,
+   36.0975
+  ],
+  "unesco": 75,
+  "site": "Grand Canyon National Park",
+  "text": true
+ },
+ "wulingyuan": {
+  "q": "Q4187",
+  "enwiki": "Wulingyuan",
+  "zhwiki": "武陵源風景名勝區",
+  "at": [
+   110.4667,
+   29.3456
+  ],
+  "unesco": 640,
+  "site": "Wulingyuan Scenic and Historic Interest Area",
+  "text": true
+ },
+ "uluru": {
+  "q": "Q33910",
+  "enwiki": "Uluru",
+  "zhwiki": "烏魯魯",
+  "at": [
+   131.0361,
+   -25.345
+  ],
+  "unesco": 447,
+  "site": "Uluru-Kata Tjuta National Park",
+  "text": true
+ },
+ "giants-causeway": {
+  "q": "Q106187",
+  "enwiki": "Giant's Causeway",
+  "zhwiki": "巨人堤道",
+  "at": [
+   -6.5117,
+   55.2408
+  ],
+  "unesco": 369,
+  "site": "Giant's Causeway and Causeway Coast",
+  "text": true
+ },
+ "table-mountain": {
+  "q": "Q213360",
+  "enwiki": "Table Mountain",
+  "zhwiki": "桌山",
+  "at": [
+   18.4135,
+   -33.9622
+  ],
+  "unesco": 1007,
+  "site": "Cape Floral Region Protected Areas",
+  "text": true
+ },
+ "monument-valley": {
+  "q": "Q192017",
+  "enwiki": "Monument Valley",
+  "zhwiki": "紀念碑谷",
+  "at": [
+   -110.1,
+   36.9833
+  ],
+  "text": true
+ },
+ "bryce-canyon": {
+  "q": "Q219562",
+  "enwiki": "Bryce Canyon National Park",
+  "zhwiki": "布萊斯峽谷國家公園",
+  "at": [
+   -112.17,
+   37.64
+  ],
+  "text": true
+ },
+ "zhangye-danxia": {
+  "q": "Q17638329",
+  "enwiki": "Zhangye National Geopark",
+  "zhwiki": "甘肃张掖国家地质公园",
+  "at": [
+   100.133,
+   38.9156
+  ],
+  "text": true
+ },
+ "cappadocia": {
+  "q": "Q217265",
+  "enwiki": "Cappadocia",
+  "zhwiki": "卡帕多西亚",
+  "at": [
+   34.8392,
+   38.6706
+  ],
+  "unesco": 357,
+  "site": "Göreme National Park and the Rock Sites of Cappadocia",
+  "text": true
+ },
+ "meteora": {
+  "q": "Q3125051",
+  "enwiki": "Meteora",
+  "zhwiki": "迈泰奥拉",
+  "at": [
+   21.6267,
+   39.7125
+  ],
+  "unesco": 455,
+  "site": "Meteora",
+  "text": true
+ },
+ "dolomites": {
+  "q": "Q1283",
+  "enwiki": "Dolomites",
+  "zhwiki": "多洛米蒂山",
+  "at": [
+   12.1631,
+   46.6131
+  ],
+  "unesco": 1237,
+  "site": "The Dolomites",
+  "text": true
+ },
+ "matterhorn": {
+  "q": "Q1374",
+  "enwiki": "Matterhorn",
+  "zhwiki": "马特峰",
+  "at": [
+   7.6586,
+   45.9764
+  ],
+  "text": true
+ },
+ "mount-everest": {
+  "q": "Q513",
+  "enwiki": "Mount Everest",
+  "zhwiki": "珠穆朗瑪峰",
+  "at": [
+   86.925,
+   27.9881
+  ],
+  "unesco": 120,
+  "site": "Sagarmatha National Park",
+  "text": true
+ },
+ "taroko-gorge": {
+  "q": "Q707427",
+  "enwiki": "Taroko National Park",
+  "zhwiki": "太魯閣國家公園",
+  "at": [
+   121.3333,
+   24.1667
+  ],
+  "text": true
+ },
+ "yehliu": {
+  "q": "Q101252426",
+  "enwiki": "Yehliu",
+  "zhwiki": "野柳半島",
+  "at": [
+   121.6984,
+   25.2139
+  ],
+  "text": true
+ },
+ "mount-fuji": {
+  "q": "Q39231",
+  "enwiki": "Mount Fuji",
+  "zhwiki": "富士山",
+  "at": [
+   138.7275,
+   35.3606
+  ],
+  "unesco": 1418,
+  "site": "Fujisan, sacred place and source of artistic inspiration",
+  "text": true
+ },
+ "yellowstone": {
+  "q": "Q351",
+  "enwiki": "Yellowstone National Park",
+  "zhwiki": "黃石國家公園",
+  "at": [
+   -110.5,
+   44.6
+  ],
+  "unesco": 28,
+  "site": "Yellowstone National Park",
+  "text": true
+ },
+ "kilauea": {
+  "q": "Q188698",
+  "enwiki": "Kīlauea",
+  "zhwiki": "基拉韋厄火山",
+  "at": [
+   -155.2868,
+   19.4211
+  ],
+  "unesco": 409,
+  "site": "Hawaii Volcanoes National Park",
+  "text": true
+ },
+ "santorini": {
+  "q": "Q129296",
+  "enwiki": "Santorini",
+  "zhwiki": "圣托里尼",
+  "at": [
+   25.4325,
+   36.415
+  ],
+  "text": true
+ },
+ "crater-lake": {
+  "q": "Q329266",
+  "enwiki": "Crater Lake",
+  "zhwiki": "火山口湖 (美國)",
+  "at": [
+   -122.1067,
+   42.9436
+  ],
+  "text": true
+ },
+ "ngorongoro": {
+  "q": "Q1217726",
+  "enwiki": "Ngorongoro Conservation Area",
+  "zhwiki": "恩戈罗恩戈罗保护区",
+  "at": [
+   35.46,
+   -3.21
+  ],
+  "unesco": 39,
+  "site": "Ngorongoro Conservation Area",
+  "text": true
+ },
+ "mount-kilimanjaro": {
+  "q": "Q7296",
+  "enwiki": "Mount Kilimanjaro",
+  "zhwiki": "乞力马扎罗山",
+  "at": [
+   37.3592,
+   -3.0667
+  ],
+  "unesco": 403,
+  "site": "Kilimanjaro National Park",
+  "text": true
+ },
+ "thingvellir": {
+  "q": "Q107370",
+  "enwiki": "Þingvellir",
+  "zhwiki": "辛格韦德利",
+  "at": [
+   -21.125,
+   64.2581
+  ],
+  "unesco": 1152,
+  "site": "Þingvellir National Park",
+  "text": true
+ },
+ "pamukkale": {
+  "q": "Q105893254",
+  "enwiki": "Pamukkale",
+  "zhwiki": "棉花堡",
+  "at": [
+   29.1223,
+   37.9236
+  ],
+  "unesco": 485,
+  "site": "Hierapolis-Pamukkale",
+  "text": true
+ },
+ "krakatoa": {
+  "q": "Q82613",
+  "enwiki": "Krakatoa",
+  "zhwiki": "喀拉喀托火山",
+  "at": [
+   105.423,
+   -6.102
+  ],
+  "unesco": 608,
+  "site": "Ujung Kulon National Park",
+  "text": true
+ },
+ "galapagos-islands": {
+  "q": "Q38095",
+  "enwiki": "Galápagos Islands",
+  "zhwiki": "加拉帕戈斯群岛",
+  "at": [
+   -90.55,
+   -0.6667
+  ],
+  "unesco": 1,
+  "site": "Galápagos Islands",
+  "text": true
+ },
+ "iguazu-falls": {
+  "q": "Q36332",
+  "enwiki": "Iguazu Falls",
+  "zhwiki": "伊瓜苏瀑布",
+  "at": [
+   -54.4367,
+   -25.6953
+  ],
+  "unesco": 303,
+  "site": "Iguazu National Park",
+  "text": true
+ },
+ "niagara-falls": {
+  "q": "Q34221",
+  "enwiki": "Niagara Falls",
+  "zhwiki": "尼亚加拉瀑布",
+  "at": [
+   -79.071,
+   43.08
+  ],
+  "text": true
+ },
+ "victoria-falls": {
+  "q": "Q43278",
+  "enwiki": "Victoria Falls",
+  "zhwiki": "维多利亚瀑布",
+  "at": [
+   25.8581,
+   -17.9248
+  ],
+  "unesco": 509,
+  "site": "Mosi-oa-Tunya / Victoria Falls",
+  "text": true
+ },
+ "angel-falls": {
+  "q": "Q80299",
+  "enwiki": "Angel Falls",
+  "zhwiki": "安赫尔瀑布",
+  "at": [
+   -62.5362,
+   5.9701
+  ],
+  "unesco": 701,
+  "site": "Canaima National Park",
+  "text": true
+ },
+ "plitvice-lakes": {
+  "q": "Q189849",
+  "enwiki": "Plitvice Lakes National Park",
+  "zhwiki": "普利特维采湖群国家公园",
+  "at": [
+   15.616,
+   44.8804
+  ],
+  "unesco": 98,
+  "site": "Plitvice Lakes National Park",
+  "text": true
+ },
+ "lake-baikal": {
+  "q": "Q5513",
+  "enwiki": "Lake Baikal",
+  "zhwiki": "贝加尔湖",
+  "at": [
+   108.0047,
+   53.3028
+  ],
+  "unesco": 754,
+  "site": "Lake Baikal",
+  "text": true
+ },
+ "dead-sea": {
+  "q": "Q23883",
+  "enwiki": "Dead Sea",
+  "zhwiki": "死海",
+  "at": [
+   35.4845,
+   31.5207
+  ],
+  "text": true
+ },
+ "sun-moon-lake": {
+  "q": "Q716206",
+  "enwiki": "Sun Moon Lake",
+  "zhwiki": "日月潭",
+  "at": [
+   120.9167,
+   23.8667
+  ],
+  "text": true
+ },
+ "jiuzhaigou": {
+  "q": "Q4111",
+  "enwiki": "Jiuzhaigou",
+  "zhwiki": "九寨沟",
+  "at": [
+   103.9,
+   33.2
+  ],
+  "unesco": 637,
+  "site": "Jiuzhaigou Valley Scenic and Historic Interest Area",
+  "text": true
+ },
+ "perito-moreno-glacier": {
+  "q": "Q367943",
+  "enwiki": "Perito Moreno Glacier",
+  "zhwiki": "佩里托莫雷諾冰川",
+  "at": [
+   -73.128,
+   -50.4932
+  ],
+  "unesco": 145,
+  "site": "Los Glaciares National Park",
+  "text": true
+ },
+ "great-barrier-reef": {
+  "q": "Q7343",
+  "enwiki": "Great Barrier Reef",
+  "zhwiki": "大堡礁",
+  "at": [
+   145.8,
+   -16.4
+  ],
+  "unesco": 154,
+  "site": "Great Barrier Reef",
+  "text": true
+ },
+ "ha-long-bay": {
+  "q": "Q190128",
+  "enwiki": "Hạ Long Bay",
+  "zhwiki": "下龙湾",
+  "at": [
+   107.2,
+   20.9
+  ],
+  "unesco": 672,
+  "site": "Ha Long Bay - Cat Ba Archipelago",
+  "text": true
+ },
+ "twelve-apostles": {
+  "q": "Q475623",
+  "enwiki": "The Twelve Apostles (Victoria)",
+  "zhwiki": "十二門徒石",
+  "at": [
+   143.0494,
+   -38.6406
+  ],
+  "text": true
+ },
+ "milford-sound": {
+  "q": "Q187197",
+  "enwiki": "Milford Sound",
+  "zhwiki": "米爾福德峽灣",
+  "at": [
+   167.8667,
+   -44.6167
+  ],
+  "unesco": 551,
+  "site": "Te Wahipounamu – South West New Zealand",
+  "text": true
+ },
+ "geirangerfjord": {
+  "q": "Q193989",
+  "enwiki": "Geirangerfjord",
+  "zhwiki": "盖朗厄尔峡湾",
+  "at": [
+   7.0806,
+   62.0944
+  ],
+  "unesco": 1195,
+  "site": "West Norwegian Fjords – Geirangerfjord and Nærøyfjord",
+  "text": true
+ },
+ "great-blue-hole": {
+  "q": "Q86486",
+  "enwiki": "Great Blue Hole",
+  "zhwiki": "大藍洞",
+  "at": [
+   -87.5344,
+   17.3156
+  ],
+  "unesco": 764,
+  "site": "Belize Barrier Reef Reserve System",
+  "text": true
+ },
+ "white-cliffs-of-dover": {
+  "q": "Q754785",
+  "enwiki": "White Cliffs of Dover",
+  "zhwiki": "多佛白崖",
+  "at": [
+   1.3571,
+   51.1347
+  ],
+  "text": true
+ },
+ "li-river": {
+  "q": "Q334225",
+  "enwiki": "Li River",
+  "zhwiki": "漓江",
+  "at": [
+   110.4646,
+   25.561
+  ],
+  "unesco": 1248,
+  "site": "South China Karst",
+  "text": true
+ },
+ "mammoth-cave": {
+  "q": "Q242681",
+  "enwiki": "Mammoth Cave National Park",
+  "zhwiki": "猛犸洞国家公园",
+  "at": [
+   -86.1011,
+   37.1869
+  ],
+  "unesco": 150,
+  "site": "Mammoth Cave National Park",
+  "text": true
+ },
+ "hang-son-doong": {
+  "q": "Q44889",
+  "enwiki": "Hang Sơn Đoòng",
+  "zhwiki": "山水洞",
+  "at": [
+   106.2875,
+   17.4569
+  ],
+  "unesco": 951,
+  "site": "Phong Nha-Ke Bang National Park and Hin Nam No National Park",
+  "text": true
+ },
+ "sahara": {
+  "q": "Q6583",
+  "enwiki": "Sahara",
+  "zhwiki": "撒哈拉沙漠",
+  "at": [
+   12.6122,
+   23.0797
+  ],
+  "text": true
+ },
+ "sossusvlei": {
+  "q": "Q1932730",
+  "enwiki": "Sossusvlei",
+  "zhwiki": "索蘇斯鹽沼",
+  "at": [
+   15.2877,
+   -24.7398
+  ],
+  "unesco": 1430,
+  "site": "Namib Sand Sea",
+  "text": true
+ },
+ "atacama-desert": {
+  "q": "Q47141",
+  "enwiki": "Atacama Desert",
+  "zhwiki": "阿他加馬沙漠",
+  "at": [
+   -69.25,
+   -24.5
+  ],
+  "text": true
+ },
+ "salar-de-uyuni": {
+  "q": "Q76122",
+  "enwiki": "Salar de Uyuni",
+  "zhwiki": "烏尤尼鹽沼",
+  "at": [
+   -67.7,
+   -20.3333
+  ],
+  "text": true
+ },
+ "amazon-rainforest": {
+  "q": "Q177567",
+  "enwiki": "Amazon rainforest",
+  "zhwiki": "亞馬遜雨林",
+  "at": [
+   -60.03,
+   -3.16
+  ],
+  "text": true
+ },
+ "serengeti": {
+  "q": "Q4991540",
+  "enwiki": "Serengeti",
+  "zhwiki": "塞倫蓋蒂",
+  "at": [
+   34.8333,
+   -2.3308
+  ],
+  "unesco": 156,
+  "site": "Serengeti National Park",
+  "text": true
+ },
+ "okavango-delta": {
+  "q": "Q650872",
+  "enwiki": "Okavango Delta",
+  "zhwiki": "奥卡万戈三角洲",
+  "at": [
+   22.9,
+   -19.4
+  ],
+  "unesco": 1432,
+  "site": "Okavango Delta",
+  "text": true
+ }
+}

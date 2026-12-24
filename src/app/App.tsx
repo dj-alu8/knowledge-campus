@@ -20,6 +20,7 @@ const MarkingsPage = lazy(() => import('@/atlas/MarkingsPage'))
 const CountryPage = lazy(() => import('@/atlas/CountryPage'))
 const TrafficComparePage = lazy(() => import('@/atlas/ComparePage'))
 const TrafficSourcesPage = lazy(() => import('@/atlas/SourcesPage'))
+const LandmarksPage = lazy(() => import('@/atlas/LandmarksPage'))
 const ArenaPage = lazy(() => import('@/atlas/ArenaPage'))
 const StudyPage = lazy(() => import('@/study/StudyPage'))
 const HistoryPage = lazy(() => import('@/study/HistoryPage'))
@@ -78,6 +79,7 @@ export function App() {
             <Route path="atlas/country/:code" element={<CountryPage />} />
             <Route path="atlas/compare" element={<TrafficComparePage />} />
             <Route path="atlas/sources" element={<TrafficSourcesPage />} />
+            <Route path="atlas/landmarks" element={<LandmarksPage />} />
             <Route path="arena" element={<ArenaPage />} />
             <Route path="study" element={<StudyPage />} />
             <Route path="history" element={<HistoryPage />} />

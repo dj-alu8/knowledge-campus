@@ -307,4 +307,5 @@ The 1986 paper by Rumelhart, Hinton and Williams made it widely known by showing
 ## What to read next
 
 - [[convolutional-neural-network|Convolutional neural networks]]: with shared weights, gradients add up in the same way.
+- [[residual-network|Residual networks]]: shortcuts that let gradients straight through.
 - [[transformer|Transformer]]: a structure that relies heavily on residual connections.

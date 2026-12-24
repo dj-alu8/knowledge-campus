@@ -12,7 +12,7 @@ import { MapCanvas, UNKNOWN_COLOR, type CountryFill, type MapHandle, type Pick }
 import { liveParams, stillAt, useBaseMap } from '@/history/useHistory'
 import type { Layer } from '@/history/style'
 import { LayerSwitcher, TrafficTabs } from './common'
-import { ATLAS_LAYERS, CONTINENTS, type ThematicLayer } from './layers'
+import { ATLAS_LAYERS, CONTINENT_BOX, CONTINENTS, type ThematicLayer } from './layers'
 
 const NOW = new Date().getFullYear()
 const MAP_LAYERS: ReadonlySet<Layer> = new Set(['modern'])
@@ -187,8 +187,6 @@ function Atlas({ layer }: { layer: AnyLayer }) {
     </div>
   )
 }
-const CONTINENT_BOX: Record<string, [number, number, number, number]> = { asia: [60, -10, 150, 52], europe: [-11, 36, 40, 64], americas: [-130, -45, -35, 60], oceania: [110, -48, 180, 0], africa: [-20, -35, 52, 37] }
-
 function PanelBox({ onClose, className, children }: { onClose(): void; className: string; children: React.ReactNode }) {
   return (
     <aside aria-label={tr('國家面板', 'Country panel')} className={className} data-testid="country-panel">

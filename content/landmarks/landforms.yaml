@@ -1,0 +1,678 @@
+# 世界景觀。格式見 CONTENT_GUIDE.md「景觀景點」；修改後執行 node scripts/landmarks/verify.mjs 重新核對。
+- id: grand-canyon
+  zh: 大峽谷
+  en: Grand Canyon
+  wiki: Grand Canyon
+  k: landform
+  cont: americas
+  cc:
+    - USA
+  c: 美國
+  C: United States
+  i: 1
+  d: 約 500 至 600 萬年前起由科羅拉多河下切
+  D: Cut by the Colorado River over roughly the past 5 to 6 million years
+  s: 美國亞利桑那州的巨大峽谷，長約 446 公里，最深約 1,857 公尺，谷壁露出將近 20 億年的岩層。
+  S: A vast canyon in Arizona, about 446 km long and up to 1,857 m deep, whose walls expose nearly two billion years of rock.
+  o: 先有岩層，後有峽谷。最底部的片岩與花崗岩年代最老，上面依序疊著淺海、海岸與沙漠留下的石灰岩、頁岩和砂岩。後來科羅拉多高原整體抬升，河流坡度變陡、切割力增強，便一路向下切；支流、落石和暴雨則把谷壁向兩側拓寬。硬岩形成陡崖，軟岩形成緩坡，於是出現一層層的階梯狀剖面。
+  O: The rocks came first and the canyon much later. The oldest schist and granite lie at the bottom, topped by limestone, shale and sandstone left by shallow seas, coasts and deserts. When the Colorado Plateau was uplifted, the river ran steeper and cut downward faster, while side streams, rockfalls and storms widened the walls. Hard layers stand as cliffs and soft ones weather to slopes, which gives the stepped profile.
+  l: 找出谷壁上顏色與坡度的變化：陡崖多半是石灰岩或砂岩，緩坡多半是頁岩。河面附近最深色的岩石就是最古老的一層。
+  L: "Follow the changes in colour and slope: cliffs are mostly limestone or sandstone, gentler slopes mostly shale. The darkest rock near the river is the oldest."
+  n: 峽谷的年齡仍有爭論。多數研究認為科羅拉多河約在 500 至 600 萬年前形成今日的河道，但也有研究主張部分河段的峽谷早得多。
+  N: The canyon’s age is still debated. Most work has the Colorado River settling into its present course about 5 to 6 million years ago, but some studies argue that parts of the canyon are far older.
+  un: Grand Canyon National Park
+  rel:
+    related:
+      - bryce-canyon
+      - monument-valley
+- id: wulingyuan
+  zh: 武陵源（張家界）
+  en: Wulingyuan (Zhangjiajie)
+  wiki: Wulingyuan
+  k: landform
+  cont: asia
+  cc:
+    - CHN
+  c: 中國
+  C: China
+  i: 2
+  d: 岩石形成於泥盆紀，峰林由之後的抬升與侵蝕雕成
+  D: Devonian sandstone, later uplifted and eroded into pillars
+  s: 中國湖南的砂岩峰林，超過 3,000 根石柱與山峰拔地而起，許多高度超過 200 公尺。
+  S: A forest of more than 3,000 sandstone pillars and peaks in Hunan, China, many over 200 m high.
+  o: 這裡的石英砂岩在泥盆紀沉積，層理接近水平，又被近乎垂直的節理切割。地殼抬升後，流水沿著裂縫向下侵蝕，冬天的冰凍和植物的根再把裂縫撐開。原本完整的台地先被切成方山，再變成石牆，最後剩下一根根孤立的石柱。
+  O: The quartz sandstone was laid down in the Devonian, in nearly level beds cut by almost vertical joints. After the land rose, water worked down along the cracks, helped by frost and plant roots. A continuous plateau was cut into mesas, then into walls, and finally into isolated pillars.
+  l: 石柱側面可以看到一條條水平的層理，對照相鄰石柱，就能看出它們原本是連在一起的。天生橋「天橋生空」是園內高懸的天然石橋。
+  L: Look for the horizontal bedding on the sides; matching it between neighbours shows they were once joined. Tianqiaoshengkong is a natural bridge set high above the valley.
+  n: 它和丹霞地貌、喀斯特地貌都不同：不是紅色砂礫岩，也不是石灰岩被溶蝕，而是石英砂岩沿節理崩落的結果。
+  N: This is neither Danxia nor karst. The rock is not red conglomerate or dissolved limestone, but quartz sandstone breaking away along joints.
+  rel:
+    related:
+      - zhangye-danxia
+      - li-river
+- id: uluru
+  zh: 烏魯魯
+  en: Uluru
+  wiki: Uluru
+  k: landform
+  cont: oceania
+  cc:
+    - AUS
+  c: 澳洲
+  C: Australia
+  i: 1
+  d: 長石砂岩約 5.5 至 5.3 億年前沉積，後來被擠壓直立
+  D: Arkose laid down about 550 to 530 million years ago and later tilted on end
+  s: 澳洲中部平原上的巨大砂岩山體，高出周圍地面 348 公尺，是阿南古人的聖地。
+  S: A huge sandstone outcrop rising 348 m above the plains of central Australia, sacred to the Aṉangu people.
+  o: 古老山脈被侵蝕後，粗砂堆積在山腳的沖積扇，壓實成富含長石的砂岩。後來的造山運動把岩層擠壓到近乎直立，今天看到的是立起來的地層露出地面的一端。周圍較軟的岩石被風化搬走，質地均勻、少有裂縫的烏魯魯便留了下來，這種地形稱為島山。
+  O: Coarse sand washed off ancient mountains, built up in fans at their foot and hardened into feldspar-rich sandstone. Later mountain building tilted the beds almost upright, so what we see is the exposed end of standing layers. The softer rock around it wore away, while Uluru, uniform and with few joints, survived as an inselberg.
+  l: 紅色只是表面：岩石裡的鐵氧化後生鏽，新鮮的岩石其實偏灰。日出日落時顏色變化最明顯，山腳還有水潭與古老的岩畫。
+  L: "The red is only skin deep: iron in the rock has rusted, while fresh rock is grey. The colour changes most at sunrise and sunset, and there are waterholes and old rock paintings around the base."
+  n: 1985 年土地所有權交還給阿南古人。基於對聖地的尊重，2019 年 10 月起全面禁止攀登。
+  N: Ownership was returned to the Aṉangu in 1985. Climbing has been banned since October 2019 out of respect for the site.
+  un: Uluṟu-Kata Tjuṯa National Park
+- id: giants-causeway
+  zh: 巨人堤道
+  en: Giant’s Causeway
+  wiki: Giant's Causeway
+  k: landform
+  also:
+    - volcano
+    - coast
+  cont: europe
+  cc:
+    - GBR
+  c: 英國
+  C: United Kingdom
+  i: 2
+  d: 約 5,000 至 6,000 萬年前的熔岩冷卻而成
+  D: Lava that cooled about 50 to 60 million years ago
+  s: 北愛爾蘭海岸上約 40,000 根緊密相接的玄武岩柱，多數是六角形。
+  S: About 40,000 interlocking basalt columns on the coast of Northern Ireland, most of them six-sided.
+  o: 約 5,000 至 6,000 萬年前，流動性很高的玄武岩熔岩在這裡湧出並積成厚層。熔岩從表面往內冷卻時會收縮，像乾掉的泥巴一樣裂開；裂縫逐漸往深處延伸，把岩石切成柱子。六角形能用較少的裂縫總長釋放應力，所以最常見，但也有四、五、七、八邊的柱子。
+  O: Around 50 to 60 million years ago very fluid basalt lava welled up here and ponded in thick layers. As it cooled from the surface inward it shrank and cracked like drying mud, and the cracks worked downward to cut the rock into columns. Hexagons relieve the stress with the least total cracking, so they are the most common shape, though columns with four, five, seven or eight sides also occur.
+  l: 觀察柱子的橫向裂縫：上下兩節常像球與碗一樣凹凸相接。柱子越細，通常代表冷卻得越快。
+  L: Look at the horizontal breaks, where one section often sits in the next like a ball in a socket. Thinner columns usually mean faster cooling.
+  n: 傳說巨人芬恩·麥庫爾為了和蘇格蘭的對手決鬥而鋪了這條堤道。蘇格蘭的芬格爾洞確實有同一時期的類似柱狀玄武岩。
+  N: Legend says the giant Finn MacCool built it to reach a rival in Scotland. Fingal’s Cave in Scotland does have similar basalt columns from the same ancient lava flow.
+  rel:
+    related:
+      - yellowstone
+- id: table-mountain
+  zh: 桌山
+  en: Table Mountain
+  wiki: Table Mountain
+  k: landform
+  cont: africa
+  cc:
+    - ZAF
+  c: 南非
+  C: South Africa
+  i: 2
+  d: 砂岩約 4.5 至 5.1 億年前沉積
+  D: Sandstone laid down about 450 to 510 million years ago
+  s: 俯瞰南非開普敦的平頂山，高約 1,000 公尺，以平坦的山頂和特有植物聞名。
+  S: The flat-topped mountain above Cape Town, about 1,000 m high, known for its level summit and unique plants.
+  o: 山的上半部是約 4.5 至 5.1 億年前沉積的岩層，最上面是非常堅硬的石英砂岩。這裡剛好位在大型褶皺的底部，岩層受到擠壓而更堅實，也大致保持水平。周圍較弱的岩石被侵蝕掉之後，堅硬的蓋層便以平頂的形式留下來。
+  O: The upper part consists of rocks laid down about 450 to 510 million years ago, capped by very hard quartzitic sandstone. The block sat at the bottom of a large fold, which compressed and strengthened it while leaving the layers almost level. As weaker rock around it was eroded, the hard cap remained as a flat top.
+  l: 夏天吹東南風時，潮濕空氣爬升，在山頂凝結成雲並沿著崖邊流下，當地稱為「桌布」。山上有 2,285 種植物，約 80% 屬於硬葉灌木群落 fynbos。
+  L: In summer the south-easterly wind pushes moist air up the slopes, and the cloud that forms spills over the edge as the “tablecloth”. The mountain has 2,285 plant species, about 80% of them fynbos.
+  un: Table Mountain National Park
+- id: monument-valley
+  zh: 紀念碑谷
+  en: Monument Valley
+  wiki: Monument Valley
+  k: landform
+  cont: americas
+  cc:
+    - USA
+  c: 美國
+  C: United States
+  i: 2
+  d: 科羅拉多高原的砂岩層抬升後侵蝕而成
+  D: Eroded from uplifted sandstone of the Colorado Plateau
+  s: 美國猶他與亞利桑那州交界的砂岩孤峰群，最高約高出谷底 300 公尺，位在納瓦荷保留地內。
+  S: A cluster of sandstone buttes on the Utah–Arizona line, the largest about 300 m above the valley floor, on Navajo land.
+  o: 這裡原本是連續的沉積岩高原。高原抬升後，河流、雨水與風沿著裂縫侵蝕：先切出寬大的方山，再縮小成孤峰，最後剩下細長的石柱。孤峰由三層岩石組成，底部的頁岩較軟，容易被掏空，上方厚層砂岩失去支撐就整片崩落，因此側壁一直保持陡直。
+  O: This was once a continuous plateau of sedimentary rock. After uplift, rivers, rain and wind worked along cracks, cutting broad mesas that shrank to buttes and finally to thin spires. The buttes have three layers. Soft shale at the base is undercut, and the thick sandstone above then falls away in slabs, which keeps the walls steep.
+  l: 比較方山、孤峰和石柱，它們是同一個侵蝕過程的不同階段。鮮紅色來自氧化鐵，較深的藍灰色來自氧化錳。
+  L: "Compare mesas, buttes and spires: they are stages of one process. The vivid red comes from iron oxide and the darker blue-grey from manganese oxide."
+  n: 納瓦荷人視這裡為聖地。導演約翰·福特從 1930 年代起在此拍攝西部片，讓它成為美國西部的代表畫面。
+  N: The valley is sacred to the Navajo. From the 1930s John Ford’s Westerns made it the defining image of the American West.
+  rel:
+    related:
+      - grand-canyon
+      - bryce-canyon
+- id: bryce-canyon
+  zh: 布萊斯峽谷
+  en: Bryce Canyon
+  wiki: Bryce Canyon National Park
+  k: landform
+  cont: americas
+  cc:
+    - USA
+  c: 美國
+  C: United States
+  i: 2
+  d: 湖泊與河流沉積岩受冰凍與雨水侵蝕而成
+  D: Lake and river sediments shaped by frost and rain
+  s: 美國猶他州的石林奇景，其實不是峽谷，而是高原邊緣一連串半圓形的侵蝕盆地。
+  S: A landscape of rock spires in Utah. It is not really a canyon but a row of natural amphitheatres eaten into the edge of a plateau.
+  o: 這裡的岩石是古代河流與湖泊的沉積物。公園邊緣海拔約 2,400 至 2,700 公尺，一年有許多天會在冰點上下變化：白天融化的雪水滲入裂縫，夜裡結冰膨脹，把岩石撐裂。略帶酸性的雨水再溶解石灰質。岩壁先變成薄牆，牆上開出窗洞，窗頂塌下後就成了一根根石柱，稱為岩柱（hoodoo）。
+  O: The rock is sediment from ancient rivers and lakes. The rim stands at about 2,400 to 2,700 m, and on many days of the year the temperature crosses freezing. Meltwater seeps into cracks by day, then freezes and expands at night, prising the rock apart, while slightly acidic rain dissolves the lime. Cliffs become thin fins, windows open in the fins, and when the tops collapse, spires called hoodoos remain.
+  l: 同一個景裡常能同時看到岩牆、窗洞和岩柱三個階段。紅、橙色來自鐵的氧化物。
+  L: "A single view often shows all three stages: fins, windows and hoodoos. The reds and oranges come from iron oxides."
+  n: 侵蝕還在進行，既有的岩柱會倒下，新的也會出現。
+  N: "Erosion continues: old hoodoos fall and new ones appear."
+  rel:
+    related:
+      - grand-canyon
+      - monument-valley
+- id: zhangye-danxia
+  zh: 張掖七彩丹霞
+  en: Zhangye Danxia
+  wiki: Zhangye National Geopark
+  k: landform
+  cont: asia
+  cc:
+    - CHN
+  c: 中國
+  C: China
+  i: 2
+  d: 彩色砂岩與泥岩抬升、傾斜後受侵蝕而成
+  D: Coloured sandstone and mudstone, uplifted, tilted and eroded
+  s: 中國甘肅的彩色丘陵，紅、黃、灰白的岩層像條紋一樣鋪在山坡上，園區面積 322 平方公里。
+  S: Striped hills in Gansu, China, where red, yellow and pale beds run across the slopes. The geopark covers 322 square kilometres.
+  o: 河流與湖泊把砂和泥一層層堆積下來，每一層的礦物和氧化程度不同，因此顏色不同。紅色主要來自氧化鐵。後來的板塊擠壓把原本水平的岩層抬升並傾斜，乾燥氣候下植被稀少，雨水和風把柔軟的岩石刻成起伏的丘陵，彩色條紋便完整露出來。
+  O: Rivers and lakes laid down sand and mud in layers whose minerals and degree of oxidation differ, and so do their colours; the reds come mainly from iron oxide. Plate collision later lifted and tilted the beds. In the dry climate little grows, so rain and wind carved the soft rock into rolling hills that leave the stripes exposed.
+  l: 雨後或日出、日落時，色彩對比最清楚。條紋的走向就是岩層的傾斜方向。
+  L: Colours stand out most after rain and at low sun. The direction of the stripes shows how the beds are tilted.
+  n: 「丹霞」原本指紅色砂礫岩形成的陡崖地形。張掖的彩色丘陵在分類上常被稱為彩色丘陵，與典型的丹霞陡崖不完全相同。2019 年列入聯合國教科文組織世界地質公園，這和世界遺產是不同的名錄。
+  N: “Danxia” originally means steep red sandstone and conglomerate cliffs; Zhangye’s striped hills are often classed separately. It became a UNESCO Global Geopark in 2019, which is a different list from World Heritage.
+  rel:
+    related:
+      - wulingyuan
+- id: cappadocia
+  zh: 卡帕多奇亞
+  en: Cappadocia
+  wiki: Cappadocia
+  k: landform
+  also:
+    - volcano
+    - ancient
+  cont: asia
+  cc:
+    - TUR
+  c: 土耳其
+  C: Turkey
+  i: 2
+  d: 火山灰固結成凝灰岩後侵蝕而成，人類再鑿成居所
+  D: Volcanic tuff shaped by erosion, then hollowed out by people
+  s: 土耳其中部的奇岩地區，火山灰形成的石錐之間，藏著岩石教堂、民居與地下城。
+  S: A region of central Turkey where cones of volcanic rock hide churches, houses and underground cities.
+  o: 附近的火山多次噴發，厚厚的火山灰壓實成鬆軟的凝灰岩，部分地方再蓋上較硬的熔岩。雨水和風沿著裂縫切割，硬岩像帽子一樣保護下方，於是形成戴帽的石錐，俗稱「仙人煙囪」。凝灰岩容易開鑿，接觸空氣後表面會變硬，居民便把它挖成住屋、倉庫、教堂和多層的地下城。
+  O: Repeated eruptions of nearby volcanoes buried the land in ash, which hardened into soft tuff, capped in places by tougher rock. Rain and wind cut down along cracks, and hard caps shielded what lay beneath, leaving the capped cones called fairy chimneys. Tuff is easy to dig and its surface hardens in air, so people carved homes, stores, churches and multi-level underground cities.
+  l: 找找石錐頂上顏色較深的帽岩。格雷梅一帶的岩石教堂保存了拜占庭時期的壁畫。
+  L: Look for the darker cap rock on the cones. The rock churches around Göreme keep Byzantine wall paintings.
+  n: 地下城的開鑿年代難以直接測定，可能經過許多世代逐步擴建，並在戰亂時供人避難。
+  N: The underground cities are hard to date directly. They were probably enlarged over many generations and used as refuges in times of war.
+  un: Göreme National Park
+  rel:
+    related:
+      - byzantine-empire
+      - pamukkale
+      - meteora
+- id: meteora
+  zh: 邁泰奧拉
+  en: Meteora
+  wiki: Meteora
+  k: landform
+  also:
+    - sacred
+  cont: europe
+  cc:
+    - GRC
+  c: 希臘
+  C: Greece
+  i: 2
+  d: 岩柱約 6,000 萬年前開始抬升，修道院多建於 14 世紀後
+  D: Rock uplifted from about 60 million years ago; monasteries mainly from the 14th century on
+  s: 希臘中部的巨大岩柱群，頂上建有東正教修道院，是自然地形與信仰結合的景觀。
+  S: Giant rock pillars in central Greece crowned with Orthodox monasteries, where landform and faith meet.
+  o: 溪流曾在這裡的湖邊三角洲堆積石塊、砂和泥，固結成砂岩與礫岩。約 6,000 萬年前開始的地殼運動把它們抬高，並產生許多垂直斷裂，水、風和溫差再沿著裂縫把岩體切成柱狀。隱士先住進岩洞；14 世紀後半起，修士在岩頂陸續建起二十四座修道院，利用險峻的位置避開動亂。
+  O: Streams once dropped stones, sand and mud in a delta at a lake edge, which hardened into sandstone and conglomerate. Earth movements beginning about 60 million years ago raised them and opened many vertical faults, along which water, wind and temperature changes cut the pillars. Hermits first lived in the caves. From the second half of the 14th century monks built twenty-four monasteries on top, using the height for safety in troubled times.
+  l: 早期要靠繩梯和吊網上下，現在的石階是後來才開鑿的。岩壁上仍能看到隱士住過的洞穴。
+  L: Early visitors came up by ladders and nets; the steps were cut later. Hermit caves can still be seen in the cliffs.
+  rel:
+    related:
+      - cappadocia
+- id: dolomites
+  zh: 多洛米蒂山脈
+  en: Dolomites
+  wiki: Dolomites
+  k: landform
+  cont: europe
+  cc:
+    - ITA
+  c: 義大利
+  C: Italy
+  i: 2
+  d: 三疊紀的珊瑚礁與碳酸鹽平台，阿爾卑斯造山時抬升
+  D: Triassic reefs and carbonate platforms raised by Alpine uplift
+  s: 義大利東北部的淺色山群，陡峭的白雲岩峰在日落時會染成粉紅與橙紅。
+  S: A pale mountain range in north-eastern Italy whose steep dolomite peaks glow pink and orange at sunset.
+  o: 三疊紀時這裡是溫暖的淺海，生物礁與碳酸鹽沉積物堆成厚厚的平台。後來其中的石灰岩吸收鎂離子，變成白雲岩。非洲與歐洲板塊碰撞、阿爾卑斯山隆起時，這些古老的礁體被抬到高空，冰川再把山谷挖深，留下直立的岩壁與尖峰。
+  O: In the Triassic this was a warm shallow sea where reefs and carbonate sediment built thick platforms. Much of the limestone later took up magnesium and became dolomite. When the African and European plates collided and the Alps rose, these old reefs were lifted high, and glaciers deepened the valleys, leaving sheer walls and towers.
+  l: 日出、日落時的紅色山壁在當地稱為 enrosadira。拉瓦雷多三峰是最有名的岩塔之一。
+  L: The red glow at sunrise and sunset is called enrosadira. The Tre Cime di Lavaredo are among the best-known towers.
+  n: 山脈和礦物都以法國地質學家多洛米厄命名，他在 18 世紀描述了這種岩石。第一次世界大戰時，義大利與奧匈軍隊曾在這片山區對峙。
+  N: The mountains and the mineral are named after the French geologist Déodat de Dolomieu, who described the rock in the 18th century. In the First World War Italian and Austro-Hungarian troops faced each other here.
+  un: Q65028346
+  rel:
+    related:
+      - matterhorn
+- id: matterhorn
+  zh: 馬特洪峰
+  en: Matterhorn
+  wiki: Matterhorn
+  k: landform
+  cont: europe
+  cc:
+    - CHE
+    - ITA
+  c: 瑞士、義大利
+  C: Switzerland, Italy
+  i: 2
+  d: 阿爾卑斯造山時抬升，冰川削成角峰
+  D: Raised with the Alps and carved into a horn by glaciers
+  s: 瑞士與義大利邊界上的金字塔形山峰，海拔 4,478 公尺，是阿爾卑斯山的象徵。
+  S: A pyramid-shaped peak on the Swiss–Italian border, 4,478 m high and an emblem of the Alps.
+  o: 非洲板塊與歐洲板塊碰撞時，岩層被推疊成山，山峰上部的岩石甚至來自非洲一側的板塊。真正雕出外形的是冰川：幾條冰川從不同方向向後侵蝕山體，留下陡峭的四個面和銳利的稜線。這種地形稱為角峰。
+  O: "When the African and European plates collided, sheets of rock were pushed over one another, and the upper part of the peak even comes from the African side. Glaciers did the sculpting: working back into the mountain from several directions, they left four steep faces and sharp ridges. Such a peak is called a horn."
+  l: 四個面大致朝向東、西、南、北。從策馬特看到的是東面與北面。
+  L: The four faces point roughly to the compass directions. From Zermatt you see the east and north faces.
+  n: 1865 年愛德華·溫珀的隊伍首次登頂，但下山時四人墜落身亡，這場意外震動了當時的登山界。
+  N: Edward Whymper’s party made the first ascent in 1865, but four of them fell to their deaths on the way down, which shocked the climbing world.
+  rel:
+    related:
+      - dolomites
+      - mount-everest
+- id: mount-everest
+  zh: 聖母峰（珠穆朗瑪峰）
+  en: Mount Everest
+  wiki: Mount Everest
+  k: landform
+  cont: asia
+  cc:
+    - NPL
+    - CHN
+  c: 尼泊爾、中國
+  C: Nepal, China
+  i: 1
+  d: 印度板塊與歐亞板塊碰撞抬升，至今仍在上升
+  D: Raised by the India–Eurasia collision and still rising
+  s: 世界海拔最高的山，2020 年測得高度 8,848.86 公尺，位在尼泊爾與中國邊界。
+  S: The highest mountain above sea level, measured in 2020 at 8,848.86 m, on the border of Nepal and China.
+  o: 印度板塊向北移動，與歐亞板塊相撞，兩塊大陸地殼都太輕而難以下沉，只能擠壓、推疊並抬高，形成喜馬拉雅山脈。山頂的岩石是奧陶紀的石灰岩，裡面有海洋生物的碎片，說明今天的世界最高點曾經是海底。碰撞仍在持續，山體一面上升，一面被冰川與風化削低。
+  O: "India moved north and struck Eurasia. Continental crust is too light to sink easily, so it crumpled, stacked up and rose as the Himalayas. The summit rock is Ordovician limestone containing fragments of sea creatures, so the highest point on Earth was once a sea floor. The collision continues: the mountain rises while glaciers and weathering wear it down."
+  l: 山頂下方有一圈淺黃色的「黃帶」，由大理岩等變質岩構成，登山者會直接走過它。
+  L: Below the summit runs the pale Yellow Band of marble and other metamorphic rock, which climbers cross on foot.
+  n: 1953 年 5 月 29 日，艾德蒙·希拉里與丹增·諾蓋首次確認登頂。藏語稱它珠穆朗瑪，尼泊爾語稱薩加瑪塔；英文名稱取自測量官喬治·埃佛勒斯。
+  N: Edmund Hillary and Tenzing Norgay made the first documented ascent on 29 May 1953. Its Tibetan name is Qomolangma and its Nepali name Sagarmatha; the English name honours the surveyor George Everest.
+  un: Sagarmatha National Park
+  rel:
+    related:
+      - matterhorn
+- id: taroko-gorge
+  zh: 太魯閣峽谷
+  en: Taroko Gorge
+  wiki: Taroko National Park
+  k: landform
+  also:
+    - water
+  cont: asia
+  cc:
+    - TWN
+  c: 台灣
+  C: Taiwan
+  i: 1
+  d: 大理岩隨造山運動抬升，立霧溪持續下切
+  D: Marble raised by mountain building and cut by the Liwu River
+  s: 台灣花蓮的大理岩峽谷，由立霧溪切穿，是太魯閣國家公園的核心景觀。
+  S: A marble gorge in Hualien, Taiwan, cut by the Liwu River and the heart of Taroko National Park.
+  o: 古老海底的石灰質沉積物在地底受熱受壓，變質成大理岩。菲律賓海板塊與歐亞板塊碰撞，使台灣快速抬升，岩層露出地表。立霧溪在抬升的同時不斷向下切，而大理岩緻密、不易崩散，所以河谷能維持又深又窄、近乎垂直的谷壁。
+  O: Limy sediment on an old sea floor was heated and squeezed deep underground into marble. The collision of the Philippine Sea and Eurasian plates raised Taiwan quickly and brought the rock to the surface. The Liwu River cut down as the land rose, and because marble is dense and holds together well, the valley stayed deep, narrow and nearly vertical.
+  l: 燕子口可以看到壺穴與岩壁的洞穴，九曲洞可以看到大理岩彎曲的褶皺紋路。
+  L: Swallow Grotto shows potholes and holes in the walls; the Tunnel of Nine Turns shows folded marble.
+  n: 名稱來自太魯閣族。2024 年 4 月 3 日的花蓮地震造成嚴重崩塌與步道損毀，前往前請先查詢國家公園公布的開放範圍。
+  N: The name comes from the Truku people. The Hualien earthquake of 3 April 2024 caused severe rockfalls and damaged the trails, so check the park’s notices on what is open before you go.
+  rel:
+    related:
+      - sun-moon-lake
+      - alishan
+      - yehliu
+- id: yehliu
+  zh: 野柳
+  en: Yehliu
+  wiki: Yehliu
+  k: landform
+  also:
+    - coast
+  cont: asia
+  cc:
+    - TWN
+  c: 台灣
+  C: Taiwan
+  i: 2
+  d: 約 600 萬年前造山抬升後，受海浪與風化侵蝕
+  D: Uplifted from about six million years ago, then eroded by waves and weather
+  s: 台灣北海岸伸入海中約 1,700 公尺的岬角，以蕈狀岩「女王頭」聞名。
+  S: A headland reaching about 1,700 m into the sea on Taiwan’s north coast, known for its mushroom rocks and the Queen’s Head.
+  o: 這裡的岩石是中新世的海底沉積砂岩。板塊碰撞把它抬出海面後，海浪、雨水、鹽分結晶和風一起侵蝕。含鈣質較多、膠結較緊的岩層比較耐侵蝕，上層留成頭，下層較鬆的部分被掏細成頸，於是出現一朵朵蕈狀岩。
+  O: The rock is Miocene sandstone laid down on the sea floor. Plate collision lifted it above the waves, and since then sea, rain, salt crystals and wind have worn it away. Better-cemented layers resist and form the heads, while looser rock below is thinned into necks, producing the mushroom rocks.
+  l: 除了女王頭，還能看到薑石、燭台石、豆腐岩和海膽化石，它們分別記錄了結核、差異侵蝕、節理與古代海底生物。
+  L: Besides the Queen’s Head, look for ginger rocks, candle rocks, tofu-like jointed rock and sea-urchin fossils, which record concretions, uneven erosion, jointing and ancient sea-floor life.
+  n: 女王頭的頸部仍在變細，總有一天會斷裂，因此園區限制遊客觸摸。
+  N: The Queen’s neck is still getting thinner and will break one day, so visitors must not touch it.
+  rel:
+    related:
+      - taroko-gorge
+      - twelve-apostles
+- id: mount-fuji
+  zh: 富士山
+  en: Mount Fuji
+  wiki: Mount Fuji
+  k: volcano
+  cont: asia
+  cc:
+    - JPN
+  c: 日本
+  C: Japan
+  i: 1
+  d: 數十萬年間多次噴發堆疊而成，最近一次為 1707 至 1708 年
+  D: Built by eruptions over hundreds of thousands of years; last active in 1707–1708
+  s: 日本最高峰，海拔 3,776 公尺，是一座仍屬活火山的層狀火山，也是信仰與藝術的對象。
+  S: Japan’s highest peak at 3,776 m, an active stratovolcano and a subject of faith and art.
+  o: 富士山位在板塊交會處，太平洋板塊等向下隱沒，產生的岩漿上升噴發。它不是一次形成，而是舊的火山被新的火山一層層覆蓋：現在的外表是最新的「新富士」，裡面埋著更古老的火山體。熔岩與火山灰交替堆積，加上噴發口大致固定，造就了對稱的圓錐形。
+  O: Fuji stands where several plates meet; as the Pacific Plate and others sink, magma rises and erupts. It did not form at once. Newer volcanoes buried older ones, and today’s surface is the youngest, with older cones inside. Alternating lava and ash from a fairly fixed vent built the symmetrical cone.
+  l: 東南側山腰有寶永火口，是 1707 年大噴發留下的。山腳的富士五湖多由熔岩流阻塞河道而成。
+  L: On the south-east flank is the Hōei crater from the 1707 eruption. The Fuji Five Lakes at its foot were largely formed when lava flows dammed streams.
+  n: 2013 年列入世界遺產，類別是文化遺產而不是自然遺產，理由是它對信仰與藝術的影響。
+  N: It was listed as World Heritage in 2013 as a cultural rather than a natural site, for its influence on belief and art.
+  rel:
+    related:
+      - mount-kilimanjaro
+      - krakatoa
+- id: yellowstone
+  zh: 黃石國家公園
+  en: Yellowstone National Park
+  wiki: Yellowstone National Park
+  k: volcano
+  also:
+    - ecosystem
+  cont: americas
+  cc:
+    - USA
+  c: 美國
+  C: United States
+  i: 1
+  d: 三次超大型噴發，最近一次約 64 萬年前；1872 年設立公園
+  D: Three giant eruptions, the last about 640,000 years ago; a park since 1872
+  s: 美國的火山高原，集中了全球約一半的地熱景觀，1872 年成為國家公園，一般認為是世界第一座。
+  S: A volcanic plateau in the United States with about half of the world’s geothermal features, made a national park in 1872 and widely held to be the first.
+  o: 地下的岩漿庫由地函熱點供應熱量。過去約 210 萬年間發生三次極大噴發，最近一次約在 64 萬年前，噴空的岩漿庫塌陷成巨大的破火山口。雨雪滲入地下被加熱，水道通暢的地方形成溫泉；水道狹窄、壓力能累積的地方，過熱的水瞬間沸騰，就成了間歇泉。
+  O: A mantle hotspot heats a magma reservoir below. Three immense eruptions took place over the past 2.1 million years, the latest about 640,000 years ago, when the emptied chamber collapsed into a huge caldera. Rain and snow seep down and are heated. Where channels are open they become hot springs; where they are narrow and pressure builds, superheated water flashes to steam as a geyser.
+  l: 大稜鏡溫泉的彩虹色來自適應不同水溫的微生物。老忠實間歇泉的噴發時間可以預測。
+  L: The rainbow rings of Grand Prismatic Spring are microbes adapted to different temperatures. Old Faithful’s eruptions can be predicted.
+  n: 美國原住民在這裡生活至少 11,000 年。公園設立後，他們被排除在外。
+  N: Native Americans have lived here for at least 11,000 years. They were excluded after the park was created.
+  rel:
+    related:
+      - thingvellir
+      - kilauea
+      - crater-lake
+- id: kilauea
+  zh: 基拉韋亞火山
+  en: Kīlauea
+  wiki: Kīlauea
+  k: volcano
+  cont: americas
+  cc:
+    - USA
+  c: 美國
+  C: United States
+  i: 2
+  d: 約 21 至 28 萬年前開始生長，約 10 萬年前露出海面
+  D: Began growing about 210,000 to 280,000 years ago and rose above the sea about 100,000 years ago
+  s: 夏威夷島上的盾狀火山，是地球上最活躍的火山之一。
+  S: A shield volcano on the island of Hawaiʻi and one of the most active volcanoes on Earth.
+  o: 夏威夷不在板塊邊界，而是在地函熱點上方。太平洋板塊緩慢移動，熱點不斷在新的位置冒出火山，形成一長串由新到老的島嶼與海底山，基拉韋亞是這條鏈上較年輕的一座。它的玄武岩熔岩流動性高，能流得很遠，因此堆成寬廣平緩的盾形，而不是陡峭的錐形。
+  O: Hawaiʻi is not at a plate boundary but above a mantle hotspot. As the Pacific Plate drifts, new volcanoes break out in turn, leaving a long chain of islands and seamounts that grow older with distance, and Kīlauea is one of the youngest. Its basalt lava is fluid and travels far, so it builds a broad, gentle shield rather than a steep cone.
+  l: 山頂的哈雷茂茂火山口在夏威夷信仰中是火山女神佩蕾的居所。留意兩種熔岩：表面光滑如繩的 pāhoehoe，與粗糙破碎的 ʻaʻā。
+  L: "Halemaʻumaʻu crater at the summit is the home of the volcano goddess Pele. Look for two kinds of lava: smooth, ropy pāhoehoe and rough, broken ʻaʻā."
+  n: 2018 年的噴發在東側裂隙帶摧毀了數百棟房屋，山頂火山口也大幅塌陷。
+  N: In 2018 an eruption along the eastern rift zone destroyed hundreds of homes, and the summit crater collapsed.
+  un: Hawaiʻi Volcanoes National Park
+  rel:
+    related:
+      - yellowstone
+      - galapagos-islands
+- id: santorini
+  zh: 聖托里尼
+  en: Santorini
+  wiki: Santorini
+  k: volcano
+  also:
+    - coast
+  cont: europe
+  cc:
+    - GRC
+  c: 希臘
+  C: Greece
+  i: 2
+  d: 青銅時代晚期的大噴發形成今日的破火山口
+  D: Shaped by a great eruption in the Late Bronze Age
+  s: 愛琴海上的環形島群，懸崖上的白色村落其實蓋在一座被海水淹沒的火山口邊緣。
+  S: A ring of islands in the Aegean whose white clifftop villages stand on the rim of a flooded volcanic crater.
+  o: 非洲板塊向歐亞板塊下方隱沒，在愛琴海南部形成火山弧，聖托里尼是其中最活躍的中心。青銅時代晚期的米諾斯噴發噴出大量岩漿，地下岩漿庫被掏空後頂部塌陷，海水灌入，留下今天的環形海灣。中央的新、舊卡美尼島是之後的噴發再長出來的。
+  O: The African Plate sinks beneath Eurasia, feeding a volcanic arc in the southern Aegean of which Santorini is the most active centre. In the Late Bronze Age the Minoan eruption threw out so much magma that the roof of the chamber collapsed and the sea poured in, leaving the ring-shaped bay. The Kameni islands in the middle grew in later eruptions.
+  l: 懸崖上一層層不同顏色的帶狀，是歷次噴發的火山灰與熔岩。阿克羅蒂里遺址是被那次噴發掩埋的青銅時代城鎮。
+  L: The coloured bands in the cliffs are ash and lava from successive eruptions. Akrotiri is a Bronze Age town buried by the great one.
+  n: 噴發的確切年代仍有爭論：放射性碳定年偏向西元前 17 世紀後期，考古對照則偏向較晚。它是否導致米諾斯文明衰落也沒有定論，把它說成亞特蘭提斯只是推測。
+  N: "The date is debated: radiocarbon points to the late 17th century BC, while archaeological links suggest somewhat later. Whether it caused the decline of Minoan civilization is unsettled, and the link with Atlantis is speculation."
+  rel:
+    related:
+      - minoan-civilization
+      - krakatoa
+      - pompeii
+- id: crater-lake
+  zh: 火口湖
+  en: Crater Lake
+  wiki: Crater Lake
+  k: volcano
+  also:
+    - water
+  cont: americas
+  cc:
+    - USA
+  c: 美國
+  C: United States
+  i: 2
+  d: 約 7,700 年前火山塌陷後積水而成
+  D: Formed when a volcano collapsed about 7,700 years ago
+  s: 美國奧勒岡州的火山湖，深 594 公尺，是美國最深的湖，以深藍色聞名。
+  S: A volcanic lake in Oregon, 594 m deep and the deepest in the United States, famous for its intense blue.
+  o: 這裡原本是高大的馬札馬火山。約 7,700 年前的一次大噴發掏空了地下岩漿庫，山頂失去支撐而塌陷，形成 655 公尺深的破火山口。之後雨雪慢慢積成湖。沒有河流流入或流出，水量由降水與蒸發、滲漏維持平衡，因此水中雜質少、特別清澈，深水吸收紅光後只剩藍色。
+  O: A tall volcano, Mount Mazama, once stood here. An eruption about 7,700 years ago emptied its magma chamber, and the unsupported summit fell in, leaving a caldera 655 m deep. Rain and snow slowly filled it. No river flows in or out, so precipitation balances evaporation and seepage. The water carries little sediment and is very clear, and deep clear water absorbs red light and looks blue.
+  l: 湖中的巫師島是塌陷之後再噴發形成的火山錐。
+  L: Wizard Island is a cone built by later eruptions inside the caldera.
+  n: 克拉馬斯人的口述傳說描述了火山之神的戰鬥與山的崩塌，常被視為對這次噴發的記憶。
+  N: Klamath oral tradition tells of a battle between spirits and the collapse of the mountain, often taken as a memory of the eruption.
+  rel:
+    related:
+      - yellowstone
+      - ngorongoro
+- id: ngorongoro
+  zh: 恩戈羅恩戈羅
+  en: Ngorongoro
+  wiki: Ngorongoro Conservation Area
+  k: volcano
+  also:
+    - ecosystem
+  cont: africa
+  cc:
+    - TZA
+  c: 坦尚尼亞
+  C: Tanzania
+  i: 2
+  d: 約 200 至 300 萬年前的火山塌陷成破火山口
+  D: A volcano that collapsed two to three million years ago
+  s: 坦尚尼亞的巨大火山口，底部是草原、湖泊與沼澤，全年都有大量野生動物。
+  S: A huge volcanic caldera in Tanzania whose floor of grassland, lake and swamp holds abundant wildlife all year.
+  o: 東非大裂谷把大陸地殼拉薄，岩漿沿裂縫上升，形成一系列火山。其中一座在約 200 至 300 萬年前大噴發後塌陷，留下完整、沒有被水淹沒的火山口，深約 610 公尺。火山灰風化成肥沃的土壤，火口壁攔住水氣，草與水源因此終年不缺，許多動物不必遷徙。
+  O: The East African Rift stretches the crust thin, and magma rising along it built a row of volcanoes. One of them collapsed after a great eruption two to three million years ago, leaving an intact, unflooded caldera about 610 m deep. Weathered ash makes rich soil and the rim catches moisture, so grass and water last all year and many animals need not migrate.
+  l: 在火口邊緣可以看到完整的圓形盆地。底部的馬加迪湖是鹹水湖，常有紅鶴。
+  L: From the rim you can see the whole circular basin. Lake Magadi on the floor is salty and often has flamingos.
+  n: 保護區內的奧杜瓦伊峽谷出土許多早期人類化石。馬賽人在此放牧生活，如何兼顧保育與居住權一直有爭議。
+  N: Olduvai Gorge, within the area, has yielded many early human fossils. Maasai herders live here, and how to balance conservation with their right to stay remains contested.
+  rel:
+    related:
+      - serengeti
+      - mount-kilimanjaro
+- id: mount-kilimanjaro
+  zh: 吉力馬札羅山
+  en: Mount Kilimanjaro
+  wiki: Mount Kilimanjaro
+  k: volcano
+  cont: africa
+  cc:
+    - TZA
+  c: 坦尚尼亞
+  C: Tanzania
+  i: 1
+  d: 三座火山先後噴發疊成，最高的基博處於休眠
+  D: Three volcanoes built in turn; the highest, Kibo, is dormant
+  s: 非洲最高峰，海拔 5,895 公尺，也是世界最高的獨立山，靠近赤道卻有冰川。
+  S: Africa’s highest mountain at 5,895 m and the tallest free-standing mountain in the world, with ice near the equator.
+  o: 它與東非裂谷的火山活動有關，由希拉、馬文濟和基博三座火山錐組成。希拉與馬文濟已經熄滅，最高的基博仍屬休眠。每上升一段高度就變冷，所以從山腳到山頂會依序穿過農田、雨林、高地灌叢、高山荒漠，最後到冰原。
+  O: "Linked to the volcanism of the East African Rift, it consists of three cones: Shira, Mawenzi and Kibo. Shira and Mawenzi are extinct, while Kibo, the highest, is dormant. Because the air cools with height, the climb passes from farmland through rainforest, heath and alpine desert to ice."
+  l: 最高點烏呼魯峰位在基博火山口邊緣。中海拔的巨大千里光與半邊蓮是東非高山特有的植物。
+  L: The top, Uhuru Peak, is on the rim of Kibo’s crater. Giant groundsels and lobelias on the middle slopes are special to East African mountains.
+  n: 山頂的冰在 20 世紀以來大幅縮減。氣溫上升與降水減少各占多少影響，研究仍在討論。
+  N: The summit ice has shrunk greatly since the early 20th century. How much is due to warming and how much to reduced snowfall is still studied.
+  un: Kilimanjaro National Park
+  rel:
+    related:
+      - ngorongoro
+      - serengeti
+- id: thingvellir
+  zh: 辛格維利爾
+  en: Þingvellir (Thingvellir)
+  wiki: Þingvellir
+  k: volcano
+  also:
+    - landform
+    - ancient
+  cont: europe
+  cc:
+    - ISL
+  c: 冰島
+  C: Iceland
+  i: 2
+  d: 位於板塊分離的裂谷；930 年起為冰島議會所在地
+  D: In a rift between plates; seat of Iceland’s assembly from 930
+  s: 冰島的裂谷國家公園，可以看到北美與歐亞板塊分離的痕跡，也是古代議會「阿爾庭」的舊址。
+  S: A rift valley national park in Iceland where the North American and Eurasian plates pull apart, and the site of the old assembly, the Alþing.
+  o: 冰島橫跨大西洋中洋脊。兩側板塊緩慢分開，地殼被拉裂，中間的地塊逐漸下沉，便形成一條條平行的裂縫與寬谷。大部分中洋脊藏在深海，冰島因為有額外的岩漿供應而高出海面，才能在陸上看到。930 年起，冰島各地的首領每年在這裡集會立法與審判，最後一次在 1798 年。
+  O: Iceland straddles the Mid-Atlantic Ridge. As the plates slowly part, the crust cracks and the ground between sinks, forming parallel fissures and a broad valley. Most of the ridge lies deep under the sea, but extra magma has raised Iceland above it. From 930, leaders from across Iceland met here each year to make laws and settle disputes; the last session was in 1798.
+  l: 阿爾曼納裂谷是最大的一條裂縫，可以走進去。史費拉裂縫的水經過熔岩過濾，非常清澈。
+  L: Almannagjá, the largest fissure, can be walked. The water in Silfra has filtered through lava and is remarkably clear.
+  n: 板塊交界其實是一片寬廣的裂隙帶，而不是單一條線，因此「一腳踩一個板塊」只是方便的說法。
+  N: The plate boundary is a broad zone of fissures rather than a single line, so “one foot on each plate” is only a figure of speech.
+  rel:
+    related:
+      - yellowstone
+- id: pamukkale
+  zh: 棉花堡
+  en: Pamukkale
+  wiki: Pamukkale
+  k: volcano
+  also:
+    - ancient
+  cont: asia
+  cc:
+    - TUR
+  c: 土耳其
+  C: Turkey
+  i: 2
+  d: 溫泉沉澱的石灰華長年堆積而成
+  D: Built up by minerals from hot springs
+  s: 土耳其西南部的雪白石灰華階地，由溫泉水沉澱而成，旁邊是古城希拉波利斯。
+  S: Snow-white travertine terraces in south-western Turkey built by hot springs, beside the ancient city of Hierapolis.
+  o: 地下熱水沿斷層上升，途中溶解了石灰岩中的碳酸鈣。水流出地表後壓力降低，二氧化碳逸散，碳酸鈣便沉澱出來。剛開始像柔軟的凝膠，之後硬化成石灰華。池水從邊緣溢出時沉澱最快，所以邊緣越堆越高，自然長成一階階的水池。
+  O: Hot water rising along faults dissolves calcium carbonate from limestone. At the surface the pressure drops, carbon dioxide escapes and the mineral settles out, first as a soft gel and then as hard travertine. It builds fastest where water spills over an edge, so rims grow and form stepped pools by themselves.
+  l: 水流經過的地方是亮白色，缺水的部分會變灰。山頂的希拉波利斯有劇場與大片墓地。
+  L: Where water flows the surface is bright white; dry parts turn grey. Hierapolis above has a theatre and a large cemetery.
+  n: 早期的旅館和道路曾損害階地，後來旅館被拆除，並輪流放水、限制踩踏來保護。
+  N: Hotels and a road once damaged the terraces. The hotels were removed, and water and foot traffic are now controlled.
+  un: Q15924669
+  rel:
+    related:
+      - cappadocia
+      - plitvice-lakes
+- id: krakatoa
+  zh: 喀拉喀托火山
+  en: Krakatoa
+  wiki: Krakatoa
+  k: volcano
+  cont: asia
+  cc:
+    - IDN
+  c: 印尼
+  C: Indonesia
+  i: 2
+  d: 1883 年大噴發摧毀大半島嶼；1927 年起長出新火山
+  D: Largely destroyed in 1883; a new volcano has grown since 1927
+  s: 印尼巽他海峽的火山島群，1883 年的噴發是近代最致命的火山災害之一。
+  S: A volcanic island group in Indonesia’s Sunda Strait whose 1883 eruption was among the deadliest of modern times.
+  o: 印度—澳洲板塊在這裡向下隱沒，產生富含氣體的岩漿，容易爆炸。1883 年 8 月的噴發把大半座島炸毀並塌陷入海，引發的海嘯襲擊爪哇與蘇門答臘沿岸，官方統計 36,417 人死亡。噴入高空的微粒讓全球的夕陽變得特別紅，也使氣溫短暫下降。1927 年，「喀拉喀托之子」從塌陷處冒出海面。
+  O: The Indo-Australian Plate sinks here and produces gas-rich, explosive magma. In August 1883 eruptions blew apart most of the island, which collapsed into the sea. Tsunamis struck Java and Sumatra, and the official toll was 36,417. Fine particles high in the air reddened sunsets around the world and briefly cooled the climate. In 1927 Anak Krakatoa, “Child of Krakatoa”, emerged from the collapsed crater.
+  l: 現在能看到的拉卡塔島是舊火山殘存的一角，中央的新火山仍在活動。
+  L: Rakata is the surviving corner of the old volcano; the new cone in the middle is still active.
+  n: 2018 年 12 月，新火山的一側崩塌入海，再次引發海嘯。
+  N: In December 2018 a flank of the new volcano slid into the sea and caused another tsunami.
+  un: Ujung Kulon National Park
+  rel:
+    related:
+      - santorini
+      - pompeii
+      - mount-fuji
+- id: galapagos-islands
+  zh: 加拉巴哥群島
+  en: Galápagos Islands
+  wiki: Galápagos Islands
+  k: volcano
+  also:
+    - ecosystem
+    - coast
+  cont: americas
+  cc:
+    - ECU
+  c: 厄瓜多
+  C: Ecuador
+  i: 1
+  d: 地函熱點造成的火山島，西側的島較年輕
+  D: Volcanic islands above a hotspot, youngest in the west
+  s: 東太平洋的火山群島，距南美大陸 898 公里，獨特的物種啟發了達爾文的演化思想。
+  S: Volcanic islands in the eastern Pacific, 898 km from South America, whose unusual species helped inspire Darwin’s theory of evolution.
+  o: 群島位於地函熱點上方。納斯卡板塊向東移動，帶著舊島離開熱點，新火山則在西側誕生，所以東邊的島較老、已被侵蝕，西邊的島較年輕、火山仍活躍。島嶼從未與大陸相連，只有少數生物能飄洋過海抵達，後代在隔離的環境裡各自演化成特有種。
+  O: The islands sit above a mantle hotspot. The Nazca Plate moves east and carries old islands away while new volcanoes appear in the west, so eastern islands are older and worn, and western ones younger and active. They were never joined to the mainland. The few plants and animals that crossed the sea evolved separately into species found nowhere else.
+  l: 比較不同島上象龜的龜殼形狀與地雀的嘴形。海鬣蜥是世界上唯一會下海覓食的蜥蜴。
+  L: Compare tortoise shells and finch beaks from island to island. The marine iguana is the only lizard that feeds in the sea.
+  n: 達爾文於 1835 年到訪。他並不是當場就想通演化，而是返國後與專家整理標本時才逐漸成形。這裡也是 1978 年第一批世界遺產之一。
+  N: Darwin visited in 1835. The idea did not come to him on the spot but took shape after he returned and experts studied his specimens. The islands were also among the first World Heritage Sites, listed in 1978.
+  rel:
+    related:
+      - kilauea
+      - great-barrier-reef

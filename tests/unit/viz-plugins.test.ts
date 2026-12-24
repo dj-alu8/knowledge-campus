@@ -9,6 +9,7 @@ import buddyAllocator from '@/viz/plugins/buddy-allocator'
 import cfs from '@/viz/plugins/cfs'
 import cpuScheduling from '@/viz/plugins/cpu-scheduling'
 import dfs from '@/viz/plugins/dfs'
+import diffusion from '@/viz/plugins/diffusion'
 import eevdf from '@/viz/plugins/eevdf'
 import fibonacci from '@/viz/plugins/fibonacci-dp'
 import floydWarshall from '@/viz/plugins/floyd-warshall'
@@ -20,6 +21,7 @@ import kmp from '@/viz/plugins/kmp'
 import kruskal from '@/viz/plugins/kruskal'
 import linearSearch from '@/viz/plugins/linear-search'
 import mergeSort from '@/viz/plugins/merge-sort'
+import nextToken from '@/viz/plugins/next-token'
 import pageReplacement from '@/viz/plugins/page-replacement'
 import prim from '@/viz/plugins/prim'
 import recursion from '@/viz/plugins/recursion'
@@ -40,7 +42,7 @@ const SEEDS = Array.from({ length: 80 }, (_, i) => i + 1)
 const inputs = <I,>(p: VizPlugin<I>) => [p.parse(p.defaultInput), ...SEEDS.map((s) => p.parse(p.randomInput(rng(s))))]
 const last = <I,>(p: VizPlugin<I>, input: I) => p.run(input).at(-1)!
 
-const all = [aStar, bellmanFord, bfs, bigO, bubbleSort, buddyAllocator, cfs, cpuScheduling, dfs, eevdf, fibonacci, floydWarshall, hashTable, heapSort, insertionSort, kadane, kmp, kruskal, linearSearch, mergeSort, pageReplacement, prim, recursion, searchTree, selectionSort, tarjan] as VizPlugin<unknown>[]
+const all = [aStar, bellmanFord, bfs, bigO, bubbleSort, buddyAllocator, cfs, cpuScheduling, dfs, diffusion, eevdf, fibonacci, floydWarshall, hashTable, heapSort, insertionSort, kadane, kmp, kruskal, linearSearch, mergeSort, nextToken, pageReplacement, prim, recursion, searchTree, selectionSort, tarjan] as VizPlugin<unknown>[]
 
 describe('演算法動畫外掛', () => {
   it.each(all)('$id 的每一步都對應到程式碼，且有說明', (p) => {
@@ -372,5 +374,37 @@ describe('演算法動畫外掛', () => {
     // 書中的數字
     const book = (method: string) => Object.values(last(aStar, aStar.parse({ ...aStar.defaultInput, method })).operations)[0]
     expect([book('astar'), book('dijkstra')]).toEqual([19, 40])
+  })
+
+  it('逐一產生詞元：機率符合次數與溫度，而且只會接出現過的詞元', () => {
+    for (const input of inputs(nextToken)) {
+      const steps = nextToken.run(input), T = input.temperature
+      let now = input.start
+      for (const s of steps.filter((x) => x.code === 'pick')) {
+        const view = s.view as GridView
+        const after = input.tokens.slice(1).filter((_, i) => input.tokens[i] === now)
+        const times = view.rows.map((t) => after.filter((x) => x === t).length)
+        expect(view.rows).toEqual([...new Set(after)])
+        const total = times.reduce((a, n) => a + n ** (1 / T), 0), first = times.indexOf(Math.max(...times))
+        times.forEach((n, i) => expect(Math.abs(parseFloat(view.cells[i][2].text) / 100 - (T ? n ** (1 / T) / total : Number(i === first)))).toBeLessThan(0.001))
+        const picked = view.rows.filter((_, i) => view.cells[i][0].mark === 'done')
+        expect(picked).toHaveLength(1)
+        now = picked[0]
+      }
+      const made = Object.values(steps.at(-1)!.operations)[0] + 1
+      expect(made === input.length || !input.tokens.slice(0, -1).includes(now)).toBe(true)
+    }
+    // a 後面有 3 次 b、1 次 c，抽到 b 的比例應接近 75%
+    const runs = Array.from({ length: 1000 }, (_, i) => last(nextToken, nextToken.parse({ text: 'a b . a b . a b . a c .', start: 'a', temperature: '1', length: '2', seed: String(i) })).aside!.items[0])
+    expect(Math.abs(runs.filter((x) => x === 'a b').length / 1000 - 0.75)).toBeLessThan(0.05)
+  })
+
+  it('擴散模型去噪：與書中的 generate 結果相同', () => {
+    const { generate } = loader('book.md')('diffusion-model', ['generate'])
+    const show = (x: number) => x.toFixed(2).replace(/^-(0\.00)$/, '$1').replace('-', '−')
+    for (const input of inputs(diffusion)) {
+      const { cells } = last(diffusion, input).view as GridView
+      input.noise.forEach((x, i) => expect(cells[i].at(-1)!.text).toBe(show(generate(x, input.data, input.steps))))
+    }
   })
 })

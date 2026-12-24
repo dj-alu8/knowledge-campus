@@ -41,7 +41,7 @@ function Preview({ b, onClose, onEnter }: { b: Building; onClose: () => void; on
     studio: [[tr('自建書籍', 'Your books'), [...bookById.values()].filter((x) => x.origin === 'custom').length], [tr('草稿', 'Drafts'), drafts.length]],
     'cat-academy': [[tr('貓咪之書', 'Cat books'), catBooks(published).length], [tr('書架', 'Shelves'), collections.find((c) => c.id === CAT_COLLECTION)?.shelves.length ?? 0]],
     museum: [[tr('歷史條目', 'Entries'), published.filter((x) => isHistory(x.type)).length], [tr('事件', 'Events'), published.filter((x) => x.type === 'historical-event').length]],
-    atlas: [[tr('國家', 'Countries'), published.filter((x) => x.type === 'traffic-profile').length], [tr('標誌', 'Signs'), published.filter((x) => x.type === 'traffic-sign').length]],
+    atlas: [[tr('國家', 'Countries'), published.filter((x) => x.type === 'traffic-profile').length], [tr('標誌', 'Signs'), published.filter((x) => x.type === 'traffic-sign').length], [tr('景點', 'Landmarks'), published.filter((x) => x.type === 'landmark').length]],
     arena: [[tr('題型', 'Question types'), QUIZ_MODES.length], [tr('待重做的錯題', 'To retry'), userData.quiz.filter((q) => q.wrong).length]],
     laboratory: [[tr('互動實驗', 'Experiments'), pluginIds.length]],
     study: [[tr('收藏', 'Favorites'), userData.favorites.length], [tr('已讀完', 'Finished'), published.filter((x) => isCompleted(x.id)).length], [tr('筆記', 'Notes'), userData.notes.length]],

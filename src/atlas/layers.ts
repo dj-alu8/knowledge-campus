@@ -3,7 +3,7 @@
  * 每個圖層自行定義資料格式（types）、上色與圖例（themes）、時間能力、詳情面板與比較頁。
  * 新增圖層：在這裡加一筆，提供 useData、themes 與 Panel，不需要修改地圖頁。
  */
-import { BookOpen, Bus, Coins, Globe2, Landmark, Languages, Mountain, TrafficCone, Utensils, Plane, type LucideIcon } from 'lucide-react'
+import { BookOpen, Bus, Coins, Globe2, Landmark, Languages, Mountain, TrafficCone, Utensils, Palette, type LucideIcon } from 'lucide-react'
 import { lazy, type ComponentType } from 'react'
 import { tr } from '@/core/i18n'
 import { HISTORY_TYPES, TRAFFIC_TYPES, type KnowledgeType } from '@/core/schema'
@@ -56,12 +56,13 @@ export const ATLAS_LAYERS: readonly AtlasLayer[] = [
     compare: { max: 6, to: (codes) => `/atlas/compare?c=${codes.join(',')}` },
     links: [{ to: '/atlas/signs', label: tr('標誌圖鑑', 'Sign encyclopedia'), icon: BookOpen }],
   }),
-  planned('geography', tr('地理', 'Geography'), tr('地形、氣候與自然', 'Landforms, climate and nature'), Mountain),
-  planned('culture', tr('文化', 'Culture'), tr('節慶、習俗與藝術', 'Festivals, customs and art'), Globe2),
+  { id: 'landmarks', name: tr('景觀', 'Landmarks'), hint: tr('自然景觀的成因與名勝的歷史', 'How natural wonders formed and the history of landmarks'), icon: Mountain, types: ['landmark'], status: 'open', kind: 'page', route: '/atlas/landmarks' },
+  planned('geography', tr('地理', 'Geography'), tr('氣候、人口與資源', 'Climate, population and resources'), Globe2),
+  planned('culture', tr('文化', 'Culture'), tr('節慶、習俗與藝術', 'Festivals, customs and art'), Palette),
   planned('language', tr('語言', 'Language'), tr('語系與文字', 'Language families and scripts'), Languages),
   planned('food', tr('飲食', 'Food'), tr('食材與料理', 'Ingredients and dishes'), Utensils),
   planned('economy', tr('經濟', 'Economy'), tr('產業與貨幣', 'Industries and currencies'), Coins),
   planned('transportation', tr('運輸', 'Transportation'), tr('鐵路、港口與航線', 'Railways, ports and air routes'), Bus),
-  planned('travel', tr('旅遊', 'Travel'), tr('景點與路線', 'Sights and routes'), Plane),
 ]
+export const CONTINENT_BOX: Record<string, [number, number, number, number]> = { asia: [60, -10, 150, 52], europe: [-11, 36, 40, 64], americas: [-130, -45, -35, 60], oceania: [110, -48, 180, 0], africa: [-20, -35, 52, 37] }
 export const CONTINENTS: Record<string, string> = { asia: tr('亞洲', 'Asia'), europe: tr('歐洲', 'Europe'), americas: tr('美洲', 'Americas'), oceania: tr('大洋洲', 'Oceania'), africa: tr('非洲', 'Africa') }

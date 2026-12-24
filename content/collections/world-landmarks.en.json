@@ -1,0 +1,22 @@
+{
+  "description": "Natural wonders and cultural landmarks around the world. Natural entries explain how a place formed, cultural ones tell its history, and every entry can be found on the world landmarks map.",
+  "domain": "Geography and travel",
+  "shelves": {
+    "world-landmarks/landform": "Canyons, stone forests and peaks: how rock was raised and then worn into shape.",
+    "world-landmarks/volcano": "Landscapes made by magma, hotspots and hot springs.",
+    "world-landmarks/water": "How running water and ice cut, build and fill the land.",
+    "world-landmarks/coast": "Sea-cut cliffs, fjords, bays and reefs built by living things.",
+    "world-landmarks/karst": "Limestone dissolved by water: towers, caves and sinkholes.",
+    "world-landmarks/ecosystem": "Great natural landscapes set by climate and soil.",
+    "world-landmarks/ancient": "Prehistoric stones, lost cities, tombs and temples.",
+    "world-landmarks/palace": "Seats of power and the politics behind them.",
+    "world-landmarks/sacred": "Churches, mosques, stupas, cave temples and shrines.",
+    "world-landmarks/modern": "Towers, bridges, canals and skyscrapers since the 19th century.",
+    "world-landmarks/engineering": "Landscapes made by people and nature over a long time.",
+    "world-landmarks/asia": "Landmarks of Asia.",
+    "world-landmarks/europe": "Landmarks of Europe.",
+    "world-landmarks/africa": "Landmarks of Africa.",
+    "world-landmarks/americas": "Landmarks of North and South America.",
+    "world-landmarks/oceania": "Landmarks of Australia, New Zealand and the Pacific islands."
+  }
+}

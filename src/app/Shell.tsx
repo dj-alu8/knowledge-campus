@@ -1,8 +1,10 @@
 import { language, tr } from '@/core/i18n'
 import { Armchair, ChevronRight, Library, Map, Monitor, Moon, PenLine, Search, Sun } from 'lucide-react'
-import { Fragment, Suspense, type ReactNode } from 'react'
-import { Link, NavLink, Outlet, useOutletContext } from 'react-router'
+import { Fragment, Suspense, useState, type ReactNode } from 'react'
+import { Link, NavLink, Outlet, useLocation, useOutletContext } from 'react-router'
+import type { CollectionView } from '@/data/repository'
 import { useStore } from '@/data/store'
+import { domainHref, domainOf, groupByDomain } from '@/library/domains'
 import { AccountButton } from './AccountButton'
 import { LanguageButton } from './LanguageButton'
 import { updateSettings, useSettings } from './settings'
@@ -29,8 +31,20 @@ export function ThemeButton({ className = '' }: { className?: string }) {
 
 export function Shell({ onSearch }: { onSearch: () => void }) {
   const { collections, published } = useStore()
+  const { pathname, search } = useLocation()
   const counts = new globalThis.Map<string, number>()
   for (const b of published) for (const c of b.collectionIds) counts.set(c, (counts.get(c) ?? 0) + 1)
+  const { groups, singles } = groupByDomain(collections)
+  // 正在看的領域會自動展開；手動開合過的以手動為準
+  const here = domainOf(groups, pathname === '/library' ? new URLSearchParams(search).get('domain') : /^\/library\/([^/]+)/.exec(pathname)?.[1])
+  const [toggled, setToggled] = useState<Record<string, boolean>>({})
+  const collectionLink = (c: CollectionView) => (
+    <NavLink key={c.id} to={`/library/${c.id}`} className={({ isActive }) => `flex min-h-9 items-center gap-2.5 rounded-lg px-3 text-sm ${isActive ? 'bg-sunken font-semibold text-ink' : 'text-ink-2 hover:bg-sunken hover:text-ink'}`}>
+      <span aria-hidden className="w-5 text-center">{c.icon}</span>
+      <span className="min-w-0 flex-1 truncate">{c.name}</span>
+      <span className="text-xs tabular-nums text-ink-3">{counts.get(c.id) ?? 0}</span>
+    </NavLink>
+  )
   return (
     <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
       <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }} className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2">{tr('跳到主要內容', 'Skip to main content')}</a>
@@ -48,13 +62,26 @@ export function Shell({ onSearch }: { onSearch: () => void }) {
         </nav>
         <nav aria-label={tr('館藏', 'Collections')} className="mt-5 min-h-0 flex-1 overflow-y-auto border-t border-line px-3 py-4">
           <p className="px-3 pb-1 text-sm font-semibold text-ink-2">{tr('館藏', 'Collections')}</p>
-          {collections.map((c) => (
-            <NavLink key={c.id} to={`/library/${c.id}`} className={({ isActive }) => `flex min-h-9 items-center gap-2.5 rounded-lg px-3 text-sm ${isActive ? 'bg-sunken font-semibold text-ink' : 'text-ink-2 hover:bg-sunken hover:text-ink'}`}>
-              <span aria-hidden className="w-5 text-center">{c.icon}</span>
-              <span className="min-w-0 flex-1 truncate">{c.name}</span>
-              <span className="text-xs tabular-nums text-ink-3">{counts.get(c.id) ?? 0}</span>
-            </NavLink>
-          ))}
+          {groups.map((g) => {
+            const open = toggled[g.domain] ?? g === here
+            const ids = new Set(g.collections.map((c) => c.id))
+            const active = g === here && pathname === '/library'
+            return (
+              <div key={g.domain}>
+                <div className={`flex min-h-9 items-center rounded-lg pr-3 text-sm ${active ? 'bg-sunken font-semibold text-ink' : 'text-ink-2 hover:bg-sunken hover:text-ink'}`}>
+                  <button type="button" className="flex min-h-9 w-[2.625rem] shrink-0 items-center justify-center pl-1 text-ink-3 hover:text-ink" aria-expanded={open} aria-label={tr(`展開或收合${g.domain}`, `Expand or collapse ${g.domain}`)} onClick={() => setToggled((t) => ({ ...t, [g.domain]: !open }))}>
+                    <ChevronRight size={16} className={`transition-transform ${open ? 'rotate-90' : ''}`} aria-hidden />
+                  </button>
+                  <Link to={domainHref(g)} aria-current={active ? 'page' : undefined} className="flex min-h-9 min-w-0 flex-1 items-center gap-2.5">
+                    <span className="min-w-0 flex-1 truncate">{g.domain}</span>
+                    <span className="text-xs tabular-nums text-ink-3">{published.filter((b) => b.collectionIds.some((id) => ids.has(id))).length}</span>
+                  </Link>
+                </div>
+                {open && <div className="ml-[1.375rem] border-l border-line pl-1">{g.collections.map(collectionLink)}</div>}
+              </div>
+            )
+          })}
+          {singles.map(collectionLink)}
         </nav>
         <div className="flex items-center gap-2 border-t border-line p-3">
           <SearchButton onClick={onSearch} className="min-w-0 flex-1 [&_kbd]:hidden" />

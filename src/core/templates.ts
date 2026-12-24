@@ -1,6 +1,6 @@
 /** 各 Knowledge Type 的預設章節模板；可自由增刪，未填寫的章節不會阻擋發布。 */
 import { tr } from './i18n.ts'
-import { HISTORY_LEVELS, SCIENCE_LEVELS, TRAFFIC_LEVELS } from './labels.ts'
+import { HISTORY_LEVELS, LANDMARK_LEVELS, SCIENCE_LEVELS, TRAFFIC_LEVELS } from './labels.ts'
 import type { Chapter, KnowledgeType } from './schema.ts'
 
 const c = (id: string, title: string, level: number, headings: string[]): Chapter => ({
@@ -95,6 +95,13 @@ export const CHAPTER_TEMPLATES: Record<KnowledgeType, Chapter[]> = {
   'road-marking': traffic([tr('標線含義', 'Meaning')], [tr('可以跨越嗎？', 'May you cross it?'), tr('可以停車嗎？', 'May you park?')], [scope, exceptions]),
   'traffic-rule': traffic([tr('規定內容', 'The rule')], [tr('駕駛該做什麼', 'What drivers should do')], [scope, exceptions]),
   'traffic-regulation': traffic([tr('這個版本是什麼', 'About this version')], [tr('主要變更', 'Main changes')], [scope]),
+  landmark: [
+    c('overview', LANDMARK_LEVELS[0].name, 1, [tr('在哪裡、是什麼', 'Where and what it is')]),
+    c('origin', LANDMARK_LEVELS[1].name, 2, [tr('形成過程或建造經過', 'How it formed or was built'), tr('後來的變化', 'What changed later')]),
+    c('highlights', LANDMARK_LEVELS[2].name, 3, [tr('特色', 'Highlights')]),
+    c('notes', LANDMARK_LEVELS[3].name, 4, [tr('爭議與未解問題', 'Debates and open questions')]),
+    c('explore', LANDMARK_LEVELS[4].name, 5, [tr('相關景點與歷史', 'Related places and history')]),
+  ],
   'quiz-question': [c('explanation', tr('解說', 'Explanation'), 1, [tr('為什麼是這個答案', 'Why this is the answer')])],
   'scientific-research': science([tr('研究問題', 'Research question'), tr('為什麼重要', 'Why it matters')], [tr('方法', 'Method'), tr('結果', 'Results')], [tr('限制', 'Limitations'), open]),
 }

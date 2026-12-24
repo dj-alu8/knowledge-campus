@@ -31,7 +31,7 @@ references:
   - { title: "Deep Learning", authors: "Ian Goodfellow, Yoshua Bengio, Aaron Courville", year: 2016, source: "MIT Press", url: "https://www.deeplearningbook.org/", verified: true }
 status: published
 createdAt: 2026-12-23
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 schemaVersion: 1
 ---
 
@@ -325,4 +325,5 @@ Rumelhart、Hinton 與 Williams 在 1986 年的論文展示了它能讓中間層
 ## 接下來可以讀什麼？
 
 - [[convolutional-neural-network|卷積神經網路]]：權重共用時，梯度同樣累加。
+- [[residual-network|殘差網路]]：讓梯度直接通過的捷徑。
 - [[transformer|Transformer]]：大量使用殘差連接的結構。

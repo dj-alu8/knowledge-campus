@@ -1,0 +1,725 @@
+# 世界景觀。格式見 CONTENT_GUIDE.md「景觀景點」；修改後執行 node scripts/landmarks/verify.mjs 重新核對。
+- id: iguazu-falls
+  zh: 伊瓜蘇瀑布
+  en: Iguazu Falls
+  wiki: Iguazu Falls
+  k: water
+  cont: americas
+  cc:
+    - ARG
+    - BRA
+  c: 阿根廷、巴西
+  C: Argentina, Brazil
+  i: 1
+  d: 河流在層疊的玄武岩上溯源侵蝕而成
+  D: Carved back through stacked layers of basalt
+  s: 阿根廷與巴西邊界的瀑布群，沿約 2.7 公里的崖緣分成 150 至 300 道瀑布。
+  S: A waterfall system on the Argentine–Brazilian border, split into 150 to 300 separate falls along an edge about 2.7 km long.
+  o: 很久以前，大量熔岩一次次淹沒這個地區，冷卻成厚厚的玄武岩層。每一層的頂部特別堅硬，層與層之間較弱，河水把弱面掏空後，上方岩塊斷落，形成兩級階梯狀的瀑布。這個過程讓瀑布每年向上游後退約 1.4 至 2.1 公分。
+  O: Long ago, lava flooded this region again and again and cooled into thick sheets of basalt. The top of each sheet is very hard and the contacts between them are weak. The river undercuts the weak zones, blocks break off, and a two-step staircase forms. In this way the falls retreat upstream by about 1.4 to 2.1 cm a year.
+  l: 「魔鬼咽喉」是最壯觀的 U 形深槽，約一半的河水從這裡落下。巴西側適合看全景，阿根廷側可以走近。
+  L: The Devil’s Throat, a deep U-shaped chasm, takes about half of the river’s flow. The Brazilian side gives the panorama, the Argentine side the close-up.
+  n: 名稱來自瓜拉尼語或圖皮語，意思是「大水」。
+  N: The name comes from Guarani or Tupi words meaning “big water”.
+  un: Q57072712
+  rel:
+    related:
+      - niagara-falls
+      - victoria-falls
+- id: niagara-falls
+  zh: 尼加拉瀑布
+  en: Niagara Falls
+  wiki: Niagara Falls
+  k: water
+  cont: americas
+  cc:
+    - CAN
+    - USA
+  c: 加拿大、美國
+  C: Canada, United States
+  i: 1
+  d: 約 10,000 年前冰河消退後形成
+  D: Formed after the ice sheet retreated about 10,000 years ago
+  s: 加拿大與美國邊界的三座瀑布，流量是北美洲最大。
+  S: Three waterfalls on the border of Canada and the United States with the highest flow rate in North America.
+  o: 末次冰期結束、冰蓋退去後，融水填滿五大湖，並經尼加拉河向北流，從一道陡崖落下。崖頂是堅硬的石灰岩與白雲岩，下方是較軟的頁岩。瀑布的水不斷掏空下層，上層懸空後斷落，瀑布便一步步向上游後退，留下身後的峽谷。
+  O: When the last ice sheet withdrew, meltwater filled the Great Lakes and drained north along the Niagara River, over a steep escarpment. The top is hard limestone and dolomite, with softer shale beneath. The falling water undercuts the shale, the ledge above breaks off, and the falls step back upstream, leaving a gorge behind.
+  l: 馬蹄瀑布最大，彎曲的形狀來自中央水量最大、侵蝕最快。
+  L: The Horseshoe Falls are the largest. Their curve comes from the centre carrying the most water and wearing back fastest.
+  n: 部分河水被引去發電，夜間與冬季瀑布的水量會減少；分流也減緩了後退的速度。
+  N: Part of the river is diverted for hydroelectric power, more at night and in winter, which also slows the retreat.
+  rel:
+    related:
+      - iguazu-falls
+      - victoria-falls
+- id: victoria-falls
+  zh: 維多利亞瀑布
+  en: Victoria Falls
+  wiki: Victoria Falls
+  k: water
+  cont: africa
+  cc:
+    - ZMB
+    - ZWE
+  c: 尚比亞、辛巴威
+  C: Zambia, Zimbabwe
+  i: 1
+  d: 尚比西河沿玄武岩裂縫逐段後退切成
+  D: Cut back along cracks in basalt by the Zambezi
+  s: 尚比亞與辛巴威邊界的瀑布，寬 1,708 公尺，當地名稱意為「雷鳴之煙」。
+  S: A waterfall on the border of Zambia and Zimbabwe, 1,708 m wide, whose local name means “the smoke that thunders”.
+  o: 尚比西河流過一片玄武岩高原，岩層中有許多東西向的裂縫，填著較軟的物質。河水沖走填充物，把裂縫挖成深溝，整條河便落入溝中。等上游的下一道裂縫被切開，瀑布就後退到新的位置，舊的瀑布變成曲折峽谷的一段。下游的峽谷保存了過去八個瀑布的位置。
+  O: The Zambezi crosses a basalt plateau with many east–west cracks filled by softer material. The river washes out the filling and digs a crack into a deep trench, into which the whole river falls. When the next crack upstream is opened, the falls move back to it and the old line becomes part of a zigzag gorge. The gorges downstream record eight past positions of the falls.
+  l: 水霧可以升得很高，從遠處就看得到，也養出一小片雨林。滿月時偶爾能看到月虹。
+  L: Spray rises high enough to be seen from far away and feeds a small rainforest. At full moon a lunar rainbow sometimes appears.
+  n: 蘇格蘭傳教士李文斯頓於 1855 年到訪後以維多利亞女王命名，但當地人早已熟知這裡。
+  N: The Scottish missionary David Livingstone came in 1855 and named it after Queen Victoria, but local people had long known it.
+  un: Q139989268
+  rel:
+    related:
+      - iguazu-falls
+      - niagara-falls
+      - okavango-delta
+      - queen-victoria
+- id: angel-falls
+  zh: 天使瀑布
+  en: Angel Falls
+  wiki: Angel Falls
+  k: water
+  cont: americas
+  cc:
+    - VEN
+  c: 委內瑞拉
+  C: Venezuela
+  i: 2
+  d: 古老砂岩台地崖邊的瀑布
+  D: A river dropping from an ancient sandstone tableland
+  s: 委內瑞拉的瀑布，總高 979 公尺，是世界上落差最大的不間斷瀑布。
+  S: A waterfall in Venezuela, 979 m high in all and the world’s tallest uninterrupted waterfall.
+  o: 瀑布從奧揚特普伊山的邊緣落下。這類平頂山在當地稱為「特普伊」，由非常古老的砂岩構成，原本是一整片高原，被長期侵蝕切割後只剩下孤立的台地，四周都是近乎垂直的崖壁。山頂降雨很多，水沿著岩石裂縫匯集，再從崖邊直接墜下。
+  O: The water drops from the edge of Auyán-tepui. Such table mountains, called tepuis, are made of very old sandstone. They are what is left of one great plateau after long erosion, with almost vertical cliffs on every side. Heavy rain on top gathers along cracks in the rock and falls straight over the edge.
+  l: 主瀑落差 807 公尺，水在落地前多已散成水霧。旱季水量會明顯減少。
+  L: The main plunge is 807 m, and much of the water turns to mist before it lands. The flow drops markedly in the dry season.
+  n: 英文名來自美國飛行員吉米·安赫爾，他在 1933 年飛越瀑布。原住民佩蒙人稱它 Kerepakupai Vená。
+  N: It is named after the US aviator Jimmie Angel, who flew over it in 1933. The Pemon people call it Kerepakupai Vená.
+  un: Canaima National Park
+  rel:
+    related:
+      - iguazu-falls
+- id: plitvice-lakes
+  zh: 普利特維采湖群
+  en: Plitvice Lakes
+  wiki: Plitvice Lakes National Park
+  k: water
+  also:
+    - karst
+  cont: europe
+  cc:
+    - HRV
+  c: 克羅埃西亞
+  C: Croatia
+  i: 2
+  d: 石灰華水壩持續生長，把河谷隔成湖
+  D: Tufa barriers keep growing and divide the valley into lakes
+  s: 克羅埃西亞的階梯狀湖泊與瀑布群，湖與湖之間的水壩是由苔蘚、細菌與石灰質共同長成的。
+  S: Stepped lakes and waterfalls in Croatia, separated by dams that moss, bacteria and lime have built together.
+  o: 這裡是石灰岩與白雲岩構成的喀斯特地區，水裡溶有大量碳酸鈣。水流在急流處翻騰、釋出二氧化碳，碳酸鈣便沉澱在苔蘚、藻類與細菌上，形成多孔的石灰華。水壩一點點長高，把河谷攔成一個個湖。這個過程今天仍在進行，瀑布的位置也會隨之改變。
+  O: This is karst country of limestone and dolomite, and its water carries much dissolved calcium carbonate. In turbulent water carbon dioxide escapes and the mineral settles on moss, algae and bacteria as porous tufa. The barriers slowly rise and dam the valley into lakes. The process continues today, so the waterfalls shift with time.
+  l: 湖水的顏色會隨礦物、生物與光線角度，在藍、綠、灰之間變化。
+  L: The lakes change between blue, green and grey with minerals, living things and the angle of the light.
+  n: 它是世界遺產中自然作用仍在進行的例子，因此禁止游泳，以免破壞石灰華。1991 年克羅埃西亞戰爭的早期衝突曾發生在這裡。
+  N: Swimming is not allowed because it would damage the living tufa. One of the first armed clashes of the Croatian war took place here in 1991.
+  rel:
+    related:
+      - pamukkale
+      - jiuzhaigou
+- id: lake-baikal
+  zh: 貝加爾湖
+  en: Lake Baikal
+  wiki: Lake Baikal
+  k: water
+  also:
+    - ecosystem
+  cont: asia
+  cc:
+    - RUS
+  c: 俄羅斯
+  C: Russia
+  i: 1
+  d: 裂谷湖，約 2,500 萬年前開始形成
+  D: A rift lake that began forming about 25 million years ago
+  s: 西伯利亞南部的裂谷湖，最深 1,642 公尺，是世界最深、水量最大的淡水湖。
+  S: A rift lake in southern Siberia, the deepest in the world at 1,642 m and the largest freshwater lake by volume.
+  o: 地殼在這裡被慢慢拉開，中間的地塊下沉成深谷，積水成湖。一般的湖會在幾萬年內被泥沙填滿，貝加爾湖卻因為裂谷持續加深、加寬，已存在約 2,500 萬年，湖底堆積了約 7 公里厚的沉積物。裂谷每年仍擴大約 4 毫米。
+  O: The crust is slowly being pulled apart, and the block between has sunk into a deep valley filled with water. Most lakes silt up within some tens of thousands of years, but this rift keeps deepening and widening, so Baikal has lasted about 25 million years, with some 7 km of sediment on its floor. The rift still widens by about 4 mm a year.
+  l: 冬天結冰後，可以看到透明冰層裡的裂紋與甲烷氣泡。貝加爾海豹是世界上唯一只生活在淡水的海豹。
+  L: In winter the clear ice shows cracks and frozen methane bubbles. The Baikal seal is the only seal that lives solely in fresh water.
+  n: 湖水約占全球地表淡水的 22 至 23%。造紙廠污染與近岸藻類增生曾引起關注。
+  N: It holds about 22 to 23% of the world’s fresh surface water. Pollution from a paper mill and algal growth near the shore have caused concern.
+  rel:
+    related:
+      - dead-sea
+- id: dead-sea
+  zh: 死海
+  en: Dead Sea
+  wiki: Dead Sea
+  k: water
+  cont: asia
+  cc:
+    - JOR
+    - ISR
+    - PSX
+  c: 約旦、以色列、巴勒斯坦
+  C: Jordan, Israel, Palestine
+  i: 1
+  d: 斷層拉開的低地，水只進不出，鹽分不斷累積
+  D: A sunken basin along a fault, with no outlet, where salt builds up
+  s: 約旦河谷底的鹽湖，2025 年湖面低於海平面 439.78 公尺，是陸地上最低的地方。
+  S: A salt lake at the bottom of the Jordan Rift Valley, its surface 439.78 m below sea level as of 2025, the lowest land on Earth.
+  o: 非洲板塊與阿拉伯板塊沿著死海轉形斷層相互錯動，斷層轉折處被拉開、下沉，成為深盆地。約旦河的水流進來後沒有出口，只能蒸發，水走了、鹽留下，濃度便越來越高，達到約 34%，將近一般海水的十倍。高密度的鹽水讓人很容易浮起來。
+  O: The African and Arabian plates slide past each other along the Dead Sea Transform, and where the fault steps aside the crust has been pulled open and sunk. Water from the Jordan flows in but has no way out except evaporation. The water leaves, the salt stays, and salinity has reached about 34%, almost ten times that of the sea. The dense brine floats people easily.
+  l: 岸邊有白色的鹽結晶。沿岸也出現許多落水洞，前往時要留意警告標示。
+  L: White salt crystals line the shore. Many sinkholes have opened along the coast, so heed the warning signs.
+  n: 湖面正在快速下降，主因是上游河水被引走，以及礦業抽取滷水。死海並非完全沒有生命，仍有耐鹽的微生物。附近的昆蘭洞穴發現了死海古卷。
+  N: The level is falling fast because river water is diverted upstream and brine is pumped for minerals. It is not wholly lifeless, for salt-loving microbes survive. The Dead Sea Scrolls were found in caves at nearby Qumran.
+  rel:
+    related:
+      - petra
+      - lake-baikal
+      - salar-de-uyuni
+- id: sun-moon-lake
+  zh: 日月潭
+  en: Sun Moon Lake
+  wiki: Sun Moon Lake
+  k: water
+  cont: asia
+  cc:
+    - TWN
+  c: 台灣
+  C: Taiwan
+  i: 2
+  d: 山間盆地積水成湖，日治時期為發電而擴大
+  D: A mountain basin lake, enlarged for hydropower under Japanese rule
+  s: 台灣南投的高山湖泊，海拔 748 公尺，是台灣最大的水域，也是邵族的家園。
+  S: A mountain lake in Nantou at 748 m above sea level, the largest body of water in Taiwan and home of the Thao people.
+  o: 南投一帶因板塊擠壓與斷層作用形成一連串山間盆地，日月潭是其中積水成湖的一個。原本的湖比現在小。日治時期為了水力發電，興建水壩並引濁水溪的水入湖，1934 年完工後水位上升，湖面擴大，邵族的聚落被迫遷移，湖中的拉魯島也大半沒入水中。
+  O: Compression and faulting created a string of basins among the mountains of Nantou, and Sun Moon Lake is one that held water. It used to be smaller. For hydropower the Japanese colonial government built dams and led water in from the Zhuoshui River. When the work was finished in 1934 the level rose, Thao settlements had to move, and most of Lalu Island went under water.
+  l: 東側像太陽、西側像月牙，中間的拉魯島是邵族祖靈所在的聖地。
+  L: The east side is said to resemble a sun and the west side a moon. Lalu Island between them is sacred to the Thao.
+  n: 1999 年的 921 地震震毀了島上的建築，之後島名恢復為邵語的「拉魯」。
+  N: The great earthquake of 1999 destroyed the buildings on the island, which then regained its Thao name, Lalu.
+  rel:
+    related:
+      - alishan
+      - taroko-gorge
+- id: jiuzhaigou
+  zh: 九寨溝
+  en: Jiuzhaigou
+  wiki: Jiuzhaigou
+  k: water
+  also:
+    - karst
+  cont: asia
+  cc:
+    - CHN
+  c: 中國
+  C: China
+  i: 2
+  d: 冰川、崩塌與石灰華共同塑造的階梯湖群
+  D: Stepped lakes shaped by glaciers, landslides and tufa
+  s: 中國四川岷山中的山谷，以彩色湖泊、多層瀑布與雪峰聞名，名稱指溝中的九個藏族村寨。
+  S: A valley in the Min Mountains of Sichuan known for coloured lakes, tiered waterfalls and snowy peaks, and named after nine Tibetan villages.
+  o: 冰川先挖出寬闊的山谷，山崩與冰磧物攔住溪流形成湖。這裡的岩石富含碳酸鹽，水中的碳酸鈣又在湖堤、倒木和灘地上沉澱成石灰華，把堤壩加高，形成階梯狀的湖與瀑布。
+  O: Glaciers carved the broad valley, and landslides and moraine dammed its streams into lakes. The rock is rich in carbonate, and calcium carbonate from the water settles as tufa on dams, fallen trees and shoals, raising the barriers into steps of lakes and falls.
+  l: 湖水極清，能看到沉在水底、裹上石灰質的樹幹。藍綠色來自水深、碳酸鈣微粒與藻類的共同作用。
+  L: The water is so clear that lime-coated tree trunks show on the bottom. The blues and greens come from depth, suspended carbonate and algae.
+  n: 1992 年列入世界遺產。2017 年的地震使部分湖堤潰決、瀑布受損，景區關閉整修後重新開放。
+  N: It was listed as World Heritage in 1992. An earthquake in 2017 broke some dams and damaged waterfalls; the park closed for repairs and later reopened.
+  rel:
+    related:
+      - plitvice-lakes
+- id: perito-moreno-glacier
+  zh: 佩里托莫雷諾冰川
+  en: Perito Moreno Glacier
+  wiki: Perito Moreno Glacier
+  k: water
+  cont: americas
+  cc:
+    - ARG
+  c: 阿根廷
+  C: Argentina
+  i: 2
+  d: 由南巴塔哥尼亞冰原供應，持續流入阿根廷湖
+  D: Fed by the Southern Patagonian Ice Field and flowing into Lake Argentino
+  s: 阿根廷巴塔哥尼亞的冰川，長約 30 公里，以會週期性形成並崩毀的冰壩聞名。
+  S: A glacier in Argentine Patagonia, about 30 km long, famous for the ice dam it repeatedly builds and breaks.
+  o: 安地斯山西側帶來豐富的降雪，雪層壓實成冰，累積成南巴塔哥尼亞冰原。冰因自身重量向低處流動，前端伸入阿根廷湖。當冰川前進到對岸，會把湖的一條支臂攔住，水位逐漸升高，最後水從冰下鑽出通道，把冰拱掏空，整段冰壩轟然崩落。
+  O: Moist Pacific air drops heavy snow on the Andes, where it is pressed into the ice of the Southern Patagonian Ice Field. The ice flows downhill under its own weight into Lake Argentino. When the glacier reaches the opposite shore it dams an arm of the lake. The water rises until it bores a passage beneath the ice, and the arch finally collapses.
+  l: 冰的藍色來自緻密的冰吸收紅光。步道正對著冰川前緣，常能聽到冰塊崩裂的聲音。
+  L: The blue comes from dense ice absorbing red light. Walkways face the front, where you can often hear ice breaking off.
+  n: 它長期被視為少數大致維持平衡的冰川，但近年的觀測顯示它也開始明顯後退。
+  N: It was long cited as one of the few glaciers in balance, but recent observations show that it too has begun to retreat.
+  un: Los Glaciares National Park
+  rel:
+    related:
+      - milford-sound
+- id: great-barrier-reef
+  zh: 大堡礁
+  en: Great Barrier Reef
+  wiki: Great Barrier Reef
+  k: coast
+  also:
+    - ecosystem
+  cont: oceania
+  cc:
+    - AUS
+  c: 澳洲
+  C: Australia
+  i: 1
+  d: 現今的礁體在末次冰期後海面上升時長成
+  D: The present reef grew as the sea rose after the last ice age
+  s: 澳洲東北外海的珊瑚礁系統，由超過 2,900 座礁體組成，綿延超過 2,300 公里。
+  S: A reef system off north-eastern Australia with over 2,900 individual reefs stretching for more than 2,300 km.
+  o: 珊瑚蟲是體型很小的動物，會分泌碳酸鈣骨骼；老的骨骼上長出新的珊瑚，一代代堆成礁體。冰期時海平面低，這片大陸棚是陸地；冰期結束後海水上升，淹沒舊礁與丘陵，珊瑚便在上面往上長，追著海面生長，形成現在的礁。
+  O: Coral polyps are tiny animals that lay down skeletons of calcium carbonate. New coral grows on old skeletons, and generation by generation a reef builds up. During the ice age the sea was low and this shelf was dry land. As the ice melted, water covered old reefs and hills, and coral grew upward to keep pace with the surface.
+  l: 外堡礁水質最清，內側較多大陸島與岸礁。珊瑚的顏色多來自體內共生的藻類。
+  L: The outer reefs have the clearest water, while continental islands and fringing reefs lie closer in. Much of the colour comes from algae living inside the coral.
+  n: 海水過熱時，珊瑚會排出共生藻而白化，時間過長就會死亡。近年多次發生大規模白化。
+  N: When the sea gets too warm, coral expels its algae and bleaches, and it dies if the heat lasts. Several mass bleaching events have occurred in recent years.
+  rel:
+    related:
+      - great-blue-hole
+      - galapagos-islands
+- id: ha-long-bay
+  zh: 下龍灣
+  en: Hạ Long Bay
+  wiki: Hạ Long Bay
+  k: coast
+  also:
+    - karst
+  cont: asia
+  cc:
+    - VNM
+  c: 越南
+  C: Vietnam
+  i: 1
+  d: 石灰岩先溶蝕成峰林，再被上升的海水淹沒
+  D: Limestone hills dissolved into towers, then flooded by the rising sea
+  s: 越南北部的海灣，1,969 座大小島嶼多為石灰岩，名稱意思是「龍降落的地方」。
+  S: A bay in northern Vietnam with 1,969 islets, most of them limestone. Its name means “descending dragon”.
+  o: 厚厚的石灰岩在溫暖多雨的氣候下，被略帶酸性的雨水沿裂縫溶解，平原上留下一座座圓錐或塔狀的山峰，與桂林的山是同一類地形。冰期結束後海平面上升，海水淹沒低地，山峰的頂部便成了海上的島。海浪再在水線處掏出凹槽與海蝕洞。
+  O: In a warm, wet climate slightly acidic rain dissolved thick limestone along its cracks, leaving cones and towers above a plain, the same kind of landform as the hills of Guilin. When the sea rose after the ice age it flooded the low ground, and the hilltops became islands. Waves then cut notches and caves at the waterline.
+  l: 觀察島嶼接近水面處內凹的一圈，那是海水溶蝕的痕跡。許多島內部還有鐘乳石洞。
+  L: Look for the notch around islands at the waterline, dissolved by the sea. Many islands also contain caves with stalactites.
+  n: 傳說龍降落在此，吐出的珠寶化為島嶼，阻擋入侵的敵人。
+  N: Legend tells of dragons that spat out jewels, which turned into islands to block invaders.
+  rel:
+    related:
+      - li-river
+      - hang-son-doong
+      - battle-of-bach-dang-1288
+- id: twelve-apostles
+  zh: 十二使徒岩
+  en: The Twelve Apostles
+  wiki: The Twelve Apostles (Victoria)
+  k: coast
+  cont: oceania
+  cc:
+    - AUS
+  c: 澳洲
+  C: Australia
+  i: 2
+  d: 石灰岩約 500 至 1,500 萬年前沉積，再被海浪切成石柱
+  D: Limestone 5 to 15 million years old, cut into stacks by the sea
+  s: 澳洲大洋路旁的石灰岩海蝕柱群，雖稱「十二」，目前約剩七座。
+  S: Limestone sea stacks beside Australia’s Great Ocean Road. Despite the name, about seven remain.
+  o: 海洋生物的殘骸在約 500 至 1,500 萬年前堆積成石灰岩，之後成為海岸懸崖。南冰洋的大浪沿著弱點先把懸崖掏成洞，洞打穿成拱門，拱頂塌落後，離岸的一段就成為孤立的石柱。
+  O: Remains of sea life built up as limestone about 5 to 15 million years ago and later became coastal cliffs. Heavy swells from the Southern Ocean cut caves into weak spots, caves broke through into arches, and when the arches fell, the outer parts were left as isolated stacks.
+  l: 沿岸可以同時看到海蝕洞、拱門與石柱，是同一過程的三個階段。
+  L: Caves, arches and stacks stand along the same coast, three stages of one process.
+  n: 2005 年 7 月有一座高約 50 公尺的石柱倒塌，2009 年又倒一座。海崖仍在後退，將來也會出現新的石柱。
+  N: A stack about 50 m high collapsed in July 2005 and another fell in 2009. The cliffs are still retreating, and new stacks will form.
+  rel:
+    related:
+      - white-cliffs-of-dover
+      - yehliu
+- id: milford-sound
+  zh: 米佛峽灣
+  en: Milford Sound
+  wiki: Milford Sound
+  k: coast
+  also:
+    - water
+  cont: oceania
+  cc:
+    - NZL
+  c: 紐西蘭
+  C: New Zealand
+  i: 2
+  d: 冰川挖深山谷，海水再倒灌而成
+  D: A glacial valley flooded by the sea
+  s: 紐西蘭南島的峽灣，從海岸向內陸延伸 15 公里，兩側岩壁高 1,200 公尺以上。
+  S: A fiord on New Zealand’s South Island, running 15 km inland between rock walls 1,200 m high or more.
+  o: 冰期時，厚重的冰川沿著山谷流向海洋，把谷底挖得又深又寬，谷壁削得陡直，形成 U 形谷。冰川退去後海水灌入，就成了峽灣。它的英文名稱雖然用 Sound，但嚴格說 sound 是河谷沉沒形成的海灣，這裡其實是 fiord。
+  O: In the ice ages thick glaciers moved down the valley to the sea, digging the floor deep and wide and trimming the walls into a U shape. When the ice withdrew, the sea came in. Strictly, a “sound” is a drowned river valley, so despite its name this is a fiord.
+  l: 雨後谷壁會出現數不清的臨時瀑布，博文瀑布與史特林瀑布則終年有水。
+  L: After rain, countless temporary waterfalls run down the walls; Lady Bowen and Stirling Falls flow all year.
+  n: 這裡是地球上最潮濕的有人居住地之一。毛利語名稱是 Piopiotahi。
+  N: It is one of the wettest inhabited places on Earth. Its Māori name is Piopiotahi.
+  un: Te Wahipounamu
+  rel:
+    related:
+      - geirangerfjord
+      - perito-moreno-glacier
+- id: geirangerfjord
+  zh: 蓋朗厄爾峽灣
+  en: Geirangerfjord
+  wiki: Geirangerfjord
+  k: coast
+  also:
+    - water
+  cont: europe
+  cc:
+    - NOR
+  c: 挪威
+  C: Norway
+  i: 2
+  d: 冰川反覆侵蝕、海水倒灌而成
+  D: Carved by repeated glaciation and filled by the sea
+  s: 挪威西部的峽灣，長約 15 公里，以陡峭谷壁上的瀑布與廢棄農莊聞名。
+  S: A fjord in western Norway about 15 km long, known for waterfalls and abandoned farms on its steep walls.
+  o: 多次冰期中，冰川沿著原有的河谷流動，冰與夾帶的石塊像砂紙一樣把谷底磨深，挖到海平面以下。冰融化後海水進入，形成又深又窄的水道。峽灣深入內陸，兩側的支谷因為冰川較小、切得較淺，懸在半空，溪水便從高處落下成為瀑布。
+  O: Through several ice ages glaciers followed the old river valley, and ice with embedded rock ground the floor to below sea level. When the ice melted the sea entered, leaving a deep, narrow channel. Smaller glaciers cut the side valleys less deeply, so these hang high above the water and their streams drop as waterfalls.
+  l: 「七姊妹」瀑布與對岸的「追求者」瀑布相望。山壁上還看得到早已無人居住的農莊。
+  L: The Seven Sisters waterfall faces the Suitor across the fjord. Farms long since abandoned still cling to the walls.
+  n: 不穩定的奧克內斯山體若崩落，可能在峽灣內引發海嘯，因此受到持續監測。
+  N: The unstable mountain Åkerneset could slide into the fjord and cause a tsunami, so it is constantly monitored.
+  rel:
+    related:
+      - milford-sound
+- id: great-blue-hole
+  zh: 大藍洞
+  en: Great Blue Hole
+  wiki: Great Blue Hole
+  k: coast
+  also:
+    - karst
+  cont: americas
+  cc:
+    - BLZ
+  c: 貝里斯
+  C: Belize
+  i: 2
+  d: 冰期時形成的石灰岩洞穴，海面上升後被淹沒
+  D: A limestone cave formed in the ice ages and drowned by the sea
+  s: 貝里斯外海的圓形海底落水洞，直徑約 318 公尺，深約 124 公尺。
+  S: A circular marine sinkhole off Belize, 318 m across and 124 m deep.
+  o: 冰期時大量的水凍成冰，海平面比今天低很多，這裡的石灰岩露在空氣中。雨水溶出地下洞穴，洞內長出鐘乳石；後來洞頂塌落，成為垂直的豎井。冰融化後海水上升把它淹沒，周圍長滿珊瑚，深水與淺礁的對比便形成深藍色的圓。
+  O: In the ice ages much water was locked up as ice and the sea stood far lower, so the limestone here was in the open air. Rain dissolved out a cave in which stalactites grew, and the roof later fell in, leaving a vertical shaft. As the ice melted the sea rose and drowned it. Coral grew around the rim, and deep water beside pale shallows makes the dark blue circle.
+  l: 水下約 30 多公尺處有巨大的鐘乳石，它們只能在空氣中形成，證明這裡曾是乾燥的洞穴。
+  L: Large stalactites hang in the depths. They can only form in air, proving that this was once a dry cave.
+  n: 鐘乳石的分析顯示它們分別在約 153,000、66,000、60,000 與 15,000 年前生長。
+  N: Analysis of the stalactites shows that they grew about 153,000, 66,000, 60,000 and 15,000 years ago.
+  rel:
+    related:
+      - great-barrier-reef
+- id: white-cliffs-of-dover
+  zh: 多佛白崖
+  en: White Cliffs of Dover
+  wiki: White Cliffs of Dover
+  k: coast
+  cont: europe
+  cc:
+    - GBR
+  c: 英國
+  C: United Kingdom
+  i: 2
+  d: 白堊紀晚期的海底微生物遺骸堆積而成
+  D: Remains of tiny sea organisms from the Late Cretaceous
+  s: 英國面向法國的白色海崖，高約 110 公尺，由白堊構成。
+  S: White sea cliffs facing France, about 110 m high and made of chalk.
+  o: 約 1 億至 6,600 萬年前，英國大部分位在海底。海面漂浮的微小藻類死後，身上的石灰質鱗片（顆石）沉到海底，每年大約只堆積半公釐，最厚處卻累積了數百公尺，壓實成純白的白堊。後來地殼抬升使它露出海面。冰期的洪水切開了連接英國與歐陸的白堊山脊，形成今天的海峽，海浪再不斷削出新的崖面。
+  O: Between about 100 million and 66 million years ago most of Britain lay under the sea. Tiny floating algae died and their limy plates, called coccoliths, sank to the bottom. They built up by only about half a millimetre a year, yet reached hundreds of metres and were pressed into pure white chalk. The land later rose, and ice-age floods broke through the chalk ridge that joined Britain to the continent, opening the strait. Waves keep cutting a fresh face.
+  l: 崖面上一條條黑色的線是燧石。崖頂是適合蝴蝶與蘭花的白堊草原。
+  L: The dark lines in the face are flint. The top is chalk grassland, good for butterflies and orchids.
+  n: 崖面因為持續崩落才保持潔白，若停止侵蝕，就會長滿植物。
+  N: The cliffs stay white because they keep crumbling. If erosion stopped, plants would cover them.
+  rel:
+    related:
+      - twelve-apostles
+- id: li-river
+  zh: 灕江與桂林山水
+  en: Li River and the Guilin Karst
+  wiki: Li River (Guangxi)
+  k: karst
+  also:
+    - water
+  cont: asia
+  cc:
+    - CHN
+  c: 中國
+  C: China
+  i: 1
+  d: 泥盆紀與石炭紀石灰岩，近 1,000 至 2,000 萬年溶蝕成峰林
+  D: Devonian and Carboniferous limestone, dissolved into towers over the past 10–20 million years
+  s: 中國廣西桂林到陽朔之間的河段，兩岸圓錐與塔狀的石灰岩山峰是山水畫的經典題材。
+  S: The river between Guilin and Yangshuo in Guangxi, China, lined with limestone cones and towers that are a classic subject of ink painting.
+  o: 這一帶有約 2,600 公尺厚的石灰岩，沉積於泥盆紀與石炭紀的海洋。地殼抬升後，溫暖多雨的氣候讓雨水帶著二氧化碳變成弱酸，沿裂縫溶解岩石。溶蝕先形成底部相連的峰叢，再繼續加深、被河流夷平後，剩下平原上各自獨立的峰林。
+  O: The area has some 2,600 m of limestone from Devonian and Carboniferous seas. After uplift, rain in this warm, wet climate took up carbon dioxide, turned weakly acidic and dissolved the rock along cracks. First came clusters of peaks joined at the base, called fengcong. Where erosion went further and rivers levelled the ground, separate towers called fenglin stand on a plain.
+  l: 灕江兩岸多是峰叢，陽朔附近的平原則能看到孤立的峰林。
+  L: Fengcong lines most of the Li River, while isolated fenglin rise from the plain near Yangshuo.
+  n: 2007 年起，包括桂林在內的「中國南方喀斯特」陸續列入世界遺產，桂林於 2014 年加入。
+  N: “South China Karst” was listed as World Heritage in 2007, and Guilin was added in 2014.
+  un: South China Karst
+  rel:
+    related:
+      - ha-long-bay
+      - wulingyuan
+- id: mammoth-cave
+  zh: 猛獁洞
+  en: Mammoth Cave
+  wiki: Mammoth Cave National Park
+  k: karst
+  cont: americas
+  cc:
+    - USA
+  c: 美國
+  C: United States
+  i: 2
+  d: 約 3 億多年前的石灰岩，受地下水溶蝕而成
+  D: Limestone over 300 million years old, dissolved by groundwater
+  s: 美國肯塔基州的洞穴系統，已探測的通道超過 686 公里，是世界最長的洞穴。
+  S: A cave system in Kentucky with more than 686 km of surveyed passages, the longest known in the world.
+  o: 這裡的石灰岩沉積於三億多年前的淺海。雨水滲入地下，吸收土壤中的二氧化碳變成弱酸，慢慢溶出水道。附近的綠河向下切深時，地下水位跟著下降，水在更低處開鑿新的通道，舊通道便乾涸留在上方，因此洞穴一層疊一層。頂部的砂岩蓋層防止滲水與坍塌，讓乾燥的洞道得以長久保存。
+  O: The limestone formed in a shallow sea more than 300 million years ago. Rain soaking through soil becomes weakly acidic and slowly dissolves channels. As the Green River cut down, the water table fell and water opened new passages lower down, leaving the old ones dry above, so the cave has several levels. A sandstone cap keeps out water and prevents collapse, preserving the dry passages.
+  l: 上層通道寬大乾燥，下層仍有地下河，住著沒有眼睛的盲魚。
+  L: The upper passages are wide and dry. Rivers still run below, home to eyeless fish.
+  n: 「猛獁」指的是規模巨大，洞裡並沒有猛獁象化石。原住民在數千年前就進入洞中採集礦物。
+  N: “Mammoth” refers to its size, not to mammoth fossils. Native Americans explored it thousands of years ago to gather minerals.
+  rel:
+    related:
+      - hang-son-doong
+- id: hang-son-doong
+  zh: 山水洞（韓松洞）
+  en: Hang Sơn Đoòng
+  wiki: Hang Sơn Đoòng
+  k: karst
+  cont: asia
+  cc:
+    - VNM
+  c: 越南
+  C: Vietnam
+  i: 2
+  d: 石炭紀至二疊紀石灰岩，約 200 至 500 萬年前溶蝕成洞
+  D: Carboniferous–Permian limestone, hollowed out two to five million years ago
+  s: 越南中部的洞穴，主通道高約 200 公尺、寬約 150 公尺，是已知體積最大的洞穴通道。
+  S: A cave in central Vietnam whose main passage, about 200 m high and 150 m wide, is the largest known by volume.
+  o: 地下河沿著石灰岩的斷層帶流動，一面溶解、一面沖刷，把通道越挖越大。這個過程大約開始於 200 至 500 萬年前。有兩處洞頂太薄而塌陷，形成天窗，陽光與雨水照進洞底，長出一片洞中森林。
+  O: An underground river followed a weak zone in the limestone, dissolving and scouring it ever wider, beginning some two to five million years ago. In two places the roof collapsed, and sunlight and rain entering through the openings feed a forest growing inside the cave.
+  l: 洞內有高達數十公尺的石筍，以及由水中方解石一層層包成的「洞穴珍珠」。
+  L: Inside are stalagmites tens of metres high and cave pearls, built layer by layer from calcite in the water.
+  n: 當地人胡康在 1990 年前後發現洞口，2009 年帶領英國洞穴探險隊入洞測量。目前只能參加名額有限的探險行程。
+  N: A local man, Hồ Khanh, found the entrance around 1990 and led British cavers there in 2009. Visits are limited to small guided expeditions.
+  un: Phong Nha–Kẻ Bàng National Park
+  rel:
+    related:
+      - ha-long-bay
+      - mammoth-cave
+- id: sahara
+  zh: 撒哈拉沙漠
+  en: Sahara
+  wiki: Sahara
+  k: ecosystem
+  cont: africa
+  cc:
+    - DZA
+    - TCD
+    - EGY
+    - LBY
+    - MLI
+    - MRT
+    - NER
+    - SDN
+    - MAR
+    - TUN
+  c: 北非多國
+  C: North Africa
+  i: 1
+  d: 沙漠已存在數百萬年，並隨地軸變化反覆變濕、變乾
+  D: Millions of years old, turning greener and drier as Earth’s axis wobbles
+  s: 橫跨北非、面積約 920 萬平方公里，是世界最大的熱沙漠。
+  S: A desert across North Africa of about 9,200,000 square kilometres, the largest hot desert in the world.
+  o: 赤道附近上升的空氣在高空向南北移動，到這個緯度下沉。下沉的空氣變暖變乾，難以成雲，因此終年少雨。不過撒哈拉並不是一直如此：地球自轉軸緩慢擺動，會改變夏季日照與季風的強度，大約每兩萬多年就有一段濕潤期。最近一次在約 5,000 年前結束，當時這裡有草原、湖泊與牧民。
+  O: Air rising near the equator moves poleward and sinks at these latitudes. Sinking air warms and dries, so clouds rarely form. But the Sahara has not always been dry. Slow wobbles of Earth’s axis change summer sunlight and the strength of the monsoon, bringing a wet phase roughly every twenty thousand years. The last one ended about 5,000 years ago, when there were grasslands, lakes and herders here.
+  l: 撒哈拉多數是岩石高原與礫石平原，沙丘只占一小部分。塔西利·阿傑爾的岩畫畫著牛群與河馬，是濕潤時期的紀錄。
+  L: Most of the Sahara is rocky plateau and gravel plain; dunes are only a small part. Rock art at Tassili n’Ajjer shows cattle and hippos from the wet period.
+  n: 撒哈拉的沙塵會隨風飄過大西洋，為亞馬遜雨林帶來磷等養分。
+  N: Saharan dust blows across the Atlantic and brings phosphorus and other nutrients to the Amazon.
+  rel:
+    related:
+      - amazon-rainforest
+      - sossusvlei
+      - trans-saharan-trade
+- id: sossusvlei
+  zh: 索蘇斯維利
+  en: Sossusvlei
+  wiki: Sossusvlei
+  k: ecosystem
+  cont: africa
+  cc:
+    - NAM
+  c: 納米比亞
+  C: Namibia
+  i: 2
+  d: 風把沙堆成星狀沙丘，切斷河流的去路
+  D: Wind-built dunes that block a river’s path
+  s: 納米比沙漠南部的鹽土窪地，四周圍著高大的紅色沙丘。
+  S: A salt and clay pan in the southern Namib Desert surrounded by tall red dunes.
+  o: 沿岸寒流使空氣穩定、雨水極少，納米比因此成為古老而乾燥的沙漠。沙子由河流帶到海岸，再被風吹回內陸堆成沙丘。這裡的風來自多個方向，沙不會單向移動，而是往上堆成有好幾條稜線的星狀沙丘。季節性的喬哈布河偶爾流到這裡，被沙丘擋住去路，水蒸發後留下白色的黏土與鹽。
+  O: A cold current offshore keeps the air stable and rain scarce, making the Namib old and very dry. Rivers carried sand to the coast and wind blew it back inland into dunes. Here winds come from several directions, so the sand does not march one way but piles up into star dunes with several ridges. The seasonal Tsauchab River sometimes reaches this point, is blocked by the dunes and evaporates, leaving white clay and salt.
+  l: 沙的顏色越紅，通常代表鐵質氧化得越久。死亡谷裡枯死的駱駝刺樹因為太乾燥而沒有腐爛，立在白色土地上已有數百年。
+  L: The redder the sand, the longer its iron has usually been oxidising. In Deadvlei, dead camel thorn trees too dry to rot have stood on the white pan for centuries.
+  un: Q65241628
+  rel:
+    related:
+      - sahara
+      - atacama-desert
+- id: atacama-desert
+  zh: 阿他加馬沙漠
+  en: Atacama Desert
+  wiki: Atacama Desert
+  k: ecosystem
+  cont: americas
+  cc:
+    - CHL
+  c: 智利
+  C: Chile
+  i: 2
+  d: 雨影、寒流與下沉氣流共同造成的極端乾燥
+  D: Extreme dryness from rain shadow, cold current and sinking air
+  s: 智利北部的高原沙漠，長約 1,600 公里，是極地以外最乾燥的沙漠。
+  S: A desert plateau in northern Chile, about 1,600 km long and the driest non-polar desert in the world.
+  o: 三個原因疊加造成了乾旱：安地斯山擋住來自亞馬遜的水氣；沿岸的洪堡寒流讓底層空氣又冷又穩定，只能產生霧而不容易下雨；這個緯度又位在下沉氣流帶。部分地區長年幾乎測不到降雨。
+  O: Three causes add up. The Andes block moisture from the Amazon. The cold Humboldt Current keeps the lower air cool and stable, giving fog but little rain. And the desert lies in a belt of sinking air. Some places record almost no rain for years.
+  l: 空氣乾燥、少雲又少光害，因此有許多大型天文台。月亮谷可以看到風與鹽雕刻的地形，少數多雨的年份還會出現開花的沙漠。
+  L: Dry air, few clouds and dark skies have drawn many large observatories. The Valle de la Luna shows ground shaped by wind and salt, and in rare wet years the desert blooms.
+  n: 土壤環境接近火星，太空機構曾在這裡測試探測儀器。沿岸居民會用網子收集霧水。
+  N: Its soils resemble those of Mars, and space agencies have tested instruments here. People on the coast collect water from fog with nets.
+  rel:
+    related:
+      - salar-de-uyuni
+      - sossusvlei
+- id: salar-de-uyuni
+  zh: 烏尤尼鹽沼
+  en: Salar de Uyuni
+  wiki: Salar de Uyuni
+  k: ecosystem
+  also:
+    - water
+  cont: americas
+  cc:
+    - BOL
+  c: 玻利維亞
+  C: Bolivia
+  i: 1
+  d: 史前大湖乾涸後留下的鹽
+  D: Salt left by vanished prehistoric lakes
+  s: 玻利維亞高原上的鹽漠，面積約 10,582 平方公里，海拔 3,656 公尺，是世界最大的鹽漠。
+  S: A salt flat on the Bolivian Altiplano, 10,582 square kilometres in area and 3,656 m above sea level, the largest in the world.
+  o: 安地斯山抬升時，中間留下一片高原盆地，水流進來卻流不出去。冰期較濕潤的時候，這裡是巨大的湖泊；氣候變乾後湖水蒸發，鹽分一次次沉澱成厚厚的鹽殼。雨季的水會溶解表面的凸起，水乾後重新結晶，因此整片鹽漠極為平坦，高低差不到 1 公尺。
+  O: As the Andes rose they enclosed a high basin that water enters but cannot leave. In wetter times of the ice age it held great lakes. When the climate dried, the lakes evaporated and salt settled in thick crusts. Rainy-season water dissolves bumps and the surface recrystallises, so the whole flat varies by less than one metre in height.
+  l: 雨季薄薄一層水會把它變成巨大的鏡子；旱季則能看到六角形的鹽殼紋路。
+  L: In the rainy season a thin film of water turns it into a vast mirror; in the dry season polygons pattern the crust.
+  n: 鹽殼下的滷水含有大量鋰，如何開採與保護環境是玻利維亞的重要議題。因為平坦且反光穩定，它也被用來校正衛星。
+  N: Brine under the crust is rich in lithium, and how to extract it without harm is a major issue in Bolivia. Because it is so flat and reflective, it is also used to calibrate satellites.
+  rel:
+    related:
+      - atacama-desert
+      - dead-sea
+- id: amazon-rainforest
+  zh: 亞馬遜雨林
+  en: Amazon Rainforest
+  wiki: Amazon rainforest
+  k: ecosystem
+  cont: americas
+  cc:
+    - BRA
+    - PER
+    - COL
+    - BOL
+    - ECU
+    - GUY
+    - SUR
+    - VEN
+  c: 巴西等南美九國
+  C: Brazil and eight neighbours
+  i: 1
+  d: 至少 5,500 萬年前形成
+  D: In existence for at least 55 million years
+  s: 南美洲的熱帶雨林，面積約 600 萬平方公里，約 60% 在巴西。
+  S: A tropical rainforest in South America covering about 6 million square kilometres, some 60% of it in Brazil.
+  o: 大西洋變寬後，為這片盆地帶來溫暖潮濕的氣候，雨林約在始新世形成。安地斯山隆起時擋住水氣並改變河流方向，原本部分向西流的水系改為向東注入大西洋。雨林也會自己造雨：樹木把水蒸散到空中，形成「空中河流」，把濕氣帶到更內陸的地方。
+  O: "As the Atlantic widened it brought a warm, moist climate to the basin, and the forest formed around the Eocene. The rising Andes trapped moisture and turned the drainage, part of which had flowed west, toward the Atlantic. The forest also makes its own rain: trees return water to the air, and these “flying rivers” carry moisture farther inland."
+  l: 在馬瑙斯附近，黑色的內格羅河與黃濁的索利蒙伊斯河並排流動數公里才混合。
+  L: Near Manaus the dark Rio Negro and the muddy Solimões flow side by side for kilometres before mixing.
+  n: 雨林並非全然未受人類影響，原住民數千年來耕作並留下肥沃的黑土。今日的砍伐與火災可能使部分地區轉變成稀樹草原，臨界點在哪裡仍在研究。「地球之肺」的說法並不精確，成熟雨林產生的氧氣大多也被自身消耗。
+  N: "The forest was never untouched: Indigenous peoples farmed here for thousands of years and left fertile dark earth. Clearing and fire today could turn parts into savanna, though where the tipping point lies is still studied. “Lungs of the Earth” is misleading, since a mature forest uses up most of the oxygen it makes."
+  rel:
+    related:
+      - sahara
+      - iguazu-falls
+- id: serengeti
+  zh: 塞倫蓋提
+  en: Serengeti
+  wiki: Serengeti
+  k: ecosystem
+  cont: africa
+  cc:
+    - TZA
+    - KEN
+  c: 坦尚尼亞、肯亞
+  C: Tanzania, Kenya
+  i: 1
+  d: 火山灰土壤與季節降雨維持的草原
+  D: Grassland sustained by volcanic soils and seasonal rain
+  s: 東非的草原生態系，每年有大規模的牛羚與斑馬遷徙。
+  S: A savanna ecosystem in East Africa with a vast yearly migration of wildebeest and zebra.
+  o: 東側火山噴出的灰落在平原上，形成富含礦物但土層很薄的土壤，底下有硬層，樹根難以深入，所以長草而不長樹。降雨隨季節移動，青草最好的地方也跟著改變，牛羚、斑馬和瞪羚便繞著大圈追逐雨水與新草，掠食者也跟著牠們。
+  O: Ash from volcanoes to the east covered the plains with mineral-rich but thin soil over a hard layer that roots cannot easily pass, so grass grows rather than trees. Rain shifts with the seasons and the best grazing shifts with it. Wildebeest, zebra and gazelle circle after rain and fresh grass, and predators follow.
+  l: 渡過馬拉河是遷徙中最危險的一段。散布在草原上的圓丘狀岩石（kopje）常有獅子休息。
+  L: Crossing the Mara River is the most dangerous stage. Lions often rest on the rounded rock outcrops called kopjes.
+  n: 名稱據說來自馬賽語，形容土地無盡延伸。1890 年代的牛瘟曾讓牛羚與牛群大量死亡，疫苗接種後數量才恢復。
+  N: The name is said to come from the Maasai for a place where the land runs on forever. Rinderpest in the 1890s killed huge numbers of cattle and wildebeest, which recovered only later.
+  un: Serengeti National Park
+  rel:
+    related:
+      - ngorongoro
+      - mount-kilimanjaro
+      - okavango-delta
+- id: okavango-delta
+  zh: 奧卡萬戈三角洲
+  en: Okavango Delta
+  wiki: Okavango Delta
+  k: ecosystem
+  also:
+    - water
+  cont: africa
+  cc:
+    - BWA
+  c: 波札那
+  C: Botswana
+  i: 2
+  d: 河流流入斷層下陷的窪地，在沙漠中散開
+  D: A river spreading into a fault-made trough in the desert
+  s: 波札那的內陸三角洲，河水不流向海洋，而是在喀拉哈里沙漠中散開並蒸發。
+  S: An inland delta in Botswana where a river spreads out and evaporates in the Kalahari Desert instead of reaching the sea.
+  o: 奧卡萬戈河發源於安哥拉高地，流進與東非裂谷相關的斷層所造成的窪地。地勢非常平坦，水便像手掌一樣散開。安哥拉的雨水要花幾個月才慢慢流到，所以洪水高峰出現在波札那的旱季，水面可擴大到平時的三倍，吸引遠近的動物前來。
+  O: The Okavango rises in the Angolan highlands and runs into a trough formed by faults. The ground is almost flat, so the water fans out like a hand. Rain from Angola takes months to arrive, so the flood peaks in Botswana’s dry season, when the delta swells to three times its permanent size and draws animals from far around.
+  l: 可以搭獨木舟 mokoro 穿過水道。許多小島是從白蟻丘開始長成的。
+  L: Dugout canoes called mokoro travel the channels. Many islands began as termite mounds.
+  n: 2014 年列入世界遺產，是名錄上的第 1,000 處。上游若興建水壩或抽水，會影響整個濕地。
+  N: In 2014 it became the 1,000th site on the World Heritage List. Dams or water use upstream would affect the whole wetland.
+  rel:
+    related:
+      - serengeti
+      - victoria-falls

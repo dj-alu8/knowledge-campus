@@ -1,0 +1,742 @@
+# 世界景觀。格式見 CONTENT_GUIDE.md「景觀景點」；修改後執行 node scripts/landmarks/verify.mjs 重新核對。
+- id: stonehenge
+  zh: 巨石陣
+  en: Stonehenge
+  wiki: Stonehenge
+  k: ancient
+  cont: europe
+  cc:
+    - GBR
+  c: 英國
+  C: United Kingdom
+  i: 1
+  d: 約西元前 3100 至前 1600 年間分階段建造
+  D: Built in stages between about 3100 and 1600 BC
+  s: 英國索爾茲伯里平原上的史前石圈，軸線對準夏至日出與冬至日落。
+  S: A prehistoric stone circle on Salisbury Plain, aligned with the midsummer sunrise and midwinter sunset.
+  o: 它經過約 1,500 年分階段建成。最早是約西元前 3100 年的圓形土溝與土堤，後來出現較小的藍砂岩，約西元前 2500 年前後才立起巨大的砂岩石柱與橫梁。石柱與橫梁用榫卯接合，像木工一樣。早期這裡也是墓地，發現了許多火化的遺骸。
+  O: It took shape over some 1,500 years. First came a circular ditch and bank about 3100 BC, then the smaller bluestones, and around 2500 BC the great sarsen uprights and lintels. The lintels are locked on with mortise and tenon joints, as in carpentry. In its early phase the site was also a cemetery, and many cremated remains have been found.
+  l: 注意外圈橫梁彼此相連成圓。每塊大石約 25 噸，藍砂岩則來自威爾斯西部。
+  L: Notice how the outer lintels join into a ring. The large stones weigh around 25 tons each, while the bluestones came from west Wales.
+  n: 用途沒有文字可考，祭祀、曆法、祖先崇拜與治療等說法都有人主張。2024 年的研究指出中央的祭壇石可能來自蘇格蘭。它比凱爾特的德魯伊早得多，並不是他們建的。
+  N: No writing explains its purpose; ritual, calendar, ancestor worship and healing have all been proposed. A 2024 study suggests that the central Altar Stone came from Scotland. It is much older than the druids, who did not build it.
+  rel:
+    related:
+      - gobekli-tepe
+- id: giza-pyramid-complex
+  zh: 吉薩金字塔群
+  en: Giza Pyramid Complex
+  wiki: Giza pyramid complex
+  k: ancient
+  cont: africa
+  cc:
+    - EGY
+  c: 埃及
+  C: Egypt
+  i: 1
+  d: 約西元前 2600 至前 2500 年
+  D: About 2600–2500 BC
+  s: 埃及開羅西南方的王陵區，包括古夫、卡夫拉與孟卡拉三座金字塔，以及獅身人面像。
+  S: A royal cemetery south-west of Cairo with the pyramids of Khufu, Khafre and Menkaure and the Great Sphinx.
+  o: 三座金字塔都建於古王國第四王朝，是國王的陵墓。工人就地開採石灰岩作為主體，外層的優質石灰岩來自尼羅河對岸，花崗岩則由亞斯文順流運來。石塊放在木橇上拖行，沙地可能先灑水以減少摩擦。附近發現的工人村有麵包坊、釀酒坊與墓地，顯示建造者是有組織、受供應的埃及工人。
+  O: All three were built as royal tombs in the Fourth Dynasty of the Old Kingdom. Most of the limestone was quarried on the spot, the fine casing came from across the Nile, and granite was shipped down from Aswan. Blocks were hauled on wooden sledges, probably over wetted sand to reduce friction. A workers’ village with bakeries, breweries and cemeteries shows that the builders were organised, supplied Egyptian labourers.
+  l: 卡夫拉金字塔頂端仍保留部分外層石灰岩，其他金字塔的外層多被後人拆去蓋房子。獅身人面像是從原地岩層直接雕出來的。
+  L: Khafre’s pyramid still keeps some casing at the top; elsewhere it was largely stripped for building. The Sphinx was carved directly from the bedrock.
+  n: 坡道究竟是直線、環繞還是混合使用，仍有不同意見。「由奴隸建造」的說法缺乏考古支持。
+  N: Whether ramps were straight, spiral or combined is still debated. The idea that slaves built the pyramids lacks archaeological support.
+  un: Memphis, Egypt
+  rel:
+    related:
+      - great-pyramid-of-giza
+      - khufu
+      - old-kingdom-egypt
+      - abu-simbel
+- id: petra
+  zh: 佩特拉
+  en: Petra
+  wiki: Petra
+  k: ancient
+  cont: asia
+  cc:
+    - JOR
+  c: 約旦
+  C: Jordan
+  i: 1
+  d: 納巴泰人於西元前 4 世紀起定居，西元 1 世紀最繁榮
+  D: Settled by the Nabataeans from the 4th century BC, at its height in the 1st century AD
+  s: 約旦南部鑿在粉紅色砂岩中的古城，曾是納巴泰王國的首都與香料貿易中心。
+  S: An ancient city in southern Jordan carved into rose-coloured sandstone, once the Nabataean capital and a hub of the incense trade.
+  o: 納巴泰人原本是游牧的阿拉伯人，控制了運送乳香與香料的商路，累積財富。他們把神殿與陵墓直接鑿進崖壁，由上往下施工，風格融合希臘、埃及與本地傳統。更關鍵的是水利：水壩、水渠與蓄水池能收集稀少的雨水並防範山洪，使沙漠中的城市得以生存。西元 106 年併入羅馬，之後海路貿易興起，加上 363 年的地震，城市逐漸沒落。
+  O: "The Nabataeans were nomadic Arabs who grew rich by controlling the routes for frankincense and spices. They cut temples and tombs straight into the cliffs from the top down, blending Greek, Egyptian and local styles. Just as vital was water: dams, channels and cisterns caught scarce rain and tamed flash floods. Petra became part of the Roman Empire in 106. Sea trade, and an earthquake in 363, led to its decline."
+  l: 穿過狹長的蛇道，盡頭就是「卡茲尼神殿」。蛇道兩壁還看得到引水的石槽。
+  L: The narrow Siq leads to Al-Khazneh, the Treasury. Water channels are still visible along its walls.
+  n: 卡茲尼俗稱寶庫，其實很可能是國王的陵墓。瑞士探險家布克哈特於 1812 年到訪，讓西方世界重新認識這裡，當地人則一直知道它的存在。
+  N: The “Treasury” was very probably a royal tomb. The Swiss traveller Johann Ludwig Burckhardt made Petra known to the West in 1812, though local people had always known it.
+  rel:
+    related:
+      - dead-sea
+      - lalibela-churches
+- id: machu-picchu
+  zh: 馬丘比丘
+  en: Machu Picchu
+  wiki: Machu Picchu
+  k: ancient
+  cont: americas
+  cc:
+    - PER
+  c: 秘魯
+  C: Peru
+  i: 1
+  d: 約 1450 年興建，約一個世紀後廢棄
+  D: Built around 1450 and abandoned about a century later
+  s: 秘魯安地斯山脊上的印加遺址，海拔 2,430 公尺，一般認為是皇帝帕查庫特克的莊園。
+  S: An Inca site on an Andean ridge in Peru, 2,430 m above sea level, generally thought to be an estate of the emperor Pachacuti.
+  o: 它約在 1450 年前後建成，用來居住、祭祀與接待貴族，並不是一般的城市。工匠把石塊磨到能緊密相接，不用灰漿，地震時石塊可以晃動再落回原位。大量工程其實藏在地下：碎石地基與排水系統讓山脊能承受豪雨。約一個世紀後，西班牙征服期間這裡被廢棄。
+  O: Built around 1450 for residence, ritual and noble guests, it was not an ordinary city. Masons shaped stones to fit without mortar, so walls can shift in an earthquake and settle again. Much of the work is hidden underground, where gravel foundations and drains let the ridge survive heavy rain. It was abandoned roughly a century later, at the time of the Spanish conquest.
+  l: 太陽神廟的弧形石牆與拴日石和太陽的觀測有關。梯田同時用來種植與穩定山坡。
+  L: The curved wall of the Temple of the Sun and the Intihuatana stone relate to watching the sun. The terraces served both farming and slope stability.
+  n: 美國學者海勒姆·賓厄姆在 1911 年使它聞名世界，但當時已有農民住在附近。他主張的「印加最後的首都」後來被證實是別處。放射性碳定年顯示可能早在 1420 年左右就有人居住。
+  N: Hiram Bingham made it famous in 1911, though farmers were already living there. His claim that it was the last Inca capital proved wrong. Radiocarbon dates suggest people were here from about 1420.
+  un: Historic Sanctuary of Machu Picchu
+  rel:
+    related:
+      - inca-empire
+      - cusco-city
+      - nazca-lines
+- id: chichen-itza
+  zh: 奇琴伊察
+  en: Chichen Itza
+  wiki: Chichen Itza
+  k: ancient
+  also:
+    - karst
+  cont: americas
+  cc:
+    - MEX
+  c: 墨西哥
+  C: Mexico
+  i: 1
+  d: 約 8 至 12 世紀的馬雅城市
+  D: A Maya city of roughly the 8th to 12th centuries
+  s: 墨西哥猶加敦半島的馬雅古城，以階梯金字塔「庫庫爾坎神廟」聞名。
+  S: A Maya city on Mexico’s Yucatán Peninsula, known for its stepped pyramid, the Temple of Kukulcán.
+  o: 猶加敦沒有地表河流，城市靠石灰岩塌陷形成的天然井取水，名稱的意思就是「伊察人的井口」。約 750 至 900 年間城市核心成形，10 世紀成為控制半島北部的區域中心。建築同時有本地馬雅與墨西哥中部的風格，反映了廣泛的往來。後來權力轉移到馬亞潘等地，城市逐漸衰落。
+  O: Northern Yucatán has no surface rivers, so the city drew water from cenotes, sinkholes in the limestone. Its name means “at the mouth of the well of the Itza”. The core took shape between 750 and 900, and in the 10th century it became a regional capital. Its buildings mix Maya and central Mexican styles, showing wide contacts. Power later moved to other centres and the city declined.
+  l: 春分與秋分前後的午後，金字塔北側階梯會出現像蛇身起伏的光影。大球場是中部美洲最大的一座。
+  L: Around the equinoxes the afternoon sun casts a snake-like pattern of light and shade beside the north stairway. The Great Ball Court is the largest in Mesoamerica.
+  n: 過去認為是托爾特克人入侵帶來墨西哥中部的風格，現在多半視為文化交流的結果。聖井中曾撈出供品與人骨。
+  N: Central Mexican features were once put down to Toltec invasion, but are now mostly seen as the result of cultural exchange. Offerings and human bones have been recovered from the Sacred Cenote.
+  rel:
+    related:
+      - maya-civilization
+      - tikal-city
+      - great-blue-hole
+- id: parthenon
+  zh: 帕德嫩神廟與雅典衛城
+  en: The Parthenon and the Acropolis
+  wiki: Parthenon
+  k: ancient
+  also:
+    - sacred
+  cont: europe
+  cc:
+    - GRC
+  c: 希臘
+  C: Greece
+  i: 1
+  d: 西元前 447 至前 432 年
+  D: 447–432 BC
+  s: 雅典衛城上的雅典娜神廟，是古希臘建築最著名的代表。
+  S: The temple of Athena on the Acropolis of Athens and the best-known building of ancient Greece.
+  o: 波斯戰爭中，衛城的舊神廟被毀。雅典成為提洛同盟的領袖後，在伯里克利推動下於西元前 447 年動工，前 438 年大致完成，雕刻裝飾持續到前 432 年。建築師是伊克提諾斯與卡利克拉特斯，雕刻由菲迪亞斯主持。它既是神廟，也是存放同盟財庫的地方。
+  O: The older temples were destroyed in the Persian Wars. Athens, now leader of the Delian League, began work under Pericles in 447 BC. The building was completed in 438 BC and its decoration went on until 432 BC. The architects were Ictinus and Callicrates, and Phidias directed the sculpture. It was both a temple and a treasury.
+  l: 建築幾乎沒有真正的直線：地基中央微微隆起，柱子略向內傾，柱身中段稍粗，用來修正視覺並增加穩定感。
+  L: "Almost nothing is truly straight: the base curves up slightly, the columns lean inward and swell a little in the middle, refining how it looks."
+  n: 它後來先後成為教堂與清真寺。1687 年威尼斯軍隊砲擊時，存放在內的火藥爆炸，造成最嚴重的破壞。19 世紀初額爾金伯爵運走的雕刻現藏於大英博物館，希臘持續要求歸還。
+  N: It later served as a church and then a mosque. In 1687 a Venetian bombardment set off gunpowder stored inside, causing the worst damage. Sculptures removed by Lord Elgin in the early 19th century are in the British Museum, and Greece continues to ask for their return.
+  rel:
+    located-in:
+      - athens-city
+    related:
+      - classical-athens
+      - pericles
+      - colosseum
+- id: colosseum
+  zh: 羅馬競技場
+  en: Colosseum
+  wiki: Colosseum
+  k: ancient
+  cont: europe
+  cc:
+    - ITA
+  c: 義大利
+  C: Italy
+  i: 1
+  d: 西元 72 至 80 年
+  D: AD 72–80
+  s: 羅馬市中心的橢圓形圓形劇場，是現存最大的古代圓形劇場。
+  S: An elliptical amphitheatre in the centre of Rome, the largest ancient amphitheatre still standing.
+  o: 64 年羅馬大火後，尼祿在這裡蓋了私人宮殿與人工湖。他死後，維斯帕先把湖填平，在原地為民眾興建競技場，具有把土地還給人民的政治意義。工程在 72 年開始，80 年由提圖斯完成，圖密善又加建地下通道。建材是石灰華、凝灰岩、磚與混凝土，拱與拱頂讓龐大的看台不必做成實心。
+  O: After the fire of AD 64 Nero built a private palace and lake here. When he was gone, Vespasian drained the lake and put up an arena for the public, a political gesture that returned the land to the people. Work began in 72 and Titus completed it in 80; Domitian made further changes. It is made of travertine, tuff, brick and concrete, with arches and vaults that avoid solid masses of masonry.
+  l: 外牆一到三層分別使用三種柱式。地面下露出的通道曾有升降設備，把野獸和佈景送上場。
+  L: The storeys of the outer wall use different column styles. The exposed passages below the arena once had lifts for animals and scenery.
+  n: 外牆大半缺損，是地震倒塌後石材被拿去蓋其他建築所致。基督徒在競技場內大量殉道的說法，缺乏早期史料的直接證據。
+  N: Much of the outer wall is missing because earthquakes brought it down and the stone was reused. Direct early evidence that many Christians were martyred in the arena itself is lacking.
+  un: Q18448486
+  rel:
+    located-in:
+      - rome-city
+    related:
+      - roman-empire
+      - pompeii
+      - st-peters-basilica
+- id: pompeii
+  zh: 龐貝
+  en: Pompeii
+  wiki: Pompeii
+  k: ancient
+  also:
+    - volcano
+  cont: europe
+  cc:
+    - ITA
+  c: 義大利
+  C: Italy
+  i: 1
+  d: 西元 79 年維蘇威火山噴發掩埋
+  D: Buried by the eruption of Vesuvius in AD 79
+  s: 義大利拿坡里附近的羅馬城市，79 年被維蘇威火山掩埋，保存了日常生活的樣貌。
+  S: A Roman town near Naples buried by Mount Vesuvius in AD 79, which preserved everyday life in detail.
+  o: 龐貝原本是約有一萬多人的富裕城鎮。79 年噴發時，先落下浮石與火山灰，屋頂被壓垮；接著高溫的火山碎屑流沿山坡衝下，造成留在城裡的人死亡。整座城被 4 至 6 公尺厚的火山灰與浮石覆蓋，因為隔絕空氣與後人干擾而保存下來，1748 年起開始發掘。
+  O: Pompeii was a wealthy town of more than ten thousand people. In the eruption, pumice and ash fell first and brought down roofs. Then fast, searing pyroclastic currents swept down and killed those who remained. The town lay under 4 to 6 m of ash and pumice, sealed from air and later building, and excavation began in 1748.
+  l: 街道上的踏腳石讓行人不踩到積水，車輪則從石間通過。麵包坊、小吃店與牆上的塗鴉都還看得到。
+  L: Stepping stones let people cross wet streets while cartwheels passed between them. Bakeries, snack bars and graffiti survive.
+  n: 著名的人形是考古學家把石膏灌進遺體腐化後留下的空洞做成的。傳統記載的噴發日期是 8 月 24 日，但一則炭筆字跡與秋季的物證顯示可能在 10 月。
+  N: The famous body casts were made by pouring plaster into hollows left by decayed bodies. The traditional date is 24 August, but a charcoal inscription and autumn remains suggest October.
+  un: Q16920958
+  rel:
+    related:
+      - eruption-of-vesuvius
+      - colosseum
+      - santorini
+      - krakatoa
+- id: terracotta-army
+  zh: 秦始皇兵馬俑
+  en: Terracotta Army
+  wiki: Terracotta Army
+  k: ancient
+  cont: asia
+  cc:
+    - CHN
+  c: 中國
+  C: China
+  i: 1
+  d: 西元前 3 世紀後期
+  D: Late 3rd century BC
+  s: 中國西安附近的陪葬陶俑群，估計有 8,000 多名士兵，守護秦始皇的陵墓。
+  S: Buried clay figures near Xi’an, China, estimated at more than 8,000 soldiers, guarding the tomb of the First Emperor.
+  o: 秦王政即位後不久，約西元前 246 年就開始修建陵墓，司馬遷記載動用了約 70 萬人。工匠分段製作：軀幹、手臂與頭分開成形，再組合並用黏土細塑五官，因此能大量生產，又使每張臉看起來不同。陶俑原本塗有鮮豔的顏色，手持真正的青銅兵器。
+  O: "Work on the mausoleum began in 246 BC, soon after the future emperor came to the throne of Qin, and Sima Qian wrote that some 700,000 men were involved. The figures were made in parts: bodies, arms and heads were formed separately, joined, and finished with extra clay on the faces. This allowed mass production while making each face look different. They were brightly painted and held real bronze weapons."
+  l: 從髮髻、鎧甲和手勢可以分辨將軍、軍吏、弓弩手與騎兵。
+  L: Hairstyles, armour and hand positions distinguish generals, officers, archers and cavalry.
+  n: 1974 年由打井的農民發現。顏料一接觸乾燥空氣就會剝落，因此部分坑仍未全面發掘。皇帝的主墓室至今沒有打開，史書記載裡面有水銀江河，土壤中也確實測到偏高的汞。
+  N: Farmers digging a well found it in 1974. The paint flakes off when exposed to dry air, so parts remain unexcavated. The emperor’s own chamber has not been opened. Histories describe rivers of mercury inside, and high mercury levels have been measured in the soil.
+  un: Mausoleum of the First Qin Emperor
+  rel:
+    related:
+      - qin-shi-huang
+      - qin-dynasty
+      - qin-unification
+      - great-wall-of-china
+      - changan-city
+- id: angkor-wat
+  zh: 吳哥窟
+  en: Angkor Wat
+  wiki: Angkor Wat
+  k: ancient
+  also:
+    - sacred
+  cont: asia
+  cc:
+    - KHM
+  c: 柬埔寨
+  C: Cambodia
+  i: 1
+  d: 12 世紀前半，國王蘇利耶跋摩二世時興建
+  D: First half of the 12th century, under King Suryavarman II
+  s: 柬埔寨的寺廟群，占地 162.6 公頃，是世界最大的宗教建築群，圖樣出現在國旗上。
+  S: A temple complex in Cambodia covering 162.6 hectares, the largest religious complex in the world, shown on the national flag.
+  o: 高棉國王蘇利耶跋摩二世在 12 世紀前半興建，獻給印度教的毗濕奴，也可能是他的陵寢。五座塔象徵世界中心的須彌山，外圍的護城河象徵大海。砂岩由運河從約 40 公里外的山區運來。12 世紀末起，高棉王室轉向佛教，寺廟逐漸改為佛寺，至今仍有僧人與信徒。
+  O: The Khmer king Suryavarman II built it in the first half of the 12th century for the Hindu god Vishnu, and perhaps as his own funerary temple. The five towers stand for Mount Meru at the centre of the world and the moat for the ocean. Sandstone came by canal from quarries about 40 km away. As Khmer kings turned to Buddhism the temple gradually changed too, and monks and worshippers use it to this day.
+  l: 第一層迴廊的浮雕長達數百公尺，其中「攪拌乳海」最著名。寺廟面向西方，與多數高棉寺廟相反。
+  L: Bas-reliefs run for hundreds of metres along the outer gallery; the Churning of the Ocean of Milk is the most famous. The temple faces west, unlike most Khmer temples.
+  n: 吳哥衰落的原因可能包括戰爭、氣候乾濕劇變造成水利系統失效，以及貿易重心南移。吳哥窟本身從未被完全遺棄，「法國人發現」的說法並不正確。
+  N: Angkor’s decline has been linked to war, to swings between drought and flood that broke its waterworks, and to trade shifting south. The temple was never completely abandoned, so the claim that the French discovered it is wrong.
+  rel:
+    located-in:
+      - angkor-city
+    related:
+      - khmer-empire
+      - borobudur
+- id: borobudur
+  zh: 婆羅浮屠
+  en: Borobudur
+  wiki: Borobudur
+  k: ancient
+  also:
+    - sacred
+  cont: asia
+  cc:
+    - IDN
+  c: 印尼
+  C: Indonesia
+  i: 1
+  d: 約 9 世紀，夏連特拉王朝時期
+  D: About the 9th century, under the Sailendra dynasty
+  s: 印尼爪哇的大乘佛教建築，由九層平台與 504 尊佛像組成，是世界最大的佛教寺廟。
+  S: A Mahayana Buddhist monument on Java, Indonesia, with nine platforms and 504 Buddha statues, the world’s largest Buddhist temple.
+  o: 它建在天然小丘上，用火山形成的安山岩質石塊砌成，不使用灰漿。下方六層是方形，牆上刻著佛陀的故事；上方三層是圓形，擺著鏤空的佛塔。朝聖者順時針繞行向上，從充滿欲望與因果的世界，走向簡潔空曠的頂層，建築本身就是一條修行的路。
+  O: It stands over a natural hill and is built of grey volcanic stone without mortar. Six square platforms carry reliefs of the Buddha’s story, and three round ones above hold perforated stupas. Pilgrims walk clockwise and upward, from a world of desire and its consequences to an open, simple summit, so the building itself is a path of practice.
+  l: 頂部有 72 座鐘形佛塔，每座裡面坐著一尊佛像。隱藏的底層也刻有浮雕，後來被外加的石腳遮住。
+  L: At the top are 72 bell-shaped stupas, each with a Buddha inside. A hidden base also has reliefs, later covered by an extra stone footing.
+  n: 興建紀錄沒有留下，年代由字體與風格推定。廢棄的原因也不明，火山噴發、政治中心東移與改信伊斯蘭教都是可能因素。1975 至 1982 年間由印尼政府與聯合國教科文組織進行大規模修復。
+  N: No record of its construction survives, and its date is inferred from lettering and style. Why it was abandoned is unclear; volcanic eruptions, a move of the political centre and conversion to Islam are all suggested. Indonesia and UNESCO carried out a major restoration between 1975 and 1982.
+  rel:
+    related:
+      - angkor-wat
+      - srivijaya
+- id: moai
+  zh: 復活節島摩艾石像
+  en: Moai of Easter Island
+  wiki: Moai
+  k: ancient
+  cont: oceania
+  cc:
+    - CHL
+  c: 智利
+  C: Chile
+  i: 1
+  d: 約 1250 至 1500 年
+  D: About 1250–1500
+  s: 南太平洋復活節島（拉帕努伊）上的巨石人像，由拉帕努伊人雕成，代表被神化的祖先。
+  S: Giant stone figures on Easter Island (Rapa Nui) in the Pacific, carved by the Rapa Nui people to represent deified ancestors.
+  o: 波利尼西亞人渡海來到這座孤島後，在拉諾拉拉庫火山口用凝灰岩雕刻石像，再運到海岸附近的石造平台「阿胡」。多數石像背對大海、面向村落，象徵祖先守護後代。平均高約 4 公尺，重十多噸。將近一半的石像仍留在採石場，有些還沒從岩壁上分離。
+  O: After Polynesians reached this remote island they carved figures from volcanic tuff at the Rano Raraku quarry and moved them to stone platforms called ahu near the coast. Most stand with their backs to the sea, facing the villages, as ancestors watching over the living. They average about 4 m in height. Nearly half are still at the quarry, some not yet freed from the rock.
+  l: 很多石像其實有身體，只是被土掩埋。部分石像原本戴著紅色火山渣做的「普卡奧」，也曾鑲有珊瑚眼睛。
+  L: Many have bodies buried in the soil. Some wore red scoria topknots called pukao and had eyes of coral.
+  n: 運送方法仍有爭論，包括木橇拖行，以及讓石像直立、左右搖晃「走」過去的實驗。過去流行的「砍光森林而自我毀滅」說法受到質疑：老鼠啃食種子、歐洲人帶來的疾病，以及 1862 年起的奴隸掠奪，都造成了重大影響。
+  N: "How they were moved is debated; ideas include wooden sledges and “walking” them upright by rocking with ropes. The popular story of self-destruction by felling the forest is questioned: rats eating seeds, diseases brought by Europeans and slave raids from 1862 all did great harm."
+  un: Rapa Nui National Park
+  at:
+    - -109.29
+    - -27.12
+  rel:
+    related:
+      - nazca-lines
+      - stonehenge
+- id: nazca-lines
+  zh: 納斯卡線
+  en: Nazca Lines
+  wiki: Nazca Lines
+  k: ancient
+  cont: americas
+  cc:
+    - PER
+  c: 秘魯
+  C: Peru
+  i: 2
+  d: 約西元前 500 年至西元 500 年
+  D: About 500 BC to AD 500
+  s: 秘魯南部沙漠地面上的巨大線條與圖案，包括蜂鳥、猴子與蜘蛛等。
+  S: Huge lines and figures on the desert floor of southern Peru, including a hummingbird, a monkey and a spider.
+  o: 當地地表鋪著一層氧化成深色的小石頭。帕拉卡斯與納斯卡文化的人移開石頭，露出下面顏色較淺的土，就能畫出線條。沙漠幾乎不下雨、風也弱，地面本身又穩定，淺淺的溝便保存了約兩千年。用木樁與繩子就能按比例放大圖形，不需要從空中指揮。
+  O: The ground is covered by small stones darkened by oxidation. People of the Paracas and Nazca cultures moved them aside to expose paler soil, drawing lines. It hardly ever rains and the surface is stable, so shallow marks have lasted some two thousand years. Stakes and cords are enough to scale up a design, and no view from the air is needed.
+  l: 多數線條是直線與幾何形，動物圖案只占少數。部分圖形從附近的小山丘上就能看到。
+  L: Most are straight lines and geometric shapes; animals are a minority. Some figures can be seen from nearby foothills.
+  n: 用途可能與祈水、朝聖步行儀式或天文有關，目前沒有單一定論。近年靠無人機與人工智慧又找到數百個較小的圖案。外星人的說法沒有證據。
+  N: They may relate to prayers for water, ritual walking or astronomy, with no single accepted answer. Drones and artificial intelligence have recently revealed several hundred more figures. There is no evidence for alien involvement.
+  rel:
+    related:
+      - machu-picchu
+      - moai
+- id: abu-simbel
+  zh: 阿布辛貝神廟
+  en: Abu Simbel
+  wiki: Abu Simbel
+  k: ancient
+  also:
+    - sacred
+  cont: africa
+  cc:
+    - EGY
+  c: 埃及
+  C: Egypt
+  i: 1
+  d: 西元前 13 世紀建造，1968 年完成搬遷
+  D: 13th century BC; relocated by 1968
+  s: 埃及南部的岩鑿神廟，門口有四尊拉美西斯二世巨像，1964 至 1968 年間為避開水庫而整座搬遷。
+  S: Rock-cut temples in southern Egypt fronted by four colossal statues of Ramesses II, moved between 1964 and 1968 to escape a reservoir.
+  o: 拉美西斯二世約在西元前 1264 年動工，花了約 20 年，在努比亞的山壁上鑿出兩座神廟，向南方展示埃及的國力。大神廟供奉神祇與神化的國王，牆上刻著卡疊什戰役；小神廟獻給王后奈菲爾塔莉。神廟後來被沙掩埋，1813 年才重新為外界所知。
+  O: Ramesses II began work about 1264 BC and took around 20 years to cut two temples into a mountainside in Nubia, displaying Egypt’s power to the south. The Great Temple honours gods and the deified king, with scenes of the Battle of Kadesh; the smaller is dedicated to Queen Nefertari. Sand later buried them until they became known again in 1813.
+  l: 每年約 2 月 22 日與 10 月 22 日，晨光會射入深處的聖所，照亮其中三尊坐像，代表冥界的普塔神則留在陰影裡。
+  L: Around 22 February and 22 October the morning sun reaches the innermost sanctuary and lights three of its figures, leaving Ptah, linked with the underworld, in shadow.
+  n: 亞斯文高壩興建時，聯合國教科文組織發起國際救援，1964 至 1968 年間把神廟切成大塊，移到較高的位置重組。這次合作促成了後來的《世界遺產公約》。
+  N: When the Aswan High Dam was built, UNESCO led an international campaign. Between 1964 and 1968 the temples were cut into blocks and rebuilt on higher ground. This cooperation helped lead to the World Heritage Convention.
+  rel:
+    related:
+      - ramesses-ii
+      - battle-of-kadesh
+      - new-kingdom-egypt
+      - giza-pyramid-complex
+- id: gobekli-tepe
+  zh: 哥貝克力石陣
+  en: Göbekli Tepe
+  wiki: Göbekli Tepe
+  k: ancient
+  cont: asia
+  cc:
+    - TUR
+  c: 土耳其
+  C: Turkey
+  i: 2
+  d: 約西元前 9500 年至前 8000 年
+  D: About 9500–8000 BC
+  s: 土耳其東南部的新石器時代遺址，有世界上已知最古老的一批巨石建築。
+  S: A Neolithic site in south-eastern Turkey with some of the oldest known megaliths in the world.
+  o: 人們在石灰岩台地上圍出圓形石牆，中央立著兩根較大的 T 形石柱，柱上刻有狐狸、蛇、野豬與禿鷲，有些還刻出手臂與腰帶，像抽象的人。當時還沒有陶器，也沒有馴化的穀物證據，說明狩獵採集者就能組織大型工程，改變了「先有農業、才有大型儀式建築」的看法。
+  O: On a limestone ridge people built round enclosures with a pair of larger T-shaped pillars in the middle. Carvings show foxes, snakes, boars and vultures, and some pillars have arms and belts like abstract humans. There was no pottery and no evidence of domesticated crops, which shows that hunter-gatherers could organise large projects, and challenges the idea that farming had to come before monumental building.
+  l: 最好的石柱高達 5 公尺以上，直接從旁邊的岩床開採，採石坑裡還留著沒完工的石柱。
+  L: The largest pillars stand over 5 m high and were quarried from the bedrock nearby, where an unfinished one still lies.
+  n: 早期認為它是純粹的朝聖地，後來發現住屋與儲水設施，顯示有人在此生活。「刻意掩埋」的說法也受到修正，部分填土可能來自山坡滑落。遺址只發掘了一小部分。
+  N: It was first seen purely as a sanctuary, but houses and water storage found later show that people lived here. The idea of deliberate burial has also been revised, since some fill may have slid down the slope. Only a small part has been excavated.
+  rel:
+    related:
+      - stonehenge
+- id: persepolis
+  zh: 波斯波利斯
+  en: Persepolis
+  wiki: Persepolis
+  k: ancient
+  also:
+    - palace
+  cont: asia
+  cc:
+    - IRN
+  c: 伊朗
+  C: Iran
+  i: 2
+  d: 約西元前 515 年起興建，前 330 年焚毀
+  D: Begun about 515 BC and burned in 330 BC
+  s: 伊朗南部的阿契美尼德帝國禮儀首都，以各國使節進貢的浮雕聞名。
+  S: The ceremonial capital of the Achaemenid Empire in southern Iran, known for reliefs of delegations bringing gifts.
+  o: 大流士一世在山腳下砌出約 12.5 公頃的巨大平台，興建宮殿與接見大廳，薛西斯等後繼者繼續擴建。這裡主要用於典禮，日常行政多在蘇薩等城市。出土的泥板記錄了付給工匠的糧食與銀錢，顯示勞工來自帝國各地並領取報酬。前 330 年亞歷山大大帝占領後，宮殿被大火燒毀。
+  O: Darius I had a terrace of about 125,000 square metres built at the foot of a mountain for palaces and audience halls, and Xerxes and later kings added to it. It served mainly for ceremony, while daily government ran from cities such as Susa. Tablets found here record rations and payments to workers from across the empire. In 330 BC Alexander the Great took the city, and fire destroyed the palaces.
+  l: 阿帕達納階梯的浮雕刻著各民族使節，服裝、髮型與禮物都不同。萬國門前有人首翼牛像。
+  L: Reliefs on the Apadana stairs show peoples in their own dress with different gifts. Winged bulls with human heads guard the Gate of All Nations.
+  n: 大火是酒後失控，還是為報復波斯焚毀雅典而蓄意放火，古代作者說法不一。
+  N: Ancient writers disagree on whether the fire was a drunken accident or deliberate revenge for the Persian burning of Athens.
+  rel:
+    related:
+      - achaemenid-empire
+      - darius-the-great
+      - alexander-the-great
+- id: lalibela-churches
+  zh: 拉利貝拉岩石教堂
+  en: Rock-Hewn Churches of Lalibela
+  wiki: Rock-Hewn Churches, Lalibela
+  k: sacred
+  also:
+    - ancient
+  cont: africa
+  cc:
+    - ETH
+  c: 衣索比亞
+  C: Ethiopia
+  i: 2
+  d: 傳統上認為建於 12 至 13 世紀
+  D: Traditionally dated to the 12th and 13th centuries
+  s: 衣索比亞高原上由整塊岩石鑿成的十一座教堂，至今仍是東正教的朝聖地。
+  S: Eleven churches carved from solid rock in the Ethiopian Highlands, still a place of Orthodox pilgrimage.
+  o: 工匠不是往上蓋，而是往下挖：先在火山岩地面挖出深溝，隔出一大塊岩石，再從外到內雕出屋頂、門窗與柱子。傳統說法是扎格維王朝的拉利貝拉國王想在自己的王國重現耶路撒冷，因此當地的河流也稱為約旦河。溝渠與地道則負責排水並連接各教堂。
+  O: The builders did not build up but dug down. They cut deep trenches in volcanic rock to isolate a block, then carved roof, doors, windows and columns out of it. Tradition says King Lalibela of the Zagwe dynasty wished to recreate Jerusalem in his own kingdom, and the local river is even called the Jordan. Trenches and tunnels drain and link the churches.
+  l: 聖喬治教堂從上方看是完整的十字形，屋頂和地面齊平。
+  L: The Church of Saint George forms a perfect cross from above, its roof level with the ground.
+  n: 考古研究認為教堂可能經過數個階段、跨越更長時間才完成，並不是一次建成。
+  N: Archaeological work suggests that the churches took shape in several phases over a longer time rather than all at once.
+  rel:
+    related:
+      - petra
+      - cappadocia
+- id: sigiriya
+  zh: 錫吉里耶（獅子岩）
+  en: Sigiriya (Lion Rock)
+  wiki: Sigiriya
+  k: ancient
+  also:
+    - palace
+    - landform
+  cont: asia
+  cc:
+    - LKA
+  c: 斯里蘭卡
+  C: Sri Lanka
+  i: 2
+  d: 西元 5 世紀後期的王宮，建在古老的岩體上
+  D: A late 5th-century royal palace on an ancient rock
+  s: 斯里蘭卡平原上約 180 公尺高的岩山，頂上有 5 世紀國王卡西雅帕的宮殿遺址。
+  S: A rock about 180 m high rising from the plains of Sri Lanka, with the ruins of the 5th-century palace of King Kashyapa on top.
+  o: 岩體是一座島山：堅硬的岩石抵抗侵蝕，周圍的土地則被慢慢削低。據編年史記載，卡西雅帕奪取王位後，因害怕弟弟復仇，在 477 至 495 年間以此為都城，把王宮建在岩頂，並在山腳規劃花園、水池與護城河。他戰敗身亡後，這裡成為佛教僧院，直到約 14 世紀。
+  O: "The rock is an inselberg: hard stone that resisted erosion while the land around it wore down. According to the chronicle, Kashyapa seized the throne and, fearing his brother’s revenge, ruled from here between 477 and 495, with a palace on the summit and gardens, pools and moats below. After his defeat and death it was a Buddhist monastery until about the 14th century."
+  l: 半山腰的岩壁有仕女壁畫，旁邊的「鏡牆」留著 8 世紀起遊客寫下的詩句。水花園的噴泉在雨季仍能運作。
+  L: Frescoes of women survive partway up, and visitors from the 8th century on left verses on the Mirror Wall beside them. The fountains of the water garden still work in the rainy season.
+  n: 壁畫中的女子是天女、宮女還是神祇，沒有定論。也有學者認為這裡一直以宗教用途為主。
+  N: Whether the women are nymphs, court ladies or goddesses is unsettled. Some scholars think the site was mainly religious throughout.
+  rel:
+    related:
+      - ajanta-caves
+      - uluru
+- id: mogao-caves
+  zh: 敦煌莫高窟
+  en: Mogao Caves
+  wiki: Mogao Caves
+  k: sacred
+  also:
+    - ancient
+  cont: asia
+  cc:
+    - CHN
+  c: 中國
+  C: China
+  i: 1
+  d: 西元 366 年起開鑿，延續約 1,000 年
+  D: Begun in AD 366 and added to for about 1,000 years
+  s: 中國甘肅絲路綠洲旁的佛教石窟群，約 500 個洞窟保存了千年的壁畫與彩塑。
+  S: Buddhist caves beside a Silk Road oasis in Gansu, China, where some 500 temples preserve a thousand years of painting and sculpture.
+  o: 敦煌位在絲路進出中國的要道，商人與僧侶在此祈求平安、還願造窟。據記載，366 年有僧人看見金光如千佛，於是開鑿第一個洞窟。之後各朝代的貴族、官員與信眾持續出資，壁畫因此記錄了服飾、樂舞、建築與中亞、印度風格的傳入與轉變。海上貿易興起、絲路衰落後，石窟逐漸沉寂。
+  O: Dunhuang guarded the way in and out of China on the Silk Road, and merchants and monks paid for caves in prayer or thanks. An account says that in 366 a monk saw golden light like a thousand Buddhas and dug the first one. Nobles, officials and believers kept adding more, so the murals record dress, music, buildings and the arrival of Central Asian and Indian styles. As the Silk Road declined, the caves fell quiet.
+  l: 早期洞窟常見佛陀前世的故事，唐代則多大型的極樂世界畫面。第 96 窟有約 35 公尺高的大佛。
+  L: Early caves often tell stories of the Buddha’s former lives, while Tang caves have grand scenes of paradise. The tallest Buddha is about 35 m high.
+  n: 1900 年道士王圓籙發現藏經洞，內有數萬件寫本與畫作，其中 868 年的《金剛經》是現存最早標有年代的印刷書。之後大量文物流散到各國，歸屬至今仍有爭議。
+  N: In 1900 the Daoist Wang Yuanlu found the Library Cave with tens of thousands of manuscripts and paintings, including the Diamond Sutra of 868, the earliest dated printed book. Many items went abroad, and their ownership is still disputed.
+  rel:
+    related:
+      - silk-road
+      - tang-dynasty
+      - ajanta-caves
+- id: ajanta-caves
+  zh: 阿旃陀石窟
+  en: Ajanta Caves
+  wiki: Ajanta Caves
+  k: sacred
+  also:
+    - ancient
+  cont: asia
+  cc:
+    - IND
+  c: 印度
+  C: India
+  i: 2
+  d: 西元前 2 世紀至約西元 480 年
+  D: 2nd century BC to about AD 480
+  s: 印度馬哈拉施特拉邦馬蹄形山谷中的三十座佛教石窟，以古印度壁畫聞名。
+  S: Thirty Buddhist rock-cut caves in a horseshoe-shaped gorge in Maharashtra, India, known for ancient Indian painting.
+  o: 石窟在玄武岩崖壁上由上往下鑿成，分兩個階段。第一階段約在西元前 2 世紀開始，以佛塔為中心，不直接刻佛像；第二階段在 5 世紀，伐迦陀迦王朝的官員與商人資助，出現大量佛像與本生故事壁畫。國王死後資助中斷，石窟很快停工，逐漸被叢林遮蔽。
+  O: The caves were cut into basalt cliffs from the top down, in two phases. The first, from about the 2nd century BC, centred on stupas without images of the Buddha. The second came in the 5th century, when officials and merchants under the Vakataka dynasty paid for statues and murals of the Buddha’s former lives. After the king died, support ended, work stopped and jungle slowly hid the caves.
+  l: 第 1 窟的持蓮花菩薩像是最著名的壁畫。部分洞窟還沒完工，正好能看出開鑿的順序。
+  L: The bodhisattva holding a lotus in Cave 1 is the most famous painting. Unfinished caves show the order in which they were cut.
+  n: 第二階段究竟延續數百年，還是集中在約 460 至 480 年的短時間，學者看法不同，後者目前較受支持。1819 年英國軍官約翰·史密斯打獵時偶然看見洞口。
+  N: Scholars differ on whether the second phase lasted centuries or was packed into about 460–480; the shorter view is now more favoured. A British officer, John Smith, came upon the caves while hunting in 1819.
+  rel:
+    related:
+      - mogao-caves
+      - sigiriya
+- id: mesa-verde
+  zh: 梅薩維德
+  en: Mesa Verde
+  wiki: Mesa Verde National Park
+  k: ancient
+  cont: americas
+  cc:
+    - USA
+  c: 美國
+  C: United States
+  i: 2
+  d: 崖居多建於 12 世紀末至 13 世紀
+  D: Cliff dwellings mostly from the late 12th and 13th centuries
+  s: 美國科羅拉多州的史前聚落群，祖先普韋布洛人在懸崖凹洞裡建造石屋。
+  S: Prehistoric settlements in Colorado where Ancestral Puebloans built stone houses in cliff alcoves.
+  o: 懸崖上層是透水的砂岩，下層是不透水的頁岩。水滲到交界處流出，冬季結冰撐裂岩石，慢慢掏成寬大的凹洞，同時提供水源。人們原本住在台地頂上，12 世紀末起搬進凹洞，用砂岩塊、泥漿與木梁建起多層房屋，最大的「懸崖宮殿」約有 150 個房間。到 1285 年前後，居民幾乎全部離開。
+  O: Porous sandstone lies over shale that holds water. Seepage at the join freezes in winter and prises off rock, slowly hollowing wide alcoves that also supply water. People first lived on the mesa top. From the late 12th century they moved into the alcoves and built multi-storey houses of sandstone, mud and timber, the largest being Cliff Palace. By about 1285 almost everyone had left.
+  l: 圓形的地下室稱為 kiva，用於儀式與聚會。牆上的小凹點是古人攀爬用的手腳點。
+  L: Round underground rooms called kivas were used for ritual and gathering. Small hollows in the cliffs were hand and toe holds.
+  n: 離開的原因可能是長期乾旱、資源減少與衝突共同造成。居民並沒有消失，今日美國西南部的普韋布洛族是他們的後代。
+  N: "Drought, shrinking resources and conflict probably combined to drive people away. They did not vanish: the Pueblo peoples of the Southwest are their descendants."
+  rel:
+    related:
+      - grand-canyon
+- id: great-wall-of-china
+  zh: 萬里長城
+  en: Great Wall of China
+  wiki: Great Wall of China
+  k: engineering
+  also:
+    - ancient
+  cont: asia
+  cc:
+    - CHN
+  c: 中國
+  C: China
+  i: 1
+  d: 最早的城牆建於西元前 7 世紀，現存知名段落多為明代
+  D: First walls in the 7th century BC; the famous sections are mostly Ming
+  s: 中國北方歷代修築的防禦工事總稱，並不是一道連續的牆。
+  S: The collective name for defences built across northern China over many dynasties, rather than one continuous wall.
+  o: 春秋戰國時各國各自築牆防衛。秦統一後連接並延長北方的城牆抵禦匈奴，漢代再延伸到河西走廊保護絲路。早期多用夯土，因此大半已風化。明朝與蒙古長期對峙，14 至 17 世紀以磚石大規模重建，加上烽火台與駐軍，就是今天常見的八達嶺、慕田峪等段落。
+  O: Rival states each built walls in the Spring and Autumn and Warring States periods. After unification Qin joined and extended the northern walls against the Xiongnu, and the Han pushed them west to protect the Silk Road. Early walls were mostly rammed earth and have largely worn away. The Ming (1368–1644), long at odds with the Mongols, rebuilt on a grand scale in brick and stone with beacon towers and garrisons; Badaling and Mutianyu date from then.
+  l: 觀察城牆如何沿山脊起伏，以及垛口、敵樓與排水口的位置。烽火台以煙和火傳遞消息。
+  L: See how the wall follows the ridges, and where the crenels, watchtowers and drains are placed. Beacon towers passed messages by smoke and fire.
+  n: 「從太空用肉眼看得見長城」是迷思，它太窄，月球上更不可能看見。長城除了防守，也用來管理貿易與移民。
+  N: "That it can be seen from space with the naked eye is a myth: it is too narrow, and certainly invisible from the Moon. Besides defence, it also controlled trade and migration."
+  un: Q65961372
+  rel:
+    related:
+      - qin-dynasty
+      - ming-dynasty
+      - terracotta-army
+      - forbidden-city
+- id: dujiangyan
+  zh: 都江堰
+  en: Dujiangyan
+  wiki: Dujiangyan
+  k: engineering
+  also:
+    - ancient
+  cont: asia
+  cc:
+    - CHN
+  c: 中國
+  C: China
+  i: 2
+  d: 約西元前 256 年，秦國蜀郡守李冰主持
+  D: About 256 BC, directed by Li Bing, governor of Shu for Qin
+  s: 中國四川岷江上的水利工程，已運作兩千多年，至今仍在灌溉成都平原。
+  S: Waterworks on the Min River in Sichuan, in use for more than two thousand years and still irrigating the Chengdu Plain.
+  o: 岷江從高山衝入平原後流速驟減，泥沙淤積，容易氾濫。李冰沒有蓋大壩，而是順著地勢分水：「魚嘴」把江水分成內江與外江，內江供灌溉，外江排洪；「飛沙堰」讓多餘的水與泥沙溢回外江；「寶瓶口」是鑿開玉壘山的狹窄進水口，控制流入平原的水量。鑿山時沒有火藥，便用火燒水澆的方式使岩石裂開。
+  O: The Min rushes out of the mountains, slows on the plain, drops its silt and used to flood. Instead of a dam, Li Bing divided the water using the lie of the land. The Fish Mouth levee splits the river into an inner stream for irrigation and an outer one for floods. The Flying Sand Weir spills excess water and silt back to the outer stream. The Bottle-Neck Channel, cut through a hill, limits what enters the plain. Without gunpowder, workers cracked the rock by heating it with fire and cooling it with water.
+  l: 站在高處的觀景台，可以一眼看出三個部分如何配合。
+  L: From the hillside viewpoint you can see how the three parts work together.
+  n: 每年枯水期的淘沙與維修制度，是它能長久使用的關鍵。穩定的糧產也支持了秦國統一。2008 年汶川地震只造成局部損傷。
+  N: Yearly dredging and repair in the dry season are why it has lasted. Reliable harvests also supported Qin’s unification of China. The 2008 Sichuan earthquake caused only partial damage.
+  un: Q14230458
+  rel:
+    related:
+      - qin-dynasty
+      - qin-unification
+      - west-lake
+- id: banaue-rice-terraces
+  zh: 巴納韋水稻梯田
+  en: Banaue Rice Terraces
+  wiki: Banaue Rice Terraces
+  k: engineering
+  cont: asia
+  cc:
+    - PHL
+  c: 菲律賓
+  C: Philippines
+  i: 2
+  d: 伊富高人開墾，年代仍有爭論
+  D: Carved by the Ifugao; the date is debated
+  s: 菲律賓呂宋島山區的水稻梯田，海拔約 1,500 公尺，由伊富高人的祖先徒手開闢。
+  S: Rice terraces in the mountains of Luzon in the Philippines, about 1,500 m above sea level, carved largely by hand by the ancestors of the Ifugao.
+  o: 人們沿著山坡的等高線，用石塊或夯土築牆，填土成田。山頂保留森林涵養水源，溪水經由溝渠與竹管一階一階往下流，灌溉每一層。這套系統需要全村合作分配水、修補田埂，並配合耕作的儀式與歌謠。
+  O: Following the contours of the slopes, people raised walls of stone or packed earth and filled in level fields. Forest is kept on the summits to hold water, which runs down through channels and bamboo pipes from one terrace to the next. Sharing water and mending walls takes the whole community and goes with rituals and chants of the farming year.
+  l: 梯田的樣貌隨季節改變：插秧前像鏡面，之後翠綠，收成時轉為金黃。
+  L: "The view changes with the seasons: mirror-like before planting, then green, then gold at harvest."
+  n: 傳統說法是約 2,000 年歷史，但近年的考古定年顯示，許多水稻梯田可能是 16 世紀後低地居民為避開西班牙人而移入山區時才大量開闢。列入世界遺產的是附近五處伊富高梯田，巴納韋鎮景觀點的梯田本身並不在內。
+  N: The terraces are traditionally said to be 2,000 years old, but recent dating suggests that many were made after the 16th century, when lowlanders moved up to avoid the Spanish. World Heritage status covers five clusters of Ifugao terraces nearby, not those at the Banaue viewpoint itself.
+  un: none
+  rel:
+    related:
+      - dujiangyan
+- id: west-lake
+  zh: 杭州西湖
+  en: West Lake
+  wiki: West Lake
+  k: engineering
+  also:
+    - water
+  cont: asia
+  cc:
+    - CHN
+  c: 中國
+  C: China
+  i: 2
+  d: 約 2,000 年前由海灣變成潟湖，之後歷代疏浚
+  D: A bay that became a lagoon about 2,000 years ago, dredged ever since
+  s: 中國杭州的淡水湖，面積 6.39 平方公里，歷代的堤、島與詩畫塑造了它的景觀。
+  S: A freshwater lake in Hangzhou, China, 6.39 square kilometres in area, shaped by causeways, islands, poetry and painting.
+  o: 這裡原本是淺海灣，錢塘江帶來的泥沙逐漸封住灣口，約 2,000 年前成為潟湖，之後被山溪淡化。若放任不管，湖會淤積成沼澤，因此它能存在是靠人工維護：唐代白居易築堤蓄水灌溉；北宋蘇軾在 1089 年任知州時疏浚湖泥，堆成橫貫南北的蘇堤。挖出的泥也造了湖中小島。
+  O: It began as a shallow bay. Silt from the Qiantang River slowly closed the mouth, a lagoon formed about 2,000 years ago, and mountain streams turned it fresh. Left alone it would silt up into swamp, so its survival depends on upkeep. In the Tang the poet-governor Bai Juyi built a dyke to store water for farms, and in the Song Su Shi, governor from 1089, had the lake dredged and used the mud to build the Su Causeway. Dredged mud also made islands.
+  l: 「西湖十景」多與季節、時刻有關，例如蘇堤春曉、斷橋殘雪。三潭印月的石塔印在一元人民幣紙鈔背面。
+  L: The “Ten Scenes of West Lake” are tied to seasons and times of day, such as spring dawn on the Su Causeway or lingering snow on the Broken Bridge. The view at Three Pools Mirroring the Moon is on the back of the one-yuan note.
+  n: 2011 年以文化景觀列入世界遺產，因為它影響了中國、日本與韓國的庭園設計。
+  N: It was listed as a World Heritage cultural landscape in 2011 for its influence on garden design in China, Japan and Korea.
+  un: Q15660376
+  rel:
+    located-in:
+      - hangzhou-city
+    related:
+      - dujiangyan
+      - sun-moon-lake
+- id: alishan
+  zh: 阿里山
+  en: Alishan
+  wiki: Alishan National Scenic Area
+  k: engineering
+  also:
+    - landform
+  cont: asia
+  cc:
+    - TWN
+  c: 台灣
+  C: Taiwan
+  i: 2
+  d: 鄒族傳統領域；日治時期為伐木修建森林鐵路
+  D: Traditional Tsou land; a forest railway was built for logging under Japanese rule
+  s: 台灣嘉義的山區，以日出、雲海、檜木林與森林鐵路聞名。
+  S: A mountain area in Chiayi, Taiwan, known for sunrises, seas of cloud, cypress forest and its forest railway.
+  o: 板塊碰撞把這裡的沉積岩推升成高山，潮濕空氣沿山坡上升冷卻，午後常形成雲霧，正好適合紅檜與扁柏生長。這裡是鄒族的傳統生活領域。日治時期為了開採巨木，興建登山鐵路，1912 年通車至二萬平。伐木結束後，鐵路與森林轉為觀光用途。
+  O: Plate collision pushed sedimentary rock up into high mountains. Moist air cools as it rises along the slopes, and the frequent mist suits red and yellow cypress. This is the traditional land of the Tsou people. Under Japanese rule a mountain railway was built to bring out the giant trees. When logging ended, railway and forest turned to tourism.
+  l: 森林鐵路用螺旋、之字形折返等方式爬升，從熱帶林一路進入溫帶林。看雲海以秋冬的早晨機會較大。
+  L: The railway climbs by spirals and zigzag switchbacks, passing from tropical to temperate forest. Autumn and winter mornings offer the best chance of a sea of clouds.
+  n: 原本的「阿里山神木」因雷擊與豪雨而枯倒。關於吳鳳的故事曾長期寫進課本，後來因為醜化鄒族、與史實不符而被移除。
+  N: The old Alishan Sacred Tree withered after lightning and heavy rain. The story of Wu Feng, long taught in schools, was removed from textbooks because it was untrue and demeaned the Tsou.
+  rel:
+    related:
+      - sun-moon-lake
+      - taroko-gorge
+- id: kinderdijk
+  zh: 小孩堤防風車群
+  en: Kinderdijk Windmills
+  wiki: Kinderdijk
+  k: engineering
+  cont: europe
+  cc:
+    - NLD
+  c: 荷蘭
+  C: Netherlands
+  i: 2
+  d: 風車約建於 1740 年前後
+  D: Windmills built around 1740
+  s: 荷蘭南荷蘭省的 19 座風車，用來把低於河面的圩田積水抽出去。
+  S: Nineteen windmills in South Holland, the Netherlands, built to drain polder land lying below the rivers.
+  o: 這片土地是排乾沼澤得來的圩田。泥炭土排水後會乾縮、氧化而下沉，河床卻因泥沙淤積而升高，於是水無法自然流出。居民先用運河與水閘，後來在 1740 年前後建造風車，把水從低處抽到中間水位的蓄水池，等河水較低時再放出去。之後蒸汽、柴油與電動抽水機陸續接手。
+  O: The land is polder won from marsh. Drained peat dries, shrinks and sinks, while silt raises the river beds, so water no longer runs off by itself. People first dug canals and sluices, and around 1740 built windmills that lifted water into a reservoir at an intermediate level, to be released when the rivers were low. Steam, diesel and electric pumps later took over.
+  l: 可以看到圓形的磚造風車與八角形的茅草風車分列兩側。葉片停下的角度曾用來傳遞喜喪消息。
+  L: Round brick mills stand on one side and octagonal thatched ones on the other. The angle at which sails were stopped once signalled joy or mourning.
+  n: 地名「小孩堤防」來自 1421 年大洪水的傳說：一隻貓在漂流的搖籃上跳來跳去保持平衡，救了裡面的嬰兒。1997 年列入世界遺產。
+  N: The name, “children’s dyke”, goes back to a legend of a flood in 1421, when a cat kept a floating cradle balanced and saved the baby inside. It has been a World Heritage Site since 1997.
+  un: Q12012965
+  rel:
+    related:
+      - dujiangyan

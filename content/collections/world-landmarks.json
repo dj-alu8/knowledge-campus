@@ -1,0 +1,108 @@
+{
+  "id": "world-landmarks",
+  "name": "世界景觀",
+  "englishName": "World Landmarks",
+  "icon": "🏞️",
+  "description": "世界各地的自然景觀與人文景點。自然景觀說明成因，人文景點說明歷史，每一筆都能在世界景觀地圖上找到。",
+  "color": "#4f7f69",
+  "domain": "地理旅遊",
+  "order": 35,
+  "shelves": [
+    {
+      "id": "world-landmarks/landform",
+      "name": "山岳與地形",
+      "englishName": "Mountains and Landforms",
+      "description": "峽谷、石林、岩山與高峰：岩石怎麼被抬升，又怎麼被削成今天的樣子。"
+    },
+    {
+      "id": "world-landmarks/volcano",
+      "name": "火山與地熱",
+      "englishName": "Volcanoes and Hot Springs",
+      "description": "岩漿、熱點與溫泉造成的景觀。"
+    },
+    {
+      "id": "world-landmarks/water",
+      "name": "瀑布、湖泊與冰川",
+      "englishName": "Waterfalls, Lakes and Glaciers",
+      "description": "流水與冰怎麼切割、堆積與蓄積。"
+    },
+    {
+      "id": "world-landmarks/coast",
+      "name": "海岸與珊瑚礁",
+      "englishName": "Coasts and Reefs",
+      "description": "海蝕地形、峽灣、海灣與生物建造的礁體。"
+    },
+    {
+      "id": "world-landmarks/karst",
+      "name": "洞穴與喀斯特",
+      "englishName": "Caves and Karst",
+      "description": "被水溶解的石灰岩：峰林、溶洞與天然井。"
+    },
+    {
+      "id": "world-landmarks/ecosystem",
+      "name": "沙漠、雨林與草原",
+      "englishName": "Deserts, Forests and Grasslands",
+      "description": "氣候與土壤決定的大型自然景觀。"
+    },
+    {
+      "id": "world-landmarks/ancient",
+      "name": "古代遺址",
+      "englishName": "Ancient Sites",
+      "description": "史前石陣、古城、陵墓與神廟。"
+    },
+    {
+      "id": "world-landmarks/palace",
+      "name": "宮殿與城堡",
+      "englishName": "Palaces and Castles",
+      "description": "權力的居所，以及它們背後的政治。"
+    },
+    {
+      "id": "world-landmarks/sacred",
+      "name": "宗教建築",
+      "englishName": "Religious Buildings",
+      "description": "教堂、清真寺、佛塔、石窟與神社。"
+    },
+    {
+      "id": "world-landmarks/modern",
+      "name": "近現代地標",
+      "englishName": "Modern Landmarks",
+      "description": "19 世紀以來的塔、橋、運河與高樓。"
+    },
+    {
+      "id": "world-landmarks/engineering",
+      "name": "水利與文化地景",
+      "englishName": "Waterworks and Cultural Landscapes",
+      "description": "人與土地長期共同造就的景觀。"
+    },
+    {
+      "id": "world-landmarks/asia",
+      "name": "亞洲",
+      "englishName": "Asia",
+      "description": "亞洲的景觀與景點。"
+    },
+    {
+      "id": "world-landmarks/europe",
+      "name": "歐洲",
+      "englishName": "Europe",
+      "description": "歐洲的景觀與景點。"
+    },
+    {
+      "id": "world-landmarks/africa",
+      "name": "非洲",
+      "englishName": "Africa",
+      "description": "非洲的景觀與景點。"
+    },
+    {
+      "id": "world-landmarks/americas",
+      "name": "美洲",
+      "englishName": "The Americas",
+      "description": "北美洲與南美洲的景觀與景點。"
+    },
+    {
+      "id": "world-landmarks/oceania",
+      "name": "大洋洲",
+      "englishName": "Oceania",
+      "description": "澳洲、紐西蘭與太平洋島嶼的景觀與景點。"
+    }
+  ]
+}

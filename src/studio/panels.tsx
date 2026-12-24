@@ -6,11 +6,12 @@ import { BookCover } from '@/covers/BookCover'
 import { motifFor, MOTIFS, PALETTES } from '@/covers/generate'
 import { DIFFICULTY_LABELS, EVIDENCE_LABELS, TYPE_LABELS } from '@/core/labels'
 import { RELATION_LABELS } from '@/core/relationships'
-import { DIFFICULTIES, EVIDENCE_LEVELS, isHistory, isScience, isTraffic, KNOWLEDGE_TYPES, RELATION_TYPES, type Difficulty, type KnowledgeBook, type KnowledgeType, type Reference, type Relationship, type RelationType } from '@/core/schema'
+import { DIFFICULTIES, EVIDENCE_LEVELS, isHistory, isLandmark, isScience, isTraffic, KNOWLEDGE_TYPES, RELATION_TYPES, type Difficulty, type KnowledgeBook, type KnowledgeType, type Reference, type Relationship, type RelationType } from '@/core/schema'
 import { useStore } from '@/data/store'
 import { pluginIds } from '@/viz/registry'
 import { Field, imageToDataUrl, ShelfPicker, TagInput } from './fields'
 import { HistoryFields } from './HistoryFields'
+import { LandmarkFields } from './LandmarkFields'
 import { TrafficFields } from './TrafficFields'
 import { BookPicker } from './MarkdownEditor'
 
@@ -49,6 +50,7 @@ export function DetailsPanel({ book, patch }: PanelProps) {
         )}
         {isHistory(book.type) && <HistoryFields book={book} patch={(metadata) => patch({ metadata })} />}
         {isTraffic(book.type) && <TrafficFields book={book} patch={(metadata) => patch({ metadata })} />}
+        {isLandmark(book.type) && <LandmarkFields book={book} patch={(metadata) => patch({ metadata })} />}
         {isScience(book.type) && <EvidenceEditor book={book} patch={patch} />}
         <div className="grid grid-cols-2 gap-4">
           <Field label={tr('互動示範', 'Interactive demo')}><select className="input" value={book.visualization?.pluginId ?? ''} onChange={(e) => patch({ visualization: e.target.value ? { ...book.visualization, pluginId: e.target.value } : undefined })}><option value="">{tr('不使用', 'None')}</option>{pluginIds.map((p) => <option key={p}>{p}</option>)}</select></Field>

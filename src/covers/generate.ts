@@ -7,6 +7,7 @@ import { seeded } from '@/core/random'
 import type { Shape } from '@/core/shapes'
 import { CAT_MOTIFS } from './cat-motifs'
 import { HISTORY_MOTIFS } from './history-motifs'
+import { LANDMARK_MOTIFS } from './landmark-motifs'
 import { TRAFFIC_MOTIFS } from './traffic-motifs'
 import type { BookSummary, KnowledgeType } from '../core/schema.ts'
 
@@ -82,6 +83,7 @@ export const MOTIFS: Record<string, Motif> = {
   ...CAT_MOTIFS,
   ...HISTORY_MOTIFS,
   ...TRAFFIC_MOTIFS,
+  ...LANDMARK_MOTIFS,
   'sorting/bars': {
     label: tr('排序長條', 'Sorting bars'),
     draw: (r, p) => heights(r, 9).map((v, i) => bar(i, 9, v, v > 0.85 ? p.pop : p.main)),
@@ -408,6 +410,7 @@ const BY_TYPE: Record<KnowledgeType, string> = {
   'historical-event': 'history/scroll', 'historical-person': 'history/crown', 'historical-polity': 'history/crown', dynasty: 'history/crown', civilization: 'history/temple',
   'historical-period': 'history/strata', 'historical-place': 'history/temple', 'historical-route': 'history/route', 'historical-boundary': 'history/globe',
   'traffic-profile': 'traffic/atlas', 'traffic-sign': 'traffic/sign', 'traffic-signal': 'traffic/light', 'road-marking': 'traffic/road', 'traffic-rule': 'traffic/road', 'traffic-regulation': 'paper', 'quiz-question': 'traffic/sign',
+  landmark: 'landmark/landform',
 }
 const BY_SHELF: [RegExp, string][] = [
   [/searching|two-pointers|sliding/, 'searching/bisect'], [/sorting/, 'sorting/bars'], [/shortest-path/, 'shortest-path/dijkstra'],
@@ -423,6 +426,7 @@ const LAYOUTS: Layout[] = ['poster', 'plate', 'inset', 'banner']
 
 export function motifFor(b: CoverSource): string {
   if (b.cover.motif && Object.hasOwn(MOTIFS, b.cover.motif)) return b.cover.motif
+  if (b.type === 'landmark') return b.categoryIds.map((c) => `landmark/${c.split('/')[1]}`).find((m) => Object.hasOwn(MOTIFS, m)) ?? BY_TYPE.landmark
   return BY_SHELF.find(([re]) => b.categoryIds.some((c) => re.test(c)))?.[1] ?? BY_TYPE[b.type]
 }
 

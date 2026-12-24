@@ -56,6 +56,7 @@ describe('交通資料', () => {
       if (a.options) expect(b.options?.length, book.id).toBe(a.options.length)
     }
   })
+  // 逐一讀取數百個檔案，磁碟忙碌時會超過預設的 5 秒
   it('圖檔都有登記作者、授權與來源，授權可自由使用，而且不含可執行內容', () => {
     const { assets } = JSON.parse(readFileSync('public/traffic/assets.json', 'utf8')) as { assets: Record<string, Record<string, string>> }
     expect(Object.keys(assets).length).toBeGreaterThan(20)
@@ -69,7 +70,7 @@ describe('交通資料', () => {
     }
     const used = books.flatMap((b) => (b.metadata.image as string | undefined) ?? [])
     for (const f of used) expect(f in assets, f).toBe(true)
-  })
+  }, 30_000)
 })
 
 describe('地圖主題', () => {

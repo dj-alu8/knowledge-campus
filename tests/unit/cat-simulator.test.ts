@@ -49,7 +49,8 @@ describe('外觀模式', () => {
       expect(new Set(possibleOffspring(m, f, sex).map(phenotypeKey))).toEqual(brute)
     }
   })
-  it('最寬鬆的條件也能很快算完', () => {
+  // 單獨執行約 0.6 秒；其他測試檔同時搶 CPU 時會變慢，所以允許重試，但不放寬上限
+  it('最寬鬆的條件也能很快算完', { retry: 2 }, () => {
     const t = performance.now()
     possibleOffspring(compatible('female', { color: 'black-series' }), compatible('male', { color: 'black-series' }), 'female')
     possibleOffspring(compatible('female', {}), compatible('male', {}), 'female')

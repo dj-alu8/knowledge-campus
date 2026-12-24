@@ -5,7 +5,7 @@ title: "卷積神經網路"
 englishTitle: "Convolutional Neural Networks"
 type: concept
 collectionIds: [artificial-intelligence]
-categoryIds: [artificial-intelligence/deep-learning]
+categoryIds: [artificial-intelligence/deep-learning, artificial-intelligence/vision-multimodal]
 tags: ["卷積","池化","影像辨識","感受野"]
 difficulty: intermediate
 summary: "卷積讓網路以很少的參數處理圖片：只看附近、到處共用。先找邊緣，再組合成形狀與物體。"
@@ -18,14 +18,15 @@ metadata:
 relationships:
   - { type: prerequisite, targetId: neural-network, note: "卷積層是一種特殊的層" }
   - { type: related, targetId: backpropagation, note: "共用的權重把各位置的梯度相加" }
-  - { type: alternative, targetId: transformer, note: "也能處理圖片，先切成小塊" }
+  - { type: alternative, targetId: vision-transformer, note: "把圖片切成小塊，交給 Transformer" }
+  - { type: improvement, targetId: residual-network, note: "以捷徑讓網路能疊得更深" }
 references:
   - { title: "Gradient-Based Learning Applied to Document Recognition", authors: "Y. LeCun, L. Bottou, Y. Bengio, P. Haffner", year: 1998, source: "Proceedings of the IEEE 86(11), 2278–2324", url: "https://doi.org/10.1109/5.726791", verified: true }
   - { title: "ImageNet Classification with Deep Convolutional Neural Networks", authors: "Alex Krizhevsky, Ilya Sutskever, Geoffrey E. Hinton", year: 2017, source: "Communications of the ACM 60(6), 84–90", url: "https://doi.org/10.1145/3065386", verified: true }
   - { title: "Deep Learning", authors: "Ian Goodfellow, Yoshua Bengio, Aaron Courville", year: 2016, source: "MIT Press", url: "https://www.deeplearningbook.org/", verified: true }
 status: published
 createdAt: 2026-12-23
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 schemaVersion: 1
 ---
 
@@ -188,7 +189,7 @@ function outputSize(n, k, p = 0, s = 1) {
 
 - **LeNet-5**（1998）：LeCun 等人用於辨識手寫字元，確立了卷積與縮小交替的結構。
 - **AlexNet**（2012）：在 ImageNet 競賽中前五名錯誤率為 15.3%，第二名是 26.2%。它使用 ReLU、dropout 與 GPU，帶動了深度學習的熱潮。
-- 之後的**殘差網路**以捷徑連接，讓上百層的網路也能訓練。
+- 之後的[[residual-network|殘差網路]]以捷徑連接，讓上百層的網路也能訓練。
 
 ## 比較
 
@@ -201,4 +202,6 @@ function outputSize(n, k, p = 0, s = 1) {
 ## 接下來可以讀什麼？
 
 - [[backpropagation|反向傳播]]：濾鏡怎麼學出來。
+- [[residual-network|殘差網路]]：如何訓練上百層。
+- [[vision-transformer|視覺 Transformer]]：不用卷積的做法。
 - [[overfitting|過度擬合]]：為什麼要做資料增強。

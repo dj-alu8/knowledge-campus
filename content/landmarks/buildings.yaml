@@ -1,0 +1,677 @@
+# 世界景觀。格式見 CONTENT_GUIDE.md「景觀景點」；修改後執行 node scripts/landmarks/verify.mjs 重新核對。
+- id: forbidden-city
+  zh: 紫禁城（北京故宮）
+  en: Forbidden City
+  wiki: Forbidden City
+  k: palace
+  cont: asia
+  cc:
+    - CHN
+  c: 中國
+  C: China
+  i: 1
+  d: 1406 至 1420 年
+  D: 1406–1420
+  s: 北京市中心的明清皇宮，24 位皇帝在此居住，是現存最大的木造宮殿群之一。
+  S: The Ming and Qing imperial palace in central Beijing, home to twenty-four emperors and one of the largest surviving palace complexes.
+  o: 明成祖朱棣奪位後決定遷都北京，1406 年動工，1420 年完成。建材來自各地：西南深山的楠木、北京附近的石料、蘇州燒製的金磚。整座宮城沿南北中軸線排列，前朝辦典禮，後宮供居住。1644 年李自成撤離時焚毀部分宮殿，清朝重修後繼續使用。1911 年革命後，溥儀仍住在內廷，1924 年被迫離開，隔年成立故宮博物院。
+  O: After seizing the throne the Yongle Emperor moved the capital to Beijing. Work began in 1406 and ended in 1420. Timber came from the forests of the south-west, stone from near Beijing and fine paving bricks from Suzhou. The palace follows a north–south axis, with ceremonial halls in front and living quarters behind. Part of it burned in 1644 when Li Zicheng withdrew, and the Qing rebuilt it. After the revolution Puyi stayed on in the inner court until he was expelled in 1924, and the Palace Museum opened the next year.
+  l: 屋簷上的小獸越多，建築等級越高，太和殿最多。黃色琉璃瓦是皇帝專用。
+  L: The more small beasts on a roof ridge, the higher the rank of the building; the Hall of Supreme Harmony has the most. Yellow tiles were reserved for the emperor.
+  n: 「紫禁城有 9,999 間半」是傳說，實際測量並非如此。1933 年起，部分文物為避戰火南遷，其中一批後來運到台灣，成為台北故宮博物院的收藏。
+  N: The tale of 9,999 rooms is a legend. From 1933 many treasures were moved to escape war, and some were later taken to Taiwan, where they form the National Palace Museum in Taipei.
+  rel:
+    located-in:
+      - beijing-city
+    related:
+      - ming-dynasty
+      - qing-dynasty
+      - great-wall-of-china
+- id: alhambra
+  zh: 阿爾罕布拉宮
+  en: Alhambra
+  wiki: Alhambra
+  k: palace
+  cont: europe
+  cc:
+    - ESP
+  c: 西班牙
+  C: Spain
+  i: 1
+  d: 1238 年起由奈斯爾王朝興建
+  D: Begun in 1238 by the Nasrid dynasty
+  s: 西班牙格拉納達的伊斯蘭宮殿與要塞，是中世紀伊斯蘭世界保存最完整的宮殿。
+  S: An Islamic palace and fortress in Granada, Spain, the best-preserved palace of the medieval Islamic world.
+  o: 1238 年，格拉納達酋長國的建立者穆罕默德一世在薩比卡山上開始興建，並修渠引水上山。14 世紀的優素福一世與穆罕默德五世完成了最精美的宮室。1492 年格拉納達向天主教雙王投降，伊比利半島的穆斯林政權結束。查理五世後來在旁邊加蓋文藝復興式宮殿。
+  O: Muhammad I, founder of the Emirate of Granada, began building on Sabika hill in 1238 and had water channelled up to it. The finest halls date from the 14th century under Yusuf I and Muhammad V. In 1492 Granada surrendered to the Catholic Monarchs, ending Muslim rule in Iberia. Charles V later added a Renaissance palace beside it.
+  l: 獅子中庭由 12 隻石獅托著噴泉。牆面用幾何圖案、植物紋與阿拉伯文詩句裝飾，天花板有蜂巢狀的鐘乳飾。
+  L: In the Court of the Lions twelve stone lions carry the fountain. Walls combine geometry, plant forms and Arabic verse, and honeycomb muqarnas fill the ceilings.
+  n: 名稱來自阿拉伯文「紅色的」，可能指夯土城牆的顏色。拿破崙軍隊撤離時炸毀了部分塔樓。19 世紀華盛頓·歐文的作品使它重新受到重視。
+  N: The name comes from the Arabic for “the red one”, probably from the colour of its walls. Napoleon’s troops blew up some towers as they left. Washington Irving’s book in the 19th century revived interest in it.
+  rel:
+    related:
+      - cordoba-city
+      - taj-mahal
+- id: palace-of-versailles
+  zh: 凡爾賽宮
+  en: Palace of Versailles
+  wiki: Palace of Versailles
+  k: palace
+  cont: europe
+  cc:
+    - FRA
+  c: 法國
+  C: France
+  i: 1
+  d: 1623 年的狩獵小屋，路易十四時擴建為王宮
+  D: A hunting lodge of 1623, enlarged into a palace by Louis XIV
+  s: 巴黎西南方的法國王宮，1682 至 1789 年是法國的政治中心。
+  S: The French royal palace south-west of Paris and the centre of power from 1682 to 1789.
+  o: 路易十三在 1623 年蓋了一座小型狩獵小屋。路易十四把它擴建成宏偉的宮殿，並於 1682 年 5 月 6 日把宮廷與政府遷入。貴族必須住在國王身邊爭取恩寵，也就難以在地方坐大。為了供應噴泉，還建造巨大的抽水設備從塞納河引水。1789 年 10 月，巴黎的群眾湧入，國王一家被迫返回巴黎。
+  O: Louis XIII put up a small hunting lodge in 1623. Louis XIV turned it into a grand palace and moved court and government there on 6 May 1682. Nobles had to live close to the king to win favour, which kept them from building power at home. Huge pumps raised water from the Seine for the fountains. In October 1789 a crowd from Paris forced the royal family to return to the city.
+  l: 鏡廳的一整排鏡子對著窗戶，把花園的光反射進來。花園以中軸線向外延伸，展現對自然的秩序控制。
+  L: In the Hall of Mirrors, a long row of mirrors faces the windows and throws back light from the garden. The garden runs out along a central axis, showing nature brought to order.
+  n: 1871 年德意志帝國在鏡廳宣告成立，1919 年《凡爾賽條約》也在同一個地方簽署。
+  N: The German Empire was proclaimed in the Hall of Mirrors in 1871, and the Treaty of Versailles was signed in the same room in 1919.
+  rel:
+    related:
+      - kingdom-of-france
+      - french-revolution
+      - proclamation-of-german-empire
+      - treaty-of-versailles
+      - neuschwanstein-castle
+- id: potala-palace
+  zh: 布達拉宮
+  en: Potala Palace
+  wiki: Potala Palace
+  k: palace
+  also:
+    - sacred
+  cont: asia
+  cc:
+    - CHN
+  c: 中國
+  C: China
+  i: 1
+  d: 1645 年起由五世達賴喇嘛興建
+  D: Begun in 1645 under the 5th Dalai Lama
+  s: 西藏拉薩紅山上的宮殿，1649 至 1959 年是達賴喇嘛的居所，今為博物館。
+  S: A palace on the Red Hill in Lhasa, Tibet, residence of the Dalai Lamas from 1649 to 1959 and now a museum.
+  o: 據傳 7 世紀時，松贊干布就在紅山上建有宮殿。1645 年五世達賴喇嘛開始在原址興建今日的布達拉宮，外部工程約三年完成，內部與裝飾則花了約四十五年。白宮是居住與行政空間，紅宮則放置佛堂與歷代達賴喇嘛的靈塔。
+  O: Tradition says King Songtsen Gampo had a palace on this hill in the 7th century. In 1645 the 5th Dalai Lama began the present building on the site. The exterior took about three years, the interior and furnishings some forty-five. The White Palace held living quarters and offices, while the Red Palace holds chapels and the tomb stupas of past Dalai Lamas.
+  l: 外牆向內傾斜，底部很厚，部分牆體曾灌入銅汁以增強抗震。紅色飾帶是用染色的檉柳枝捆成的。
+  L: The outer walls slope inward and are very thick at the base, and copper was poured into the foundations to help against earthquakes. The dark red band under the roofs is made of bundled, dyed tamarisk twigs.
+  n: 1959 年第十四世達賴喇嘛流亡印度，宮殿此後由中國政府管理。1994 年列入世界遺產。西藏的歷史地位有不同立場的敘述。
+  N: The 14th Dalai Lama fled to India in 1959, and the palace has since been run by the Chinese government. It became a World Heritage Site in 1994. Accounts of Tibet’s historical status differ.
+  rel:
+    related:
+      - forbidden-city
+- id: himeji-castle
+  zh: 姬路城
+  en: Himeji Castle
+  wiki: Himeji Castle
+  k: palace
+  cont: asia
+  cc:
+    - JPN
+  c: 日本
+  C: Japan
+  i: 2
+  d: 最早築於 1333 年，今日規模完成於 1609 年
+  D: First fortified in 1333; today’s form dates from 1609
+  s: 日本兵庫縣的木造城堡，因潔白外牆又稱白鷺城，保存了 1609 年完成的天守。
+  S: A wooden castle in Hyōgo, Japan, called the White Heron Castle for its white walls, with a keep completed in 1609.
+  o: 1333 年赤松則村在姬山築起防禦工事，之後數度改建，豐臣秀吉於 1581 年建了三層天守。關原之戰後，德川家康把城賜給女婿池田輝政，他在 1601 至 1609 年間大規模重建，形成今日的連立式天守群。城堡完成後沒有經歷過大戰，也躲過明治時代的拆除與 1945 年的空襲。
+  O: Akamatsu Norimura first fortified the hill in 1333. It was rebuilt several times, and Toyotomi Hideyoshi added a three-storey keep in 1581. After the Battle of Sekigahara, Tokugawa Ieyasu gave it to his son-in-law Ikeda Terumasa, who rebuilt it on a grand scale between 1601 and 1609. It never saw a great battle, and survived both the demolitions of the Meiji era and the air raids of 1945.
+  l: 通往天守的路刻意迂迴，讓敵人繞路並暴露在射擊孔下。圓形、三角形與方形的孔分別供不同武器使用。
+  L: The approach to the keep winds on purpose, delaying attackers under rows of loopholes. Round, triangular and square openings served different weapons.
+  n: 白色灰泥不只美觀，也有防火作用。1993 年成為日本第一批世界遺產之一，2015 年完成大修。
+  N: The white plaster is not only for looks but also resists fire. In 1993 it was among Japan’s first World Heritage Sites, and a major restoration ended in 2015.
+  rel:
+    related:
+      - toyotomi-hideyoshi
+      - battle-of-sekigahara
+      - tokugawa-ieyasu
+      - itsukushima-shrine
+- id: mont-saint-michel
+  zh: 聖米歇爾山
+  en: Mont-Saint-Michel
+  wiki: Mont-Saint-Michel
+  k: sacred
+  also:
+    - coast
+    - palace
+  cont: europe
+  cc:
+    - FRA
+  c: 法國
+  C: France
+  i: 1
+  d: 708 年建聖堂，修道院主要建於 11 至 16 世紀
+  D: A shrine in 708; the abbey mainly 11th to 16th century
+  s: 法國諾曼第海灣中的花崗岩小島，島上層層堆疊著村落與修道院。
+  S: A granite islet in a bay of Normandy, stacked with a village and an abbey.
+  o: 小島是約 5.25 億年前岩漿在地下冷卻成的花崗岩，周圍較軟的岩石被侵蝕後獨自突出。傳說 708 年主教奧貝爾受天使長米迦勒指示在此建立聖堂。10 世紀本篤會修士進駐，之後在尖頂的岩石上用地下室層層托起教堂。英法百年戰爭期間，島上的守軍多次擋住英軍。法國大革命後曾作為監獄，直到 1863 年。
+  O: The islet is granite that cooled underground about 525 million years ago and stands out because softer rock around it wore away. Tradition says Bishop Aubert founded a shrine in 708 at the bidding of the archangel Michael. Benedictine monks came in the 10th century and raised their church above crypts around the pointed summit. In the Hundred Years’ War its garrison held off the English. After the Revolution it was a prison until 1863.
+  l: 潮差極大，漲潮時水很快就包圍小島，退潮時露出大片沙泥，不可自行穿越。
+  L: The tidal range is enormous. The sea surrounds the island quickly and leaves wide flats at low tide, which should not be crossed without a guide.
+  n: 舊堤道使泥沙淤積，2014 年改以橋梁連接，並興建水壩沖沙，讓它重新成為真正的島。1979 年列入世界遺產。
+  N: An old causeway caused silting. A bridge replaced it in 2014, and a dam now flushes out sediment so that it is an island again. It has been a World Heritage Site since 1979.
+  un: Q17117964
+  rel:
+    related:
+      - hundred-years-war
+      - notre-dame-de-paris
+- id: neuschwanstein-castle
+  zh: 新天鵝堡
+  en: Neuschwanstein Castle
+  wiki: Neuschwanstein Castle
+  k: palace
+  cont: europe
+  cc:
+    - DEU
+  c: 德國
+  C: Germany
+  i: 2
+  d: 1869 年動工，1886 年國王死時仍未完成
+  D: Begun in 1869 and unfinished when the king died in 1886
+  s: 德國巴伐利亞山丘上的 19 世紀宮殿，外觀像中世紀城堡，其實沒有軍事用途。
+  S: A 19th-century palace on a Bavarian hill that looks like a medieval castle but never had a military purpose.
+  o: 巴伐利亞國王路德維希二世熱愛華格納的歌劇與中世紀傳說，想蓋一座屬於自己的理想城堡。1869 年奠基，設計草圖出自舞台設計師之手。外表仿古，內部卻有暖氣、沖水馬桶等當時的新技術，也用了鋼材。國王用自己的收入與借款支付，負債累累，1886 年被宣告精神失常並罷黜，幾天後死於湖中，城堡只完成一部分。
+  O: King Ludwig II of Bavaria loved Wagner’s operas and medieval legend and wanted an ideal castle of his own. The foundation stone was laid in 1869, to designs by a stage designer. It looks old but had modern comforts such as central heating and flush toilets, and used steel in its structure. The king paid from his own income and loans and fell deep in debt. In 1886 he was declared insane and deposed, and days later was found dead in a lake. Only part of the castle was finished.
+  l: 瑪麗恩橋是最經典的觀景點。內部壁畫取材自華格納歌劇的傳說。
+  L: The Marienbrücke bridge gives the classic view. The murals inside draw on the legends behind Wagner’s operas.
+  n: 國王死後數週就開放參觀，門票收入幫忙還清了債務。它常被說是迪士尼睡美人城堡的靈感。2025 年與其他路德維希二世的宮殿一起列入世界遺產。國王的死因至今不明。
+  N: It opened to visitors within weeks of his death. It is often named as an inspiration for Disneyland’s Sleeping Beauty Castle. In 2025 it became a World Heritage Site together with Ludwig’s other palaces. How the king died remains unclear.
+  rel:
+    related:
+      - palace-of-versailles
+- id: moscow-kremlin
+  zh: 莫斯科克里姆林宮與紅場
+  en: Moscow Kremlin and Red Square
+  wiki: Moscow Kremlin
+  k: palace
+  also:
+    - sacred
+  cont: europe
+  cc:
+    - RUS
+  c: 俄羅斯
+  C: Russia
+  i: 1
+  d: 1156 年築木造要塞，今日的磚牆建於 1485 至 1495 年
+  D: A wooden fort in 1156; today’s brick walls date from 1485–1495
+  s: 莫斯科市中心的要塞，內有宮殿與大教堂，是俄羅斯政治權力的象徵。
+  S: A fortress in the centre of Moscow with palaces and cathedrals, and a symbol of Russian power.
+  o: 「克里姆林」在俄語中指城市的要塞。1156 年這裡有木造城牆，1237 年被蒙古軍摧毀，14 世紀先後改為橡木與白色石灰岩。伊凡三世統一周邊公國後，請來義大利建築師，在 1485 至 1495 年間建成今天的紅磚牆與塔樓。彼得大帝遷都聖彼得堡後它退居次要，1918 年蘇俄政府遷回莫斯科，再度成為權力中心。
+  O: In Russian a “kremlin” is a city fortress. A wooden one stood here in 1156. The Mongols destroyed it in 1237, and in the 14th century it was rebuilt in oak and then in white limestone. After uniting the surrounding lands Ivan III brought in Italian architects, who between 1485 and 1495 built today’s red-brick walls and towers. It lost rank when Peter the Great moved the capital to Saint Petersburg, but became the seat of power again when the Soviet government returned in 1918.
+  l: 東側的紅場旁是洋蔥圓頂的聖瓦西里大教堂。宮內的伊凡大帝鐘樓旁放著從未敲響的「鐘王」。
+  L: On Red Square to the east stands Saint Basil’s Cathedral with its onion domes. Inside the walls is the Tsar Bell, which was never rung.
+  n: 紅場的「紅」原本是「美麗」的意思，與磚的顏色或共產主義無關。
+  N: The Russian word for “red” in Red Square once meant “beautiful”, and has nothing to do with bricks or communism.
+  un: Red Square
+  rel:
+    located-in:
+      - moscow-city
+    related:
+      - tsardom-of-russia
+      - russian-revolution
+      - soviet-union
+- id: taj-mahal
+  zh: 泰姬瑪哈陵
+  en: Taj Mahal
+  wiki: Taj Mahal
+  k: sacred
+  also:
+    - palace
+  cont: asia
+  cc:
+    - IND
+  c: 印度
+  C: India
+  i: 1
+  d: 1632 至 1648 年，整個園區約 1653 年完成
+  D: 1632–1648, with the whole complex finished about 1653
+  s: 印度阿格拉的白色大理石陵墓，由蒙兀兒皇帝沙賈漢為亡妻慕塔芝·瑪哈興建。
+  S: A white marble mausoleum in Agra, India, built by the Mughal emperor Shah Jahan for his wife Mumtaz Mahal.
+  o: 慕塔芝·瑪哈於 1631 年生產時去世，沙賈漢次年動工。工匠來自帝國各地與中亞、波斯，主體用磚砌成，外表鋪白色大理石，再鑲入玉石、瑪瑙等寶石花紋。建築融合波斯、伊斯蘭與印度傳統，四分庭園象徵天堂。陵墓放在庭園盡頭而不是中央，背後就是亞穆納河。
+  O: Mumtaz Mahal died in childbirth in 1631, and work began the next year. Craftsmen came from across the empire, Persia and Central Asia. The core is brick faced with white marble, inlaid with flowers in semi-precious stone. It joins Persian, Islamic and Indian traditions, and the four-part garden stands for paradise. The tomb is at the end of the garden rather than its centre, with the Yamuna River behind.
+  l: 四座尖塔略微向外傾斜，萬一倒塌也不會砸到主墓。大理石的顏色會隨晨昏與月光改變。
+  L: The four minarets lean slightly outward so that they would fall away from the tomb. The marble changes colour from dawn to dusk and by moonlight.
+  n: 沙賈漢晚年被兒子奧朗則布囚禁在阿格拉堡，死後葬在妻子旁邊，是全園唯一不對稱的地方。他想在對岸蓋黑色大理石陵墓、砍斷工匠雙手等故事都沒有證據。空氣污染使大理石變黃，當地因此限制車輛與工廠。
+  N: Shah Jahan ended his life confined by his son Aurangzeb and was buried beside his wife, the one break in the symmetry. Tales of a black marble twin across the river, or of craftsmen losing their hands, have no evidence. Air pollution has yellowed the marble, so traffic and factories nearby are restricted.
+  rel:
+    related:
+      - mughal-empire
+      - alhambra
+      - hagia-sophia
+- id: hagia-sophia
+  zh: 聖索菲亞大教堂
+  en: Hagia Sophia
+  wiki: Hagia Sophia
+  k: sacred
+  cont: europe
+  cc:
+    - TUR
+  c: 土耳其
+  C: Turkey
+  i: 1
+  d: 現存建築建於 532 至 537 年
+  D: The present building dates from 532–537
+  s: 伊斯坦堡的拜占庭建築，先後是大教堂、清真寺、博物館，2020 年起再度作為清真寺。
+  S: A Byzantine building in Istanbul that has been a cathedral, a mosque, a museum and, since 2020, a mosque again.
+  o: 同一地點曾有兩座教堂毀於動亂。532 年尼卡暴動後，查士丁尼一世立刻下令重建，由數學家安提莫斯與物理學家伊西多爾設計，只花了約五年，537 年落成。關鍵創新是帆拱：四個曲面三角形把圓頂的重量轉移到四根大柱，讓圓頂能蓋在方形空間上。1453 年鄂圖曼攻下君士坦丁堡後改為清真寺，加上宣禮塔與扶壁。
+  O: "Two earlier churches here were destroyed in riots. After the Nika riot of 532 Justinian I ordered a new one at once, designed by the mathematicians Anthemius and Isidore and completed in 537 after only about five years. The key was the pendentive: four curved triangles carry the weight of a round dome to four great piers, so it can cover a square space. After the Ottomans took Constantinople in 1453 it became a mosque and gained minarets and buttresses."
+  l: 圓頂底部有 40 扇窗，光線使圓頂看起來像浮在空中。基督教馬賽克與大型阿拉伯文圓牌並存。
+  L: Forty windows ring the base of the dome, so it seems to float on light. Christian mosaics and great Arabic roundels hang side by side.
+  n: 最初的圓頂在 558 年因地震倒塌，重建時加高以減少外推力。1935 年成為博物館，2020 年改回清真寺的決定引起國際上不同意見。
+  N: The first dome fell in 558 after earthquakes and was rebuilt taller to reduce outward thrust. It became a museum in 1935, and the decision in 2020 to make it a mosque again drew mixed reactions abroad.
+  rel:
+    located-in:
+      - constantinople-city
+    related:
+      - justinian-i
+      - hagia-sophia-completed
+      - fall-of-constantinople
+      - byzantine-empire
+      - ottoman-empire
+- id: notre-dame-de-paris
+  zh: 巴黎聖母院
+  en: Notre-Dame de Paris
+  wiki: Notre-Dame de Paris
+  k: sacred
+  cont: europe
+  cc:
+    - FRA
+  c: 法國
+  C: France
+  i: 1
+  d: 1163 年動工，主體約 1260 年完成
+  D: Begun in 1163 and largely complete by about 1260
+  s: 巴黎西堤島上的哥德式主教座堂，2019 年大火受損，2024 年底重新開放。
+  S: A Gothic cathedral on the Île de la Cité in Paris, damaged by fire in 2019 and reopened in late 2024.
+  o: 主教莫里斯·德·敘利決定以新式的大教堂取代舊教堂，1163 年動工，約一個世紀後大致完成。肋拱把屋頂的重量集中到柱子，外側的飛扶壁再抵住向外的推力，牆壁因此能變薄、開出大面積的彩色玻璃。大革命時建築遭破壞並改作倉庫；1831 年雨果的小說喚起關注，維歐勒—勒—杜克主持修復並加上尖塔。
+  O: Bishop Maurice de Sully decided to replace the old cathedral with one in the new style. Work began in 1163 and was largely complete about a century later. Rib vaults gather the weight of the roof onto pillars, and flying buttresses outside resist the outward thrust, so walls could be thinner and opened up with stained glass. It was damaged in the Revolution and used as a warehouse. Victor Hugo’s novel of 1831 revived interest, and Viollet-le-Duc restored it and added a spire.
+  l: 南北兩面玫瑰窗保存了許多 13 世紀的玻璃。著名的怪物雕像其實是 19 世紀修復時加上的。
+  L: The north and south rose windows keep much 13th-century glass. The famous chimera statues were in fact added in the 19th-century restoration.
+  n: 2019 年 4 月 15 日的大火燒毀尖塔與大部分屋頂，拱頂多數撐住。重建時使用傳統工法與橡木，2024 年 12 月重新開放。
+  N: The fire of 15 April 2019 destroyed the spire and most of the roof, but most of the vaulting held. It was rebuilt in oak with traditional techniques and reopened in December 2024.
+  un: Q2233532
+  rel:
+    located-in:
+      - paris-city
+    related:
+      - french-revolution
+      - eiffel-tower
+      - mont-saint-michel
+- id: sagrada-familia
+  zh: 聖家堂
+  en: Sagrada Família
+  wiki: Sagrada Família
+  k: sacred
+  also:
+    - modern
+  cont: europe
+  cc:
+    - ESP
+  c: 西班牙
+  C: Spain
+  i: 1
+  d: 1882 年動工，至今仍在施工
+  D: Begun in 1882 and still under construction
+  s: 巴塞隆納由高第設計的教堂，1882 年動工，是世界最高的教堂，仍未完工。
+  S: Gaudí’s church in Barcelona, begun in 1882, the tallest church in the world and still unfinished.
+  o: 1882 年開工時原本是一般的新哥德式設計。1883 年安東尼·高第接手後徹底改變，把樹木、骨骼與山岩的結構放進建築：柱子像樹幹一樣分枝，傾斜承重，不需要飛扶壁。他用懸掛鏈條的模型倒過來找出最合理的拱形。1926 年高第因電車事故去世時，只完成一小部分。西班牙內戰中模型與圖紙遭毀，後人依殘片與電腦計算繼續興建，經費來自捐款與門票。
+  O: It started in 1882 as an ordinary neo-Gothic design. Antoni Gaudí took over in 1883 and transformed it with the structures of trees, bones and rock. Columns branch like trunks and lean to carry loads, so no flying buttresses are needed, and he found ideal arches by turning models of hanging chains upside down. When he died after being hit by a tram in 1926 only a small part was built. Models and drawings were destroyed in the Spanish Civil War, and later builders have worked from fragments and computer analysis, funded by donations and tickets.
+  l: 誕生立面繁複有機，受難立面則刻意冷硬。早上東側彩窗是藍綠色，午後西側轉為紅橙色。
+  L: The Nativity façade is lush and organic, the Passion façade deliberately stark. Morning light through the eastern glass is blue and green, afternoon light in the west red and orange.
+  n: 2005 年列入世界遺產的是高第生前完成的誕生立面與地下聖堂。完工日期多次延後，實際進度請以官方公告為準。
+  N: The World Heritage listing of 2005 covers the Nativity façade and crypt, the parts built under Gaudí. Completion has been put off several times, so see official announcements for progress.
+  un: Q921745
+  rel:
+    related:
+      - notre-dame-de-paris
+- id: st-peters-basilica
+  zh: 聖彼得大教堂
+  en: St. Peter’s Basilica
+  wiki: St. Peter's Basilica
+  k: sacred
+  cont: europe
+  cc:
+    - VAT
+  c: 梵蒂岡
+  C: Vatican City
+  i: 1
+  d: 1506 至 1626 年
+  D: 1506–1626
+  s: 梵蒂岡的文藝復興大教堂，依傳統建在使徒彼得的墓上，是天主教的重要聖地。
+  S: A Renaissance church in Vatican City, by tradition above the tomb of Saint Peter, and one of the holiest sites of Catholicism.
+  o: 4 世紀君士坦丁大帝在此建了第一座教堂。一千多年後建築老舊，教宗儒略二世於 1506 年 4 月 18 日動工重建。工程超過一世紀，布拉曼特、拉斐爾、米開朗基羅與馬代爾諾等人先後主持，平面在希臘十字與拉丁十字之間改了又改。米開朗基羅設計了圓頂。1626 年落成，貝尼尼隨後設計了廣場的弧形柱廊。
+  O: Constantine the Great built the first church here in the fourth century. More than a thousand years later it was in poor repair, and Pope Julius II began a new one on 18 April 1506. The work took over a century under Bramante, Raphael, Michelangelo, Maderno and others, with the plan changing between Greek and Latin cross. Michelangelo designed the dome. It was completed in 1626, and Bernini later added the curving colonnades of the square.
+  l: 入口右側是米開朗基羅的《聖殤像》。站在廣場地面的圓形標記上，四排柱子會重疊成一排。
+  L: Michelangelo’s Pietà is to the right of the entrance. From a marked disc in the square, the four rows of columns line up as one.
+  n: 為了籌款而推銷贖罪券，是馬丁·路德 1517 年提出批評的導火線之一。它不是羅馬教區的主教座堂，那是拉特朗大教堂。墓中遺骨是否屬於彼得無法確證。
+  N: Indulgences sold to raise money for it helped provoke Martin Luther’s protest in 1517. It is not the cathedral of Rome, which is the Lateran basilica. Whether bones found beneath it are Peter’s cannot be proved.
+  un: Q237
+  rel:
+    related:
+      - ninety-five-theses
+      - constantine-the-great
+      - rome-city
+      - colosseum
+- id: itsukushima-shrine
+  zh: 嚴島神社
+  en: Itsukushima Shrine
+  wiki: Itsukushima Shrine
+  k: sacred
+  also:
+    - coast
+  cont: asia
+  cc:
+    - JPN
+  c: 日本
+  C: Japan
+  i: 2
+  d: 傳說創建於 593 年，1168 年由平清盛擴建
+  D: Traditionally founded in 593 and enlarged by Taira no Kiyomori in 1168
+  s: 日本廣島宮島的神社，漲潮時社殿與大鳥居像浮在海上。
+  S: A Shinto shrine on Miyajima near Hiroshima whose halls and great torii seem to float at high tide.
+  o: 整座島自古被視為神明，一般人不能隨意踏上陸地，因此神社蓋在潮間帶。平清盛擔任安藝守時大力資助，1168 年前後建成類似貴族宅邸的寢殿造樣式，用迴廊連接各殿。後來因火災與風浪數度重建，1571 年毛利元就重修本殿。
+  O: The whole island was held to be divine and ordinary people were not to set foot on it freely, so the shrine was built over the tidal shore. Taira no Kiyomori, governor of Aki, supported it generously, and by 1168 it had the form of an aristocratic mansion with halls linked by galleries. Fires and storms led to several rebuildings, and Mōri Motonari restored the main hall in 1571.
+  l: 大鳥居沒有埋進海底，主要靠自身重量立著；現在的這座建於 1875 年。退潮時可以走到腳下。
+  L: The great torii is not sunk into the seabed but stands largely by its own weight; the present one dates from 1875. At low tide you can walk up to it.
+  n: 迴廊的地板留有縫隙，漲潮或颱風時海水能透過，減少浮力與衝擊。神社與周邊已列入世界遺產。
+  N: Gaps between the floorboards of the galleries let water through in high tides and storms, easing the pressure from below. The shrine and its surroundings are a World Heritage Site.
+  rel:
+    related:
+      - himeji-castle
+      - mont-saint-michel
+- id: shwedagon-pagoda
+  zh: 仰光大金塔
+  en: Shwedagon Pagoda
+  wiki: Shwedagon Pagoda
+  k: sacred
+  cont: asia
+  cc:
+    - MMR
+  c: 緬甸
+  C: Myanmar
+  i: 2
+  d: 傳說有 2,500 年以上；今日高度為 1775 年重修的結果
+  D: Said to be over 2,500 years old; raised to its present height in 1775
+  s: 緬甸仰光的鍍金佛塔，高約 112 公尺，是緬甸最神聖的佛教聖地。
+  S: A gilded stupa in Yangon, about 112 m high and the most sacred Buddhist site in Myanmar.
+  o: 傳說兩位商人從佛陀手中得到八根頭髮，帶回家鄉建塔供奉，若屬實，它就是世界最古老的佛塔。不過王室編年史最早提到它，是 1362 至 1363 年間頻耶宇王把塔加高到 18 公尺。15 世紀的信修浮女王再加高到 40 公尺並為塔貼金。之後多次地震造成損壞，1768 年塔頂震落，辛標信王在 1775 年重修，把塔身加高到今日的 99 公尺。
+  O: Legend says two merchants received eight hairs from the Buddha and built a stupa for them at home, which would make it the oldest in the world. The royal chronicles, however, first mention it in 1362/63, when King Binnya U raised it to 18 m. In the 15th century Queen Shin Saw Pu raised it to 40 m and gilded it. Earthquakes damaged it repeatedly. One in 1768 brought down the top, and in 1775 King Hsinbyushin raised it to its present 99 m, not counting the crown.
+  l: 塔頂的寶傘鑲有數千顆鑽石與寶石。平台四周有代表星期幾的神龕，信徒會到自己出生日的位置澆水祈福。
+  L: The crown is set with thousands of diamonds and other gems. Around the platform are shrines for the days of the week, where people pour water at the one for the day they were born.
+  n: 它也是政治集會的場所，1946 年翁山與 1988 年翁山蘇姬都曾在這裡對群眾演說。
+  N: "It has also been a place of politics: Aung San spoke here in 1946 and Aung San Suu Kyi in 1988."
+  rel:
+    related:
+      - borobudur
+      - bagan-city
+- id: great-mosque-of-djenne
+  zh: 傑內大清真寺
+  en: Great Mosque of Djenné
+  wiki: Great Mosque of Djenné
+  k: sacred
+  cont: africa
+  cc:
+    - MLI
+  c: 馬利
+  C: Mali
+  i: 2
+  d: 最早約建於 13 世紀，現存建築為 1907 年重建
+  D: First built about the 13th century; the present building dates from 1907
+  s: 馬利傑內的泥磚清真寺，是世界最大的土坯建築，每年由全鎮居民一起抹泥維修。
+  S: An earthen mosque in Djenné, Mali, the largest adobe building in the world, replastered by the whole town every year.
+  o: 傑內位在撒哈拉貿易路線上，用鹽、黃金與書籍致富。約 13 世紀，國王改信伊斯蘭教，把宮殿改成清真寺。19 世紀的統治者阿馬杜認為它過於華麗，任其倒塌並另建新寺。法國殖民時期，1907 年在原址重建成今天的樣子，由當地泥水匠的首領負責施工。
+  O: Djenné prospered on the Saharan trade in salt, gold and books. Around the 13th century its ruler converted to Islam and turned his palace into a mosque. In the 19th century Seku Amadu, who found it too lavish, let it fall into ruin and built another. Under French rule it was rebuilt on the old site in 1907 in its present form, under the head of the local masons’ guild.
+  l: 牆面突出的棕櫚木樁稱為 toron，既是裝飾，也是維修時的鷹架。塔頂放著象徵繁衍的鴕鳥蛋。
+  L: The palm sticks that jut from the walls, called toron, are both decoration and scaffolding for repairs. Ostrich eggs, symbols of fertility, top the towers.
+  n: 每年的抹泥節由年輕人搬運泥漿、比賽速度，老工匠指導。1988 年傑內古城列入世界遺產。
+  N: At the yearly plastering festival young people race to carry mud while master masons direct. The old towns of Djenné became a World Heritage Site in 1988.
+  un: Djenné
+  rel:
+    related:
+      - mali-empire
+      - timbuktu-city
+      - trans-saharan-trade
+- id: leaning-tower-of-pisa
+  zh: 比薩斜塔
+  en: Leaning Tower of Pisa
+  wiki: Leaning Tower of Pisa
+  k: sacred
+  cont: europe
+  cc:
+    - ITA
+  c: 義大利
+  C: Italy
+  i: 2
+  d: 1173 年動工，歷時 199 年
+  D: Begun in 1173 and built over 199 years
+  s: 義大利比薩大教堂的鐘樓，因地基鬆軟而傾斜約 4 度。
+  S: The bell tower of Pisa Cathedral, which leans by almost four degrees because of its soft foundations.
+  o: 塔的一側地基壓在較軟的黏土與沙土上，地基又只有約 3 公尺深。1173 年動工，蓋到第三層時（1178 年）就開始傾斜。戰爭使工程停了將近一世紀，土壤因此有時間壓實，否則塔很可能早已倒塌。後來的工匠把上層一側蓋得比另一側高來補償，所以塔其實略微彎曲。1372 年完成鐘室。
+  O: One side of the foundation, only about three metres deep, rests on softer clay and sand. Work began in 1173, and by 1178, with the third floor under way, the tower was sinking. War stopped construction for almost a century, which gave the soil time to settle; without the pause it would almost certainly have fallen. Later builders made one side of the upper floors taller to compensate, so the tower is slightly curved. The bell chamber was finished in 1372.
+  l: 從側面看，可以發現它不是直線傾斜，而是像香蕉一樣略彎。廣場上的洗禮堂其實也微微傾斜。
+  L: Seen from the side, it is not simply tilted but bent a little, like a banana. The baptistry nearby leans slightly too.
+  n: 1990 年傾斜達 5.5 度而關閉，工程師從較高的一側挖出泥土，把它扶正回約 4 度，2001 年重新開放。伽利略從塔上丟球的故事可能只是傳說。
+  N: It closed in 1990 when the lean had reached 5.5 degrees. Engineers removed soil from the higher side to bring it back to about 4 degrees, and it reopened in 2001. The story of Galileo dropping balls from it may be only a legend.
+  un: Piazza dei Miracoli
+  rel:
+    related:
+      - colosseum
+- id: eiffel-tower
+  zh: 艾菲爾鐵塔
+  en: Eiffel Tower
+  wiki: Eiffel Tower
+  k: modern
+  cont: europe
+  cc:
+    - FRA
+  c: 法國
+  C: France
+  i: 1
+  d: 1887 至 1889 年
+  D: 1887–1889
+  s: 巴黎戰神廣場上的鍛鐵塔，為 1889 年世界博覽會而建，高約 330 公尺。
+  S: A wrought-iron tower on the Champ de Mars in Paris, built for the 1889 World’s Fair and about 330 m high.
+  o: 為了紀念法國大革命一百週年，巴黎舉辦世界博覽會並徵求地標設計。艾菲爾公司的工程師柯奇林與努吉耶提出構想，建築師索維斯特加上底部的拱。鐵塔以 18,038 個零件在工廠精密預製，再到現場鉚接，兩年多就完成。弧形的外輪廓是依照抗風的計算決定的，鏤空結構也讓風容易通過。
+  O: For the centenary of the French Revolution Paris held a World’s Fair and wanted a landmark. Maurice Koechlin and Émile Nouguier, engineers in Eiffel’s company, had the idea, and the architect Stephen Sauvestre added the arches at the base. Its 18,038 parts were precisely made in a factory and riveted together on site in just over two years. The curve of the legs was set by calculations of wind, and the open lattice lets the wind pass through.
+  l: 第一層外側刻有 72 位法國科學家與工程師的名字。塔身由下到上漆成略有深淺的顏色，看起來更均勻。
+  L: The names of 72 French scientists and engineers are engraved on the sides. The paint is graded in shade from bottom to top so that it looks even.
+  n: 當時許多藝術家聯名反對。原定 20 年後拆除，因為無線電通訊的價值而保留。夏天受熱膨脹，塔會長高約 15 公分。
+  N: Many artists signed a protest at the time. It was due to be taken down after 20 years but was kept for its value in radio. In summer heat the metal expands and the top rises by up to 15 cm.
+  un: Q2233532
+  rel:
+    located-in:
+      - paris-city
+    related:
+      - french-revolution
+      - statue-of-liberty
+      - notre-dame-de-paris
+- id: statue-of-liberty
+  zh: 自由女神像
+  en: Statue of Liberty
+  wiki: Statue of Liberty
+  k: modern
+  cont: americas
+  cc:
+    - USA
+  c: 美國
+  C: United States
+  i: 1
+  d: 1886 年 10 月 28 日揭幕
+  D: Dedicated on 28 October 1886
+  s: 紐約港自由島上的巨型銅像，是法國人民送給美國的禮物。
+  S: A colossal copper statue on Liberty Island in New York Harbor, a gift from the people of France to the United States.
+  o: 法國學者拉布萊提出構想，紀念兩國的友誼與自由的理想。雕塑家巴特勒迪設計外形，艾菲爾設計內部鐵架，讓只有約 2.4 公釐厚的銅皮能隨溫度與風微微活動。法國負責雕像，美國負責基座；基座資金不足時，普立茲在報紙上號召讀者小額捐款。雕像拆成零件裝箱運來，1886 年 10 月 28 日揭幕。
+  O: The French thinker Édouard de Laboulaye proposed a monument to friendship and freedom. Frédéric Auguste Bartholdi designed the figure and Gustave Eiffel the iron frame, which lets the thin copper skin shift with heat and wind. France paid for the statue and America for the pedestal; when money ran short, Joseph Pulitzer appealed in his newspaper for small gifts. The statue came over in crates and was dedicated on 28 October 1886.
+  l: 她腳邊有斷裂的鎖鏈，象徵擺脫壓迫，但從地面不容易看見。手上的書板寫著美國獨立日。
+  L: A broken chain and shackle lie at her feet, a sign of freedom from oppression that is hard to see from the ground. The tablet bears the date of American independence.
+  n: 綠色是銅氧化後形成的銅綠，原本是紅褐色。艾瑪·拉撒路的詩後來讓它成為移民的象徵。
+  N: The green is a patina formed as the copper weathered; it was once reddish brown. A poem by Emma Lazarus later made it a symbol for immigrants.
+  un: Q319821
+  rel:
+    located-in:
+      - new-york-city
+    related:
+      - eiffel-tower
+      - declaration-of-independence
+- id: golden-gate-bridge
+  zh: 金門大橋
+  en: Golden Gate Bridge
+  wiki: Golden Gate Bridge
+  k: modern
+  cont: americas
+  cc:
+    - USA
+  c: 美國
+  C: United States
+  i: 2
+  d: 1933 至 1937 年
+  D: 1933–1937
+  s: 橫跨舊金山灣口的懸索橋，1937 年通車時主跨 1,280 公尺，是當時世界最長。
+  S: A suspension bridge across the mouth of San Francisco Bay whose 1,280 m main span was the longest in the world when it opened in 1937.
+  o: 當時舊金山與北岸只靠渡輪往來。海峽水深、流急、多霧又有強風，許多人認為不可能架橋。約瑟夫·史特勞斯推動計畫，最初的設計笨重，後來由萊昂·莫伊塞夫與查爾斯·埃利斯改成輕盈的懸索橋。1933 年 1 月動工，工地張設安全網，救了 19 名工人。1937 年 5 月通車。
+  O: Only ferries linked San Francisco with the north shore. The strait is deep, fast, foggy and windy, and many thought a bridge impossible. Joseph Strauss drove the project. His first design was clumsy, and Leon Moisseiff and Charles Ellis turned it into a slender suspension bridge. Work began in January 1933, and a safety net under the deck saved 19 men. It opened in May 1937.
+  l: 顏色叫「國際橘」，既醒目又與周圍環境協調。塔柱越往上越細，讓橋看起來更高。
+  L: The colour, International Orange, stands out in fog and suits the setting. The towers step inward as they rise, making them seem taller.
+  n: 埃利斯做了大量計算卻被史特勞斯解雇並抹去功勞，多年後才獲得正式承認。
+  N: Ellis did much of the calculation but was dismissed by Strauss and left out of the credits. His part was formally recognised only many years later.
+  rel:
+    related:
+      - sydney-opera-house
+      - panama-canal
+- id: sydney-opera-house
+  zh: 雪梨歌劇院
+  en: Sydney Opera House
+  wiki: Sydney Opera House
+  k: modern
+  cont: oceania
+  cc:
+    - AUS
+  c: 澳洲
+  C: Australia
+  i: 1
+  d: 1959 至 1973 年
+  D: 1959–1973
+  s: 雪梨港邊的表演藝術中心，以帆狀的殼形屋頂成為 20 世紀建築的代表。
+  S: A performing arts centre on Sydney Harbour whose sail-like shells made it an icon of 20th-century architecture.
+  o: 1957 年丹麥建築師約恩·烏松贏得國際競圖，但殼形屋頂當時沒有人知道怎麼蓋。經過數年研究，團隊發現所有的殼都可以從同一個半徑 75.2 公尺的球面切出來，因此能用相同模具預製混凝土構件。工期與預算不斷膨脹，1966 年烏松因與新政府衝突而辭職，由彼得·霍爾等人完成內部，1973 年 10 月 20 日啟用。
+  O: The Danish architect Jørn Utzon won an international competition in 1957, but no one yet knew how to build the shells. After years of study the team found that all of them could be cut from one sphere of 75.2 m radius, so concrete parts could be cast from repeated moulds. Time and cost kept growing. In 1966 Utzon resigned after clashing with a new government, and Peter Hall and others finished the interior. It opened on 20 October 1973.
+  l: 屋頂不是純白，而是亮面與霧面兩種瓷磚拼成，會隨光線改變。最大的殼內是音樂廳。
+  L: The roof is not plain white but a pattern of glossy and matte tiles that changes with the light. The largest shells hold the Concert Hall.
+  n: 最後花費約為原預算的 14 倍，延後十年。烏松再也沒有回到澳洲看完工的建築；2007 年它在他生前就列入世界遺產。
+  N: It cost about 14 times the original budget and opened ten years late. Utzon never returned to see it finished. In 2007 it became a World Heritage Site during his lifetime.
+  rel:
+    located-in:
+      - sydney-city
+    related:
+      - golden-gate-bridge
+- id: panama-canal
+  zh: 巴拿馬運河
+  en: Panama Canal
+  wiki: Panama Canal
+  k: modern
+  also:
+    - engineering
+  cont: americas
+  cc:
+    - PAN
+  c: 巴拿馬
+  C: Panama
+  i: 1
+  d: 1904 至 1914 年由美國完成
+  D: Completed by the United States, 1904–1914
+  s: 貫穿巴拿馬地峽、長約 82 公里的運河，連接大西洋與太平洋。
+  S: A waterway of about 82 km across the Isthmus of Panama linking the Atlantic and Pacific oceans.
+  o: 1881 年，蘇伊士運河的推動者雷賽布領導法國公司動工，想挖成與海平面同高的運河，卻因山崩、暴雨、黃熱病與瘧疾失敗，約 22,000 人死亡。1904 年美國接手，先控制蚊子傳播的疾病，並改用船閘：築壩形成加通湖，把船抬高約 26 公尺越過地峽，再降回海面，大幅減少開挖量。1914 年 8 月 15 日通航。
+  O: In 1881 a French company under Ferdinand de Lesseps, who had promoted the Suez Canal, began to dig a sea-level canal. Landslides, rain, yellow fever and malaria defeated it, and about 22,000 people died. The United States took over in 1904, brought mosquito-borne disease under control and chose locks instead. A dam created Gatun Lake, and ships are lifted 26 m, cross the isthmus and are lowered again, which saved much digging. It opened on 15 August 1914.
+  l: 船閘不用抽水機，全靠湖水的重力進出。米拉弗洛雷斯遊客中心可以近看船隻過閘。
+  L: "The locks need no pumps: lake water fills them by gravity. Ships can be watched at close range from the Miraflores visitor centre."
+  n: 美國支持巴拿馬從哥倫比亞獨立以取得運河區，1999 年 12 月 31 日才把運河交還巴拿馬。每次過閘都會消耗大量淡水，因此乾旱時會限制船隻數量。2016 年啟用較大的新船閘。
+  N: The United States backed Panama’s separation from Colombia to gain the canal zone and handed the canal over only on 31 December 1999. Every passage uses much fresh water, so traffic is limited in droughts. Larger locks opened in 2016.
+  rel:
+    related:
+      - opening-of-suez-canal
+      - golden-gate-bridge
+- id: christ-the-redeemer
+  zh: 里約基督像
+  en: Christ the Redeemer
+  wiki: Christ the Redeemer (statue)
+  k: modern
+  also:
+    - sacred
+  cont: americas
+  cc:
+    - BRA
+  c: 巴西
+  C: Brazil
+  i: 2
+  d: 1922 至 1931 年
+  D: 1922–1931
+  s: 俯瞰里約熱內盧的基督像，高 30 公尺，立在科科瓦多山頂。
+  S: A statue of Christ 30 m high on Mount Corcovado above Rio de Janeiro.
+  o: 1889 年巴西成為共和國、政教分離後，早期的提案被擱置。1920 年里約的天主教團體再次提議並發起募款。工程師達·席爾瓦·科斯塔負責設計，法國雕塑家蘭多斯基製作模型，羅馬尼亞雕塑家列奧尼達塑造臉部。因為要在山頂承受強風，選擇鋼筋混凝土結構，外表貼上小片滑石，耐久又容易塑形。1931 年 10 月 12 日揭幕。
+  O: An early proposal lapsed when Brazil became a republic in 1889 and separated church and state. In 1920 a Catholic group in Rio tried again and raised funds. The engineer Heitor da Silva Costa led the design, the French sculptor Paul Landowski made the model and the Romanian Gheorghe Leonida the face. To stand strong winds on the summit it was built of reinforced concrete, covered with small tiles of soapstone. It was unveiled on 12 October 1931.
+  l: 張開的雙臂寬 28 公尺，遠看也像一個十字架。可以搭齒輪火車穿過蒂茹卡森林上山。
+  L: The outstretched arms span 28 m and look like a cross from afar. A rack railway climbs through the Tijuca Forest.
+  n: 最初的設計是一手拿十字架、一手拿地球。雕像位置高又突出，常被雷擊，需要定期修補。
+  N: The first design held a globe in one hand and a cross in the other. High and exposed, the statue is often struck by lightning and needs regular repair.
+  rel:
+    related:
+      - statue-of-liberty
+      - empire-of-brazil
+- id: burj-khalifa
+  zh: 哈里發塔
+  en: Burj Khalifa
+  wiki: Burj Khalifa
+  k: modern
+  cont: asia
+  cc:
+    - ARE
+  c: 阿拉伯聯合大公國
+  C: United Arab Emirates
+  i: 2
+  d: 2004 至 2010 年
+  D: 2004–2010
+  s: 杜拜的摩天大樓，高 828 公尺，是世界最高的建築。
+  S: A skyscraper in Dubai, 828 m high and the tallest building in the world.
+  o: 杜拜希望從石油轉向觀光與服務業，因此規劃世界級的新市區與地標。SOM 事務所設計了「扶壁核心」：中央核心由三個翼互相支撐，像三腳架一樣抗風。每往上幾層，翼就依螺旋方向退縮，使風難以形成規律的渦流。混凝土必須用高壓幫浦送到高空，並多在夜間澆置，以避開高溫。2010 年 1 月 4 日啟用。
+  O: Dubai wanted to shift from oil to tourism and services and planned a new district with a landmark. Skidmore, Owings & Merrill devised a buttressed core, in which three wings brace a central core like a tripod. As it rises the wings step back in a spiral, which keeps wind from forming regular vortices. Concrete was pumped to great heights and poured mostly at night to avoid the heat. It opened on 4 January 2010.
+  l: 從上往下看，平面是三瓣的 Y 形。因為太高，在底部看過日落後，搭電梯到高樓層還能再看一次。
+  L: From above the plan is a three-lobed Y. The tower is so tall that you can watch the sun set at the base and see it set again higher up.
+  n: 原名杜拜塔，啟用時改名，以感謝金融危機中提供援助的阿布達比統治者。頂端有 242.6 公尺是尖頂。移工的工資與勞動條件曾受到批評。
+  N: It was called Burj Dubai until it opened, when it was renamed after the ruler of Abu Dhabi, which had lent money in the financial crisis. The spire makes up 242.6 m of its height. The pay and conditions of its migrant workers were criticised.
+  rel:
+    related:
+      - taipei-101
+- id: taipei-101
+  zh: 台北 101
+  en: Taipei 101
+  wiki: Taipei 101
+  k: modern
+  cont: asia
+  cc:
+    - TWN
+  c: 台灣
+  C: Taiwan
+  i: 1
+  d: 2004 年完工
+  D: Completed in 2004
+  s: 台北信義區的 508 公尺摩天大樓，2004 年底啟用時是世界最高的建築。
+  S: A 508 m skyscraper in Taipei’s Xinyi District, the tallest building in the world when it opened at the end of 2004.
+  o: 由建築師李祖原設計，外形像竹節，八層為一節、共八節，取「八」的吉利意義。挑戰在於台北同時有地震與颱風：地震需要結構有韌性，颱風又要求夠穩。做法是用巨型鋼柱灌入高強度混凝土，並把基樁深入岩盤，再於高樓層懸掛 660 公噸的鋼球，以反向擺動抵消晃動。
+  O: "Designed by C.Y. Lee, it resembles a stalk of bamboo, in eight segments of eight floors, eight being a lucky number. The challenge was that Taipei has both earthquakes and typhoons: one calls for flexibility, the other for stiffness. Mega-columns filled with high-strength concrete and piles driven into bedrock give strength, and a steel ball of 660 tonnes hung near the top swings against the sway."
+  l: 觀景台可以直接看到這顆風阻尼器，颱風來時會明顯擺動。每年跨年煙火從塔身發射。
+  L: The tuned mass damper can be seen from the observatory and moves visibly in typhoons. New Year fireworks are launched from the tower.
+  n: 2002 年施工期間的地震使塔吊墜落，造成五人死亡。2010 年世界最高的紀錄由哈里發塔取代。2011 年取得 LEED 白金級認證。
+  N: An earthquake in 2002, during construction, brought down cranes and killed five people. Burj Khalifa took the title of world’s tallest. In 2011 the tower earned LEED Platinum certification.
+  rel:
+    located-in:
+      - taipei-city
+    related:
+      - burj-khalifa

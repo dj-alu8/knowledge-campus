@@ -2,7 +2,7 @@ import { locale, subtitle, tr, plural } from '@/core/i18n'
 import { LayoutGrid, Library, Plus, Search, SlidersHorizontal, Table2, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
-import { TopBar } from '@/app/Shell'
+import { TopBar, type Crumb } from '@/app/Shell'
 import { updateSettings, useSettings, type Settings } from '@/app/settings'
 import { Empty, useTitle } from '@/app/ui'
 import { COMPLEXITY_CLASSES, complexityLabel, DIFFICULTY_LABELS, headlineTime, TYPE_LABELS, type ComplexityClass } from '@/core/labels'
@@ -10,6 +10,7 @@ import { DIFFICULTIES, KNOWLEDGE_TYPES, type Difficulty, type KnowledgeType } fr
 import { useStore } from '@/data/store'
 import { matchesFilters, type SearchFilters } from '@/search/engine'
 import { BookPreview } from './BookPreview'
+import { domainHref, domainOf, groupByDomain } from './domains'
 import { BookcaseView, CardView, TableView, type ShelfRow } from './views'
 
 const VIEWS: { id: Settings['libraryView']; label: string; icon: typeof Library }[] = [
@@ -26,7 +27,11 @@ export default function LibraryPage() {
   const [openId, setOpenId] = useState<string>()
   const [showFilters, setShowFilters] = useState(false)
   const collection = collections.find((c) => c.id === collectionId)
-  useTitle(collection?.name ?? tr('中央圖書館', 'Central Library'))
+  const { groups, singles } = useMemo(() => groupByDomain(collections), [collections])
+  /** 目前館藏所屬的大類，或以 ?domain= 直接瀏覽的大類 */
+  const group = domainOf(groups, collectionId ?? params.get('domain'))
+  const domain = collectionId ? undefined : group
+  useTitle(collection?.name ?? domain?.domain ?? tr('中央圖書館', 'Central Library'))
 
   const get = (k: string) => params.get(k) ?? ''
   const set = (k: string, v: string) => setParams((p) => {
@@ -36,7 +41,10 @@ export default function LibraryPage() {
     return next
   }, { replace: true })
 
-  const scope = useMemo(() => published.filter((b) => !collectionId || b.collectionIds.includes(collectionId)), [published, collectionId])
+  const scope = useMemo(() => {
+    const ids = collectionId ? [collectionId] : domain?.collections.map((c) => c.id)
+    return ids ? published.filter((b) => b.collectionIds.some((id) => ids.includes(id))) : published
+  }, [published, collectionId, domain])
   const books = useMemo(() => {
     const val = (k: string) => params.get(k) || undefined
     const filters: SearchFilters = {
@@ -60,19 +68,25 @@ export default function LibraryPage() {
   const hasComplexity = !!get('complexity') || scope.some((b) => headlineTime(b))
   const active = FILTER_KEYS.filter((k) => get(k)).length
 
-  const rows = useMemo((): ShelfRow[] => {
+  const sections = useMemo((): { title?: string; note?: string; href?: string; rows: ShelfRow[] }[] => {
     if (!collection) {
-      const out = collections.map((c): ShelfRow => ({ key: c.id, name: `${c.icon} ${c.name}`, english: subtitle(c.name, c.englishName), description: c.description, href: `/library/${c.id}`, books: books.filter((b) => b.collectionIds.includes(c.id)) }))
+      const toRows = (list: typeof collections) => list.map((c): ShelfRow => ({ key: c.id, name: `${c.icon} ${c.name}`, english: subtitle(c.name, c.englishName), description: c.description, href: `/library/${c.id}`, books: books.filter((b) => b.collectionIds.includes(c.id)) }))
       const loose = books.filter((b) => !b.collectionIds.some((id) => collections.some((c) => c.id === id)))
-      return loose.length ? [...out, { key: 'loose', name: tr('尚未分類', 'Uncategorized'), books: loose }] : out
+      const others = [...toRows(singles), ...(loose.length ? [{ key: 'loose', name: tr('尚未分類', 'Uncategorized'), books: loose }] : [])]
+      if (domain) return [{ rows: toRows(domain.collections) }]
+      if (!groups.length) return [{ rows: others }]
+      return [
+        ...groups.map((g) => ({ title: g.domain, note: tr(`${g.collections.length} 個館藏`, plural(g.collections.length, 'collection')), href: domainHref(g), rows: toRows(g.collections) })),
+        { title: tr('其他館藏', 'Other collections'), rows: others },
+      ]
     }
     const shelves = collection.shelves.filter((s) => !get('shelf') || s.id === get('shelf'))
     const out = shelves.map((s): ShelfRow => ({ key: s.id, name: s.name, english: subtitle(s.name, s.englishName), description: s.description, addHref: `/studio/new?shelf=${encodeURIComponent(s.id)}`, books: books.filter((b) => b.categoryIds.includes(s.id)) }))
     const ids = new Set(collection.shelves.map((s) => s.id))
     const loose = books.filter((b) => !b.categoryIds.some((id) => ids.has(id)))
-    return loose.length ? [...out, { key: 'loose', name: tr('尚未上架', 'Not shelved yet'), books: loose }] : out
+    return [{ rows: loose.length ? [...out, { key: 'loose', name: tr('尚未上架', 'Not shelved yet'), books: loose }] : out }]
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [collection, collections, books, params])
+  }, [collection, collections, groups, singles, domain, books, params])
 
   const opened = openId ? published.find((b) => b.id === openId) : undefined
   const select = (key: string, label: string, options: [string, string][]) => (
@@ -83,14 +97,19 @@ export default function LibraryPage() {
   if (collectionId && !collection) return (
     <><TopBar crumbs={[{ label: tr('圖書館', 'Library'), to: '/library' }, { label: tr('找不到館藏', 'Collection not found') }]} /><div className="p-6"><Empty title={tr('找不到這個館藏', 'This collection does not exist')}><Link className="underline" to="/library">{tr('回到中央圖書館', 'Back to the Central Library')}</Link></Empty></div></>
   )
+  const crumbs: Crumb[] = [{ label: tr('校園', 'Campus'), to: '/' }, { label: tr('圖書館', 'Library'), to: '/library' }]
+  if (group) crumbs.push({ label: group.domain, to: domainHref(group) })
+  if (collection) crumbs.push({ label: collection.name })
+  delete crumbs.at(-1)!.to
+  const visible = sections.map((s) => ({ ...s, rows: active > 0 ? s.rows.filter((r) => r.books.length) : s.rows })).filter((s) => s.rows.length)
   return (
     <>
-      <TopBar crumbs={collection ? [{ label: tr('校園', 'Campus'), to: '/' }, { label: tr('圖書館', 'Library'), to: '/library' }, { label: collection.name }] : [{ label: tr('校園', 'Campus'), to: '/' }, { label: tr('圖書館', 'Library') }]} />
+      <TopBar crumbs={crumbs} />
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
-            <h1 className="text-3xl">{collection ? `${collection.icon} ${collection.name}` : tr('中央圖書館', 'Central Library')}</h1>
-            <p className="mt-1 text-ink-2">{collection ? collection.description || subtitle(collection.name, collection.englishName) : tr(`${collections.length} 個館藏，共 ${published.length} 本書。從書架上取下一本，慢慢讀。`, `${plural(collections.length, 'collection')}, ${plural(published.length, 'book')}. Take one off the shelf and read slowly.`)}</p>
+            <h1 className="text-3xl">{collection ? `${collection.icon} ${collection.name}` : domain?.domain ?? tr('中央圖書館', 'Central Library')}</h1>
+            <p className="mt-1 text-ink-2">{collection ? collection.description || subtitle(collection.name, collection.englishName) : domain ? tr(`${domain.collections.map((c) => c.name).join('、')}，共 ${scope.length} 本書。`, `${domain.collections.map((c) => c.name).join(', ')}: ${plural(scope.length, 'book')}.`) : tr(`${collections.length} 個館藏，共 ${published.length} 本書。從書架上取下一本，慢慢讀。`, `${plural(collections.length, 'collection')}, ${plural(published.length, 'book')}. Take one off the shelf and read slowly.`)}</p>
           </div>
           <Link to={collection ? `/studio/new?collection=${collection.id}` : '/studio/new'} className="btn btn-primary"><Plus size={16} />{tr('新增書籍', 'New book')}</Link>
         </header>
@@ -101,7 +120,7 @@ export default function LibraryPage() {
             <input className="input pl-9" placeholder={tr('篩選名稱、標籤或想法', 'Filter by title, tag or idea')} value={get('q')} onChange={(e) => set('q', e.target.value)} />
           </label>
           <button type="button" className="btn" aria-expanded={showFilters} onClick={() => setShowFilters(!showFilters)}><SlidersHorizontal size={16} />{tr('篩選', 'Filters')}{active > 0 && tr(`（${active}）`, ` (${active})`)}</button>
-          {active > 0 && <button type="button" className="btn btn-ghost" onClick={() => setParams({}, { replace: true })}><X size={16} />{tr('清除', 'Clear')}</button>}
+          {active > 0 && <button type="button" className="btn btn-ghost" onClick={() => setParams(domain ? { domain: get('domain') } : {}, { replace: true })}><X size={16} />{tr('清除', 'Clear')}</button>}
           <div role="group" aria-label={tr('檢視方式', 'View')} className="ml-auto flex rounded-lg border border-line bg-surface p-0.5">
             {VIEWS.map(({ id, label, icon: Icon }) => <button key={id} type="button" aria-pressed={view === id} onClick={() => updateSettings({ libraryView: id })} className={`flex min-h-9 items-center gap-1.5 rounded-md px-3 text-sm ${view === id ? 'bg-moss-soft font-semibold text-moss-ink' : 'text-ink-2 hover:text-ink'}`}><Icon size={16} aria-hidden />{label}</button>)}
           </div>
@@ -120,7 +139,12 @@ export default function LibraryPage() {
         <div className="mt-6">
           {books.length === 0 && (active > 0 || view !== 'shelf')
             ? <Empty title={active > 0 ? tr('沒有符合條件的書', 'No books match') : tr('這裡還沒有書', 'No books here yet')}>{active > 0 ? tr('試著放寬篩選條件。', 'Try loosening the filters.') : <Link className="underline" to={`/studio/new${collection ? `?collection=${collection.id}` : ''}`}>{tr('到內容工作室寫下第一本', 'Write the first one in the Content Studio')}</Link>}</Empty>
-            : view === 'shelf' ? <BookcaseView rows={active > 0 ? rows.filter((r) => r.books.length) : rows} onOpen={(b) => setOpenId(b.id)} />
+            : view === 'shelf' ? <div className="grid gap-10">{visible.map((s, i) => (
+                <div key={s.title ?? i} className="min-w-0">
+                  {s.title && <header className="mb-3 flex items-baseline gap-3"><h2 className="text-2xl">{s.href ? <Link to={s.href} className="hover:underline">{s.title}</Link> : s.title}</h2>{s.note && <span className="text-sm text-ink-3">{s.note}</span>}</header>}
+                  <BookcaseView rows={s.rows} onOpen={(b) => setOpenId(b.id)} />
+                </div>
+              ))}</div>
               : view === 'card' ? <CardView books={books} onOpen={(b) => setOpenId(b.id)} />
                 : <TableView books={books} onOpen={(b) => setOpenId(b.id)} />}
         </div>

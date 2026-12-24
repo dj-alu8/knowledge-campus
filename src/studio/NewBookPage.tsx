@@ -4,12 +4,13 @@ import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { toast, toastError } from '@/app/ui'
 import { TYPE_LABELS } from '@/core/labels'
-import { isHistory, isTraffic, KNOWLEDGE_TYPES, type BookSummary, type KnowledgeType } from '@/core/schema'
+import { isHistory, isLandmark, isTraffic, KNOWLEDGE_TYPES, type BookSummary, type KnowledgeType } from '@/core/schema'
 import { shelfForType } from '@/core/shelves'
 import { chaptersFor } from '@/core/templates'
 import { useStore } from '@/data/store'
 import { Field, ShelfPicker } from './fields'
 import { HistoryFields } from './HistoryFields'
+import { LandmarkFields } from './LandmarkFields'
 import { TrafficFields } from './TrafficFields'
 import { StudioLayout } from './StudioLayout'
 
@@ -90,6 +91,7 @@ export default function NewBookPage() {
           <Field label={tr('知識類型', 'Knowledge type')}><select className="input" value={type} onChange={(e) => setType(e.target.value as KnowledgeType)}>{KNOWLEDGE_TYPES.map((t) => <option key={t} value={t}>{TYPE_LABELS[t]}</option>)}</select></Field>
           {history && <HistoryFields book={{ type, title, metadata }} patch={setMetadata} />}
           {traffic && <TrafficFields book={{ type, title, metadata }} patch={setMetadata} />}
+          {isLandmark(type) && <LandmarkFields book={{ type, title, metadata }} patch={setMetadata} />}
           {mode === 'template' && <div className="rounded-xl bg-sunken p-4 text-sm"><p className="font-semibold">{tr('將建立這些章節（可自由增刪）', 'These chapters will be created (add or remove freely)')}</p><ol className="mt-1 list-decimal pl-5 text-ink-2">{chaptersFor(type).map((c) => <li key={c.id}>{c.title}</li>)}</ol></div>}
         </div>
         <div><span className="label">{tr('放在哪些書架？（可複選）', 'Which shelves? (choose any number)')}</span><ShelfPicker {...place} onChange={setPlace} /><p className="mt-2 text-sm text-ink-3">{tr('找不到合適的分類？', 'No suitable category? ')}<Link className="underline" to="/studio/collections">{tr('建立新的館藏或書架', 'Create a collection or shelf')}</Link></p></div>

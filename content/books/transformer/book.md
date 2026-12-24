@@ -5,7 +5,7 @@ title: "Transformer 與注意力機制"
 englishTitle: "Transformers and Attention"
 type: concept
 collectionIds: [artificial-intelligence]
-categoryIds: [artificial-intelligence/deep-learning]
+categoryIds: [artificial-intelligence/deep-learning, artificial-intelligence/language-models]
 tags: ["自注意力","查詢鍵值","多頭注意力","語言模型"]
 difficulty: advanced
 summary: "以注意力取代逐字處理，讓序列中任何兩個位置直接溝通，也適合平行運算。它是現代大型語言模型的基礎。"
@@ -17,7 +17,11 @@ metadata:
   implementations: [python, javascript]
 relationships:
   - { type: prerequisite, targetId: neural-network, note: "注意力之外仍有全連接層" }
+  - { type: related, targetId: word-embedding, note: "輸入是詞向量" }
+  - { type: related, targetId: residual-network, note: "每個子層都有殘差連接" }
   - { type: related, targetId: backpropagation, note: "靠殘差連接讓梯度穿過很多層" }
+  - { type: used-by, targetId: bert, note: "只用編碼器，擅長理解" }
+  - { type: used-by, targetId: gpt, note: "只用解碼器，擅長產生文字" }
   - { type: related, targetId: hash-table, note: "查詢、鍵、值的說法可以類比查表" }
 references:
   - { title: "Attention Is All You Need", authors: "Ashish Vaswani et al.", year: 2017, source: "arXiv:1706.03762", url: "https://arxiv.org/abs/1706.03762", verified: true }
@@ -25,7 +29,7 @@ references:
   - { title: "Deep Learning", authors: "Ian Goodfellow, Yoshua Bengio, Aaron Courville", year: 2016, source: "MIT Press", url: "https://www.deeplearningbook.org/", verified: true }
 status: published
 createdAt: 2026-12-23
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 schemaVersion: 1
 ---
 
@@ -191,14 +195,14 @@ function attention(Q, K, V, causal = false) {
 
 ## 由來
 
-2014 年 Bahdanau 等人在翻譯模型中加入注意力，讓輸出每個字時能回頭看原文的不同位置，當時仍搭配循環網路。2017 年的論文拿掉循環，只留下注意力。
+2014 年 Bahdanau 等人在翻譯模型中加入注意力，讓輸出每個字時能回頭看原文的不同位置，當時仍搭配[[recurrent-neural-network|循環神經網路]]。2017 年的論文拿掉循環，只留下注意力。
 
 ## 三種形式
 
 | 形式 | 能看到 | 典型用途 |
 | --- | --- | --- |
-| 只有編碼器 | 前後文 | 分類、搜尋用的向量 |
-| 只有解碼器 | 只有前文 | 產生文字的語言模型 |
+| 只有編碼器，例如 [[bert|BERT]] | 前後文 | 分類、搜尋用的向量 |
+| 只有解碼器，例如 [[gpt|GPT]] | 只有前文 | 產生文字的語言模型 |
 | 編碼器加解碼器 | 全部原文與已輸出的部分 | 翻譯 |
 
 ## 流暢不等於正確
@@ -208,4 +212,5 @@ function attention(Q, K, V, causal = false) {
 ## 接下來可以讀什麼？
 
 - [[backpropagation|反向傳播]]：這些矩陣怎麼學出來。
-- [[convolutional-neural-network|卷積神經網路]]：另一種處理圖片的思路。
+- [[gpt|GPT 與大型語言模型]]：如何用它產生文字。
+- [[vision-transformer|視覺 Transformer]]：把同樣的方法用在圖片上。

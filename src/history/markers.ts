@@ -1,14 +1,26 @@
 /** 標記聚合：只處理視野內的項目，並以格網把螢幕上太近的合併。 */
-import type { HistoryEntity } from './engine.ts'
 import { project } from './geo.ts'
 
-export interface Marker {
+/** 地圖標記需要的欄位；HistoryEntity 直接符合，其他圖層另外提供 pin 決定顏色與說明 */
+export interface MapItem {
+  id: string
+  type: string
+  title: string
+  coords?: [number, number]
+  importance: number
+  start: number
+  startYear?: number
+  kind?: string
+  pin?: { color: string; note: string }
+}
+
+export interface Marker<T extends MapItem = MapItem> {
   key: string
   /** 世界座標 */
   x: number
   y: number
   /** 重要的在前 */
-  items: HistoryEntity[]
+  items: T[]
   label: boolean
   /** 放大後能分開 */
   spread: boolean
@@ -17,11 +29,11 @@ const RADIUS = 30
 const MARGIN = 120
 export const MAX_K = 90
 
-export function cluster(items: HistoryEntity[], view: { k: number; x: number; y: number; w: number; h: number }, selectedId?: string): Marker[] {
+export function cluster<T extends MapItem>(items: T[], view: { k: number; x: number; y: number; w: number; h: number }, selectedId?: string): Marker<T>[] {
   if (!view.w) return []
   const { k, x: tx, y: ty, w, h } = view
-  const cells = new Map<string, Marker[]>()
-  const out: Marker[] = []
+  const cells = new Map<string, Marker<T>[]>()
+  const out: Marker<T>[] = []
   const order = [...items].sort((a, b) => Number(b.id === selectedId) - Number(a.id === selectedId) || Number(a.type === 'historical-place') - Number(b.type === 'historical-place') || a.importance - b.importance || a.start - b.start)
   for (const e of order) {
     if (!e.coords) continue
@@ -29,7 +41,7 @@ export function cluster(items: HistoryEntity[], view: { k: number; x: number; y:
     const sx = x * k + tx, sy = y * k + ty
     if (sx < -MARGIN || sx > w + MARGIN || sy < -MARGIN || sy > h + MARGIN) continue
     const cx = Math.floor(sx / RADIUS), cy = Math.floor(sy / RADIUS)
-    let home: Marker | undefined
+    let home: Marker<T> | undefined
     for (let i = -1; i <= 1 && !home; i++) for (let j = -1; j <= 1 && !home; j++) {
       home = cells.get(`${cx + i},${cy + j}`)?.find((m) => Math.hypot((m.x - x) * k, (m.y - y) * k) < RADIUS)
     }
@@ -39,7 +51,7 @@ export function cluster(items: HistoryEntity[], view: { k: number; x: number; y:
       if (Math.hypot(home.x - x, home.y - y) * MAX_K > RADIUS) home.spread = true
       continue
     }
-    const m: Marker = { key: e.id, x, y, items: [e], label: false, spread: false }
+    const m: Marker<T> = { key: e.id, x, y, items: [e], label: false, spread: false }
     out.push(m)
     const id = `${cx},${cy}`
     cells.set(id, [...(cells.get(id) ?? []), m])

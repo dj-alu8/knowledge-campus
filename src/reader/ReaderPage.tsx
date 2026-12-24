@@ -7,13 +7,14 @@ import { updateSettings, useSettings } from '@/app/settings'
 import { Dialog, DialogHeader, DifficultyMark, Empty, Loading, ProgressBar, toast, toastError, useTitle } from '@/app/ui'
 import { BookCover } from '@/covers/BookCover'
 import { levelsFor, spaceComplexity, timeComplexity, TYPE_LABELS, type Level } from '@/core/labels'
-import { isTraffic, type Chapter, type KnowledgeBook } from '@/core/schema'
+import { isLandmark, isTraffic, type Chapter, type KnowledgeBook } from '@/core/schema'
 import type { Progress } from '@/data/repository'
 import { useBook, useStore } from '@/data/store'
 import { Markdown } from '@/markdown/Markdown'
 import { References, RelatedBooks } from './BookFooter'
 import { Evidence, Facts, VetNotice } from './Science'
 import { HistoryCard } from './HistoryCard'
+import { LandmarkCard } from './LandmarkCard'
 import { SidePanel, type PanelTab } from './SidePanel'
 
 const TrafficCard = lazy(() => import('./TrafficCard'))
@@ -132,6 +133,7 @@ function Reader({ book }: { book: KnowledgeBook }) {
           {book.tags.length > 0 && <div className="mt-3 flex flex-wrap gap-1.5">{book.tags.map((t) => <Link key={t} to={`/library?tag=${encodeURIComponent(t)}`} className="chip hover:text-ink">{t}</Link>)}</div>}
           <HistoryCard book={book} />
           {isTraffic(book.type) && <Suspense fallback={null}><TrafficCard book={book} /></Suspense>}
+          {isLandmark(book.type) && <LandmarkCard book={book} />}
           <VetNotice book={book} />
           <Facts book={book} />
           <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-ink-2">

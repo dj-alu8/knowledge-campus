@@ -1,17 +1,17 @@
 import { resolve, sep } from 'node:path'
 import type { Plugin } from 'vite'
 import { plainText } from '../src/core/markdown-book.ts'
-import { isHistory, isTraffic, toSummary, type KnowledgeBook } from '../src/core/schema.ts'
+import { isHistory, isLandmark, isTraffic, toSummary, type KnowledgeBook } from '../src/core/schema.ts'
 import { loadContent, type LoadedContent } from './content-loader.ts'
 
 const PREFIX = '\0virtual:kc/'
-const packed = (b: KnowledgeBook) => isHistory(b.type) || isTraffic(b.type)
+const packed = (b: KnowledgeBook) => isHistory(b.type) || isTraffic(b.type) || isLandmark(b.type)
 
 /**
  * virtual:kc/assets            書籍圖片的網址
  * virtual:kc/<zh|en>/index     書目摘要 + 每本書的 lazy loader
  * virtual:kc/<zh|en>/book/<id> 單一書籍全文（各自成為一個 chunk）
- * virtual:kc/<zh|en>/pack/<type> 同一種歷史或交通資料的全文；條目短而多，合成一個 chunk
+ * virtual:kc/<zh|en>/pack/<type> 同一種歷史、交通或景觀資料的全文；條目短而多，合成一個 chunk
  * virtual:kc/history           歷史地圖的地區與播放設定
  * virtual:kc/traffic           交通圖鑑的國家、標誌語意與全球資料
  * virtual:kc/<zh|en>/fulltext  全文搜尋索引，第一次搜尋時才載入

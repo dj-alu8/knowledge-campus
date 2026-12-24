@@ -8,7 +8,11 @@ metadata:
   applications: ["Machine translation","Large language models","Image and speech processing","Protein structure prediction"]
 relationships:
   neural-network: { note: "Fully connected layers remain beside the attention" }
+  word-embedding: { note: "The inputs are word vectors" }
+  residual-network: { note: "Every sublayer has a residual connection" }
   backpropagation: { note: "Residual connections carry gradients through many layers" }
+  bert: { note: "Encoder only, good at understanding" }
+  gpt: { note: "Decoder only, good at generating text" }
   hash-table: { note: "Query, key and value resemble a table lookup" }
 ---
 
@@ -174,14 +178,14 @@ With the mask, the first position sees only itself, so its output is its own val
 
 ## Origins
 
-In 2014 Bahdanau and others added attention to a translation model, so that while producing each word it could look back at different places in the source. It still used a recurrent network. The 2017 paper removed the recurrence and kept only the attention.
+In 2014 Bahdanau and others added attention to a translation model, so that while producing each word it could look back at different places in the source. It still used a [[recurrent-neural-network|recurrent network]]. The 2017 paper removed the recurrence and kept only the attention.
 
 ## Three forms
 
 | Form | Can see | Typical use |
 | --- | --- | --- |
-| Encoder only | Text on both sides | Classification, vectors for search |
-| Decoder only | Earlier text only | Language models that generate text |
+| Encoder only, such as [[bert|BERT]] | Text on both sides | Classification, vectors for search |
+| Decoder only, such as [[gpt|GPT]] | Earlier text only | Language models that generate text |
 | Encoder and decoder | The whole source and the output so far | Translation |
 
 ## Fluent does not mean correct
@@ -191,4 +195,5 @@ A language model learns what kind of text usually comes next, and may write some
 ## What to read next
 
 - [[backpropagation|Backpropagation]]: how these matrices are learned.
-- [[convolutional-neural-network|Convolutional neural networks]]: another approach to images.
+- [[gpt|GPT and large language models]]: how it generates text.
+- [[vision-transformer|Vision Transformers]]: the same method applied to images.

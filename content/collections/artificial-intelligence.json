@@ -5,7 +5,7 @@
   "icon": "🧠",
   "description": "機器學習、深度學習與推理。",
   "color": "#a34f6f",
-  "domain": "人工智慧",
+  "domain": "電腦科學",
   "order": 70,
   "shelves": [
     {
@@ -18,6 +18,24 @@
       "id": "artificial-intelligence/deep-learning",
       "name": "深度學習",
       "englishName": "Deep Learning",
+      "description": ""
+    },
+    {
+      "id": "artificial-intelligence/vision-multimodal",
+      "name": "視覺與多模態",
+      "englishName": "Vision & Multimodal",
+      "description": ""
+    },
+    {
+      "id": "artificial-intelligence/language-models",
+      "name": "語言模型",
+      "englishName": "Language Models",
+      "description": ""
+    },
+    {
+      "id": "artificial-intelligence/generative-models",
+      "name": "生成模型",
+      "englishName": "Generative Models",
       "description": ""
     },
     {
