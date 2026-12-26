@@ -26,6 +26,8 @@
 
 本機帳號：`build/vite-plugin-accounts.ts` 讓 `vite` 與 `vite preview` 提供 `/api/*`，資料由 `build/account-store.ts` 寫入 `.campus-accounts/`（可用 `CAMPUS_ACCOUNTS_DIR` 指定，e2e 用暫存資料夾）。`src/data/index.ts` 在啟動時查詢登入狀態：已登入時個人資料改用 `RemoteUserDataRepository`，否則用 Dexie。靜態網站沒有 API，自動維持訪客模式。登入、登出會重新載入頁面。
 
+自架主機：`server/main.ts` 是正式環境的帳號伺服器與管理指令，與本機共用 `accountMiddleware`，差別只在選項（不開放註冊、`Secure` cookie、信任 Caddy 的 `X-Forwarded-For`）；登入次數限制在 `build/login-limit.ts`。`deploy/deploy.sh` 建置並部署。主機 IP、網址與金鑰一律由參數提供，不寫進 repo。
+
 ## 不可破壞的規則
 
 - Knowledge ID 永久且唯一。改名只改 `title` 或 `slug`，收藏、筆記與關聯都以 `id` 參照。
@@ -72,7 +74,7 @@
 - **標誌圖檔**：只能由 `scripts/traffic/download.mjs` 下載到 `public/traffic/signs/`，並在 `assets.json` 留下作者與授權；自繪的圖一律標示「示意圖」。不要調快下載間隔。
 - **測驗題**：`src/atlas/quiz.ts` 由已查證的資料自動出題；作答紀錄存在使用者資料的 `quiz`。
 - **Linux 核心書籍**：`linux-*` 固定在 v7.4（`linux-cfs` 為 v6.5），連結與摘錄必須能以 `scripts/linux/verify-source.mjs` 對照原始碼，格式見 `CONTENT_GUIDE.md`「Linux 核心原始碼」。
-- **互動實驗室**：`/laboratory` 自動列出所有動畫外掛。
+- **互動實驗室**：`/laboratory` 自動列出所有動畫外掛，依使用它的書所在的館藏與書架分類（`src/viz/catalog.ts`，以書的第一個 `categoryIds` 為準），不另外維護分類。
 - **封面圖樣**：`src/covers/generate.ts` 的 `MOTIFS`，只能使用傳入的亂數，結果必須固定。
 
 ## 完成前

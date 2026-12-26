@@ -81,3 +81,15 @@ test('既有的演算法館藏不受影響', async ({ page }) => {
   await expect(page.getByRole('region', { name: '圖論', exact: true }).getByRole('button').first()).toBeVisible()
   await playViz(page, 'quick-sort')
 })
+
+test('互動實驗室：依類別分類與篩選', async ({ page }) => {
+  await page.goto('/#/laboratory')
+  const list = page.getByTestId('experiments')
+  await expect(list.getByRole('heading', { name: '排序' })).toBeVisible()
+  await page.getByRole('group', { name: '類別' }).getByRole('button', { name: /作業系統/ }).click()
+  await expect(list.getByRole('heading', { level: 2 })).toHaveCount(1)
+  await expect(page).toHaveURL(/c=operating-system/)
+  await list.getByRole('link').first().click()
+  await page.goBack()
+  await expect(list.getByRole('heading', { level: 2 })).toHaveCount(1)
+})
