@@ -1,6 +1,6 @@
 /** 各 Knowledge Type 的預設章節模板；可自由增刪，未填寫的章節不會阻擋發布。 */
 import { tr } from './i18n.ts'
-import { HISTORY_LEVELS, LANDMARK_LEVELS, SCIENCE_LEVELS, TRAFFIC_LEVELS } from './labels.ts'
+import { FAMILIES } from './families.ts'
 import type { Chapter, KnowledgeType } from './schema.ts'
 
 const c = (id: string, title: string, level: number, headings: string[]): Chapter => ({
@@ -13,17 +13,16 @@ const generic = (middle: Chapter[]): Chapter[] => [
   c('beyond', tr('延伸學習', 'Beyond'), 6, [tr('實務應用', 'Practical applications'), tr('常見誤解', 'Common misconceptions'), tr('延伸閱讀', 'Further reading')]),
 ]
 
-const SCIENCE_IDS = ['thirty-seconds', 'everyday', 'science', 'research', 'further-reading']
+/** 依家族的層次建立章節；章節 ID 與名稱都來自家族登記處，因此與內建資料產生器一致 */
+const layered = (family: 'science' | 'history' | 'traffic' | 'landmark', headings: string[][]): Chapter[] => FAMILIES[family].levels.map((l, i) => c(l.id, l.name, l.level, headings[i]))
 /** 自然科學類共用五層結構，各類型只需指定第 2–4 層的小節 */
 const science = (everyday: string[], principle: string[], research: string[]): Chapter[] => {
   const headings = [
     [tr('一句話核心', 'In one sentence'), tr('最值得記住的重點', 'The point to remember')], everyday, principle, research,
     [tr('常見迷思', 'Common myths'), tr('延伸問題', 'Further questions')],
   ]
-  return SCIENCE_LEVELS.map((l, i) => c(SCIENCE_IDS[i], l.name, l.level, headings[i]))
+  return layered('science', headings)
 }
-/** 歷史類共用五層結構；章節 ID 與內建史料產生器一致 */
-export const HISTORY_CHAPTER_IDS = ['thirty-seconds', 'background', 'course', 'analysis', 'explore'] as const
 const history = (course: string[]): Chapter[] => {
   const headings = [
     [tr('一句話摘要', 'In one sentence'), tr('歷史重要性', 'Why it matters')],
@@ -32,13 +31,12 @@ const history = (course: string[]): Chapter[] => {
     [tr('直接與間接原因', 'Direct and indirect causes'), tr('短期與長期影響', 'Short- and long-term effects'), tr('不同歷史觀點', 'Competing interpretations'), tr('史料限制', 'Limits of the sources')],
     [tr('同時期其他地區', 'Elsewhere at the same time'), tr('原始史料', 'Primary sources')],
   ]
-  return HISTORY_LEVELS.map((l, i) => c(HISTORY_CHAPTER_IDS[i], l.name, l.level, headings[i]))
+  return layered('history', headings)
 }
-/** 交通類的結構化資料在 metadata，章節只放補充說明；章節 ID 與內建資料產生器一致 */
-export const TRAFFIC_CHAPTER_IDS = ['at-a-glance', 'what-to-do', 'rules', 'around-the-world', 'sources'] as const
+/** 交通類的結構化資料在 metadata，章節只放補充說明 */
 const traffic = (glance: string[], action: string[], rules: string[]): Chapter[] => {
   const headings = [glance, action, rules, [tr('與其他國家的差異', 'How other countries differ')], [tr('官方依據', 'Official basis'), tr('尚未確認之處', 'What is still unconfirmed')]]
-  return TRAFFIC_LEVELS.map((l, i) => c(TRAFFIC_CHAPTER_IDS[i], l.name, l.level, headings[i]))
+  return layered('traffic', headings)
 }
 const exceptions = tr('例外', 'Exceptions'), scope = tr('適用範圍', 'Scope')
 const observe = tr('你可能看過', 'You may have seen'), why = tr('為什麼會這樣', 'Why it happens')
@@ -95,13 +93,13 @@ export const CHAPTER_TEMPLATES: Record<KnowledgeType, Chapter[]> = {
   'road-marking': traffic([tr('標線含義', 'Meaning')], [tr('可以跨越嗎？', 'May you cross it?'), tr('可以停車嗎？', 'May you park?')], [scope, exceptions]),
   'traffic-rule': traffic([tr('規定內容', 'The rule')], [tr('駕駛該做什麼', 'What drivers should do')], [scope, exceptions]),
   'traffic-regulation': traffic([tr('這個版本是什麼', 'About this version')], [tr('主要變更', 'Main changes')], [scope]),
-  landmark: [
-    c('overview', LANDMARK_LEVELS[0].name, 1, [tr('在哪裡、是什麼', 'Where and what it is')]),
-    c('origin', LANDMARK_LEVELS[1].name, 2, [tr('形成過程或建造經過', 'How it formed or was built'), tr('後來的變化', 'What changed later')]),
-    c('highlights', LANDMARK_LEVELS[2].name, 3, [tr('特色', 'Highlights')]),
-    c('notes', LANDMARK_LEVELS[3].name, 4, [tr('爭議與未解問題', 'Debates and open questions')]),
-    c('explore', LANDMARK_LEVELS[4].name, 5, [tr('相關景點與歷史', 'Related places and history')]),
-  ],
+  landmark: layered('landmark', [
+    [tr('在哪裡、是什麼', 'Where and what it is')],
+    [tr('形成過程或建造經過', 'How it formed or was built'), tr('後來的變化', 'What changed later')],
+    [tr('特色', 'Highlights')],
+    [tr('爭議與未解問題', 'Debates and open questions')],
+    [tr('相關景點與歷史', 'Related places and history')],
+  ]),
   'quiz-question': [c('explanation', tr('解說', 'Explanation'), 1, [tr('為什麼是這個答案', 'Why this is the answer')])],
   'scientific-research': science([tr('研究問題', 'Research question'), tr('為什麼重要', 'Why it matters')], [tr('方法', 'Method'), tr('結果', 'Results')], [tr('限制', 'Limitations'), open]),
 }

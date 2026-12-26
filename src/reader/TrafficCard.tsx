@@ -7,12 +7,11 @@ import { Disclaimer, Source, Status } from '@/atlas/common'
 import { Flag, MarkingFigure, SignImage } from '@/atlas/figures'
 import { useTraffic } from '@/atlas/useTraffic'
 import { tr } from '@/core/i18n'
-import { isTraffic, type KnowledgeBook } from '@/core/schema'
+import type { KnowledgeBook } from '@/core/schema'
 import { MARKING_GROUP_LABELS, PERMISSION_LABELS, RULE_TOPIC_LABELS, SIDE_LABELS, SIGN_CATEGORY_LABELS, SIGN_COLOR_LABELS, SIGN_SHAPE_LABELS, type SignMetadata } from '@/core/traffic'
 
 export default function TrafficCard({ book }: { book: KnowledgeBook }) {
   const ix = useTraffic()
-  if (!isTraffic(book.type)) return null
   const m = book.metadata as SignMetadata
   const country = ix.countryByCode.get(m.countryCode ?? '')
   // 草稿不在索引中，仍以書本自己的資料顯示圖形

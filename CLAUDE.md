@@ -2,7 +2,7 @@
 
 純前端的個人知識庫：React 19、TypeScript、Vite、Tailwind 4、Dexie、Zod。介面與內建書籍有繁體中文（預設）與英文兩種語言。
 
-開始前先讀 `IMPLEMENTATION_PLAN.md` 了解進度；完成一個階段後更新它。
+開始前先讀 `IMPLEMENTATION_PLAN.md` 了解進度；完成一個階段後更新它。專案用語見 `GLOSSARY.md`。
 
 ## 新增一本書（例如「新增 Tarjan's Algorithm」）
 
@@ -52,6 +52,10 @@
 
 ## 擴充點
 
+- **知識家族**：`src/core/families.ts` 是閱讀層次、預設書架、不翻譯欄位與是否有結構化欄位的唯一來源；`structured: true` 的家族要在 `src/studio/FamilyFields.tsx` 補表單、在 `src/reader/FamilyCard.tsx` 補資料卡，缺少時型別檢查會失敗。不要在頁面裡用 `isHistory`、`isTraffic`、`isLandmark` 判斷共通行為。表單用 `src/studio/metadata.tsx` 的 `metaFields`。
+- **內建資料產生器**：讀檔、錯誤回報與書籍外殼共用 `build/generator.ts`（`openSource`、`toEntry`）。內容有錯時記錄並略過，不可丟出例外。
+- **網址狀態**：查詢參數一律用 `useUrlState()`（`src/app/url.ts`），不要直接呼叫 `setParams`；新值取決於舊值時傳入函式。博物館與平行歷史是把本機狀態延後寫入網址，另外處理。
+- **地圖頁**：用 `src/history/MapFrame.tsx` 的 `MapFrame`、`MapPanel`、`PanelBelow`，載入、縮放按鈕與面板都在裡面。移動地圖直接呼叫 `fit`，不需要等待或計時。博物館選到什麼由 `src/history/selection.ts` 決定。
 - **建築**：`models.tsx` 加模型，`buildings.ts` 加一筆。footprint 不可重疊，深度排序依賴它。
 - **館藏**：`content/collections/<id>.json`。`domain`（英文版在 `<id>.en.json`）相同的館藏會自動收成一大類，例如「電腦科學」；分組邏輯在 `src/library/domains.ts`。
 - **動畫**：`src/viz/plugins/<id>.ts` 以 `definePlugin` 匯出，會自動載入；書籍以 `visualization: {pluginId, chapterId}` 引用。演算法必須真的執行並用 recorder 留下步驟，不可寫死。新的畫面型態才需要動 `renderers/`。外掛共用的工具放 `src/viz/shared.ts`（不可放在 `plugins/`，否則會被當成外掛），新外掛要加進 `tests/unit/viz-plugins.test.ts` 並對照參考實作。
@@ -61,9 +65,10 @@
 - **貓咪插圖**：書中的 `cat-figure` 區塊（`src/markdown/CatFigures.tsx`），外觀只能用 `FIGURE_LOOKS` 白名單；新增外觀加在 `src/cats/look.ts`，不要改 `LOOKS`（會改變既有封面）。
 - **世界歷史博物館**：`src/history/`。歷史資料就是書，時間與空間放在 `metadata`（`src/core/history.ts` 定義格式）；內建資料寫在 `content/history/*.yaml`，由 `build/history-content.ts` 產生中英文書籍，格式見 `CONTENT_GUIDE.md`「歷史資料」。時間查詢一律經過 `engine.ts` 的 `HistoryIndex`。
 - **歷史疆界**：`scripts/history/` 離線產生 `public/history/`（流程：`download` → `build-boundaries` → `build-names` → `build-base` → `relief.py`；下載快取在 `.geo-cache/`）。疆界只能是有來源的年份版本，不得內插，也不得用現代國界代替。
-- **知識地圖圖層**：`src/atlas/layers.ts` 的 `ATLAS_LAYERS`。主題式圖層提供主題、圖例、面板與比較設定，地圖本身（`src/history/MapCanvas.tsx`）共用。
+- **知識地圖圖層**：`src/atlas/layers.ts` 的 `ATLAS_LAYERS`。主題式圖層提供主題、圖例、面板與比較設定，地圖本身（`src/history/MapCanvas.tsx`）共用，歷史專用的內容放在 `history` 屬性。
 - **交通資料**：也是書，欄位在 `metadata`（`src/core/traffic.ts`）；內建資料寫在 `content/traffic/`，由 `build/traffic-content.ts` 產生中英文書籍，格式見 `CONTENT_GUIDE.md`「交通資料」。查詢一律經過 `src/atlas/engine.ts` 的 `TrafficIndex`。沒有官方來源的一律 `pending`，不得猜測；各州或省不同的規則不寫成全國規則。
 - **世界景觀**：也是書（類型 `landmark`），欄位在 `metadata`（`src/core/landmark.ts`）；內建資料寫在 `content/landmarks/`，由 `build/landmark-content.ts` 產生中英文書籍，格式見 `CONTENT_GUIDE.md`「景觀景點」。修改後執行 `node scripts/landmarks/verify.mjs`。照片在 `scripts/landmarks/photo-picks.json` 選，由 `photos.mjs` 下載並記錄授權；只用確認過地點的自由授權照片。地圖在 `src/atlas/LandmarksPage.tsx`；其他圖層要在地圖上放標記時，提供符合 `MapItem`（`src/history/markers.ts`）的資料與 `pin`。
+- **Commons 下載**：腳本共用 `scripts/lib/commons.ts`（重試、檔案資訊、授權判斷）；下載間隔由各腳本決定，不要調快。
 - **標誌圖檔**：只能由 `scripts/traffic/download.mjs` 下載到 `public/traffic/signs/`，並在 `assets.json` 留下作者與授權；自繪的圖一律標示「示意圖」。不要調快下載間隔。
 - **測驗題**：`src/atlas/quiz.ts` 由已查證的資料自動出題；作答紀錄存在使用者資料的 `quiz`。
 - **Linux 核心書籍**：`linux-*` 固定在 v7.4（`linux-cfs` 為 v6.5），連結與摘錄必須能以 `scripts/linux/verify-source.mjs` 對照原始碼，格式見 `CONTENT_GUIDE.md`「Linux 核心原始碼」。

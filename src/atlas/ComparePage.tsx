@@ -1,11 +1,11 @@
 /** 比較 2 到 6 個國家：國家、標誌、號誌、標線四種模式，不同的地方會標示出來。 */
 import { X } from 'lucide-react'
 import { useMemo, useState, type ReactNode } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { Link } from 'react-router'
 import { useTitle } from '@/app/ui'
+import { useUrlState } from '@/app/url'
 import { tr } from '@/core/i18n'
 import { PERMISSION_LABELS, ROAD_CLASSES, ROAD_CLASS_LABELS, SIDE_LABELS, SIGNAL_KINDS, SIGNAL_KIND_LABELS, SIGN_COLOR_LABELS, SIGN_SHAPE_LABELS, SIGN_STANDARD_LABELS, TRAITS, type SignalKind, type Trait } from '@/core/traffic'
-import { liveParams } from '@/history/useHistory'
 import { SignalPlayer } from './blocks'
 import { Status, TrafficFrame } from './common'
 import type { TrafficCountry, TrafficIndex } from './engine'
@@ -22,12 +22,11 @@ const JOIN = tr('、', ', ')
 export default function ComparePage() {
   useTitle(tr('比較各國交通', 'Compare traffic'))
   const ix = useTraffic()
-  const [params, setParams] = useSearchParams()
+  const { params, set } = useUrlState()
   const [onlyDiff, setOnlyDiff] = useState(false)
   const mode: Mode = (params.get('mode') ?? '') in MODES ? (params.get('mode') as Mode) : 'country'
   const asked = (params.get('c') ?? 'TWN,JPN,GBR').split(',')
   const chosen = [...new Set(asked)].flatMap((c) => ix.countryByCode.get(c) ?? []).slice(0, MAX)
-  const set = (patch: Record<string, string>) => setParams(() => { const n = liveParams(); for (const [k, v] of Object.entries(patch)) n.set(k, v); return n }, { replace: true })
   const setCodes = (codes: string[]) => set({ c: codes.join(',') })
 
   const semantics = useMemo(() => ix.semanticsWith(2), [ix])

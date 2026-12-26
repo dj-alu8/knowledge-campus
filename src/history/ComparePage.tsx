@@ -10,7 +10,8 @@ import { YearInput } from './Controls'
 import { isConflictEvent, lanes, type HistoryEntity } from './engine'
 import { regionName, spanOf, typeOf } from './panels'
 import { clampDomain, DEFAULT_DOMAIN, THIS_YEAR, ticks, zoomDomain, type Domain } from './Timeline'
-import { stillAt, useHistoryIndex } from './useHistory'
+import { stillAt } from '@/app/url'
+import { useHistoryIndex } from './useHistory'
 
 const DEFAULT = ['taiwan', 'japan', 'china', 'europe']
 const LANE = 26

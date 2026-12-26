@@ -1,6 +1,6 @@
 /** 交通號誌模擬器。 */
 import { useTitle } from '@/app/ui'
-import { useSearchParams } from 'react-router'
+import { useUrlState } from '@/app/url'
 import { tr } from '@/core/i18n'
 import { SIGNAL_KINDS, SIGNAL_KIND_LABELS, type SignalKind } from '@/core/traffic'
 import { SignalPlayer } from './blocks'
@@ -11,7 +11,7 @@ import { useTraffic } from './useTraffic'
 export default function SignalsPage() {
   useTitle(tr('交通號誌模擬器', 'Traffic Signal Simulator'))
   const ix = useTraffic()
-  const [params, setParams] = useSearchParams()
+  const { params, set } = useUrlState()
   const codes = [...new Set(ix.signals.map((s) => s.code))]
   const code = codes.includes(params.get('c') ?? '') ? params.get('c')! : (codes[0] ?? '')
   const kinds = SIGNAL_KINDS.filter((k) => ix.signals.some((s) => s.code === code && s.meta.kind === k))
@@ -19,7 +19,7 @@ export default function SignalsPage() {
   const signals = ix.signals.filter((s) => s.code === code && s.meta.kind === kind)
   const absent = SIGNAL_KINDS.filter((k) => !kinds.includes(k))
   const others = ix.signals.filter((s) => s.meta.kind === kind && s.code !== code)
-  const go = (c: string, k = kind) => setParams({ c, ...(k ? { kind: k } : {}) }, { replace: true })
+  const go = (c: string, k = kind) => set({ c, kind: k })
   return (
     <TrafficFrame crumb={tr('號誌', 'Signals')} title={tr('交通號誌模擬器', 'Traffic Signal Simulator')} intro={tr('選擇國家與號誌種類，逐步查看每一種燈號的意思與駕駛人該做的事。', 'Pick a country and a type of signal, then step through what each light means and what to do.')}>
       <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label={tr('國家', 'Country')}>{codes.map((c) => <button key={c} type="button" className="btn" aria-pressed={c === code} onClick={() => go(c)}>{ix.countryByCode.get(c)?.name ?? c}</button>)}</div>

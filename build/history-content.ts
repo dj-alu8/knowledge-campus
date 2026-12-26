@@ -3,12 +3,13 @@
  * 中英文寫在同一筆，因此產生中文版 KnowledgeBook 的同時也產生英文版 BookTranslation。
  * 地區（regions.yaml）與歷史播放（tours.yaml）是地圖專用的設定，不是書。
  */
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { parse } from 'yaml'
 import { z } from 'zod'
+import { openSource, toEntry, wikidataUrl, wikipediaUrl, type GeneratedEntry, type GenerationError, type Pair } from './generator.ts'
 import { HISTORY_COLLECTION, historyShelf, parseHistoryDate, regionSchema, tourSchema, type Region, type Tour } from '../src/core/history.ts'
-import { formatIssues, type KnowledgeBook, type KnowledgeType, type RelationType } from '../src/core/schema.ts'
+import { FAMILIES } from '../src/core/families.ts'
+import { type KnowledgeBook, type KnowledgeType, type RelationType } from '../src/core/schema.ts'
 
 const TYPE_OF_FILE: Record<string, KnowledgeType> = {
   events: 'historical-event', people: 'historical-person', polities: 'historical-polity', periods: 'historical-period', places: 'historical-place', routes: 'historical-route',
@@ -61,78 +62,57 @@ const TAGS: Partial<Record<KnowledgeType, [string, string]>> = {
 const firstSentence = (s: string, stop: RegExp) => s.split(stop)[0]
 
 export interface HistoryContent {
-  entries: { book: KnowledgeBook; en: unknown }[]
+  entries: GeneratedEntry[]
   regions: Region[]
   tours: Tour[]
-  errors: { where: string; message: string }[]
+  errors: GenerationError[]
 }
 
 export function loadHistory(root: string): HistoryContent {
-  const dir = join(root, 'content/history')
-  const errors: HistoryContent['errors'] = []
-  if (!existsSync(dir)) return { entries: [], regions: [], tours: [], errors }
-  const read = (name: string): unknown[] => {
-    const file = join(dir, `${name}.yaml`)
-    if (!existsSync(file)) return []
-    try {
-      return (parse(readFileSync(file, 'utf8')) as unknown[] | null) ?? []
-    } catch (e) {
-      errors.push({ where: `history/${name}.yaml`, message: e instanceof Error ? e.message : String(e) })
-      return []
-    }
-  }
-  const list = <T>(name: string, schema: z.ZodType<T>): T[] =>
-    read(name).flatMap((raw) => {
-      const r = schema.safeParse(raw)
-      if (r.success) return [r.data]
-      formatIssues(r.error).forEach((m) => errors.push({ where: `history/${name}.yaml#${(raw as { id?: string }).id ?? '?'}`, message: m }))
-      return []
-    })
+  const source = openSource(root, 'history')
+  const { errors, fail } = source
+  if (!source.exists) return { entries: [], regions: [], tours: [], errors }
+  const list = <T>(name: string, schema: z.ZodType<T>): T[] => source.list(`${name}.yaml`, schema)
 
   const regions = list('regions', regionSchema as z.ZodType<Region>)
   const tours = list('tours', tourSchema as z.ZodType<Tour>)
   const known = new Set(['regions', 'tours', 'details', 'stages', ...Object.keys(TYPE_OF_FILE)])
-  for (const f of readdirSync(dir).filter((x) => x.endsWith('.yaml'))) if (!known.has(f.slice(0, -5))) errors.push({ where: `history/${f}`, message: `不認得的檔名；可用：${[...known].join('、')}` })
+  for (const f of source.files()) if (!known.has(f.slice(0, -5))) fail(f, `不認得的檔名；可用：${[...known].join('、')}`)
 
   const all: Entry[] = Object.keys(TYPE_OF_FILE).flatMap((name) => list(name, entrySchema as unknown as z.ZodType<z.infer<typeof entrySchema>>).map((e) => ({ ...e, type: (e.t as KnowledgeType) ?? TYPE_OF_FILE[name] })))
   const byId = new Map(all.map((e) => [e.id, e]))
   for (const { id, ...detail } of list('details', detailSchema)) {
     const target = byId.get(id)
     const taken = target && Object.keys(detail).filter((k) => target[k as keyof typeof detail])
-    if (!target || taken!.length) errors.push({ where: `history/details.yaml#${id}`, message: target ? `欄位已經寫在原本的條目：${taken!.join('、')}` : '找不到這個條目' })
+    if (!target || taken!.length) fail(`details.yaml#${id}`, target ? `欄位已經寫在原本的條目：${taken!.join('、')}` : '找不到這個條目')
     else Object.assign(target, detail)
   }
-  const stagesFile = join(dir, 'stages.yaml')
-  const parsedStages = stagesSchema.safeParse(existsSync(stagesFile) ? (parse(readFileSync(stagesFile, 'utf8')) ?? {}) : {})
-  const stages = parsedStages.success ? parsedStages.data : {}
-  if (!parsedStages.success) formatIssues(parsedStages.error).forEach((message) => errors.push({ where: 'history/stages.yaml', message }))
+  const stages = source.check(stagesSchema, source.read('stages.yaml') ?? {}, 'stages.yaml') ?? {}
   for (const [id, rows] of Object.entries(stages)) {
-    const where = `history/stages.yaml#${id}`
-    if (byId.get(id)?.type !== 'historical-place') errors.push({ where, message: '找不到這個地點' })
+    const where = `stages.yaml#${id}`
+    if (byId.get(id)?.type !== 'historical-place') fail(where, '找不到這個地點')
     let last = -Infinity
     for (const [from, to] of rows) {
       const a = parseHistoryDate(from)?.year, b = to === null ? Infinity : parseHistoryDate(to)?.year
-      if (a === undefined || b === undefined) errors.push({ where, message: `年代格式不正確：${from}–${to}` })
-      else if (a < last || b < a) errors.push({ where, message: `沿革必須依時間排序且不重疊：${from}–${to}` })
+      if (a === undefined || b === undefined) fail(where, `年代格式不正確：${from}–${to}`)
+      else if (a < last || b < a) fail(where, `沿革必須依時間排序且不重疊：${from}–${to}`)
       last = b ?? last
     }
   }
   if (errors.some((e) => e.where.startsWith('history/stages.yaml'))) for (const id of Object.keys(stages)) delete stages[id]
-  const verifiedFile = join(dir, 'verified.json')
-  const verified: Record<string, Verified> = existsSync(verifiedFile) ? JSON.parse(readFileSync(verifiedFile, 'utf8')) : {}
+  const verified = (source.read('verified.json') ?? {}) as Record<string, Verified>
   const indexFile = join(root, 'public/history/boundaries/index.json')
   const boundaryNames = new Set<string>(existsSync(indexFile) ? (JSON.parse(readFileSync(indexFile, 'utf8')) as { names: { n: string }[] }).names.map((n) => n.n) : [])
   const regionIds = new Set(regions.map((r) => r.id))
 
-  for (const r of regions) for (const x of [...r.neighbors, ...(r.parent ? [r.parent] : [])]) if (!regionIds.has(x)) errors.push({ where: `history/regions.yaml#${r.id}`, message: `地區不存在：${x}` })
+  for (const r of regions) for (const x of [...r.neighbors, ...(r.parent ? [r.parent] : [])]) if (!regionIds.has(x)) fail(`regions.yaml#${r.id}`, `地區不存在：${x}`)
   for (const t of tours) {
-    for (const x of t.highlight) if (!boundaryNames.has(x)) errors.push({ where: `history/tours.yaml#${t.id}`, message: `疆界資料沒有這個名稱：${x}` })
-    for (const c of t.captions) if (c.entity && !byId.has(c.entity)) errors.push({ where: `history/tours.yaml#${t.id}`, message: `找不到歷史資料：${c.entity}` })
+    for (const x of t.highlight) if (!boundaryNames.has(x)) fail(`tours.yaml#${t.id}`, `疆界資料沒有這個名稱：${x}`)
+    for (const c of t.captions) if (c.entity && !byId.has(c.entity)) fail(`tours.yaml#${t.id}`, `找不到歷史資料：${c.entity}`)
   }
 
   const entries = all.map((e) => {
-    const where = `history#${e.id}`
-    const need = (ok: boolean, message: string) => ok || errors.push({ where, message })
+    const need = (ok: boolean, message: string) => ok || fail(`#${e.id}`, message)
     for (const x of e.in) need(regionIds.has(x) || x.startsWith('country-'), `地區不存在：${x}`)
     for (const x of e.geo) need(boundaryNames.has(x), `疆界資料沒有這個名稱：${x}`)
     for (const x of [...e.pol, ...e.civ, ...e.who]) need(byId.has(x), `找不到歷史資料：${x}`)
@@ -143,9 +123,9 @@ export function loadHistory(root: string): HistoryContent {
   return { entries, regions, tours, errors }
 }
 
-function build(e: Entry, v: Verified | undefined, byId: Map<string, Entry>, regions: Region[], stages?: Stages): { book: KnowledgeBook; en: unknown } {
+function build(e: Entry, v: Verified | undefined, byId: Map<string, Entry>, regions: Region[], stages?: Stages): GeneratedEntry {
   const relationships: KnowledgeBook['relationships'] = []
-  const relEn: Record<string, { note?: string }> = {}
+  const relEn: Record<string, { note?: string; perspective?: string }> = {}
   const seen = new Set<string>()
   const relate = (type: string, x: z.infer<typeof relation>) => {
     const r = typeof x === 'string' ? { to: x } : x
@@ -158,11 +138,12 @@ function build(e: Entry, v: Verified | undefined, byId: Map<string, Entry>, regi
   // 已有更明確關聯（創立者、統治者等）的人物不再重複列為「相關」
   for (const x of e.who) if (!relationships.some((r) => r.targetId === x)) relate('related', x)
 
-  const chapters: { id: string; level: number; zh: [string, string]; en: [string, string] }[] = []
-  const add = (id: string, level: number, zhTitle: string, enTitle: string, zh: string, en: string) => zh.trim() && chapters.push({ id, level, zh: [zhTitle, zh.trim()], en: [enTitle, en.trim()] })
-  add('thirty-seconds', 1, '30 秒認識', '30-Second Overview', e.s, e.S)
-  add('background', 2, '歷史背景', 'Background', e.b ?? '', e.B ?? '')
-  add('course', 3, '詳細歷程', 'What Happened', e.h ?? '', e.H ?? '')
+  const chapters: { id: string; level: number; title: Pair; text: Pair }[] = []
+  const add = (id: string, level: number, zhTitle: string, enTitle: string, zh: string, en: string) => zh.trim() && chapters.push({ id, level, title: [zhTitle, enTitle], text: [zh.trim(), en.trim()] })
+  const [glance, background, course, analysis, explore] = FAMILIES.history.levels.map((l) => (zh: string, en: string) => add(l.id, l.level, l.zh, l.en, zh, en))
+  glance(e.s, e.S)
+  background(e.b ?? '', e.B ?? '')
+  course(e.h ?? '', e.H ?? '')
   if (stages) add('stages', 3, '各時期沿革', 'Through the Ages',
     stages.map((x) => `- **${yearZh(x[0])}${x[1] === null ? '至今' : `至${yearZh(x[1])}`}**：${x[2]}`).join('\n'),
     stages.map((x) => `- **${yearEn(x[0])} – ${x[1] === null ? 'present' : yearEn(x[1])}**: ${x[3]}`).join('\n'))
@@ -170,9 +151,9 @@ function build(e: Entry, v: Verified | undefined, byId: Map<string, Entry>, regi
   const HEAD = { r: ['影響', 'Impact'], v: ['不同觀點', 'Different views'], dis: ['爭議', 'Disputes'], u: ['年代說明', 'About the dates'] } as const
   const UP = { r: 'R', v: 'V', dis: 'DIS', u: 'U' } as const
   const end = (s: string, dot: string) => (/[。.!！?？]$/.test(s) ? s : s + dot)
-  add('analysis', 4, '深入分析', 'Analysis', parts.map((k) => `### ${HEAD[k][0]}\n\n${end(e[k]!, '。')}`).join('\n\n'), parts.map((k) => `### ${HEAD[k][1]}\n\n${end(e[UP[k]]!, '.')}`).join('\n\n'))
+  analysis(parts.map((k) => `### ${HEAD[k][0]}\n\n${end(e[k]!, '。')}`).join('\n\n'), parts.map((k) => `### ${HEAD[k][1]}\n\n${end(e[UP[k]]!, '.')}`).join('\n\n'))
   const links = [...new Set([...relationships.map((r) => r.targetId!), ...e.pol, ...e.civ])].filter((x) => byId.has(x))
-  add('explore', 5, '延伸探索', 'Explore Further', links.map((x) => `- [[${x}|${byId.get(x)!.zh}]]`).join('\n'), links.map((x) => `- [[${x}|${byId.get(x)!.en}]]`).join('\n'))
+  explore(links.map((x) => `- [[${x}|${byId.get(x)!.zh}]]`).join('\n'), links.map((x) => `- [[${x}|${byId.get(x)!.en}]]`).join('\n'))
 
   const [start, finish] = e.d
   const metadata: Record<string, unknown> = {
@@ -188,25 +169,17 @@ function build(e: Entry, v: Verified | undefined, byId: Map<string, Entry>, regi
   const references: KnowledgeBook['references'] = [...(e.refs as KnowledgeBook['references'])]
   // verified 只代表「條目確實存在，且年代與 Wikidata 或維基百科條目內文相符」，不代表逐句查核
   const ok = !!(v?.dates || v?.text)
-  if (v) references.push({ title: `${e.en} (${v.q})`, source: 'Wikidata (CC0)', url: `https://www.wikidata.org/wiki/${v.q}`, verified: ok })
+  if (v) references.push({ title: `${e.en} (${v.q})`, source: 'Wikidata (CC0)', url: wikidataUrl(v.q), verified: ok })
   const page = v?.enwiki ?? e.wiki
-  if (page) references.push({ title: page, source: 'Wikipedia (CC BY-SA 4.0)', url: `https://en.wikipedia.org/wiki/${encodeURIComponent(page.replaceAll(' ', '_'))}`, verified: ok })
-  if (v?.zhwiki) references.push({ title: `維基百科：${v.zhwiki}`, source: 'Wikipedia (CC BY-SA 4.0)', url: `https://zh.wikipedia.org/wiki/${encodeURIComponent(v.zhwiki.replaceAll(' ', '_'))}`, verified: ok })
+  if (page) references.push({ title: page, source: 'Wikipedia (CC BY-SA 4.0)', url: wikipediaUrl('en', page), verified: ok })
+  if (v?.zhwiki) references.push({ title: `維基百科：${v.zhwiki}`, source: 'Wikipedia (CC BY-SA 4.0)', url: wikipediaUrl('zh', v.zhwiki), verified: ok })
 
-  const [tagZh, tagEn] = TAGS[e.type] ?? ['歷史', 'history']
+  const coreEn = firstSentence(e.S, /(?<=[.!?]) /)
   const mine = regions.filter((r) => e.in.includes(r.id))
-  const book: KnowledgeBook = {
-    id: e.id, slug: e.id, title: e.zh, englishTitle: e.en, type: e.type,
-    collectionIds: [HISTORY_COLLECTION],
-    categoryIds: [historyShelf(e.type)!, ...e.in.filter((x) => REGION_SHELVES.includes(x)).map((x) => `${HISTORY_COLLECTION}/${x}`)],
-    tags: [tagZh, ...mine.slice(0, 5).map((r) => r.name)], difficulty: 'beginner', summary: e.s, coreIdea: `${firstSentence(e.s, /[。]/)}。`, cover: {},
-    chapters: chapters.map((c) => ({ id: c.id, level: c.level, title: c.zh[0], content: c.zh[1] })),
-    metadata, relationships, references, lastReviewed: REVIEWED, status: 'published', createdAt: REVIEWED, updatedAt: REVIEWED, schemaVersion: 1,
-  }
-  const en = {
-    id: e.id, title: e.en, summary: e.S, coreIdea: /[.!?]$/.test(firstSentence(e.S, /(?<=[.!?]) /)) ? firstSentence(e.S, /(?<=[.!?]) /) : `${e.S}`,
-    tags: [tagEn, ...mine.slice(0, 5).map((r) => r.englishName)], metadata: metadataEn, relationships: relEn,
-    chapters: chapters.map((c) => ({ id: c.id, level: c.level, title: c.en[0], content: c.en[1] })),
-  }
-  return { book, en }
+  return toEntry({
+    id: e.id, type: e.type, title: [e.zh, e.en], summary: [e.s, e.S], core: [`${firstSentence(e.s, /[。]/)}。`, /[.!?]$/.test(coreEn) ? coreEn : e.S],
+    tags: [TAGS[e.type] ?? ['歷史', 'history'], ...mine.slice(0, 5).map((r): Pair => [r.name, r.englishName])],
+    collection: HISTORY_COLLECTION, shelves: [historyShelf(e.type)!, ...e.in.filter((x) => REGION_SHELVES.includes(x)).map((x) => `${HISTORY_COLLECTION}/${x}`)],
+    chapters, metadata, metadataEn, relationships, relationshipsEn: relEn, references, date: REVIEWED,
+  })
 }

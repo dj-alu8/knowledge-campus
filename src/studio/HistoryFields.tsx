@@ -12,28 +12,16 @@ import type { BookSummary, KnowledgeType } from '@/core/schema'
 import { useStore } from '@/data/store'
 import { isGeoJson, parseGeoJson } from '@/history/geojson'
 import { Field } from './fields'
+import { metaFields, unset, type FamilyFieldsProps } from './metadata'
 import { BookPicker } from './MarkdownEditor'
 
 const MapPicker = lazy(() => import('@/history/MapPicker'))
 type Meta = Record<string, unknown>
-interface Props { book: { id?: string; type: KnowledgeType; title: string; metadata: Meta }; patch(m: Meta): void }
 
-export function HistoryFields({ book, patch }: Props) {
+export function HistoryFields({ book, patch }: FamilyFieldsProps) {
   const meta = book.metadata as HistoryMetadata
   const [map, setMap] = useState<'point' | 'path'>()
-  const set = (values: Meta) => {
-    const next: Meta = { ...book.metadata, ...values }
-    for (const k of Object.keys(values)) if (next[k] === undefined || next[k] === '' || (Array.isArray(next[k]) && !(next[k] as unknown[]).length)) delete next[k]
-    patch(next)
-  }
-  const select = <T extends string>(label: string, key: string, options: readonly T[], names: Record<T, string>, empty: string) => (
-    <Field label={label}><select className="input" value={(book.metadata[key] as string | undefined) ?? ''} onChange={(e) => set({ [key]: e.target.value || undefined })}><option value="">{empty}</option>{options.map((o) => <option key={o} value={o}>{names[o]}</option>)}</select></Field>
-  )
-  const text = (label: string, key: string, placeholder = '', long = false) => {
-    const props = { className: `input ${long ? 'min-h-16' : ''}`, placeholder, maxLength: key === 'dateUncertainty' || key === 'disputed' || key === 'source' ? 1000 : 200, value: (book.metadata[key] as string | undefined) ?? '' }
-    return <Field label={label}>{long ? <textarea {...props} onChange={(e) => set({ [key]: e.target.value })} /> : <input {...props} onChange={(e) => set({ [key]: e.target.value })} />}</Field>
-  }
-  const unset = tr('未指定', 'Not set')
+  const { set, select, text } = metaFields(book.metadata, patch)
   const known = new Set(regions.map((r) => r.id))
   const chosen = new Set(meta.regionIds ?? [])
   const route = book.type === 'historical-route', boundary = book.type === 'historical-boundary'
@@ -53,11 +41,11 @@ export function HistoryFields({ book, patch }: Props) {
       <div className="grid gap-4 sm:grid-cols-2">
         <DateField label={boundary ? tr('適用起始', 'Valid from') : tr('開始', 'Start')} value={meta.startDate} onChange={(startDate) => set({ startDate })} />
         <DateField label={boundary ? tr('適用結束', 'Valid to') : tr('結束（可留空）', 'End (optional)')} value={meta.endDate} onChange={(endDate) => set({ endDate })} />
-        {select(tr('年代精度', 'Date precision'), 'datePrecision', DATE_PRECISIONS, PRECISION_LABELS, unset)}
-        {select(tr('可信度', 'Confidence'), 'confidence', CONFIDENCE, CONFIDENCE_LABELS, unset)}
+        {select(tr('年代精度', 'Date precision'), 'datePrecision', DATE_PRECISIONS, PRECISION_LABELS)}
+        {select(tr('可信度', 'Confidence'), 'confidence', CONFIDENCE, CONFIDENCE_LABELS)}
       </div>
       {!meta.startDate && <p className="text-sm text-brass-ink">{tr('填了開始年代，才會出現在地圖與時間軸上。', 'It appears on the map and timelines once it has a start date.')}</p>}
-      {text(tr('年代說明', 'About the dates'), 'dateUncertainty', tr('例如：史料記載不一，學界多採此年', 'For example: sources disagree; most scholars use this year'))}
+      {text(tr('年代說明', 'About the dates'), 'dateUncertainty', tr('例如：史料記載不一，學界多採此年', 'For example: sources disagree; most scholars use this year'), { max: 1000 })}
       <div>
         <span className="label">{tr('地區', 'Regions')}</span>
         <div className="flex flex-wrap gap-1.5">{regions.map((r) => (
@@ -87,17 +75,17 @@ export function HistoryFields({ book, patch }: Props) {
       {!route && !boundary && text(tr('地點名稱', 'Place name'), 'placeName')}
 
       <div className="grid gap-4 sm:grid-cols-2">
-        {book.type === 'historical-event' && select(tr('事件類型', 'Kind of event'), 'kind', EVENT_KINDS, EVENT_KIND_LABELS, unset)}
-        {route && select(tr('路線類型', 'Kind of route'), 'routeKind', ROUTE_KINDS, ROUTE_KIND_LABELS, unset)}
-        {boundary && select(tr('疆界性質', 'Kind of boundary'), 'boundaryType', BOUNDARY_TYPES, BOUNDARY_TYPE_LABELS, unset)}
-        {boundary && select(tr('精確程度', 'Accuracy'), 'accuracy', ACCURACIES, ACCURACY_LABELS, unset)}
+        {book.type === 'historical-event' && select(tr('事件類型', 'Kind of event'), 'kind', EVENT_KINDS, EVENT_KIND_LABELS)}
+        {route && select(tr('路線類型', 'Kind of route'), 'routeKind', ROUTE_KINDS, ROUTE_KIND_LABELS)}
+        {boundary && select(tr('疆界性質', 'Kind of boundary'), 'boundaryType', BOUNDARY_TYPES, BOUNDARY_TYPE_LABELS)}
+        {boundary && select(tr('精確程度', 'Accuracy'), 'accuracy', ACCURACIES, ACCURACY_LABELS)}
         <Field label={tr('在地圖上的重要程度', 'Prominence on the map')}><select className="input" value={meta.importance ?? ''} onChange={(e) => set({ importance: e.target.value ? Number(e.target.value) : undefined })}><option value="">{unset}</option><option value={1}>{tr('世界地圖就顯示', 'Shown on the world map')}</option><option value={2}>{tr('一般', 'Normal')}</option><option value={3}>{tr('放大後才顯示', 'Shown when zoomed in')}</option></select></Field>
         {text(tr('原文名稱', 'Original name'), 'originalName')}
       </div>
       {boundary
-        ? <><EntityPicker label={tr('所屬政權', 'Polity')} single ids={meta.polityId ? [meta.polityId] : []} types={['historical-polity', 'dynasty', 'civilization']} exclude={book.id} onChange={(x) => set({ polityId: x[0] })} />{text(tr('資料來源', 'Source'), 'source', tr('疆界從哪裡來？沒有來源的疆界請註明', 'Where does this boundary come from? Say so if there is no source'))}{text(tr('授權', 'Licence'), 'license', 'CC BY 4.0')}</>
+        ? <><EntityPicker label={tr('所屬政權', 'Polity')} single ids={meta.polityId ? [meta.polityId] : []} types={['historical-polity', 'dynasty', 'civilization']} exclude={book.id} onChange={(x) => set({ polityId: x[0] })} />{text(tr('資料來源', 'Source'), 'source', tr('疆界從哪裡來？沒有來源的疆界請註明', 'Where does this boundary come from? Say so if there is no source'), { max: 1000 })}{text(tr('授權', 'Licence'), 'license', 'CC BY 4.0')}</>
         : <><EntityPicker label={tr('相關政權與王朝', 'Polities and dynasties')} ids={meta.polityIds ?? []} types={['historical-polity', 'dynasty']} exclude={book.id} onChange={(polityIds) => set({ polityIds })} /><EntityPicker label={tr('相關文明', 'Civilizations')} ids={meta.civilizationIds ?? []} types={['civilization']} exclude={book.id} onChange={(civilizationIds) => set({ civilizationIds })} /></>}
-      {text(tr('爭議', 'Disputes'), 'disputed', tr('領土、年代或敘事的不同說法（選填）', 'Competing claims about territory, dates or narrative (optional)'), true)}
+      {text(tr('爭議', 'Disputes'), 'disputed', tr('領土、年代或敘事的不同說法（選填）', 'Competing claims about territory, dates or narrative (optional)'), { long: true, max: 1000 })}
 
       {map && (
         <Suspense fallback={<Loading label={tr('載入地圖…', 'Loading the map…')} />}>

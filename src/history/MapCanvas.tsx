@@ -16,38 +16,50 @@ import { cluster, type MapItem, type Marker } from './markers'
 import { polityColor, PALETTES, type Layer, type MapStyle } from './style'
 
 export interface Pick { lonlat: [number, number]; country?: Country; boundaries: Boundary[] }
+/**
+ * fit 與 world 設定「目標」：地圖尺寸還沒量好時會等到可以移動才執行；移動後面板才打開、遮住目標時，會重新對準。
+ * 使用者自己拖曳、縮放或點擊地圖後，目標就失效。因此呼叫端不需要等待或計時。
+ */
 export interface MapHandle { fit(b: Bbox, opts?: { maxZoom?: number }): void; zoomBy(f: number): void; world(): void }
 /** 為一個現代國家上色；faded 用於沒有查證紀錄的年份，dot 讓面積太小的國家仍看得見、點得到 */
 export interface CountryFill { color: string; faded?: boolean; dot?: boolean }
 export interface Outline { boundary: Boundary; dash: 'start' | 'end' }
 
-interface Props<T extends MapItem = HistoryEntity> {
-  ref?: Ref<MapHandle>
-  base: BaseMap
-  boundaries: Boundary[]
+/** 只有歷史圖層需要的內容；其他知識圖層省略 */
+export interface HistoryScene {
   year: number
-  style: MapStyle
-  layers: ReadonlySet<Layer>
-  markers: T[]
+  boundaries: Boundary[]
   civilizations: HistoryEntity[]
   routes: HistoryEntity[]
-  /** 強調的疆界名稱與國家代碼 */
+  /** 強調的疆界名稱 */
   highlight: ReadonlySet<string>
+  outlines: Outline[]
+}
+export interface MapCanvasProps<T extends MapItem = HistoryEntity> {
+  ref?: Ref<MapHandle>
+  base: BaseMap
+  style?: MapStyle
+  layers: ReadonlySet<Layer>
+  history?: HistoryScene
+  markers?: T[]
+  /** 外框要強調的國家代碼 */
   countries: ReadonlySet<string>
   selectedId?: string
-  outlines: Outline[]
-  /** 右側（或下方）面板遮住的像素，定位時避開 */
+  /** 右側（或下方）面板遮住的像素，定位時避開；由 MapFrame 提供 */
   inset: { right: number; bottom: number }
   onPick(p: Pick): void
-  onEntity(id: string): void
+  onEntity?(id: string): void
   /** 同一地點有多筆資料，再放大也分不開 */
-  onMany(items: T[]): void
+  onMany?(items: T[]): void
   /** 主題地圖：國家代碼 → 顏色；沒有列出的國家畫成 unknown 的灰色 */
   fills?: ReadonlyMap<string, CountryFill>
   /** 滑鼠停留時的說明；省略時顯示疆界與現代國名 */
   describe?(p: Pick): string
-  label?: string
+  label: string
 }
+const NO_MARKERS: never[] = []
+const NO_HISTORY: HistoryScene = { year: 0, boundaries: [], civilizations: [], routes: [], highlight: new Set(), outlines: [] }
+const nothing = () => undefined
 export const UNKNOWN_COLOR = '#c6c8c2'
 /** 圖層與頁面之間共用的視野：世界座標中心與縮放倍率 */
 let lastView: { x: number; y: number; k: number } | null = null
@@ -55,8 +67,9 @@ let lastView: { x: number; y: number; k: number } | null = null
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
 
-export function MapCanvas<T extends MapItem = HistoryEntity>(props: Props<T>) {
-  const { ref, base, boundaries, layers, markers, selectedId, onPick, onEntity, onMany } = props
+export function MapCanvas<T extends MapItem = HistoryEntity>(props: MapCanvasProps<T>) {
+  const { ref, base, layers, markers = NO_MARKERS as T[], selectedId, onPick, onEntity = nothing, onMany = nothing } = props
+  const { boundaries } = props.history ?? NO_HISTORY
   const box = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const pins = useRef<HTMLDivElement>(null)
@@ -68,6 +81,7 @@ export function MapCanvas<T extends MapItem = HistoryEntity>(props: Props<T>) {
   const flight = useRef(0)
   const hover = useRef<{ boundary?: Boundary; country?: Country }>({})
   const scene = useRef(props)
+  const goal = useRef<(() => void) | null>(null)
   /** 縮放停下後的視野，標記聚合與可視範圍裁切由此計算 */
   const [view, setView] = useState({ k: 1, x: 0, y: 0, w: 0, h: 0 })
 
@@ -84,7 +98,9 @@ export function MapCanvas<T extends MapItem = HistoryEntity>(props: Props<T>) {
 
   // 每次 render 都把最新資料交給繪圖函式；真正重畫只在下一個 frame 發生一次
   useEffect(() => {
+    const before = scene.current.inset
     scene.current = props
+    if (size.current.w && (props.inset.right > before.right || props.inset.bottom > before.bottom)) goal.current?.()
     redraw()
   })
 
@@ -95,7 +111,7 @@ export function MapCanvas<T extends MapItem = HistoryEntity>(props: Props<T>) {
     const z = d3zoom<HTMLDivElement, unknown>()
       .filter((e: Event) => !(e.target as Element).closest?.('[data-map-ui]') && !((e as MouseEvent).ctrlKey && e.type !== 'wheel') && !(e as MouseEvent).button)
       .clickDistance(6)
-      .on('start', (e: D3ZoomEvent<HTMLDivElement, unknown>) => { if (e.sourceEvent) cancelAnimationFrame(flight.current) })
+      .on('start', (e: D3ZoomEvent<HTMLDivElement, unknown>) => { if (e.sourceEvent) { goal.current = null; cancelAnimationFrame(flight.current) } })
       .on('zoom', (e: D3ZoomEvent<HTMLDivElement, unknown>) => {
         t.current = e.transform
         const { w, h } = size.current
@@ -127,6 +143,7 @@ export function MapCanvas<T extends MapItem = HistoryEntity>(props: Props<T>) {
         const at = project(w < 700 ? 60 : 30, 25)
         const { x: cx, y: cy, k } = lastView ?? { x: at[0], y: at[1], k: cover }
         z.transform(sel, zoomIdentity.translate(w / 2 - cx * k, h / 2 - cy * k).scale(k))
+        goal.current?.()
       } else z.translateBy(sel, (w - old.w) / 2 / t.current.k, (h - old.h) / 2 / t.current.k)
       redraw()
     })
@@ -170,23 +187,33 @@ export function MapCanvas<T extends MapItem = HistoryEntity>(props: Props<T>) {
     flight.current = requestAnimationFrame(tick)
   }, [])
 
+  const aim = useCallback((run: () => void) => {
+    goal.current = run
+    if (size.current.w) run()
+  }, [])
+  /** 使用者自己移動地圖 */
+  const nudge = useCallback((...to: Parameters<typeof flyTo>) => {
+    goal.current = null
+    flyTo(...to)
+  }, [flyTo])
+
   useImperativeHandle(ref, () => ({
-    fit(b, { maxZoom = 14 } = {}) {
+    fit: (b, { maxZoom = 14 } = {}) => aim(() => {
       const [x0, y1] = project(b[0], b[1]), [x1, y0] = project(b[2], b[3])
       const { w, h } = size.current
       const inset = scene.current.inset
       const k = Math.min((w - inset.right) / Math.max(1, (x1 - x0) * 1.15), (h - inset.bottom) / Math.max(1, (y1 - y0) * 1.15))
       flyTo(Math.min(k, maxZoom), (x0 + x1) / 2, (y0 + y1) / 2)
-    },
+    }),
     zoomBy(f) {
       const { w, h } = size.current
-      flyTo(t.current.k * f, t.current.invertX((w - scene.current.inset.right) / 2), t.current.invertY((h - scene.current.inset.bottom) / 2), 220)
+      nudge(t.current.k * f, t.current.invertX((w - scene.current.inset.right) / 2), t.current.invertY((h - scene.current.inset.bottom) / 2), 220)
     },
-    world() {
+    world: () => aim(() => {
       const [x0, y1] = project(WORLD_BBOX[0], WORLD_BBOX[1]), [x1, y0] = project(WORLD_BBOX[2], WORLD_BBOX[3])
       flyTo(minK(), (x0 + x1) / 2, (y0 + y1) / 2)
-    },
-  }), [flyTo])
+    }),
+  }), [aim, flyTo, nudge])
 
   const pickAt = (clientX: number, clientY: number): Pick => {
     const r = box.current!.getBoundingClientRect()
@@ -223,26 +250,26 @@ export function MapCanvas<T extends MapItem = HistoryEntity>(props: Props<T>) {
   const onKey = (e: React.KeyboardEvent) => {
     if (e.target !== box.current) return
     const { w, h } = size.current
-    const move = (dx: number, dy: number) => flyTo(t.current.k, t.current.invertX((w - props.inset.right) / 2 + dx), t.current.invertY((h - props.inset.bottom) / 2 + dy), 180)
+    const move = (dx: number, dy: number) => nudge(t.current.k, t.current.invertX((w - props.inset.right) / 2 + dx), t.current.invertY((h - props.inset.bottom) / 2 + dy), 180)
     const run = { ArrowLeft: () => move(-120, 0), ArrowRight: () => move(120, 0), ArrowUp: () => move(0, -120), ArrowDown: () => move(0, 120), '+': () => zoomKey(1.5), '=': () => zoomKey(1.5), '-': () => zoomKey(1 / 1.5) }[e.key]
     if (!run) return
     e.preventDefault()
     run()
   }
-  const zoomKey = (f: number) => flyTo(t.current.k * f, t.current.invertX((size.current.w - props.inset.right) / 2), t.current.invertY((size.current.h - props.inset.bottom) / 2), 200)
+  const zoomKey = (f: number) => nudge(t.current.k * f, t.current.invertX((size.current.w - props.inset.right) / 2), t.current.invertY((size.current.h - props.inset.bottom) / 2), 200)
 
   const clusters = useMemo(() => cluster(markers, view, selectedId), [markers, view, selectedId])
   const openCluster = useCallback((c: Marker<any>) => {
     const [x, y] = [c.x, c.y]
-    flyTo(t.current.k * 2.4, x, y)
-  }, [flyTo])
+    nudge(t.current.k * 2.4, x, y)
+  }, [nudge])
 
   return (
     <div
       ref={box}
       tabIndex={0}
       role="application"
-      aria-label={props.label ?? tr(`歷史地圖，${formatYear(props.year)}。方向鍵移動，加減號縮放；事件標記可用 Tab 選取。`, `Historical map, ${formatYear(props.year)}. Arrow keys pan, plus and minus zoom; use Tab to reach event markers.`)}
+      aria-label={props.label}
       className="absolute inset-0 cursor-grab touch-none overflow-hidden outline-offset-[-3px] active:cursor-grabbing"
       onPointerMove={onMove}
       onPointerLeave={onLeave}
@@ -293,9 +320,10 @@ const Pins = memo(function Pins({ ref, clusters, selectedId, onEntity, onCluster
 
 /* ---------- 繪圖 ---------- */
 type Rect = [number, number, number, number]
-function paint(ctx: CanvasRenderingContext2D, s: Omit<Props<any>, 'ref'>, t: ZoomTransform, { w, h }: { w: number; h: number }, hover: { boundary?: Boundary; country?: Country }, detailed: boolean) {
+function paint(ctx: CanvasRenderingContext2D, { style = 'modern', history = NO_HISTORY, ...rest }: Omit<MapCanvasProps<any>, 'ref'>, t: ZoomTransform, { w, h }: { w: number; h: number }, hover: { boundary?: Boundary; country?: Country }, detailed: boolean) {
   const dpr = ctx.canvas.width / w || 1
-  const p = PALETTES[s.style]
+  const s = { ...rest, ...history }
+  const p = PALETTES[style]
   const { base, layers } = s
   const k = t.k
   const px = 1 / k

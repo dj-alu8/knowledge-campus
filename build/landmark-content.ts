@@ -3,12 +3,11 @@
  * 照片與授權由 scripts/landmarks/photos.mjs 寫入 photos.json。
  * 座標、世界遺產編號與維基百科條目由 scripts/landmarks/verify.mjs 寫入 verified.json，不手動填寫。
  */
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { parse } from 'yaml'
 import { z } from 'zod'
-import { KIND_INFO, LANDMARK_COLLECTION, LANDMARK_CONTINENTS, LANDMARK_KINDS } from '../src/core/landmark.ts'
-import { formatIssues, RELATION_TYPES, type KnowledgeBook, type RelationType } from '../src/core/schema.ts'
+import { openSource, toEntry, wikidataUrl, wikipediaUrl, type GeneratedEntry, type GenerationError, type Pair } from './generator.ts'
+import { FAMILIES, type Level } from '../src/core/families.ts'
+import { isNatural, KIND_INFO, LANDMARK_COLLECTION, LANDMARK_CONTINENTS, LANDMARK_KINDS, type LandmarkKind } from '../src/core/landmark.ts'
+import { RELATION_TYPES, type KnowledgeBook, type RelationType } from '../src/core/schema.ts'
 
 /** 內建景觀資料整理的日期；內容更新時一併修改 */
 const REVIEWED = '2026-12-24'
@@ -43,88 +42,68 @@ interface Verified { q: string; enwiki: string; zhwiki?: string; at?: [number, n
 interface Photo { file: string; title: string; width: number; height: number; author: string; licence: string; licenceUrl?: string; source: string; checked: string; zh?: string; en?: string }
 
 export interface LandmarkContent {
-  entries: { book: KnowledgeBook; en: unknown }[]
-  errors: { where: string; message: string }[]
+  entries: GeneratedEntry[]
+  errors: GenerationError[]
 }
 
 export function loadLandmarks(root: string): LandmarkContent {
-  const dir = join(root, 'content/landmarks')
-  const errors: LandmarkContent['errors'] = []
-  if (!existsSync(dir)) return { entries: [], errors }
-  const all: Entry[] = []
-  for (const file of readdirSync(dir).filter((f) => f.endsWith('.yaml')).sort()) {
-    try {
-      for (const raw of (parse(readFileSync(join(dir, file), 'utf8')) as unknown[] | null) ?? []) {
-        const r = entrySchema.safeParse(raw)
-        if (r.success) all.push(r.data)
-        else formatIssues(r.error).forEach((message) => errors.push({ where: `landmarks/${file}#${(raw as { id?: string } | null)?.id ?? '?'}`, message }))
-      }
-    } catch (e) {
-      errors.push({ where: `landmarks/${file}`, message: e instanceof Error ? e.message : String(e) })
-    }
-  }
-  const verifiedFile = join(dir, 'verified.json')
-  const verified: Record<string, Verified> = existsSync(verifiedFile) ? JSON.parse(readFileSync(verifiedFile, 'utf8')) : {}
-  const photosFile = join(dir, 'photos.json')
-  const photos: Record<string, Photo> = existsSync(photosFile) ? JSON.parse(readFileSync(photosFile, 'utf8')) : {}
+  const source = openSource(root, 'landmarks')
+  const { errors, fail } = source
+  if (!source.exists) return { entries: [], errors }
+  const all = source.files().flatMap((file) => source.list(file, entrySchema as unknown as z.ZodType<Entry>))
+  const verified = (source.read('verified.json') ?? {}) as Record<string, Verified>
+  const photos = (source.read('photos.json') ?? {}) as Record<string, Photo>
   const byId = new Map(all.map((e) => [e.id, e]))
   const entries = all.map((e) => {
-    if (!e.n !== !e.N) errors.push({ where: `landmarks#${e.id}`, message: 'n 與 N 必須同時提供中文與英文' })
-    if (!verified[e.id]?.at && !e.at) errors.push({ where: `landmarks#${e.id}`, message: '沒有座標；請先執行 node scripts/landmarks/verify.mjs' })
+    if (e.c.split('、').length !== e.C.split(', ').length) fail(`#${e.id}`, 'c 與 C 的國家數量必須相同')
+    if (!e.n !== !e.N) fail(`#${e.id}`, 'n 與 N 必須同時提供中文與英文')
+    if (!verified[e.id]?.at && !e.at) fail(`#${e.id}`, '沒有座標；請先執行 node scripts/landmarks/verify.mjs')
     return build(e, verified[e.id], photos[e.id], byId)
   })
-  for (const id of Object.keys(photos)) if (!byId.has(id)) errors.push({ where: `landmarks/photos.json#${id}`, message: '沒有這個景點' })
+  for (const id of Object.keys(photos)) if (!byId.has(id)) fail(`photos.json#${id}`, '沒有這個景點')
   return { entries, errors }
 }
 
-const wikiUrl = (lang: string, page: string) => `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(page.replaceAll(' ', '_'))}`
+/** 英文標籤；KIND_INFO 只有目前語言的名稱，而且用的是書架的複數名稱 */
+const KIND_TAG: Record<LandmarkKind, string> = { landform: 'landform', volcano: 'volcano', water: 'water', coast: 'coast', karst: 'karst', ecosystem: 'ecosystem', ancient: 'ancient site', palace: 'palace', sacred: 'religious building', modern: 'modern landmark', engineering: 'cultural landscape' }
 
-function build(e: Entry, v: Verified | undefined, p: Photo | undefined, byId: Map<string, Entry>): { book: KnowledgeBook; en: unknown } {
-  const natural = ['landform', 'volcano', 'water', 'coast', 'karst', 'ecosystem'].includes(e.k)
+function build(e: Entry, v: Verified | undefined, p: Photo | undefined, byId: Map<string, Entry>): GeneratedEntry {
+  const natural = isNatural(e.k)
   const relationships = Object.entries(e.rel).flatMap(([type, ids]) => ids!.map((targetId) => ({ type: type as RelationType, targetId })))
-  const chapters: { id: string; level: number; zh: [string, string]; en: [string, string] }[] = [
-    { id: 'overview', level: 1, zh: ['30 秒認識', e.s], en: ['30-Second Overview', e.S] },
-    { id: 'origin', level: 2, zh: [natural ? '怎麼形成的' : '歷史', e.o], en: [natural ? 'How It Formed' : 'History', e.O] },
-    { id: 'highlights', level: 3, zh: ['值得看什麼', e.l], en: ['What to Look For', e.L] },
+  const [overview, origin, highlights, notes, explore] = FAMILIES.landmark.levels
+  const chapter = (l: Level, zh: string, en: string, title: Pair = [l.zh, l.en]) => ({ id: l.id, level: l.level, title, text: [zh, en] as Pair })
+  const chapters = [
+    chapter(overview, e.s, e.S),
+    chapter(origin, e.o, e.O, natural ? ['怎麼形成的', 'How It Formed'] : ['歷史', 'History']),
+    chapter(highlights, e.l, e.L),
   ]
-  if (e.n && e.N) chapters.push({ id: 'notes', level: 4, zh: ['補充與爭議', e.n], en: ['Notes and Debates', e.N] })
+  if (e.n && e.N) chapters.push(chapter(notes, e.n, e.N))
   if (relationships.length) {
     // 不在景觀資料裡的對象（例如歷史條目）由閱讀器顯示書名
     const link = (lang: 'zh' | 'en') => relationships.map((r) => { const t = byId.get(r.targetId); return t ? `- [[${r.targetId}|${t[lang]}]]` : `- [[${r.targetId}]]` }).join('\n')
-    chapters.push({ id: 'explore', level: 5, zh: ['延伸探索', link('zh')], en: ['Explore Further', link('en')] })
+    chapters.push(chapter(explore, link('zh'), link('en')))
   }
 
   const ok = !!v?.text
   const references: KnowledgeBook['references'] = []
   if (v) {
-    references.push({ title: v.enwiki, source: 'Wikipedia (CC BY-SA 4.0)', url: wikiUrl('en', v.enwiki), verified: ok })
-    if (v.zhwiki) references.push({ title: `維基百科：${v.zhwiki}`, source: 'Wikipedia (CC BY-SA 4.0)', url: wikiUrl('zh', v.zhwiki), verified: false })
-    references.push({ title: `${e.en} (${v.q})`, source: 'Wikidata (CC0)', url: `https://www.wikidata.org/wiki/${v.q}`, verified: !!v.at })
+    references.push({ title: v.enwiki, source: 'Wikipedia (CC BY-SA 4.0)', url: wikipediaUrl('en', v.enwiki), verified: ok })
+    if (v.zhwiki) references.push({ title: `維基百科：${v.zhwiki}`, source: 'Wikipedia (CC BY-SA 4.0)', url: wikipediaUrl('zh', v.zhwiki), verified: false })
+    references.push({ title: `${e.en} (${v.q})`, source: 'Wikidata (CC0)', url: wikidataUrl(v.q), verified: !!v.at })
     if (v.unesco) references.push({ title: `${v.site ?? 'UNESCO World Heritage List'} (No. ${v.unesco})`, source: 'UNESCO World Heritage Centre', url: `https://whc.unesco.org/en/list/${v.unesco}`, verified: !!v.site })
   }
 
-  const shelves = [e.k, ...e.also, e.cont].map((x) => `${LANDMARK_COLLECTION}/${x}`)
-  const KIND_EN: Record<string, string> = { landform: 'landform', volcano: 'volcano', water: 'water', coast: 'coast', karst: 'karst', ecosystem: 'ecosystem', ancient: 'ancient site', palace: 'palace', sacred: 'religious building', modern: 'modern landmark', engineering: 'cultural landscape' }
-  const heritage = v?.unesco ? (['世界遺產', 'World Heritage'] as const) : undefined
-  const book: KnowledgeBook = {
-    id: e.id, slug: e.id, title: e.zh, englishTitle: e.en, type: 'landmark',
-    collectionIds: [LANDMARK_COLLECTION], categoryIds: shelves,
-    tags: [natural ? '自然景觀' : '人文景觀', KIND_INFO[e.k].name, ...e.c.split('、'), ...(heritage ? [heritage[0]] : [])],
-    difficulty: 'beginner', summary: e.s, coreIdea: `${e.s.split('。')[0]}。`, cover: {},
-    chapters: chapters.map((c) => ({ id: c.id, level: c.level, title: c.zh[0], content: c.zh[1] })),
+  const countriesEn = e.C.split(', ')
+  return toEntry({
+    id: e.id, type: 'landmark', title: [e.zh, e.en], summary: [e.s, e.S], core: [`${e.s.split('。')[0]}。`, e.S.split(/(?<=[a-z0-9)”’]{2}[.!?]) (?=[A-Z])/)[0]],
+    tags: [natural ? ['自然景觀', 'nature'] : ['人文景觀', 'culture'], [KIND_INFO[e.k].name, KIND_TAG[e.k]], ...e.c.split('、').map((zh, i): Pair => [zh, countriesEn[i]]), ...(v?.unesco ? [['世界遺產', 'World Heritage'] as Pair] : [])], collection: LANDMARK_COLLECTION, shelves: [e.k, ...e.also, e.cont].map((x) => `${LANDMARK_COLLECTION}/${x}`), chapters,
     metadata: {
       kind: e.k, continent: e.cont, coordinates: v?.at ?? e.at, countryCodes: e.cc, country: e.c, formed: e.d, importance: e.i,
       ...(v?.unesco ? { unescoId: v.unesco } : {}),
       ...(p ? { photo: { src: `landmarks/photos/${p.file}`, width: p.width, height: p.height, author: p.author, licence: p.licence, ...(p.licenceUrl ? { licenceUrl: p.licenceUrl } : {}), source: p.source } } : {}),
       ...(p?.zh ? { photoCaption: p.zh } : {}),
     },
-    relationships, references, lastReviewed: REVIEWED, status: 'published', createdAt: REVIEWED, updatedAt: REVIEWED, schemaVersion: 1,
-  }
-  const en = {
-    id: e.id, title: e.en, summary: e.S, coreIdea: e.S.split(/(?<=[a-z0-9)”’]{2}[.!?]) (?=[A-Z])/)[0],
-    tags: [natural ? 'nature' : 'culture', KIND_EN[e.k], ...e.C.split(', '), ...(heritage ? [heritage[1]] : [])],
-    metadata: { country: e.C, formed: e.D, ...(p?.en ? { photoCaption: p.en } : {}) }, relationships: {},
-    chapters: chapters.map((c) => ({ id: c.id, level: c.level, title: c.en[0], content: c.en[1] })),
-  }
-  return { book, en }
+    metadataEn: { country: e.C, formed: e.D, ...(p?.en ? { photoCaption: p.en } : {}) },
+    relationships, references, date: REVIEWED,
+  })
 }

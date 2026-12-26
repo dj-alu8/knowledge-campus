@@ -1,15 +1,16 @@
 /** 挑戰競技場：目前提供交通測驗。作答紀錄屬於個人資料，與筆記、進度存在同一個地方。 */
 import { Check, RotateCcw, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { Link } from 'react-router'
 import { TopBar } from '@/app/Shell'
 import { confirmDialog, ProgressBar, toastError, useTitle } from '@/app/ui'
+import { useUrlState } from '@/app/url'
 import { tr } from '@/core/i18n'
 import { QUIZ_LEVELS, QUIZ_MODES, SIGN_CATEGORIES, SIGN_CATEGORY_LABELS } from '@/core/traffic'
 import { DIFFICULTY_LABELS } from '@/core/labels'
 import { useStore } from '@/data/store'
-import { liveParams } from '@/history/useHistory'
-import { Disclaimer, TrafficTabs } from './common'
+import { Disclaimer } from './common'
+import { TrafficTabs } from './TrafficTabs'
 import type { TrafficIndex } from './engine'
 import { assetUrl, MarkingFigure, SignalFigure, SignImage } from './figures'
 import { CONTINENTS } from './layers'
@@ -24,11 +25,10 @@ export default function ArenaPage() {
   const ix = useTraffic()
   const { userData, user } = useStore()
   const bank = useMemo(() => new QuizBank(ix), [ix])
-  const [params, setParams] = useSearchParams()
+  const { params, set } = useUrlState()
   const [round, setRound] = useState<Question[] | null>(null)
   const get = (k: string) => params.get(k) || undefined
   const filter: QuizFilter = { mode: QUIZ_MODES.find((m) => m === get('mode')), level: QUIZ_LEVELS.find((l) => l === get('level')), country: get('country'), region: get('region'), category: get('category') }
-  const set = (k: string, v: string) => setParams(() => { const n = liveParams(); n.set('topic', 'traffic'); if (v) n.set(k, v); else n.delete(k); return n }, { replace: true })
   const available = bank.pool(filter).length
   const records = userData.quiz
   const wrong = records.filter((r) => r.wrong && bank.candidates.some((c) => c.key === r.key))
@@ -37,7 +37,7 @@ export default function ArenaPage() {
   const codeOf = useMemo(() => new Map(bank.candidates.map((c) => [c.key, c.code])), [bank])
   const start = (list: Question[]) => { if (list.length) { setRound(list); window.scrollTo(0, 0) } }
   const select = (key: string, label: string, options: [string, string][], all: string) => (
-    <label className="text-sm"><span className="label">{label}</span><select className="input" value={options.some(([v]) => v === get(key)) ? get(key) : ''} onChange={(e) => set(key, e.target.value)}><option value="">{all}</option>{options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
+    <label className="text-sm"><span className="label">{label}</span><select className="input" value={options.some(([v]) => v === get(key)) ? get(key) : ''} onChange={(e) => set({ topic: 'traffic', [key]: e.target.value })}><option value="">{all}</option>{options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
   )
   const breakdown = (rows: [string, string][], of: (key: string) => string | undefined) => rows.flatMap(([id, label]) => {
     const mine = records.filter((r) => of(r.key) === id)

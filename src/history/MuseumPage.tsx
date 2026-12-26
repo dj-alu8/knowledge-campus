@@ -1,21 +1,24 @@
 /** 世界歷史博物館：以歷史地圖為主畫面，時間軸、地區面板與歷史播放共用同一個年份。 */
-import { Clapperboard, Globe2, Info, Layers, Maximize, Minimize, Minus, Plus, Rows3, X } from 'lucide-react'
+import { Clapperboard, Info, Layers, Maximize, Minimize, Rows3, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { TopBar } from '@/app/Shell'
 import { LayerSwitcher } from '@/atlas/common'
-import { Loading, useTitle } from '@/app/ui'
+import { useTitle } from '@/app/ui'
+import { stillAt } from '@/app/url'
 import { formatYear, parseHistoryDate, parseYearInput, shortYear, stepYear, yearToText, type Tour } from '@/core/history'
 import { language, tr } from '@/core/i18n'
 import { boundaryStore, type Boundary } from './boundaries'
 import { MapSearch, TimeControls, type Hit } from './Controls'
 import { ERAS, isConflictEvent, type HistoryEntity } from './engine'
 import { boxToBbox, contains, project } from './geo'
-import { MapCanvas, type MapHandle, type Outline, type Pick } from './MapCanvas'
-import { EntityPanel, EntityRow, regionName, RegionPanel, type Place } from './panels'
+import type { HistoryScene, MapHandle, Outline, Pick } from './MapCanvas'
+import { MapButton, MapFrame, MapPanel, PanelBelow } from './MapFrame'
+import { EntityPanel, EntityRow, regionName, RegionPanel } from './panels'
+import * as choose from './selection'
 import { DEFAULT_LAYERS, LAYER_LABELS, LAYERS, PALETTES, type Layer, type MapStyle } from './style'
 import { clampDomain, DEFAULT_DOMAIN, FULL, THIS_YEAR, Timeline, zoomDomain, type Domain } from './Timeline'
-import { stillAt, tours, useBaseMap, useBoundaries, useHistoryIndex } from './useHistory'
+import { tours, useBaseMap, useBoundaries, useHistoryIndex } from './useHistory'
 
 const PREFS = 'kc-museum'
 const readPrefs = (): { layers: Layer[]; style: MapStyle } => {
@@ -47,7 +50,8 @@ export default function MuseumPage() {
 function Museum({ onWrite }: { onWrite(url: string): void }) {
   useTitle(tr('世界歷史博物館', 'World History Museum'))
   const index = useHistoryIndex()
-  const { base, error, retry } = useBaseMap()
+  const source = useBaseMap()
+  const { base } = source
   const [params, setParams] = useSearchParams()
   const write = useRef(onWrite)
   const map = useRef<MapHandle>(null)
@@ -68,16 +72,12 @@ function Museum({ onWrite }: { onWrite(url: string): void }) {
   const [speed, setSpeed] = useState(1)
   const [playing, setPlaying] = useState(false)
   const [domain, setDomain] = useState<Domain>(initial.range ? around(...initial.range) : DEFAULT_DOMAIN)
-  const [place, setPlace] = useState<Place | null>(initial.region ? { region: initial.region, boundaries: [] } : null)
-  const [entityId, setEntityId] = useState<string | undefined>(initial.entity?.id)
-  const [periodId, setPeriodId] = useState<string>()
-  const [many, setMany] = useState<HistoryEntity[] | null>(null)
-  const [focusKeys, setFocusKeys] = useState<string[]>([])
+  const [selection, setSelection] = useState<choose.Selection>(() => ({ ...(initial.region ? choose.chooseRegion(initial.region) : choose.NOTHING), entityId: initial.entity?.id }))
+  const { entityId, place, many, periodId, focusKeys } = selection
   const [tour, setTour] = useState<Tour | null>(null)
   const [menu, setMenu] = useState<'layers' | 'tours' | null>(null)
   const [prefs, setPrefs] = useState(readPrefs)
   const [full, setFull] = useState(false)
-  const [wide, setWide] = useState(() => matchMedia('(min-width: 1024px)').matches)
 
   const layers = useMemo(() => new Set(prefs.layers), [prefs.layers])
   const { rows, ready, error: boundaryError } = useBoundaries(index, year)
@@ -97,15 +97,9 @@ function Museum({ onWrite }: { onWrite(url: string): void }) {
 
   useEffect(() => localStorage.setItem(PREFS, JSON.stringify(prefs)), [prefs])
   useEffect(() => {
-    const m = matchMedia('(min-width: 1024px)')
-    const on = () => setWide(m.matches)
     const onFull = () => setFull(!!document.fullscreenElement)
-    m.addEventListener('change', on)
     document.addEventListener('fullscreenchange', onFull)
-    return () => {
-      m.removeEventListener('change', on)
-      document.removeEventListener('fullscreenchange', onFull)
-    }
+    return () => document.removeEventListener('fullscreenchange', onFull)
   }, [])
   useEffect(() => {
     if (playing) return
@@ -142,10 +136,8 @@ function Museum({ onWrite }: { onWrite(url: string): void }) {
   const show = useCallback((id: string) => {
     const e = index.byId.get(id)
     if (!e) return
-    setEntityId(id)
-    setMany(null)
+    setSelection((s) => choose.chooseEntity(s, e))
     setPlaying(false)
-    setFocusKeys(e.type === 'historical-event' || e.type === 'historical-person' ? [] : (e.meta.geometryRefs ?? []))
     setYearRaw((y) => {
       const v = y >= e.startYear && y <= e.endYear ? y : anchorYear(e)
       setDomain((d) => (v >= d[0] && v <= d[1] ? d : clampDomain([v - (d[1] - d[0]) / 2, v + (d[1] - d[0]) / 2])))
@@ -162,25 +154,13 @@ function Museum({ onWrite }: { onWrite(url: string): void }) {
   const goRegion = useCallback((id: string) => {
     const region = index.regionById.get(id)
     if (!region) return
-    setPlace({ region, boundaries: [] })
-    setEntityId(undefined)
-    setMany(null)
-    setPeriodId(undefined)
-    setFocusKeys([])
+    setSelection(choose.chooseRegion(region))
     map.current?.fit(region.bbox)
   }, [index])
 
   const pick = useCallback((p: Pick) => {
     setMenu(null)
-    setMany(null)
-    setEntityId(undefined)
-    setPeriodId(undefined)
-    if (!p.country && !p.boundaries.length) {
-      setPlace(null)
-      return setFocusKeys([])
-    }
-    setPlace({ region: p.country && index.regionsOfCountry(p.country.id)[0], country: p.country, boundaries: p.boundaries, lonlat: p.lonlat })
-    setFocusKeys(p.boundaries[0] ? [p.boundaries[0].key] : [])
+    setSelection(choose.choosePoint(index, p))
   }, [index])
 
   // 移動時間後，重新查詢選取位置當時屬於誰
@@ -189,14 +169,13 @@ function Museum({ onWrite }: { onWrite(url: string): void }) {
   const entityRows = useMemo(() => (entity?.type === 'historical-place' && entity.coords ? rows.filter((b) => inside(b, entity.coords!)) : []), [rows, entity])
 
   const choosePeriod = useCallback((e: HistoryEntity) => {
-    if (periodId === e.id) return setPeriodId(undefined)
-    setPeriodId(e.id)
+    setSelection((s) => choose.togglePeriod(s, e))
+    if (periodId === e.id) return
     setPlaying(false)
     setMode('range')
     setRangeRaw([e.startYear, e.endYear])
     setYearRaw(anchorYear(e))
     setDomain(around(e.startYear, e.endYear))
-    setFocusKeys(e.meta.geometryRefs ?? [])
     const region = index.regionById.get(e.regionIds[0] ?? '')
     if (e.coords) locate(e)
     else if (region) map.current?.fit(region.bbox)
@@ -206,18 +185,14 @@ function Museum({ onWrite }: { onWrite(url: string): void }) {
     if (h.kind === 'entity') return open(h.id)
     if (h.kind === 'region') return goRegion(h.id)
     if (h.kind === 'country') {
-      const b = boxToBbox(h.country.shape.box)
-      setPlace({ country: h.country, region: index.regionsOfCountry(h.country.id)[0], boundaries: [] })
-      setEntityId(undefined)
-      return map.current?.fit(b)
+      setSelection(choose.chooseCountry(index, h.country))
+      return map.current?.fit(boxToBbox(h.country.shape.box))
     }
     if (h.kind === 'city') return map.current?.fit([h.at[0] - 3, h.at[1] - 2, h.at[0] + 3, h.at[1] + 2], { maxZoom: 30 })
     const y = Math.round((h.from + h.to) / 2)
     setMode('point')
     setYear(y)
-    setEntityId(undefined)
-    setPlace(null)
-    setFocusKeys([h.key])
+    setSelection(choose.highlightOnly([h.key]))
     void boundaryStore.at(y).then((list) => {
       const b = list.find((x) => x.key === h.key)
       if (b) map.current?.fit(boxToBbox(b.shape.box))
@@ -228,34 +203,28 @@ function Museum({ onWrite }: { onWrite(url: string): void }) {
     const a = yearOf(t.from), b = yearOf(t.to)
     setTour(t)
     setMenu(null)
-    setEntityId(undefined)
-    setPlace(null)
-    setMany(null)
+    setSelection(choose.highlightOnly(t.highlight))
     setMode('point')
     setStep(t.step)
     setYearRaw(a)
     setDomain(around(a, b))
-    setFocusKeys(t.highlight)
     map.current?.fit(t.bbox)
     setPlaying(true)
   }, [])
   const endTour = () => {
     setTour(null)
     setPlaying(false)
-    setFocusKeys([])
+    setSelection(choose.clearFocus)
   }
 
   // 首次載入：依網址定位
   const placed = useRef(false)
   useEffect(() => {
     if (!base || placed.current) return
-    const id = setTimeout(() => {
-      placed.current = true
-      if (initial.tour) startTour(initial.tour)
-      else if (initial.entity) open(initial.entity.id)
-      else if (initial.region) map.current?.fit(initial.region.bbox)
-    }, 60)
-    return () => clearTimeout(id)
+    placed.current = true
+    if (initial.tour) startTour(initial.tour)
+    else if (initial.entity) open(initial.entity.id)
+    else if (initial.region) map.current?.fit(initial.region.bbox)
   }, [base, initial, open, startTour])
 
   /* ---------- 播放：等該年份的疆界畫好才前進 ---------- */
@@ -322,34 +291,20 @@ function Museum({ onWrite }: { onWrite(url: string): void }) {
   const focusRow = rows.find((b) => highlight.has(b.key))
   const caption = tour?.captions.findLast((c) => yearOf(c.year) <= year) ?? tour?.captions[0]
   const eventCount = markers.filter((e) => e.type === 'historical-event').length
-  const panelOpen = !!(entity || place || many)
-  const closePanel = () => {
-    if (entity && place) return setEntityId(undefined)
-    setEntityId(undefined)
-    setPlace(null)
-    setMany(null)
-    setFocusKeys([])
-  }
+  const shown = choose.panelOf(selection)
   const [extentFrom, extentTo] = boundaryStore.extent
   const noBoundary = ready === year && !boundaryError && extentTo > 0 && (year < extentFrom || year > extentTo)
 
-  const panel = panelOpen && (
-    <aside id="museum-panel" aria-label={tr('歷史面板', 'History panel')} className="border-line bg-surface lg:absolute lg:inset-y-0 lg:right-0 lg:z-10 lg:w-[24rem] lg:overflow-y-auto lg:border-l lg:shadow-lift">
-      <div className="sticky top-0 z-10 flex h-11 items-center justify-between border-b border-line bg-surface pl-5 pr-2">
-        {entity && place?.region ? <button type="button" className="text-sm font-medium text-moss-ink hover:underline" onClick={() => setEntityId(undefined)}>{tr(`回到${regionName(place.region)}`, `Back to ${regionName(place.region)}`)}</button> : <span />}
-        <button type="button" className="btn btn-ghost btn-icon size-9" onClick={closePanel} aria-label={tr('關閉面板', 'Close panel')}><X size={17} aria-hidden /></button>
-      </div>
-      <div className="px-5 py-4">
-        {many
-          ? <><h2 className="text-xl">{tr(`這個地點的 ${many.length} 個項目`, `${many.length} items here`)}</h2><div className="-mx-2 mt-3">{[...many].sort((a, b) => a.start - b.start).map((e) => <EntityRow key={e.id} e={e} onOpen={show} />)}</div></>
-          : entity
-            ? <EntityPanel key={entity.id} index={index} e={entity} year={year} heldBy={entityRows} onYear={(y) => { setPlaying(false); setMode('point'); setYear(y) }} onOpen={open} onRegion={goRegion} onLocate={locate} />
-            : place && <RegionPanel index={index} place={{ ...place, boundaries: pointRows }} year={year} periodId={periodId} entityId={entityId} onOpen={open} onPeriod={choosePeriod} onRegion={goRegion} />}
-      </div>
-    </aside>
+  const scene = useMemo<HistoryScene>(() => ({ year, boundaries: rows, civilizations, routes, highlight, outlines }), [year, rows, civilizations, routes, highlight, outlines])
+  const back = entity && place?.region && <button type="button" className="text-sm font-medium text-moss-ink hover:underline" onClick={() => setSelection(choose.backToPlace)}>{tr(`回到${regionName(place.region)}`, `Back to ${regionName(place.region)}`)}</button>
+  const panel = shown && (
+    <MapPanel id="museum-panel" label={tr('歷史面板', 'History panel')} back={back} onClose={() => setSelection(choose.closePanel)}>
+      {shown === 'many' && many && <><h2 className="text-xl">{tr(`這個地點的 ${many.length} 個項目`, `${many.length} items here`)}</h2><div className="-mx-2 mt-3">{[...many].sort((a, b) => a.start - b.start).map((e) => <EntityRow key={e.id} e={e} onOpen={show} />)}</div></>}
+      {shown === 'entity' && entity && <EntityPanel key={entity.id} index={index} e={entity} year={year} heldBy={entityRows} onYear={(y) => { setPlaying(false); setMode('point'); setYear(y) }} onOpen={open} onRegion={goRegion} onLocate={locate} />}
+      {shown === 'place' && place && <RegionPanel index={index} place={{ ...place, boundaries: pointRows }} year={year} periodId={periodId} entityId={entityId} onOpen={open} onPeriod={choosePeriod} onRegion={goRegion} />}
+    </MapPanel>
   )
 
-  if (error) return <><TopBar crumbs={[{ label: tr('校園', 'Campus'), to: '/' }, { label: tr('世界歷史博物館', 'World History Museum') }]} /><div className="p-10 text-center"><p>{tr('地圖資料載入失敗。', 'The map data could not be loaded.')}</p><button type="button" className="btn mt-3" onClick={retry}>{tr('重試', 'Try again')}</button></div></>
   return (
     <div className="flex flex-col lg:h-dvh">
       <TopBar crumbs={[{ label: tr('校園', 'Campus'), to: '/' }, { label: tr('世界歷史博物館', 'World History Museum') }]}>
@@ -358,20 +313,19 @@ function Museum({ onWrite }: { onWrite(url: string): void }) {
       </TopBar>
       <h1 className="sr-only">{tr('世界歷史博物館', 'World History Museum')}</h1>
       <div ref={stage} className={`flex min-h-0 flex-1 flex-col bg-paper ${full ? 'h-dvh' : ''}`}>
-        <div className="relative h-[56dvh] min-h-[20rem] flex-1 overflow-hidden lg:h-auto lg:min-h-0">
-          {base ? (
-            <MapCanvas
-              ref={map} base={base} boundaries={rows} year={year} style={prefs.style} layers={layers} markers={markers} civilizations={civilizations} routes={routes}
-              highlight={highlight} countries={countries} selectedId={entityId} outlines={outlines} inset={{ right: wide && panelOpen ? 384 : 0, bottom: 0 }}
-              onPick={pick} onEntity={show} onMany={(list) => { setMany(list); setEntityId(undefined) }}
-            />
-          ) : <Loading label={tr('載入歷史地圖…', 'Loading the historical map…')} />}
+        <MapFrame
+          map={map} source={source} panel={panel} className="h-[56dvh] min-h-[20rem] flex-1 lg:h-auto lg:min-h-0" loading={tr('載入歷史地圖…', 'Loading the historical map…')}
+          style={prefs.style} layers={layers} markers={markers} countries={countries} selectedId={entityId} history={scene}
+          label={tr(`歷史地圖，${formatYear(year)}。方向鍵移動，加減號縮放；事件標記可用 Tab 選取。`, `Historical map, ${formatYear(year)}. Arrow keys pan, plus and minus zoom; use Tab to reach event markers.`)}
+          onPick={pick} onEntity={show} onMany={(list) => setSelection((s) => choose.chooseMany(s, list))}
+          buttons={document.fullscreenEnabled && <MapButton label={full ? tr('離開全螢幕', 'Exit full screen') : tr('全螢幕', 'Full screen')} onClick={() => void (full ? document.exitFullscreen() : stage.current!.requestFullscreen()).catch(() => undefined)}>{full ? <Minimize size={18} aria-hidden /> : <Maximize size={18} aria-hidden />}</MapButton>}
+        >
 
           <div className="absolute left-3 top-3 z-20 flex w-[min(20rem,calc(100%-5rem))] flex-col gap-2">
             <MapSearch index={index} base={base} onHit={hit} />
             <div className="flex flex-wrap gap-1.5">
               <LayerSwitcher current="history" />
-              <select className="input min-h-9 w-auto max-w-[11rem] py-1 text-sm shadow-soft" aria-label={tr('前往地區', 'Go to region')} value={regionId ?? ''} onChange={(e) => (e.target.value ? goRegion(e.target.value) : (setPlace(null), map.current?.world()))}>
+              <select className="input min-h-9 w-auto max-w-[11rem] py-1 text-sm shadow-soft" aria-label={tr('前往地區', 'Go to region')} value={regionId ?? ''} onChange={(e) => (e.target.value ? goRegion(e.target.value) : (setSelection(choose.leavePlace), map.current?.world()))}>
                 <option value="">{tr('全世界', 'Whole world')}</option>
                 {index.regions.map((r) => <option key={r.id} value={r.id}>{regionName(r)}</option>)}
               </select>
@@ -407,13 +361,6 @@ function Museum({ onWrite }: { onWrite(url: string): void }) {
             )}
           </div>
 
-          <div className="absolute top-3 z-10 flex flex-col gap-1.5 transition-[right]" style={{ right: wide && panelOpen ? 'calc(24rem + 0.75rem)' : '0.75rem' }}>
-            <RoundButton label={tr('放大', 'Zoom in')} onClick={() => map.current?.zoomBy(1.7)}><Plus size={18} aria-hidden /></RoundButton>
-            <RoundButton label={tr('縮小', 'Zoom out')} onClick={() => map.current?.zoomBy(1 / 1.7)}><Minus size={18} aria-hidden /></RoundButton>
-            <RoundButton label={tr('顯示全世界', 'Show the whole world')} onClick={() => map.current?.world()}><Globe2 size={18} aria-hidden /></RoundButton>
-            {document.fullscreenEnabled && <RoundButton label={full ? tr('離開全螢幕', 'Exit full screen') : tr('全螢幕', 'Full screen')} onClick={() => void (full ? document.exitFullscreen() : stage.current!.requestFullscreen()).catch(() => undefined)}>{full ? <Minimize size={18} aria-hidden /> : <Maximize size={18} aria-hidden />}</RoundButton>}
-          </div>
-
           <div className="pointer-events-none absolute bottom-2 left-3 z-10 flex max-w-[min(34rem,calc(100%-1.5rem))] flex-col items-start gap-2" >
             {tour && caption && (
               <div className="panel pointer-events-auto p-4 shadow-lift" data-testid="tour-caption">
@@ -441,8 +388,7 @@ function Museum({ onWrite }: { onWrite(url: string): void }) {
             </p>
             <p className="rounded bg-surface/85 px-2 py-0.5 text-[0.7rem] text-ink-3">{tr('疆界：', 'Boundaries: ')}<Link to="/museum/sources" className="pointer-events-auto underline">Cliopatria (CC BY 4.0)</Link>{tr('；底圖：Natural Earth', '; base map: Natural Earth')}</p>
           </div>
-          {wide && panel}
-        </div>
+        </MapFrame>
 
         <div className="border-t border-line bg-surface px-3 pb-1.5 pt-2 sm:px-4">
           <TimeControls
@@ -457,8 +403,8 @@ function Museum({ onWrite }: { onWrite(url: string): void }) {
           </div>
         </div>
       </div>
-      {!wide && panel}
-      {!wide && panelOpen && !full && <PanelHint title={many ? tr('多個項目', 'Several items') : (entity?.title ?? (place?.region ? regionName(place.region) : place?.country?.name) ?? tr('詳細內容', 'Details'))} />}
+      <PanelBelow panel={panel} />
+      <PanelBelow panel={shown && !full && <PanelHint title={many ? tr('多個項目', 'Several items') : (entity?.title ?? (place?.region ? regionName(place.region) : place?.country?.name) ?? tr('詳細內容', 'Details'))} />} />
     </div>
   )
 }
@@ -486,7 +432,4 @@ function PanelHint({ title }: { title: string }) {
 }
 const MenuButton = ({ active, onClick, icon, children }: { active: boolean; onClick(): void; icon: ReactNode; children: ReactNode }) => (
   <button type="button" aria-expanded={active} onClick={onClick} className="btn min-h-9 px-2.5 shadow-soft">{icon}{children}</button>
-)
-const RoundButton = ({ label, onClick, children }: { label: string; onClick(): void; children: ReactNode }) => (
-  <button type="button" className="btn btn-icon shadow-soft" aria-label={label} title={label} onClick={onClick}>{children}</button>
 )

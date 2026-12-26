@@ -1,17 +1,19 @@
 /** 世界知識地圖：依圖層登記處顯示主題地圖。圖層決定主題、圖例、時間能力與詳情面板，這裡只負責共用的地圖操作。 */
 import { regions } from 'virtual:kc/history'
-import { Clock, Globe2, Minus, Plus, Scale, Search, X } from 'lucide-react'
-import { Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { Clock, Scale, Search, X } from 'lucide-react'
+import { Suspense, useCallback, useId, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { TopBar } from '@/app/Shell'
 import { Loading, useTitle } from '@/app/ui'
+import { useUrlState } from '@/app/url'
 import { language, tr } from '@/core/i18n'
 import { useStore } from '@/data/store'
 import { boxToBbox, type Country } from '@/history/geo'
-import { MapCanvas, UNKNOWN_COLOR, type CountryFill, type MapHandle, type Pick } from '@/history/MapCanvas'
-import { liveParams, stillAt, useBaseMap } from '@/history/useHistory'
+import { UNKNOWN_COLOR, type CountryFill, type MapHandle, type Pick } from '@/history/MapCanvas'
+import { MapFrame, MapPanel, PanelBelow } from '@/history/MapFrame'
+import { useBaseMap } from '@/history/useHistory'
 import type { Layer } from '@/history/style'
-import { LayerSwitcher, TrafficTabs } from './common'
+import { LayerSwitcher } from './common'
 import { ATLAS_LAYERS, CONTINENT_BOX, CONTINENTS, type ThematicLayer } from './layers'
 
 const NOW = new Date().getFullYear()
@@ -31,10 +33,11 @@ export default function AtlasPage() {
 function Atlas({ layer }: { layer: AnyLayer }) {
   useTitle(tr('世界知識地圖', 'World Knowledge Atlas'))
   const data: unknown = layer.useData()
-  const { base, error, retry } = useBaseMap()
+  const source = useBaseMap()
+  const { base } = source
   const { published } = useStore()
   const navigate = useNavigate()
-  const [params, setParams] = useSearchParams()
+  const { params, set } = useUrlState()
   const map = useRef<MapHandle>(null)
 
   const themeId = params.get('theme')
@@ -45,21 +48,6 @@ function Atlas({ layer }: { layer: AnyLayer }) {
   const yearParam = Number(params.get('y'))
   const year = theme.timeline && params.get('y') && yearParam >= theme.timeline.from && yearParam <= NOW ? yearParam : undefined
   const [solo, setSolo] = useState<ReadonlySet<string>>(EMPTY)
-  const [wide, setWide] = useState(() => matchMedia('(min-width: 1024px)').matches)
-  useEffect(() => {
-    const m = matchMedia('(min-width: 1024px)')
-    const on = () => setWide(m.matches)
-    m.addEventListener('change', on)
-    return () => m.removeEventListener('change', on)
-  }, [])
-  const set = useCallback((patch: Record<string, string | undefined>) => {
-    if (!stillAt('/atlas')) return
-    setParams(() => {
-      const next = liveParams()
-      for (const [k, v] of Object.entries(patch)) if (v) next.set(k, v); else next.delete(k)
-      return next
-    }, { replace: true })
-  }, [setParams])
 
   const known = useMemo(() => layer.countries(data), [layer, data])
   const knownCodes = useMemo(() => new Set(known.map((c) => c.code)), [known])
@@ -105,32 +93,32 @@ function Atlas({ layer }: { layer: AnyLayer }) {
     if (box) map.current?.fit(box)
     else map.current?.world()
   }
-  const compare = (id: string) => {
-    const now = (liveParams().get('compare') ?? '').split(',').filter(Boolean)
-    set({ compare: (now.includes(id) ? now.filter((x) => x !== id) : [...now, id].slice(-layer.compare.max)).join(',') })
-  }
+  const compare = (id: string) => set((params) => {
+    const now = (params.get('compare') ?? '').split(',').filter(Boolean)
+    return { compare: (now.includes(id) ? now.filter((x) => x !== id) : [...now, id].slice(-layer.compare.max)).join(',') }
+  })
 
   const events = useMemo(() => theme.timeline?.events(data).sort((a, b) => a.date.localeCompare(b.date)) ?? [], [theme, data])
   const nearby = year === undefined ? [] : events.filter((e) => Number(e.date.slice(0, 4)) === year)
-  const Panel = layer.Panel
-  const panelOpen = !!code
+  const { Panel, Tabs } = layer
+  const panel = code && (
+    <MapPanel label={tr('國家面板', 'Country panel')} testId="country-panel" onClose={() => set({ c: undefined })}>
+      <Suspense fallback={<Loading />}><Panel data={data} code={code} name={nameOf(code)} theme={theme} year={year} comparing={comparing} onCompare={compare} /></Suspense>
+    </MapPanel>
+  )
 
   return (
     <div className="flex flex-col lg:h-dvh">
       <TopBar crumbs={[{ label: tr('校園', 'Campus'), to: '/' }, { label: tr('世界知識地圖', 'World Atlas') }]} />
-      {layer.id === 'traffic' && <TrafficTabs />}
+      {Tabs && <Tabs />}
       <h1 className="sr-only">{tr(`世界知識地圖：${layer.name}`, `World Knowledge Atlas: ${layer.name}`)}</h1>
       <div className="flex min-h-0 flex-1 flex-col">
-        <div className="relative h-[60dvh] min-h-[22rem] flex-1 overflow-hidden lg:h-auto lg:min-h-0">
-          {error ? <div className="p-10 text-center"><p>{tr('地圖資料載入失敗。', 'The map data could not be loaded.')}</p><button type="button" className="btn mt-3" onClick={retry}>{tr('重試', 'Try again')}</button></div>
-            : base ? (
-              <MapCanvas
-                ref={map} base={base} boundaries={NONE} year={year ?? NOW} style="modern" layers={MAP_LAYERS} markers={NONE} civilizations={NONE} routes={NONE} highlight={EMPTY} countries={outlined} outlines={NONE}
-                inset={{ right: wide && panelOpen ? 384 : 0, bottom: 0 }} fills={fills} describe={describe}
-                label={tr(`${layer.name}地圖：${theme.name}。方向鍵移動，加減號縮放；也可以用搜尋框選擇國家。`, `${layer.name} map: ${theme.name}. Arrow keys pan, plus and minus zoom; you can also pick a country with the search box.`)}
-                onPick={(p) => set({ c: p.country?.id })} onEntity={() => undefined} onMany={() => undefined}
-              />
-            ) : <Loading label={tr('載入世界地圖…', 'Loading the world map…')} />}
+        <MapFrame
+          map={map} source={source} panel={panel} className="h-[60dvh] min-h-[22rem] flex-1 lg:h-auto lg:min-h-0"
+          layers={MAP_LAYERS} countries={outlined} fills={fills} describe={describe}
+          label={tr(`${layer.name}地圖：${theme.name}。方向鍵移動，加減號縮放；也可以用搜尋框選擇國家。`, `${layer.name} map: ${theme.name}. Arrow keys pan, plus and minus zoom; you can also pick a country with the search box.`)}
+          onPick={(p) => set({ c: p.country?.id })}
+        >
 
           <div className="absolute left-3 top-3 z-20 flex w-[min(21rem,calc(100%-4.5rem))] flex-col gap-2">
             <CountrySearch countries={base?.countries ?? NONE} nameOf={nameOf} books={published} types={layer.types} onCountry={goCountry} onRegion={goRegion} onBook={(slug) => void navigate(`/book/${slug}`)} />
@@ -147,20 +135,13 @@ function Atlas({ layer }: { layer: AnyLayer }) {
             </select>
           </div>
 
-          <div className="absolute top-3 z-10 flex flex-col gap-1.5" style={{ right: wide && panelOpen ? 'calc(24rem + 0.75rem)' : '0.75rem' }}>
-            {([[tr('放大', 'Zoom in'), Plus, () => map.current?.zoomBy(1.7)], [tr('縮小', 'Zoom out'), Minus, () => map.current?.zoomBy(1 / 1.7)], [tr('顯示全世界', 'Show the whole world'), Globe2, () => map.current?.world()]] as const).map(([label, Icon, run]) => (
-              <button key={label} type="button" className="btn btn-icon shadow-soft" aria-label={label} title={label} onClick={run}><Icon size={18} aria-hidden /></button>
-            ))}
-          </div>
-
           {comparing.length > 0 && (
             <div className="panel absolute bottom-3 left-3 z-10 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-2 p-2 text-sm shadow-lift" data-testid="compare-tray">
               {comparing.map((id) => <button key={id} type="button" className="chip min-h-8" onClick={() => compare(id)} aria-label={tr(`移除${nameOf(id)}`, `Remove ${nameOf(id)}`)}>{nameOf(id)}<X size={13} aria-hidden /></button>)}
               {comparing.length > 1 ? <Link to={layer.compare.to(comparing)} className="btn btn-primary min-h-9"><Scale size={15} aria-hidden />{tr('比較', 'Compare')}</Link> : <span className="px-1 text-ink-2">{tr('再選一個國家就能比較', 'Pick one more country to compare')}</span>}
             </div>
           )}
-          {wide && panelOpen && <PanelBox onClose={() => set({ c: undefined })} className="absolute inset-y-0 right-0 z-10 w-[24rem] overflow-y-auto border-l border-line bg-surface shadow-lift"><Suspense fallback={<Loading />}><Panel data={data} code={code!} name={nameOf(code!)} theme={theme} year={year} comparing={comparing} onCompare={compare} /></Suspense></PanelBox>}
-        </div>
+        </MapFrame>
 
         <section aria-label={tr('圖例', 'Legend')} className="border-t border-line bg-surface px-4 py-3 text-sm" data-testid="legend">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
@@ -183,19 +164,10 @@ function Atlas({ layer }: { layer: AnyLayer }) {
           <p className="mt-1.5 text-xs text-ink-3">{theme.hint}{tr('。來源：', '. Source: ')}{theme.source}</p>
         </section>
       </div>
-      {!wide && panelOpen && <PanelBox onClose={() => set({ c: undefined })} className="border-t border-line bg-surface"><Suspense fallback={<Loading />}><Panel data={data} code={code!} name={nameOf(code!)} theme={theme} year={year} comparing={comparing} onCompare={compare} /></Suspense></PanelBox>}
+      <PanelBelow panel={panel} />
     </div>
   )
 }
-function PanelBox({ onClose, className, children }: { onClose(): void; className: string; children: React.ReactNode }) {
-  return (
-    <aside aria-label={tr('國家面板', 'Country panel')} className={className} data-testid="country-panel">
-      <div className="sticky top-0 z-10 flex h-11 items-center justify-end bg-surface pr-2"><button type="button" className="btn btn-ghost btn-icon size-9" onClick={onClose} aria-label={tr('關閉面板', 'Close panel')}><X size={17} aria-hidden /></button></div>
-      <div className="px-5 pb-6">{children}</div>
-    </aside>
-  )
-}
-
 function CountrySearch({ countries, nameOf, books, types, onCountry, onRegion, onBook }: { countries: readonly Country[]; nameOf(id: string): string; books: readonly { title: string; englishTitle: string; slug: string; type: string; metadata: Record<string, unknown> }[]; types: readonly string[]; onCountry(c: Country): void; onRegion(id: string): void; onBook(slug: string): void }) {
   const [q, setQ] = useState('')
   const [active, setActive] = useState(0)

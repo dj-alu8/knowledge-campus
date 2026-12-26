@@ -1,7 +1,7 @@
 /** 跨書籍的館藏驗證：供 Vite build 與 `npm run validate` 共用。 */
 import { tr } from './i18n.ts'
 import { extractWikiLinks } from './markdown-book.ts'
-import { levelsFor } from './labels.ts'
+import { levelsFor } from './families.ts'
 import { findPrerequisiteCycle } from './relationships.ts'
 import { isScience, type Collection, type KnowledgeBook } from './schema.ts'
 

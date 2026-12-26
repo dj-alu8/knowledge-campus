@@ -1,7 +1,8 @@
 import { locale, subtitle, tr, plural } from '@/core/i18n'
 import { LayoutGrid, Library, Plus, Search, SlidersHorizontal, Table2, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router'
+import { useUrlState } from '@/app/url'
+import { Link, useParams } from 'react-router'
 import { TopBar, type Crumb } from '@/app/Shell'
 import { updateSettings, useSettings, type Settings } from '@/app/settings'
 import { Empty, useTitle } from '@/app/ui'
@@ -23,7 +24,7 @@ export default function LibraryPage() {
   const { collectionId } = useParams()
   const { collections, published, favoriteIds, progressOf, isCompleted } = useStore()
   const { libraryView: view } = useSettings()
-  const [params, setParams] = useSearchParams()
+  const { params, set: patch } = useUrlState()
   const [openId, setOpenId] = useState<string>()
   const [showFilters, setShowFilters] = useState(false)
   const collection = collections.find((c) => c.id === collectionId)
@@ -34,12 +35,7 @@ export default function LibraryPage() {
   useTitle(collection?.name ?? domain?.domain ?? tr('中央圖書館', 'Central Library'))
 
   const get = (k: string) => params.get(k) ?? ''
-  const set = (k: string, v: string) => setParams((p) => {
-    const next = new URLSearchParams(p)
-    if (v) next.set(k, v)
-    else next.delete(k)
-    return next
-  }, { replace: true })
+  const set = (k: string, v: string) => patch({ [k]: v })
 
   const scope = useMemo(() => {
     const ids = collectionId ? [collectionId] : domain?.collections.map((c) => c.id)
@@ -120,7 +116,7 @@ export default function LibraryPage() {
             <input className="input pl-9" placeholder={tr('篩選名稱、標籤或想法', 'Filter by title, tag or idea')} value={get('q')} onChange={(e) => set('q', e.target.value)} />
           </label>
           <button type="button" className="btn" aria-expanded={showFilters} onClick={() => setShowFilters(!showFilters)}><SlidersHorizontal size={16} />{tr('篩選', 'Filters')}{active > 0 && tr(`（${active}）`, ` (${active})`)}</button>
-          {active > 0 && <button type="button" className="btn btn-ghost" onClick={() => setParams(domain ? { domain: get('domain') } : {}, { replace: true })}><X size={16} />{tr('清除', 'Clear')}</button>}
+          {active > 0 && <button type="button" className="btn btn-ghost" onClick={() => patch((now) => Object.fromEntries([...now.keys()].filter((k) => k !== 'domain').map((k) => [k, undefined])))}><X size={16} />{tr('清除', 'Clear')}</button>}
           <div role="group" aria-label={tr('檢視方式', 'View')} className="ml-auto flex rounded-lg border border-line bg-surface p-0.5">
             {VIEWS.map(({ id, label, icon: Icon }) => <button key={id} type="button" aria-pressed={view === id} onClick={() => updateSettings({ libraryView: id })} className={`flex min-h-9 items-center gap-1.5 rounded-md px-3 text-sm ${view === id ? 'bg-moss-soft font-semibold text-moss-ink' : 'text-ink-2 hover:text-ink'}`}><Icon size={16} aria-hidden />{label}</button>)}
           </div>

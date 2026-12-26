@@ -5,7 +5,6 @@ import { MarkingFigure, SignalFigure, SignImage } from '@/atlas/figures'
 import { useTraffic } from '@/atlas/useTraffic'
 import { toastError } from '@/app/ui'
 import { tr } from '@/core/i18n'
-import type { KnowledgeType } from '@/core/schema'
 import {
   COMPLETENESS, COMPLETENESS_LABELS, LAMP_COLORS, LAMP_SHAPES, MARKING_GROUPS, MARKING_GROUP_LABELS, MARKING_PATTERNS, PAINTS, PERMISSIONS, PERMISSION_LABELS, QUIZ_LEVELS, QUIZ_MODES, QUIZ_MODE_LABELS, ROAD_CLASSES, ROAD_CLASS_LABELS, RULE_TOPICS, RULE_TOPIC_LABELS,
   SIDES, SIDE_LABELS, SIGNAL_KINDS, SIGNAL_KIND_LABELS, SIGN_CATEGORIES, SIGN_CATEGORY_LABELS, SIGN_COLORS, SIGN_COLOR_LABELS, SIGN_SHAPES, SIGN_SHAPE_LABELS, SIGN_STANDARDS, SIGN_STANDARD_LABELS, SPEED_UNITS, TRAITS, VERIFICATION, VERIFICATION_LABELS,
@@ -13,26 +12,14 @@ import {
 } from '@/core/traffic'
 import { DIFFICULTY_LABELS } from '@/core/labels'
 import { Field, imageToDataUrl } from './fields'
+import { metaFields, unset, type FamilyFieldsProps, type MetaFields } from './metadata'
 
-type Meta = Record<string, unknown>
-interface Props { book: { type: KnowledgeType; title: string; metadata: Meta }; patch(m: Meta): void }
 const same = <T extends string>(list: readonly T[]) => Object.fromEntries(list.map((x) => [x, x])) as unknown as Record<T, string>
-const unset = tr('未指定', 'Not set')
 
-export function TrafficFields({ book, patch }: Props) {
+export function TrafficFields({ book, patch }: FamilyFieldsProps) {
   const ix = useTraffic()
   const meta = book.metadata
-  const set = (values: Meta) => {
-    const next: Meta = { ...meta, ...values }
-    for (const k of Object.keys(values)) if (next[k] === undefined || next[k] === '' || (Array.isArray(next[k]) && !(next[k] as unknown[]).length)) delete next[k]
-    patch(next)
-  }
-  const select = <T extends string>(label: string, key: string, options: readonly T[], names: Record<T, string>) => (
-    <Field label={label}><select className="input" value={(meta[key] as string | undefined) ?? ''} onChange={(e) => set({ [key]: e.target.value || undefined })}><option value="">{unset}</option>{options.map((o) => <option key={o} value={o}>{names[o]}</option>)}</select></Field>
-  )
-  const text = (label: string, key: string, placeholder = '', long = false) => (
-    <Field label={label}>{long ? <textarea className="input min-h-16" maxLength={2000} placeholder={placeholder} value={(meta[key] as string | undefined) ?? ''} onChange={(e) => set({ [key]: e.target.value })} /> : <input className="input" maxLength={200} placeholder={placeholder} value={(meta[key] as string | undefined) ?? ''} onChange={(e) => set({ [key]: e.target.value })} />}</Field>
-  )
+  const { set, select, text } = metaFields(meta, patch)
   /** 一行一項 */
   const lines = (label: string, key: string, hint?: string) => <Field label={label} hint={hint}><textarea className="input min-h-16" value={((meta[key] as string[] | undefined) ?? []).join('\n')} onChange={(e) => set({ [key]: e.target.value ? e.target.value.split('\n') : undefined })} /></Field>
   const source = (meta.officialSource ?? {}) as { title?: string; url?: string; locator?: string }
@@ -53,7 +40,7 @@ export function TrafficFields({ book, patch }: Props) {
       {book.type === 'traffic-signal' && <SignalFields meta={meta as SignalMetadata} set={set} select={select} text={text} />}
       {book.type === 'road-marking' && <MarkingFields meta={meta as MarkingMetadata} set={set} select={select} text={text} />}
       {book.type === 'traffic-rule' && <>{select(tr('主題', 'Topic'), 'topic', RULE_TOPICS, RULE_TOPIC_LABELS)}{lines(tr('適用車輛', 'Vehicles'), 'applicableVehicles', ONE)}</>}
-      {book.type === 'traffic-regulation' && <>{text(tr('版本', 'Version'), 'version')}{text(tr('規範範圍', 'Scope'), 'scope', '', true)}{lines(tr('主要變更', 'Main changes'), 'changes', ONE)}</>}
+      {book.type === 'traffic-regulation' && <>{text(tr('版本', 'Version'), 'version')}{text(tr('規範範圍', 'Scope'), 'scope', '', { long: true, max: 2000 })}{lines(tr('主要變更', 'Main changes'), 'changes', ONE)}</>}
       {book.type === 'quiz-question' && <QuizFields meta={meta as QuizMetadata} set={set} select={select} text={text} />}
       {book.type !== 'traffic-profile' && lines(tr('例外規定', 'Exceptions'), 'exceptions', ONE)}
       <div className="space-y-4 rounded-xl bg-sunken p-4">
@@ -71,11 +58,8 @@ export function TrafficFields({ book, patch }: Props) {
   )
 }
 const ONE = tr('一行一項', 'One per line')
-interface Sub<M> {
+interface Sub<M> extends MetaFields {
   meta: M
-  set(v: Meta): void
-  select<T extends string>(label: string, key: string, options: readonly T[], names: Record<T, string>): ReactNode
-  text(label: string, key: string, placeholder?: string, long?: boolean): ReactNode
 }
 type WithLines<M> = Sub<M> & { lines(label: string, key: string, hint?: string): ReactNode }
 const Remove = ({ label, onClick }: { label: string; onClick(): void }) => <button type="button" className="btn btn-ghost btn-icon" aria-label={label} onClick={onClick}><Trash2 size={16} /></button>
@@ -105,7 +89,7 @@ function ProfileFields({ meta, set, select, text, lines }: WithLines<ProfileMeta
         ))}</ul>
         <button type="button" className="btn mt-2" onClick={() => set({ speedLimits: [...limits, { road: 'urban', unit, verification: 'pending' }] })}><Plus size={16} aria-hidden />{tr('新增速限', 'Add a limit')}</button>
       </div>
-      {text(tr('特別提醒', 'Special notes'), 'notes', '', true)}
+      {text(tr('特別提醒', 'Special notes'), 'notes', '', { long: true, max: 2000 })}
     </>
   )
 }
@@ -130,7 +114,7 @@ function SignFields({ title, meta, set, select, text, lines }: WithLines<SignMet
       </div>
       <div><span className="label">{tr('顏色', 'Colours')}</span><div className="flex flex-wrap gap-1.5">{SIGN_COLORS.map((c) => <button key={c} type="button" aria-pressed={colors.includes(c)} onClick={() => set({ colors: colors.includes(c) ? colors.filter((x) => x !== c) : [...colors, c] })} className={`rounded-md border px-2.5 py-1 text-sm ${colors.includes(c) ? 'border-moss bg-moss-soft font-medium text-moss-ink' : 'border-line hover:border-ink-3'}`}>{SIGN_COLOR_LABELS[c]}</button>)}</div></div>
       <p className="text-sm text-ink-2">{tr('標誌的意義寫在「簡介」，該採取的行動寫在「一句話核心想法」。', 'Put the meaning in “Summary” and what drivers should do in “Core idea”.')}</p>
-      {lines(tr('適用車輛', 'Vehicles'), 'applicableVehicles', ONE)}{text(tr('使用情境', 'Where it is used'), 'usageContext', '', true)}
+      {lines(tr('適用車輛', 'Vehicles'), 'applicableVehicles', ONE)}{text(tr('使用情境', 'Where it is used'), 'usageContext', '', { long: true, max: 2000 })}
       <div className="grid gap-4 sm:grid-cols-2">{text(tr('圖片授權', 'Image licence'), 'license', 'CC0')}<Field label={tr('圖片來源網址', 'Image source URL')}><input className="input" type="url" placeholder="https://" value={meta.imageSource?.url ?? ''} onChange={(e) => set({ imageSource: e.target.value ? { title: meta.imageSource?.title ?? e.target.value, url: e.target.value } : undefined })} /></Field></div>
     </>
   )
@@ -169,7 +153,7 @@ function SignalFields({ meta, set, select, text }: Sub<SignalMetadata>) {
           <button type="button" className="btn mt-2" onClick={() => set({ phases: [...phases, { lit: [lamps[phases.length % lamps.length].id], seconds: 3, label: tr(`燈號 ${phases.length + 1}`, `Phase ${phases.length + 1}`), meaning: tr('待補', 'To be written') }] })}><Plus size={16} aria-hidden />{tr('新增燈號', 'Add a phase')}</button>
         </div>
       )}
-      {text(tr('真實時制說明', 'Real timing'), 'timingNote', '', true)}
+      {text(tr('真實時制說明', 'Real timing'), 'timingNote', '', { long: true, max: 2000 })}
     </>
   )
 }
@@ -199,11 +183,11 @@ function QuizFields({ meta, set, select, text }: Sub<QuizMetadata>) {
   return (
     <>
       <div className="grid gap-4 sm:grid-cols-2">{select(tr('題型', 'Question type'), 'mode', QUIZ_MODES, QUIZ_MODE_LABELS)}{select(tr('難度', 'Level'), 'level', QUIZ_LEVELS, DIFFICULTY_LABELS)}</div>
-      {text(tr('題目', 'Question'), 'prompt', '', true)}
+      {text(tr('題目', 'Question'), 'prompt', '', { long: true, max: 2000 })}
       <div role="radiogroup" aria-label={tr('選項與正確答案', 'Options and answer')}><span className="label">{tr('選項（圈選正確答案）', 'Options (mark the right one)')}</span>
         <ul className="space-y-2">{options.map((o, i) => <li key={i} className="flex items-center gap-2"><input type="radio" name="quiz-answer" className="size-4 accent-[var(--moss)]" aria-label={tr(`選項 ${i + 1} 是正確答案`, `Option ${i + 1} is correct`)} checked={meta.answer === i} onChange={() => set({ answer: i })} /><input className="input" aria-label={tr(`選項 ${i + 1}`, `Option ${i + 1}`)} maxLength={400} value={o} onChange={(e) => set({ options: options.map((x, j) => (j === i ? e.target.value : x)) })} /><Remove label={tr('移除選項', 'Remove option')} onClick={() => set({ options: options.filter((_, j) => j !== i), answer: meta.answer === undefined || meta.answer === i ? undefined : meta.answer > i ? meta.answer - 1 : meta.answer })} /></li>)}</ul>
         {options.length < 6 && <button type="button" className="btn mt-2" onClick={() => set({ options: [...options, tr(`選項 ${options.length + 1}`, `Option ${options.length + 1}`)] })}><Plus size={16} aria-hidden />{tr('新增選項', 'Add an option')}</button>}</div>
-      {text(tr('解說', 'Explanation'), 'explanation', '', true)}
+      {text(tr('解說', 'Explanation'), 'explanation', '', { long: true, max: 2000 })}
     </>
   )
 }

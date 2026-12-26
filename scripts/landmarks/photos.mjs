@@ -6,31 +6,17 @@
  */
 import fs from 'node:fs'
 import { chromium } from 'playwright'
+import { commonsFiles, isFree, politeGet, wait } from '../lib/commons.ts'
 
-const UA = { 'User-Agent': 'landmark-import-script/1.0' }
+const get = (url) => politeGet(url, { agent: 'landmark-import-script/1.0' })
 const OUT = 'public/landmarks/photos'
 const META = 'content/landmarks/photos.json'
 /** Commons 預先產生的縮圖寬度之一；不要改成任意數字 */
 const WIDTH = 960
 /** 下載間隔（毫秒）；Commons 會限制速度，不要調快 */
 const PACE = 3000
-const FREE = /^(public domain|pd\b|pd-|cc0|cc[ -]by([ -]sa)?[ -]\d|no restrictions)/i
-const wait = (ms) => new Promise((r) => setTimeout(r, ms))
-const plain = (s) => String(s ?? '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#0?39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;|&gt;/g, '').replace(/\s+/g, ' ').trim()
 /** 沒有填作者欄的舊檔案，Commons 會用一句話推定作者，只留名稱 */
 const authorName = (s) => s.replace(/^No machine-readable author provided\. (.+?)(~commonswiki)? assumed \(based on copyright claims\)\.$/, '$1').slice(0, 300)
-
-async function get(url) {
-  for (let i = 0; i < 6; i++) {
-    const r = await fetch(url, { headers: UA })
-    if (r.ok) return r
-    if (r.status !== 429 && r.status < 500) throw new Error(`${r.status} ${url}`)
-    const after = Math.max(Number(r.headers.get('retry-after')) || 0, 20 * (i + 1))
-    console.log(`  ${r.status}，等待 ${after} 秒`)
-    await wait(after * 1000)
-  }
-  throw new Error(`無法取得 ${url}`)
-}
 
 const picks = JSON.parse(fs.readFileSync('scripts/landmarks/photo-picks.json', 'utf8'))
 const old = fs.existsSync(META) ? JSON.parse(fs.readFileSync(META, 'utf8')) : {}
@@ -53,14 +39,14 @@ if (todo.length) {
   const page = await browser.newPage()
   for (const { id, file, caption } of todo) {
     try {
-      const q = new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', titles: `File:${file}`, prop: 'imageinfo', iiprop: 'url|user|size|extmetadata', iiurlwidth: String(WIDTH), iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist' })
-      const info = (await (await get(`https://commons.wikimedia.org/w/api.php?${q}`)).json()).query?.pages?.[0]?.imageinfo?.[0]
+      const info = (await commonsFiles([file], get, WIDTH)).get(file)
       if (!info) { problems.push(`${id}：找不到 ${file}`); continue }
-      const e = info.extmetadata ?? {}
-      const licence = plain(e.LicenseShortName?.value)
-      if (!FREE.test(licence)) { problems.push(`${id}：授權不符（${licence || '不明'}）${file}`); continue }
-      const type = info.thumburl.toLowerCase().includes('.png') ? 'image/png' : 'image/jpeg'
-      const data = Buffer.from(await (await get(info.thumburl)).arrayBuffer()).toString('base64')
+      const { licence, licenceUrl } = info
+      if (!isFree(licence, ['no restrictions'])) { problems.push(`${id}：授權不符（${licence || '不明'}）${file}`); continue }
+      const image = await get(info.thumb)
+      if (!image) { problems.push(`${id}：縮圖不存在 ${file}`); continue }
+      const type = info.thumb.toLowerCase().includes('.png') ? 'image/png' : 'image/jpeg'
+      const data = Buffer.from(await image.arrayBuffer()).toString('base64')
       const r = await page.evaluate(async ({ src, width }) => {
         const img = new Image()
         img.src = src
@@ -73,8 +59,7 @@ if (todo.length) {
         return { url: c.toDataURL('image/webp', 0.78), width: c.width, height: c.height }
       }, { src: `data:${type};base64,${data}`, width: WIDTH })
       fs.writeFileSync(`${OUT}/${id}.webp`, Buffer.from(r.url.split(',')[1], 'base64'))
-      const url = e.LicenseUrl?.value
-      next[id] = { file: `${id}.webp`, title: file, width: r.width, height: r.height, author: authorName(plain(e.Artist?.value) || info.user), licence, ...(url ? { licenceUrl: url.replace(/^\/\//, 'https://') } : {}), source: info.descriptionurl, checked: new Date().toISOString().slice(0, 10), ...caption }
+      next[id] = { file: `${id}.webp`, title: file, width: r.width, height: r.height, author: authorName(info.author || info.uploader), licence, ...(licenceUrl ? { licenceUrl } : {}), source: info.page, checked: new Date().toISOString().slice(0, 10), ...caption }
       console.log(id, licence, `${r.width}x${r.height}`)
       save()
     } catch (e) { problems.push(`${id}：${e.message}`) }

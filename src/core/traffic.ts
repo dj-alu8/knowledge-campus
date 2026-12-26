@@ -246,7 +246,7 @@ const SHELF: Record<TrafficType, string> = {
 export const trafficShelf = (type: KnowledgeType): string | undefined => (type in SHELF ? `${TRAFFIC_COLLECTION}/${SHELF[type as TrafficType]}` : undefined)
 
 /** 保留原文、不需翻譯的欄位 */
-export const VERBATIM_KEYS: readonly string[] = ['nativeName', 'officialCode', 'localName', 'officialSource']
+export const TRAFFIC_VERBATIM: readonly string[] = ['nativeName', 'officialCode', 'localName', 'officialSource']
 
 /* ---------- 建置時產生的共用資料（virtual:kc/traffic） ---------- */
 export interface Semantic { name: string; category: SignCategory; meaning: string; similar: string[] }

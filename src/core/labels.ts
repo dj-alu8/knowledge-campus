@@ -1,5 +1,5 @@
 import { tr } from './i18n.ts'
-import { isHistory, isLandmark, isScience, isTraffic, type Difficulty, type EvidenceLevel, type KnowledgeType } from './schema.ts'
+import { type Difficulty, type EvidenceLevel, type KnowledgeType } from './schema.ts'
 
 export const TYPE_LABELS: Record<KnowledgeType, string> = {
   algorithm: tr('演算法', 'Algorithm'), concept: tr('概念', 'Concept'), 'data-structure': tr('資料結構', 'Data structure'), theory: tr('理論', 'Theory'),
@@ -20,51 +20,6 @@ export const EVIDENCE_LABELS: Record<EvidenceLevel, { name: string; hint: string
   myth: { name: tr('常見迷思', 'Common myth'), hint: tr('與現有證據不符，或過度簡化', 'Contradicted by the evidence, or too simple') },
 }
 export const DIFFICULTY_LABELS: Record<Difficulty, string> = { beginner: tr('入門', 'Beginner'), intermediate: tr('進階', 'Intermediate'), advanced: tr('高階', 'Advanced'), expert: tr('專家', 'Expert') }
-
-export interface Level { level: number; name: string; en: string; hint: string }
-
-export const LEVELS: readonly Level[] = [
-  { level: 1, name: tr('快速理解', 'Quick Insight'), en: 'Quick Insight', hint: tr('30 秒掌握重點', 'The essentials in 30 seconds') },
-  { level: 2, name: tr('建立直覺', 'Intuition'), en: 'Intuition', hint: tr('它是怎麼被想出來的', 'How someone could come up with it') },
-  { level: 3, name: tr('運作原理', 'How It Works'), en: 'How It Works', hint: tr('逐步走過每個決策', 'Every decision, step by step') },
-  { level: 4, name: tr('深入分析', 'Deep Dive'), en: 'Deep Dive', hint: tr('證明與複雜度推導', 'Proofs and complexity analysis') },
-  { level: 5, name: tr('程式實作', 'Implementation'), en: 'Implementation', hint: tr('C++、Python、JavaScript', 'C++, Python, JavaScript') },
-  { level: 6, name: tr('延伸學習', 'Beyond'), en: 'Beyond', hint: tr('應用、比較與變體', 'Applications, comparisons and variants') },
-]
-
-/** 自然科學類的五層教學結構 */
-export const SCIENCE_LEVELS: readonly Level[] = [
-  { level: 1, name: tr('30 秒理解', '30-Second Version'), en: '30-Second Version', hint: tr('一句話核心與最值得記住的重點', 'The core in one sentence') },
-  { level: 2, name: tr('生活中的觀察', 'What You Can See'), en: 'What You Can See', hint: tr('從日常現象出發', 'Start from everyday life') },
-  { level: 3, name: tr('科學原理', 'The Science'), en: 'The Science', hint: tr('背後的生物機制', 'The biology behind it') },
-  { level: 4, name: tr('深入研究', 'Going Deeper'), en: 'Going Deeper', hint: tr('研究結果、例外與未解問題', 'Findings, exceptions and open questions') },
-  { level: 5, name: tr('延伸閱讀', 'Further Reading'), en: 'Further Reading', hint: tr('常見迷思與延伸問題', 'Common myths and further questions') },
-]
-/** 歷史類的五層閱讀結構 */
-export const HISTORY_LEVELS: readonly Level[] = [
-  { level: 1, name: tr('30 秒認識', '30-Second Version'), en: '30-Second Version', hint: tr('何時、何地、為什麼重要', 'When, where and why it matters') },
-  { level: 2, name: tr('歷史背景', 'Background'), en: 'Background', hint: tr('當時的局勢與成因', 'The situation that led to it') },
-  { level: 3, name: tr('詳細歷程', 'What Happened'), en: 'What Happened', hint: tr('主要階段與關鍵轉折', 'Main stages and turning points') },
-  { level: 4, name: tr('深入分析', 'Analysis'), en: 'Analysis', hint: tr('影響、不同觀點與史料限制', 'Effects, competing views and limits of the sources') },
-  { level: 5, name: tr('延伸探索', 'Explore Further'), en: 'Explore Further', hint: tr('相關事件、人物與資料', 'Related events, people and sources') },
-]
-/** 交通類的五層閱讀結構 */
-export const TRAFFIC_LEVELS: readonly Level[] = [
-  { level: 1, name: tr('快速認識', 'At a Glance'), en: 'At a Glance', hint: tr('這是什麼意思', 'What it means') },
-  { level: 2, name: tr('該怎麼做', 'What to Do'), en: 'What to Do', hint: tr('駕駛人的應對', 'What drivers should do') },
-  { level: 3, name: tr('規定細節', 'The Rules'), en: 'The Rules', hint: tr('適用範圍與例外', 'Scope and exceptions') },
-  { level: 4, name: tr('各地差異', 'Around the World'), en: 'Around the World', hint: tr('其他國家怎麼做', 'How other countries do it') },
-  { level: 5, name: tr('來源與查證', 'Sources'), en: 'Sources', hint: tr('官方依據與查證日期', 'Official basis and check date') },
-]
-/** 景觀景點的五層閱讀結構 */
-export const LANDMARK_LEVELS: readonly Level[] = [
-  { level: 1, name: tr('30 秒認識', '30-Second Version'), en: '30-Second Version', hint: tr('這是什麼、在哪裡', 'What it is and where') },
-  { level: 2, name: tr('成因或歷史', 'How It Came to Be'), en: 'How It Came to Be', hint: tr('自然景觀怎麼形成、建築怎麼建成', 'How nature shaped it, or how people built it') },
-  { level: 3, name: tr('值得看什麼', 'What to Look For'), en: 'What to Look For', hint: tr('現場可以留意的細節', 'Details to notice on site') },
-  { level: 4, name: tr('補充與爭議', 'Notes and Debates'), en: 'Notes and Debates', hint: tr('不同說法、保存與現況', 'Differing accounts, conservation and present state') },
-  { level: 5, name: tr('延伸探索', 'Explore Further'), en: 'Explore Further', hint: tr('相關的景點與歷史', 'Related landmarks and history') },
-]
-export const levelsFor = (type: KnowledgeType): readonly Level[] => (isScience(type) ? SCIENCE_LEVELS : isHistory(type) ? HISTORY_LEVELS : isTraffic(type) ? TRAFFIC_LEVELS : isLandmark(type) ? LANDMARK_LEVELS : LEVELS)
 
 /** 介面通用的 metadata 欄位名稱；沒有列在這裡的欄位（例如複雜度）有自己的顯示方式 */
 export const METADATA_LABELS: Record<string, string> = {

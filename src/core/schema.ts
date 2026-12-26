@@ -74,7 +74,7 @@ const httpUrl = z.string().max(2048).regex(/^https?:\/\//i, tr('網址必須以 
 export const chapterSchema = z.object({
   id,
   title: z.string().min(1).max(200),
-  /** 對應 Progressive Disclosure 層次（各類型的層次名稱見 labels.ts 的 levelsFor）；省略代表附加章節 */
+  /** 對應 Progressive Disclosure 層次（各類型的層次名稱見 families.ts 的 levelsFor）；省略代表附加章節 */
   level: z.number().int().min(1).max(6).optional(),
   content: z.string().max(500_000).default(''),
 })

@@ -1,7 +1,7 @@
 /** Wikidata（CC0）查詢工具。使用一般的用戶端名稱，不附帶個人資料；結果快取在 .geo-cache/。 */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { politeGet } from '../lib/commons.ts'
 
-const UA = 'history-import-script/1.0'
 mkdirSync('.geo-cache', { recursive: true })
 export function cache(name) {
   const path = `.geo-cache/${name}.json`
@@ -9,12 +9,9 @@ export function cache(name) {
   return { data, save: () => writeFileSync(path, JSON.stringify(data)) }
 }
 async function get(url) {
-  for (let i = 0; ; i++) {
-    const res = await fetch(url, { headers: { 'User-Agent': UA } })
-    if (res.ok) return res.json()
-    if (i >= 5) throw new Error(`${res.status} ${url}`)
-    await new Promise((r) => setTimeout(r, 2000 * 2 ** i))
-  }
+  const res = await politeGet(url, { agent: 'history-import-script/1.0', backoff: (i) => 2 * 2 ** i })
+  if (!res) throw new Error(`404 ${url}`)
+  return res.json()
 }
 const chunk = (xs, n) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n))
 

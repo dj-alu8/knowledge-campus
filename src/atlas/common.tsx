@@ -1,12 +1,13 @@
 /** 地圖與交通頁面共用的小元件。 */
 import { Check, ChevronDown, CircleAlert, ExternalLink } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Link, NavLink } from 'react-router'
+import { Link } from 'react-router'
 import { TopBar } from '@/app/Shell'
 import { tr } from '@/core/i18n'
 import { DISCLAIMER, type OfficialSource } from '@/core/traffic'
 import type { Entry } from './engine'
 import { ATLAS_LAYERS } from './layers'
+import { TrafficTabs } from './TrafficTabs'
 
 /** 切換圖層；地圖的位置與縮放由 MapCanvas 保留 */
 export function LayerSwitcher({ current }: { current: string }) {
@@ -37,16 +38,6 @@ export function LayerSwitcher({ current }: { current: string }) {
   )
 }
 
-const TABS = [
-  ['/atlas', tr('地圖', 'Map')], ['/atlas/signs', tr('標誌圖鑑', 'Signs')], ['/atlas/signals', tr('號誌', 'Signals')], ['/atlas/markings', tr('標線', 'Markings')], ['/atlas/compare', tr('比較', 'Compare')], ['/arena?topic=traffic', tr('測驗', 'Quiz')], ['/atlas/sources', tr('來源', 'Sources')],
-] as const
-export function TrafficTabs() {
-  return (
-    <nav aria-label={tr('交通圖鑑導覽', 'Traffic atlas navigation')} className="no-print overflow-x-auto border-b border-line bg-surface px-2 sm:px-4">
-      <div className="flex gap-1">{TABS.map(([to, label]) => <NavLink key={to} to={to} end={to === '/atlas'} className={({ isActive }) => `whitespace-nowrap border-b-2 px-3 py-2.5 text-sm ${isActive ? 'border-moss font-semibold text-moss-ink' : 'border-transparent text-ink-2 hover:text-ink'}`}>{label}</NavLink>)}</div>
-    </nav>
-  )
-}
 export function TrafficFrame({ crumb, title, intro, children, wide = false }: { crumb: string; title: ReactNode; intro?: ReactNode; children: ReactNode; wide?: boolean }) {
   return (
     <>

@@ -8,18 +8,13 @@ import { loadBaseMap, type BaseMap } from './geo'
 
 export { regions, tours }
 
-/** 延後寫入網址前確認還在同一頁：前往新頁時，舊頁在新頁載入完成前仍會掛載，此時改寫網址會把人拉回來 */
-export const stillAt = (path: string): boolean => window.location.hash.replace(/^#/, '').split('?')[0] === path
-
-/** 目前網址的查詢參數。react-router 的 setParams(old) 給的是上次繪製時的值，重繪前連續更新會蓋掉前一次，所以從網址重新讀取 */
-export const liveParams = (): URLSearchParams => new URLSearchParams(window.location.hash.split('?')[1] ?? '')
-
 export function useHistoryIndex(): HistoryIndex {
   const { published } = useStore()
   return useMemo(() => new HistoryIndex(published, regions), [published])
 }
 
-export function useBaseMap(): { base: BaseMap | null; error: string | null; retry(): void } {
+export interface BaseMapState { base: BaseMap | null; error: string | null; retry(): void }
+export function useBaseMap(): BaseMapState {
   const [base, setBase] = useState<BaseMap | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [turn, setTurn] = useState(0)

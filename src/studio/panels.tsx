@@ -6,13 +6,12 @@ import { BookCover } from '@/covers/BookCover'
 import { motifFor, MOTIFS, PALETTES } from '@/covers/generate'
 import { DIFFICULTY_LABELS, EVIDENCE_LABELS, TYPE_LABELS } from '@/core/labels'
 import { RELATION_LABELS } from '@/core/relationships'
-import { DIFFICULTIES, EVIDENCE_LEVELS, isHistory, isLandmark, isScience, isTraffic, KNOWLEDGE_TYPES, RELATION_TYPES, type Difficulty, type KnowledgeBook, type KnowledgeType, type Reference, type Relationship, type RelationType } from '@/core/schema'
+import { DIFFICULTIES, EVIDENCE_LEVELS, isHistory, isScience, KNOWLEDGE_TYPES, RELATION_TYPES, type Difficulty, type KnowledgeBook, type KnowledgeType, type Reference, type Relationship, type RelationType } from '@/core/schema'
 import { useStore } from '@/data/store'
 import { pluginIds } from '@/viz/registry'
 import { Field, imageToDataUrl, ShelfPicker, TagInput } from './fields'
-import { HistoryFields } from './HistoryFields'
-import { LandmarkFields } from './LandmarkFields'
-import { TrafficFields } from './TrafficFields'
+import { FamilyFields } from './FamilyFields'
+import { withMeta } from './metadata'
 import { BookPicker } from './MarkdownEditor'
 
 export interface PanelProps { book: KnowledgeBook; patch: (p: Partial<KnowledgeBook>) => void }
@@ -21,11 +20,7 @@ const orUndefined = (s: string) => s || undefined
 export function DetailsPanel({ book, patch }: PanelProps) {
   const meta = book.metadata
   const time = (meta.timeComplexity ?? {}) as Record<string, string | undefined>
-  const setMeta = (k: string, v: unknown) => {
-    const next = { ...meta, [k]: v }
-    if (v === undefined || v === '' || (Array.isArray(v) && !v.length)) delete next[k]
-    patch({ metadata: next })
-  }
+  const setMeta = (k: string, v: unknown) => patch({ metadata: withMeta(meta, { [k]: v }) })
   const input = (label: string, key: 'title' | 'englishTitle' | 'slug', hint?: string) => <Field label={label} hint={hint}><input className="input" value={book[key]} onChange={(e) => patch({ [key]: key === 'slug' ? e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-') : e.target.value })} /></Field>
   return (
     <div className="grid gap-x-8 gap-y-5 lg:grid-cols-2">
@@ -48,9 +43,7 @@ export function DetailsPanel({ book, patch }: PanelProps) {
             <Field label={tr('空間', 'Space')}><input className="input" placeholder="O(1)" value={typeof meta.spaceComplexity === 'string' ? meta.spaceComplexity : ''} onChange={(e) => setMeta('spaceComplexity', e.target.value)} /></Field>
           </fieldset>
         )}
-        {isHistory(book.type) && <HistoryFields book={book} patch={(metadata) => patch({ metadata })} />}
-        {isTraffic(book.type) && <TrafficFields book={book} patch={(metadata) => patch({ metadata })} />}
-        {isLandmark(book.type) && <LandmarkFields book={book} patch={(metadata) => patch({ metadata })} />}
+        <FamilyFields book={book} patch={(metadata) => patch({ metadata })} />
         {isScience(book.type) && <EvidenceEditor book={book} patch={patch} />}
         <div className="grid grid-cols-2 gap-4">
           <Field label={tr('互動示範', 'Interactive demo')}><select className="input" value={book.visualization?.pluginId ?? ''} onChange={(e) => patch({ visualization: e.target.value ? { ...book.visualization, pluginId: e.target.value } : undefined })}><option value="">{tr('不使用', 'None')}</option>{pluginIds.map((p) => <option key={p}>{p}</option>)}</select></Field>

@@ -59,6 +59,29 @@ test('畫面重繪前連續操作，前一個選擇不會被蓋掉', async ({ pa
   await expect(page.getByTestId('compare-tray')).toContainText('日本')
 })
 
+test('第一次選國家時就避開右側面板，和再選一次的位置相同', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#/atlas')
+  await ready(page)
+  const search = page.getByRole('combobox', { name: '搜尋國家、地區或標誌' })
+  const choose = async () => {
+    await search.fill('日本')
+    await page.getByRole('option', { name: /日本/ }).first().click()
+    await expect(page.getByTestId('country-panel')).toBeVisible()
+    await page.waitForTimeout(300)
+    return view(page)
+  }
+  const first = await choose(), again = await choose()
+  expect(first.k).toBeCloseTo(again.k, 3)
+  expect(first.x).toBeCloseTo(again.x, 1)
+  // 面板關閉後，使用者移動過的地圖不會再被拉回去
+  await page.getByRole('button', { name: '關閉面板' }).click()
+  await page.getByRole('button', { name: '縮小', exact: true }).click()
+  const moved = await view(page)
+  await page.waitForTimeout(300)
+  expect(await view(page)).toEqual(moved)
+})
+
 test('年份只在有可靠紀錄的主題出現，瑞典 1967 年前後不同', async ({ page }) => {
   await page.goto('/#/atlas?c=SWE&y=1960')
   await ready(page)
@@ -180,6 +203,22 @@ test('世界知識地圖英文介面', async ({ page }) => {
   await expect(page.getByTestId('theme-value')).toContainText('Drives on the left')
   await page.getByRole('link', { name: 'Full traffic profile' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'United Kingdom' })).toBeVisible()
+})
+
+test('在內容工作室新增景點，填寫的資料會保留並出現在景觀地圖', async ({ page }) => {
+  await page.goto('/#/studio/new?type=landmark')
+  await page.getByLabel('名稱（必填）').fill('測試瀑布')
+  const fields = page.getByTestId('landmark-fields')
+  await fields.getByLabel('景觀類型').selectOption({ label: '瀑布、湖泊與冰川' })
+  await fields.getByLabel('所在國家').fill('測試國')
+  await fields.getByLabel('經度').fill('10')
+  await fields.getByLabel('緯度').fill('20')
+  await page.getByRole('button', { name: '建立並上架' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: '測試瀑布' })).toBeVisible()
+  const card = page.getByTestId('landmark-card')
+  await expect(card).toContainText('測試國')
+  await card.getByRole('link', { name: '在地圖上看' }).click()
+  await expect(page.getByTestId('landmark-panel').getByRole('heading', { name: '測試瀑布' })).toBeVisible()
 })
 
 test('景觀地圖：篩選、搜尋、看清單，從標記進入書籍再回到地圖', async ({ page }) => {

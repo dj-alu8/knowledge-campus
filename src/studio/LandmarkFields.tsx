@@ -4,22 +4,17 @@ import { lazy, Suspense, useState } from 'react'
 import { Loading } from '@/app/ui'
 import { CONTINENTS } from '@/atlas/layers'
 import { tr } from '@/core/i18n'
-import { KIND_INFO, LANDMARK_CONTINENTS, LANDMARK_KINDS, type LandmarkMetadata } from '@/core/landmark'
-import type { KnowledgeType } from '@/core/schema'
+import { KIND_INFO, LANDMARK_CONTINENTS, LANDMARK_KINDS, type LandmarkKind, type LandmarkMetadata } from '@/core/landmark'
 import { Field } from './fields'
+import { metaFields, type FamilyFieldsProps } from './metadata'
 
+const KIND_NAMES = Object.fromEntries(LANDMARK_KINDS.map((k) => [k, KIND_INFO[k].name])) as Record<LandmarkKind, string>
 const MapPicker = lazy(() => import('@/history/MapPicker'))
-type Meta = Record<string, unknown>
 
-export function LandmarkFields({ book, patch }: { book: { type: KnowledgeType; title: string; metadata: Meta }; patch(m: Meta): void }) {
+export function LandmarkFields({ book, patch }: FamilyFieldsProps) {
   const m = book.metadata as LandmarkMetadata
   const [map, setMap] = useState(false)
-  const set = (values: Meta) => {
-    const next: Meta = { ...book.metadata, ...values }
-    for (const k of Object.keys(values)) if (next[k] === undefined || next[k] === '') delete next[k]
-    patch(next)
-  }
-  const unset = tr('未指定', 'Not set')
+  const { set, select, text } = metaFields(book.metadata, patch)
   const axis = (i: 0 | 1, label: string, limit: number) => (
     <Field label={label}><input className="input" type="number" step="any" min={-limit} max={limit} value={m.coordinates?.[i] ?? ''} onChange={(e) => {
       if (e.target.value === '') return set({ coordinates: undefined })
@@ -31,10 +26,10 @@ export function LandmarkFields({ book, patch }: { book: { type: KnowledgeType; t
     <fieldset className="space-y-4" data-testid="landmark-fields">
       <legend className="label">{tr('景觀資料', 'Landmark facts')}</legend>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={tr('景觀類型', 'Kind of landmark')}><select className="input" value={m.kind ?? ''} onChange={(e) => set({ kind: e.target.value })}><option value="">{unset}</option>{LANDMARK_KINDS.map((k) => <option key={k} value={k}>{KIND_INFO[k].name}</option>)}</select></Field>
-        <Field label={tr('洲', 'Continent')}><select className="input" value={m.continent ?? ''} onChange={(e) => set({ continent: e.target.value })}><option value="">{unset}</option>{LANDMARK_CONTINENTS.map((k) => <option key={k} value={k}>{CONTINENTS[k]}</option>)}</select></Field>
-        <Field label={tr('所在國家', 'Country')}><input className="input" maxLength={400} value={m.country ?? ''} onChange={(e) => set({ country: e.target.value })} /></Field>
-        <Field label={tr('形成或建造時間', 'When it formed or was built')}><input className="input" maxLength={400} value={m.formed ?? ''} onChange={(e) => set({ formed: e.target.value })} /></Field>
+        {select(tr('景觀類型', 'Kind of landmark'), 'kind', LANDMARK_KINDS, KIND_NAMES)}
+        {select(tr('洲', 'Continent'), 'continent', LANDMARK_CONTINENTS, CONTINENTS)}
+        {text(tr('所在國家', 'Country'), 'country', '', { max: 400 })}
+        {text(tr('形成或建造時間', 'When it formed or was built'), 'formed', '', { max: 400 })}
       </div>
       <div className="grid grid-cols-2 items-end gap-3 sm:grid-cols-[1fr_1fr_auto]">
         {axis(0, tr('經度', 'Longitude'), 180)}{axis(1, tr('緯度', 'Latitude'), 90)}

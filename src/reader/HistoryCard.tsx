@@ -5,15 +5,13 @@ import { useMemo } from 'react'
 import { Link } from 'react-router'
 import { ACCURACY_LABELS, BOUNDARY_TYPE_LABELS, CONFIDENCE_LABELS, EVENT_KIND_LABELS, formatSpan, PRECISION_LABELS, ROUTE_KIND_LABELS, type HistoryMetadata } from '@/core/history'
 import { language, tr } from '@/core/i18n'
-import { isHistory, type KnowledgeBook } from '@/core/schema'
+import type { KnowledgeBook } from '@/core/schema'
 import { useStore } from '@/data/store'
 import { HistoryIndex } from '@/history/engine'
 
 export function HistoryCard({ book }: { book: KnowledgeBook }) {
   const { published, bookById } = useStore()
-  const history = isHistory(book.type)
-  const index = useMemo(() => (history ? new HistoryIndex(published, regions) : null), [history, published])
-  if (!index) return null
+  const index = useMemo(() => new HistoryIndex(published, regions), [published])
   const m = book.metadata as HistoryMetadata
   const dated = !!m.startDate
   const same = index.getContemporaryEvents(book.id, undefined, 6)

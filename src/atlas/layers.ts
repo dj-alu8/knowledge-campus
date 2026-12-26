@@ -7,6 +7,7 @@ import { BookOpen, Bus, Coins, Globe2, Landmark, Languages, Mountain, TrafficCon
 import { lazy, type ComponentType } from 'react'
 import { tr } from '@/core/i18n'
 import { HISTORY_TYPES, TRAFFIC_TYPES, type KnowledgeType } from '@/core/schema'
+import { TrafficTabs } from './TrafficTabs'
 import { TRAFFIC_THEMES } from './themes'
 import { useTraffic } from './useTraffic'
 
@@ -36,6 +37,8 @@ export interface ThematicLayer<T> extends LayerBase {
   /** 有完整資料的國家，出現在清單與搜尋，太小的國家以圓點表示 */
   countries(data: T): LayerCountry[]
   Panel: ComponentType<LayerPanelProps<T>>
+  /** 地圖上方的導覽列，通往這個圖層的其他頁面 */
+  Tabs?: ComponentType
   compare: { max: number; to(codes: readonly string[]): string }
   links: { to: string; label: string; icon: LucideIcon }[]
 }
@@ -52,7 +55,7 @@ export const ATLAS_LAYERS: readonly AtlasLayer[] = [
   thematic({
     id: 'traffic', name: tr('交通', 'Traffic'), hint: tr('標誌、號誌、標線與規則', 'Signs, signals, markings and rules'), icon: TrafficCone, types: TRAFFIC_TYPES, status: 'open', kind: 'thematic',
     useData: useTraffic, themes: TRAFFIC_THEMES, countries: (ix) => ix.countries.map((c) => ({ code: c.code, name: c.name, group: c.continent })),
-    Panel: lazy(() => import('./TrafficPanel')),
+    Panel: lazy(() => import('./TrafficPanel')), Tabs: TrafficTabs,
     compare: { max: 6, to: (codes) => `/atlas/compare?c=${codes.join(',')}` },
     links: [{ to: '/atlas/signs', label: tr('標誌圖鑑', 'Sign encyclopedia'), icon: BookOpen }],
   }),

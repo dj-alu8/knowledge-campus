@@ -7,7 +7,7 @@ import { parseMarkdownBook, serializeMarkdownBook } from '@/core/markdown-book'
 import { parseBook } from '@/core/migrate'
 import { collectionSchema, formatIssues, type Collection, type KnowledgeBook, type KnowledgeType } from '@/core/schema'
 import { isGeoJson, parseGeoJson } from '@/history/geojson'
-import { shelfForType } from '@/core/shelves'
+import { shelfForType } from '@/core/families'
 import { parseBackup } from './backup'
 import type { Backup } from './repository'
 

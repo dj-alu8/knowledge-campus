@@ -1,14 +1,15 @@
 /** 內容工作室使用的地圖：點選座標、畫路線，或檢查匯入的疆界。畫面與博物館共用同一張地圖。 */
 import { Undo2 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Dialog, DialogHeader, Loading } from '@/app/ui'
+import { Dialog, DialogHeader } from '@/app/ui'
 import { formatYear, parseHistoryDate, type HistoryMetadata } from '@/core/history'
 import { plural, tr } from '@/core/i18n'
 import type { BookSummary, HistoryType } from '@/core/schema'
 import { bookBoundary } from './boundaries'
 import { toEntity, type HistoryEntity } from './engine'
 import { boxToBbox } from './geo'
-import { MapCanvas, type MapHandle, type Pick } from './MapCanvas'
+import type { MapHandle, Pick } from './MapCanvas'
+import { MapFrame } from './MapFrame'
 import type { Layer } from './style'
 import { useBaseMap, useBoundaries, useHistoryIndex } from './useHistory'
 
@@ -21,7 +22,8 @@ const round = (v: number) => Math.round(v * 1000) / 1000
 const draft = (type: HistoryType, title: string, metadata: Record<string, unknown>): HistoryEntity => toEntity({ id: 'draft', slug: 'draft', type, title, englishTitle: '', summary: '', metadata: { ...metadata, importance: 1 } } as unknown as BookSummary, 2100)!
 
 export default function MapPicker({ mode, title, meta, readOnly, onDone, onClose }: { mode: 'point' | 'path'; title: string; meta: HistoryMetadata; readOnly?: boolean; onDone(v: Picked): void; onClose(): void }) {
-  const { base, error } = useBaseMap()
+  const source = useBaseMap()
+  const { base } = source
   const index = useHistoryIndex()
   const map = useRef<MapHandle>(null)
   const [point, setPoint] = useState<Point | undefined>(meta.coordinates as Point | undefined)
@@ -37,17 +39,14 @@ export default function MapPicker({ mode, title, meta, readOnly, onDone, onClose
   const placed = useRef(false)
   useEffect(() => {
     if (!base || placed.current) return
-    const id = setTimeout(() => {
-      placed.current = true
-      if (own) map.current?.fit(boxToBbox(own.shape.box))
-      else if (mode === 'path' && path.length > 1) map.current?.fit([Math.min(...path.map((p) => p[0])), Math.min(...path.map((p) => p[1])), Math.max(...path.map((p) => p[0])), Math.max(...path.map((p) => p[1]))])
-      else if (point) map.current?.fit([point[0] - 9, point[1] - 6, point[0] + 9, point[1] + 6])
-      else {
-        const region = index.regionById.get(meta.regionIds?.[0] ?? '')
-        if (region) map.current?.fit(region.bbox)
-      }
-    }, 60)
-    return () => clearTimeout(id)
+    placed.current = true
+    if (own) map.current?.fit(boxToBbox(own.shape.box))
+    else if (mode === 'path' && path.length > 1) map.current?.fit([Math.min(...path.map((p) => p[0])), Math.min(...path.map((p) => p[1])), Math.max(...path.map((p) => p[0])), Math.max(...path.map((p) => p[1]))])
+    else if (point) map.current?.fit([point[0] - 9, point[1] - 6, point[0] + 9, point[1] + 6])
+    else {
+      const region = index.regionById.get(meta.regionIds?.[0] ?? '')
+      if (region) map.current?.fit(region.bbox)
+    }
   }, [base, own, mode, path, point, index, meta.regionIds])
 
   const pick = (p: Pick) => {
@@ -70,12 +69,11 @@ export default function MapPicker({ mode, title, meta, readOnly, onDone, onClose
       <DialogHeader title={heading} onClose={onClose} />
       <div className="p-4">
         <p className="mb-2 text-sm text-ink-2">{tr(`背景是${formatYear(year)}的疆界，僅供參考。`, `The background shows borders in ${formatYear(year)}, for reference only.`)}</p>
-        <div className="relative h-[52dvh] overflow-hidden rounded-lg border border-line" data-testid="map-picker">
-          {error ? <p className="p-6 text-center">{tr('地圖資料載入失敗。', 'The map data could not be loaded.')}</p> : base ? (
-            <MapCanvas ref={map} base={base} boundaries={own ? [...rows, own] : rows} year={year} style="parchment" layers={LAYERS} markers={markers} civilizations={[]} routes={routes}
-              highlight={own ? new Set([own.key]) : NONE} countries={NONE} selectedId="draft" outlines={own ? [{ boundary: own, dash: 'start' }] : []} inset={{ right: 0, bottom: 0 }} onPick={pick} onEntity={() => undefined} onMany={() => undefined} />
-          ) : <Loading label={tr('載入地圖…', 'Loading the map…')} />}
-        </div>
+        <MapFrame
+          map={map} source={source} testId="map-picker" className="h-[52dvh] rounded-lg border border-line" style="parchment" layers={LAYERS} markers={markers} countries={NONE} selectedId="draft"
+          history={{ year, boundaries: own ? [...rows, own] : rows, civilizations: [], routes, highlight: own ? new Set([own.key]) : NONE, outlines: own ? [{ boundary: own, dash: 'start' }] : [] }}
+          label={tr(`${heading}，背景是${formatYear(year)}的地圖。方向鍵移動，加減號縮放。`, `${heading}. The map shows ${formatYear(year)}. Arrow keys pan, plus and minus zoom.`)} onPick={pick}
+        />
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <p className="mr-auto text-sm tabular-nums text-ink-2" role="status">{readOnly ? '' : mode === 'path' ? tr(`${path.length} 個站點`, plural(path.length, 'point')) : point ? tr(`經度 ${point[0]}，緯度 ${point[1]}`, `Longitude ${point[0]}, latitude ${point[1]}`) : tr('尚未選擇', 'Nothing chosen yet')}</p>
           {mode === 'path' && !readOnly && <><button type="button" className="btn" disabled={!path.length} onClick={() => setPath(path.slice(0, -1))}><Undo2 size={16} aria-hidden />{tr('移除最後一點', 'Remove the last point')}</button><button type="button" className="btn btn-ghost" disabled={!path.length} onClick={() => setPath([])}>{tr('清除', 'Clear')}</button></>}

@@ -1,11 +1,12 @@
 import { resolve, sep } from 'node:path'
 import type { Plugin } from 'vite'
+import { structuredFamily } from '../src/core/families.ts'
 import { plainText } from '../src/core/markdown-book.ts'
-import { isHistory, isLandmark, isTraffic, toSummary, type KnowledgeBook } from '../src/core/schema.ts'
+import { toSummary, type KnowledgeBook } from '../src/core/schema.ts'
 import { loadContent, type LoadedContent } from './content-loader.ts'
 
 const PREFIX = '\0virtual:kc/'
-const packed = (b: KnowledgeBook) => isHistory(b.type) || isTraffic(b.type) || isLandmark(b.type)
+const packed = (b: KnowledgeBook) => !!structuredFamily(b.type)
 
 /**
  * virtual:kc/assets            書籍圖片的網址

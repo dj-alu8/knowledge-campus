@@ -1,47 +1,33 @@
 /** 世界景觀地圖：依類型、洲與世界遺產篩選，點標記看摘要，再進入書籍。 */
-import { ArrowRight, Globe2, Landmark as HeritageIcon, List, Map as MapIcon, Minus, Plus, Search, X } from 'lucide-react'
+import { ArrowRight, Landmark as HeritageIcon, List, Map as MapIcon, Search, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { Link } from 'react-router'
 import { TopBar } from '@/app/Shell'
-import { Loading, useTitle } from '@/app/ui'
+import { useTitle } from '@/app/ui'
+import { useUrlState } from '@/app/url'
 import { plural, tr } from '@/core/i18n'
 import { isNatural, KIND_INFO, LANDMARK_COLLECTION, LANDMARK_CONTINENTS, LANDMARK_KINDS } from '@/core/landmark'
 import { BookCover } from '@/covers/BookCover'
 import { useStore } from '@/data/store'
-import { MapCanvas, type MapHandle } from '@/history/MapCanvas'
+import type { MapHandle } from '@/history/MapCanvas'
+import { MapFrame, MapPanel, PanelBelow } from '@/history/MapFrame'
 import type { Layer } from '@/history/style'
-import { liveParams, stillAt, useBaseMap } from '@/history/useHistory'
+import { useBaseMap } from '@/history/useHistory'
 import { LayerSwitcher } from './common'
 import { LandmarkPhoto } from './LandmarkPhoto'
 import { countKinds, filterLandmarks, toLandmarks, type Landmark } from './landmarks'
 import { CONTINENT_BOX, CONTINENTS } from './layers'
 
 const MAP_LAYERS: ReadonlySet<Layer> = new Set(['terrain', 'modern'])
-const NONE: never[] = []
-const EMPTY: ReadonlySet<string> = new Set()
 
 export default function LandmarksPage() {
   useTitle(tr('世界景觀地圖', 'World Landmarks Map'))
   const { published } = useStore()
-  const { base, error, retry } = useBaseMap()
-  const [params, setParams] = useSearchParams()
+  const source = useBaseMap()
+  const { base } = source
+  const { params, set } = useUrlState()
   const map = useRef<MapHandle>(null)
   const [many, setMany] = useState<Landmark[]>([])
-  const [wide, setWide] = useState(() => matchMedia('(min-width: 1024px)').matches)
-  useEffect(() => {
-    const m = matchMedia('(min-width: 1024px)')
-    const on = () => setWide(m.matches)
-    m.addEventListener('change', on)
-    return () => m.removeEventListener('change', on)
-  }, [])
-  const set = useCallback((patch: Record<string, string | undefined>) => {
-    if (!stillAt('/atlas/landmarks')) return
-    setParams(() => {
-      const next = liveParams()
-      for (const [k, v] of Object.entries(patch)) if (v) next.set(k, v); else next.delete(k)
-      return next
-    }, { replace: true })
-  }, [setParams])
 
   const all = useMemo(() => toLandmarks(published), [published])
   const q = params.get('q') ?? '', continent = params.get('continent') ?? '', heritage = params.get('heritage') === '1', listing = params.get('view') === 'list'
@@ -63,13 +49,10 @@ export default function LandmarksPage() {
   const arrived = useRef(false)
   useEffect(() => {
     if (!base || arrived.current || listing) return
-    const id = setTimeout(() => {
-      arrived.current = true
-      if (!selected?.coords) return
-      const [x, y] = selected.coords
-      map.current?.fit([x - 12, Math.max(-85, y - 8), x + 12, Math.min(85, y + 8)], { maxZoom: 6 })
-    }, 60)
-    return () => clearTimeout(id)
+    arrived.current = true
+    if (!selected?.coords) return
+    const [x, y] = selected.coords
+    map.current?.fit([x - 12, Math.max(-85, y - 8), x + 12, Math.min(85, y + 8)], { maxZoom: 6 })
   }, [base, selected, listing])
 
   const toggle = (k: string) => { const n = new Set(kinds); if (!n.delete(k)) n.add(k); set({ kind: [...n].join(',') }) }
@@ -81,12 +64,9 @@ export default function LandmarksPage() {
   }
   const open = !listing && (!!selected || many.length > 0)
   const panel = open && (
-    <>
-      <div className="sticky top-0 z-10 flex h-11 items-center justify-end bg-surface pr-2"><button type="button" className="btn btn-ghost btn-icon size-9" onClick={close} aria-label={tr('關閉面板', 'Close panel')}><X size={17} aria-hidden /></button></div>
-      <div className="px-5 pb-6">
-        {many.length ? <><h2 className="text-xl">{tr(`這附近有 ${many.length} 個景點`, `${many.length} landmarks here`)}</h2><Rows items={many} onPick={(l) => select(l.id)} /></> : selected && <Detail l={selected} />}
-      </div>
-    </>
+    <MapPanel label={tr('景點面板', 'Landmark panel')} testId="landmark-panel" onClose={close}>
+      {many.length ? <><h2 className="text-xl">{tr(`這附近有 ${many.length} 個景點`, `${many.length} landmarks here`)}</h2><Rows items={many} onPick={(l) => select(l.id)} /></> : selected && <Detail l={selected} />}
+    </MapPanel>
   )
   const nothing = tr('沒有符合篩選的景點', 'No landmarks match these filters')
 
@@ -107,26 +87,16 @@ export default function LandmarksPage() {
       </div>
 
       {!listing && (
-        <div className="relative h-[56dvh] min-h-[20rem] overflow-hidden lg:h-auto lg:min-h-0 lg:flex-1">
-          {error ? <div className="p-10 text-center"><p>{tr('地圖資料載入失敗。', 'The map data could not be loaded.')}</p><button type="button" className="btn mt-3" onClick={retry}>{tr('重試', 'Try again')}</button></div>
-            : base ? (
-              <MapCanvas<Landmark>
-                ref={map} base={base} boundaries={NONE} year={2000} style="modern" layers={MAP_LAYERS} markers={markers} civilizations={NONE} routes={NONE} highlight={EMPTY} countries={outlined} outlines={NONE}
-                selectedId={selected?.id} inset={{ right: wide && open ? 384 : 0, bottom: 0 }}
-                label={tr('世界景觀地圖。方向鍵移動，加減號縮放；每個標記都是按鈕，也可以改看清單。', 'World landmarks map. Arrow keys pan, plus and minus zoom; every marker is a button, and a list view is available.')}
-                onPick={close} onEntity={select} onMany={(items) => { set({ id: undefined }); setMany(items) }}
-              />
-            ) : <Loading label={tr('載入世界地圖…', 'Loading the world map…')} />}
-          <div className="absolute top-3 z-10 flex flex-col gap-1.5" style={{ right: wide && open ? 'calc(24rem + 0.75rem)' : '0.75rem' }}>
-            {([[tr('放大', 'Zoom in'), Plus, () => map.current?.zoomBy(1.7)], [tr('縮小', 'Zoom out'), Minus, () => map.current?.zoomBy(1 / 1.7)], [tr('顯示全世界', 'Show the whole world'), Globe2, () => map.current?.world()]] as const).map(([label, Icon, run]) => (
-              <button key={label} type="button" className="btn btn-icon shadow-soft" aria-label={label} title={label} onClick={run}><Icon size={18} aria-hidden /></button>
-            ))}
-          </div>
+        <MapFrame<Landmark>
+          map={map} source={source} panel={panel} className="h-[56dvh] min-h-[20rem] lg:h-auto lg:min-h-0 lg:flex-1"
+          layers={MAP_LAYERS} markers={markers} countries={outlined} selectedId={selected?.id}
+          label={tr('世界景觀地圖。方向鍵移動，加減號縮放；每個標記都是按鈕，也可以改看清單。', 'World landmarks map. Arrow keys pan, plus and minus zoom; every marker is a button, and a list view is available.')}
+          onPick={close} onEntity={select} onMany={(items) => { set({ id: undefined }); setMany(items) }}
+        >
           {!shown.length && base && <p className="panel absolute left-1/2 top-4 z-10 -translate-x-1/2 px-4 py-2 text-sm shadow-lift">{nothing}</p>}
-          {wide && panel && <aside aria-label={tr('景點面板', 'Landmark panel')} data-testid="landmark-panel" className="absolute inset-y-0 right-0 z-10 w-[24rem] overflow-y-auto border-l border-line bg-surface shadow-lift">{panel}</aside>}
-        </div>
+        </MapFrame>
       )}
-      {!wide && panel && <aside aria-label={tr('景點面板', 'Landmark panel')} data-testid="landmark-panel" className="border-t border-line bg-surface">{panel}</aside>}
+      <PanelBelow panel={panel} />
 
       <section aria-label={tr('圖例', 'Legend')} className={`border-line bg-surface px-3 py-2.5 text-sm sm:px-4 ${listing ? 'border-b' : 'border-t'}`} data-testid="legend">
         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">

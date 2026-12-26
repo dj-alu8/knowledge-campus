@@ -3,9 +3,8 @@
  * ID、分類、關聯對象、參考資料與日期一律沿用 book.md，因此一本書仍然只有一份資料。
  */
 import { z } from 'zod'
-import { chapterSchema, collectionSchema, formatIssues, isLandmark, isTraffic, type Collection, type KnowledgeBook } from './schema.ts'
-import { LANDMARK_VERBATIM } from './landmark.ts'
-import { VERBATIM_KEYS } from './traffic.ts'
+import { chapterSchema, collectionSchema, formatIssues, type Collection, type KnowledgeBook } from './schema.ts'
+import { verbatimKeys } from './families.ts'
 
 const HAN = /[\u3400-\u9fff]/
 const text = z.string().max(4000).optional()
@@ -56,7 +55,7 @@ export function checkTranslation(book: KnowledgeBook, raw: unknown): { translati
   const keys = new Set(book.relationships.map((x) => x.targetId ?? x.label))
   for (const k of Object.keys(t.relationships)) if (!keys.has(k)) errors.push(`relationships 的「${k}」不在 book.md 中`)
   // 交通資料的官方編號、原文名稱與法規名稱，以及照片的作者與授權，在兩種語言下都保留原文
-  const verbatim = isTraffic(book.type) ? VERBATIM_KEYS : isLandmark(book.type) ? LANDMARK_VERBATIM : []
+  const verbatim = verbatimKeys(book.type)
   const { chapters: _, relationships: rel, ...front } = t
   const rest = { ...front, metadata: Object.fromEntries(Object.entries(t.metadata).filter(([k]) => !verbatim.includes(k))) }
   if (HAN.test(JSON.stringify([rest, Object.values(rel)]))) warnings.push('Front Matter 仍有中文')

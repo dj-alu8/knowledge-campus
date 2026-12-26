@@ -3,17 +3,17 @@
  * 標誌是否「已查證」只看 signs-checked.json（由 scripts/traffic/verify.mjs 對照官方條文產生），
  * 不能在 YAML 裡直接宣稱已查證。
  */
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { parse } from 'yaml'
 import { z } from 'zod'
-import { formatIssues, type KnowledgeBook, type KnowledgeType } from '../src/core/schema.ts'
+import { labelOf, openSource, toEntry, type GeneratedEntry, type GenerationError, type Pair } from './generator.ts'
+import { FAMILIES } from '../src/core/families.ts'
+import { type KnowledgeBook, type KnowledgeType } from '../src/core/schema.ts'
 import { QUIZ_LEVELS, RULE_TOPICS, SIGN_CATEGORIES, TRAFFIC_COLLECTION, TRAITS, trafficShelf, type CountryInfo, type SignCategory, type Trait, type WorldEntry } from '../src/core/traffic.ts'
 
 /** 內建交通資料對照官方條文的日期；重新執行 verify.mjs 後一併修改 */
 const VERIFIED_ON = '2026-12-23'
 
-type Pair = [string, string]
 const pair = z.tuple([z.string().min(1), z.string().min(1)])
 const semanticSchema = z.tuple([z.enum(SIGN_CATEGORIES), z.string(), z.string(), z.string(), z.string(), z.string(), z.string(), z.array(z.string())])
 const status = z.literal('pending').optional()
@@ -46,14 +46,14 @@ const regulationSchema = z.strictObject({
 const quizSchema = z.strictObject({ id: z.string(), c: z.string(), l: z.enum(QUIZ_LEVELS), src: z.string(), q: pair, o: z.array(pair).min(2).max(6) })
 
 export interface TrafficContent {
-  entries: { book: KnowledgeBook; en: unknown }[]
+  entries: GeneratedEntry[]
   countries: (CountryInfo & { englishName: string })[]
   /** id → [分類, 中文名, 英文名, 中文含義, 英文含義, 相似語意] */
   semantics: Record<string, [SignCategory, string, string, string, string, string[]]>
   /** 標線的共用鍵 → [中文名, 英文名] */
   markingKinds: Record<string, Pair>
   world: Record<string, WorldEntry>
-  errors: { where: string; message: string }[]
+  errors: GenerationError[]
 }
 
 /** 官方規範本身就不涵蓋全國的情形 */
@@ -63,31 +63,17 @@ const SCOPE: Record<string, Pair> = { GBR: ['英格蘭、威爾斯與蘇格蘭�
 const LETTERS: Record<string, string> = { 警: 'w', 遵: 'r', 禁: 'p', 限: 'l', 指: 'g', 輔: 'a', 示: 'm', 路: 'g', บ: 'r', ต: 'w' }
 const slugOf = (code: string) => [...code].map((c) => LETTERS[c] ?? c).join('').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-const CHAPTERS = [['at-a-glance', '快速認識', 'At a Glance'], ['what-to-do', '該怎麼做', 'What to Do'], ['rules', '規定細節', 'The Rules'], ['around-the-world', '各地差異', 'Around the World'], ['sources', '來源與查證', 'Sources']] as const
+/** 各國標誌依據的官方規範；沒有列出的國家以《維也納公約》為準 */
+const SIGN_SOURCE: Record<string, string> = { TWN: 'tw-sign', JPN: 'jp-sign', KOR: 'kr-sign', GBR: 'gb-sign', USA: 'us-sign', DEU: 'de-rule' }
 
 /** 「第 206、212 條」→「Art. 206, 212」；其他寫法（例如第十一条）是官方原文，保留不譯 */
 const articleEn = (s: string) => s.replace(/第 ([\d、.-]+) 條/g, (_, n: string) => `Art. ${n.replaceAll('、', ', ')}`)
 
 export function loadTraffic(root: string): TrafficContent {
-  const dir = join(root, 'content/traffic')
-  const errors: TrafficContent['errors'] = []
-  const out: TrafficContent = { entries: [], countries: [], semantics: {}, markingKinds: {}, world: {}, errors }
-  if (!existsSync(dir)) return out
-  const bad = (where: string, message: string) => errors.push({ where: `traffic/${where}`, message })
-  const read = (name: string): unknown => {
-    try {
-      return existsSync(join(dir, name)) ? parse(readFileSync(join(dir, name), 'utf8')) : undefined
-    } catch (e) {
-      bad(name, e instanceof Error ? e.message : String(e))
-      return undefined
-    }
-  }
-  const check = <T>(schema: z.ZodType<T>, raw: unknown, where: string): T | undefined => {
-    const r = schema.safeParse(raw)
-    if (r.success) return r.data
-    formatIssues(r.error).slice(0, 5).forEach((m) => bad(where, m))
-    return undefined
-  }
+  const source = openSource(root, 'traffic')
+  const { read, check, fail: bad } = source
+  const out: TrafficContent = { entries: [], countries: [], semantics: {}, markingKinds: {}, world: {}, errors: source.errors }
+  if (!source.exists) return out
 
   out.world = (read('world.json') ?? {}) as Record<string, WorldEntry>
   const checked = (read('signs-checked.json') ?? {}) as Record<string, Record<string, string>>
@@ -104,23 +90,16 @@ export function loadTraffic(root: string): TrafficContent {
     return { zh: { title: s[0], url: s[2], ...(locator ? { locator } : {}) }, en: { title: s[1], url: s[2], ...(locator ? { locator: articleEn(locator) } : {}) }, ref: { title: s[0] === s[1] ? s[0] : `${s[0]}（${s[1]}）`, url: s[2], verified: true } }
   }
 
-  /** 組成中英文兩份；en 的 metadata 只放會隨語言改變的欄位 */
   const seen = new Set<string>()
   const push = (b: { id: string; type: KnowledgeType; title: Pair; summary: Pair; core: Pair; tags: Pair[]; metadata: Record<string, unknown>; metadataEn?: Record<string, unknown>; chapters: (Pair | undefined)[]; refs?: { title: string; url: string; verified: boolean }[]; related?: string[]; level?: KnowledgeBook['difficulty']; verified: boolean }) => {
     if (seen.has(b.id)) bad(b.id, 'ID 重複')
     seen.add(b.id)
-    const used = b.chapters.flatMap((c, i) => (c ? [{ c, i }] : []))
-    const clean = (o: Record<string, unknown>) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined))
-    out.entries.push({
-      book: {
-        id: b.id, slug: b.id, title: b.title[0], englishTitle: b.title[1], type: b.type, collectionIds: [TRAFFIC_COLLECTION], categoryIds: [trafficShelf(b.type)!], tags: b.tags.map((t) => t[0]), difficulty: b.level ?? 'beginner',
-        summary: b.summary[0], coreIdea: b.core[0], cover: {}, chapters: used.map(({ c, i }) => ({ id: CHAPTERS[i][0], title: CHAPTERS[i][1], level: i + 1, content: c[0] })),
-        metadata: clean({ ...b.metadata, verification: b.verified ? 'verified' : 'pending', ...(b.verified ? { lastVerified: VERIFIED_ON } : {}) }),
-        relationships: (b.related ?? []).map((targetId) => ({ type: 'related' as const, targetId })), references: b.refs ?? [], ...(b.verified ? { lastReviewed: VERIFIED_ON } : {}),
-        status: 'published', createdAt: VERIFIED_ON, updatedAt: VERIFIED_ON, schemaVersion: 1,
-      },
-      en: { id: b.id, title: b.title[1], summary: b.summary[1], coreIdea: b.core[1], tags: b.tags.map((t) => t[1]), metadata: clean(b.metadataEn ?? {}), chapters: used.map(({ c, i }) => ({ id: CHAPTERS[i][0], title: CHAPTERS[i][2], level: i + 1, content: c[1] })) },
-    })
+    out.entries.push(toEntry({
+      id: b.id, type: b.type, title: b.title, summary: b.summary, core: b.core, tags: b.tags, collection: TRAFFIC_COLLECTION, shelves: [trafficShelf(b.type)!], difficulty: b.level,
+      chapters: b.chapters.flatMap((text, i) => { const l = FAMILIES.traffic.levels[i]; return text ? [{ id: l.id, level: l.level, title: [l.zh, l.en] as Pair, text }] : [] }),
+      metadata: { ...b.metadata, verification: b.verified ? 'verified' : 'pending', ...(b.verified ? { lastVerified: VERIFIED_ON } : {}) }, metadataEn: b.metadataEn ?? {},
+      relationships: (b.related ?? []).map((targetId) => ({ type: 'related' as const, targetId })), references: b.refs ?? [], date: VERIFIED_ON, reviewed: b.verified,
+    }))
   }
   const checkedText = (verified: boolean, src: ReturnType<typeof officialSource>): Pair => (verified && src
     ? [`已在 ${VERIFIED_ON} 對照《${src.zh.title}》${src.zh.locator ? `（${src.zh.locator}）` : ''}。法規可能再修訂，上路前請確認最新版本。`, `Checked on ${VERIFIED_ON} against ${src.en.title}. The law may change again, so check the latest version before you drive.`]
@@ -138,9 +117,7 @@ export function loadTraffic(root: string): TrafficContent {
   }
 
   /* ---------- 標誌 ---------- */
-  const signDir = join(dir, 'signs')
-  const signFiles = existsSync(signDir) ? readdirSync(signDir).filter((f) => f.endsWith('.yaml')).sort() : []
-  for (const f of signFiles) {
+  for (const f of source.files('signs')) {
     const raw = read(`signs/${f}`)
     for (const doc of Array.isArray(raw) ? raw : [raw]) {
       const file = check(signFile, doc, `signs/${f}`)
@@ -151,7 +128,8 @@ export function loadTraffic(root: string): TrafficContent {
       const rows = file.signs.map(([code, , semantic, local, opts]) => ({ code, semantic, local: (local ?? undefined) as string | undefined, o: check(signOptions, opts ?? {}, `signs/${f}#${code}`) ?? {} }))
       const idOf = (r: (typeof rows)[number]) => `sign-${iso}-${r.o.slug ?? slugOf(r.code)}`
       const titles = new Map<string, string>()
-      const src = officialSource(({ TWN: 'tw-sign', JPN: 'jp-sign', KOR: 'kr-sign', GBR: 'gb-sign', USA: 'us-sign', DEU: 'de-rule' } as Record<string, string>)[file.country] ?? 'un-sign', `signs/${f}`)!
+      const src = officialSource(SIGN_SOURCE[file.country] ?? 'un-sign', `signs/${f}`)
+      if (!src) continue
       for (const r of rows) {
         const where = `signs/${f}#${r.code}`
         const s = semantics.get(r.semantic)
@@ -164,7 +142,7 @@ export function loadTraffic(root: string): TrafficContent {
         const name: Pair = [r.o.zh ?? (file.country === 'TWN' && r.local ? r.local : zh), r.o.en ?? en]
         for (const t of name) { const k = titles.get(t); if (k) bad(where, `名稱與 ${k} 重複：${t}；請覆寫 zh 或 en`); titles.set(t, r.code) }
         const locator = r.o.status === 'pending' ? undefined : checked[file.country]?.[r.code]
-        const official = locator ? officialSource(({ TWN: 'tw-sign', JPN: 'jp-sign', KOR: 'kr-sign', GBR: 'gb-sign', USA: 'us-sign', DEU: 'de-rule' } as Record<string, string>)[file.country], where, locator) : undefined
+        const official = locator ? officialSource(SIGN_SOURCE[file.country], where, locator) : undefined
         const meaning: Pair = r.o.meaning ?? [mz, me], action: Pair = r.o.action ?? [az, ae]
         const nearby = new Set(similar)
         push({
@@ -209,17 +187,18 @@ export function loadTraffic(root: string): TrafficContent {
       metadata: { countryCode: c.code, nativeName: c.native, languages: c.langs[0], drivingSide: w.side, speedUnit: c.unit, signStandard: c.standard, signStandardNote: std[0], speedLimits: limits.map((x) => x.zh), traits: Object.keys(c.traits).length ? c.traits : undefined, completeness: c.level, notes: c.note?.[0], officialSource: first?.zh },
       metadataEn: { languages: c.langs[1], signStandardNote: std[1], speedLimits: limits.map((x) => x.en), notes: c.note?.[1], officialSource: first?.en },
       chapters: [c.s, undefined, c.note, vienna, main ? [`行駛方向來自 Wikidata（CC0），公約狀態來自聯合國條約集，速限與規則逐項標示來源。沒有列出來源的項目都是待查證。`, 'The driving side comes from Wikidata (CC0) and the treaty status from the UN Treaty Collection. Each limit and rule shows its own source, and anything without one is unverified.'] : ['行駛方向來自 Wikidata（CC0），公約狀態來自聯合國條約集。速限與交通規則還沒有找到可以對照的官方條文，因此標示為待查證。', 'The driving side comes from Wikidata (CC0) and the treaty status from the UN Treaty Collection. No official text has been checked for speed limits and rules yet, so they are marked as unverified.']],
-      refs: [...refs, officialSource('un-sign', where)!.ref, officialSource('wikidata', where)!.ref], verified: main,
+      refs: [...refs, ...['un-sign', 'wikidata'].flatMap((k) => officialSource(k, where)?.ref ?? [])], verified: main,
     })
   }
 
   /* ---------- 號誌 ---------- */
   const place = (code: string, where: string) => countries.get(code) ?? void bad(where, `countries.yaml 沒有這個國家：${code}`)
   for (const raw of ((read('signals.yaml') ?? {}) as { signals?: unknown[] }).signals ?? []) {
-    const where = `signals.yaml#${(raw as { c?: string }).c}-${(raw as { key?: string }).key}`
+    const where = `signals.yaml#${labelOf(raw, 'c', 'key')}`
     const s = check(signalSchema, raw, where), c = s && place(s.c, where)
     if (!s || !c) continue
-    const src = officialSource(s.src[0], where, s.src[1])!
+    const src = officialSource(s.src[0], where, s.src[1])
+    if (!src) continue
     const lamps = s.lamps.split(' ').map((x) => { const [id, color, shape] = x.split(':'); return { id, color, shape: shape ?? 'circle' } })
     const phases = (k: 0 | 1) => s.phases.map(([lit, seconds, ...t]) => {
       const on = lit.split(' ').filter(Boolean)
@@ -242,12 +221,13 @@ export function loadTraffic(root: string): TrafficContent {
   const markings = (read('markings.yaml') ?? {}) as { kinds?: Record<string, [string, string, string, string]>; markings?: unknown[] }
   for (const [k, v] of Object.entries(markings.kinds ?? {})) out.markingKinds[k] = [v[2], v[3]]
   for (const raw of markings.markings ?? []) {
-    const where = `markings.yaml#${(raw as { c?: string }).c}-${(raw as { key?: string }).key}`
+    const where = `markings.yaml#${labelOf(raw, 'c', 'key')}`
     const m = check(markingSchema, raw, where), c = m && place(m.c, where)
     if (!m || !c) continue
     const kindKey = m.kind ?? m.key, kind = markings.kinds?.[kindKey]
     if (!kind) { bad(where, `沒有這種標線：${kindKey}`); continue }
-    const src = officialSource(m.src[0], where, m.src[1])!
+    const src = officialSource(m.src[0], where, m.src[1])
+    if (!src) continue
     const ask = (v: string, k: 0 | 1) => ({ yes: ['可以。', 'Yes.'], no: ['不可以。', 'No.'], conditional: ['有條件。', 'With conditions.'], 'n/a': ['不適用。', 'Not applicable.'] } as Record<string, string[]>)[v]?.[k] ?? v
     const todo = (k: 0 | 1) => [`- **${k ? 'May you cross it?' : '可以跨越嗎？'}** ${ask(m.x, k)}${m.xn ? (k ? ' ' : '') + m.xn[k] : ''}`, `- **${k ? 'May you park?' : '可以停車嗎？'}** ${ask(m.k, k)}${m.kn ? (k ? ' ' : '') + m.kn[k] : ''}`].join('\n')
     push({
@@ -266,7 +246,7 @@ export function loadTraffic(root: string): TrafficContent {
       const where = `rules.yaml#${code}-${topic}`
       if (!(RULE_TOPICS as readonly string[]).includes(topic)) { bad(where, `沒有這個主題：${topic}`); continue }
       const o = check(ruleOptions, raw ?? {}, where) ?? {}
-      const src = officialSource(srcKey, where, loc)!
+      const src = officialSource(srcKey, where, loc)
       if (!src) continue
       push({
         id: `rule-${c.iso2.toLowerCase()}-${topic}`, type: 'traffic-rule', title: [`${zh}（${c.zh}）`, `${en} (${c.en})`], summary: [rz, re], core: [az, ae], tags: [[c.zh, c.en], ['交通規則', 'traffic rule']],
@@ -278,10 +258,11 @@ export function loadTraffic(root: string): TrafficContent {
 
   /* ---------- 法規版本 ---------- */
   for (const raw of (read('regulations.yaml') ?? []) as unknown[]) {
-    const where = `regulations.yaml#${(raw as { id?: string }).id}`
+    const where = `regulations.yaml#${labelOf(raw, 'id')}`
     const r = check(regulationSchema, raw, where), c = r && place(r.c, where)
     if (!r || !c) continue
-    const src = officialSource(r.src, where, r.loc)!
+    const src = officialSource(r.src, where, r.loc)
+    if (!src) continue
     push({
       id: `regulation-${r.id}`, type: 'traffic-regulation', title: [`${r.zh}（${c.zh}）`, `${r.en} (${c.en})`], summary: r.scope, core: r.changes[0] ?? r.scope, tags: [[c.zh, c.en], ['法規版本', 'regulation']],
       metadata: { countryCode: r.c, version: r.version, validFrom: r.from, validTo: r.to, scope: r.scope[0], changes: r.changes.length ? r.changes.map((x) => x[0]) : undefined, officialSource: src.zh },
@@ -293,7 +274,7 @@ export function loadTraffic(root: string): TrafficContent {
   /* ---------- 情境題 ---------- */
   const byId = new Map(out.entries.map((e) => [e.book.id, e]))
   for (const [i, raw] of ((read('quiz.yaml') ?? []) as unknown[]).entries()) {
-    const where = `quiz.yaml#${(raw as { id?: string }).id}`
+    const where = `quiz.yaml#${labelOf(raw, 'id')}`
     const q = check(quizSchema, raw, where), c = q && place(q.c, where)
     if (!q || !c) continue
     const from = byId.get(q.src)
@@ -301,11 +282,11 @@ export function loadTraffic(root: string): TrafficContent {
     if (from.book.metadata.verification !== 'verified') bad(where, `依據還沒有查證，不能出題：${q.src}`)
     const answer = i % q.o.length
     const options = (k: 0 | 1) => { const [right, ...rest] = q.o.map((x) => x[k]); return [...rest.slice(0, answer), right, ...rest.slice(answer)] }
-    const why: Pair = [from.book.summary, (from.en as { summary: string }).summary]
+    const why: Pair = [from.book.summary, from.en.summary]
     push({
       id: `quiz-${q.id}`, type: 'quiz-question', title: [`${c.zh}情境題：${from.book.title.replace(/（.*$/, '')}`, `${c.en} scenario: ${from.book.englishTitle.replace(/ \([^(]*\)$/, '')}`], summary: q.q, core: why, tags: [[c.zh, c.en], ['交通情境', 'traffic scenario']],
       metadata: { countryCode: q.c, mode: 'scenario', level: q.l, category: from.book.type, prompt: q.q[0], options: options(0), answer, explanation: why[0], relatedIds: [q.src], officialSource: from.book.metadata.officialSource },
-      metadataEn: { prompt: q.q[1], options: options(1), explanation: why[1], officialSource: (from.en as { metadata: Record<string, unknown> }).metadata.officialSource },
+      metadataEn: { prompt: q.q[1], options: options(1), explanation: why[1], officialSource: from.en.metadata.officialSource },
       chapters: [why], refs: from.book.references as { title: string; url: string; verified: boolean }[], related: [q.src], verified: true, level: q.l,
     })
   }

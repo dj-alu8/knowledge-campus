@@ -1,11 +1,11 @@
 /** 交通標誌圖鑑：依國家、分類、外形與查證狀態瀏覽；選擇一種意義時改為跨國並列。 */
 import { ArrowLeft, Scale, Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { Link } from 'react-router'
 import { Empty, useDebounced, useTitle } from '@/app/ui'
+import { useUrlState } from '@/app/url'
 import { tr } from '@/core/i18n'
 import { SIGN_CATEGORIES, SIGN_CATEGORY_LABELS, SIGN_SHAPES, SIGN_SHAPE_LABELS } from '@/core/traffic'
-import { liveParams } from '@/history/useHistory'
 import { Status, TrafficFrame } from './common'
 import { filterSigns, type SignEntry, type TrafficIndex } from './engine'
 import { Flag, SignImage } from './figures'
@@ -15,9 +15,8 @@ const PAGE = 60
 export default function SignsPage() {
   useTitle(tr('交通標誌圖鑑', 'Traffic Sign Encyclopedia'))
   const ix = useTraffic()
-  const [params, setParams] = useSearchParams()
+  const { params, set } = useUrlState()
   const get = (k: string) => params.get(k) ?? ''
-  const set = (k: string, v: string) => setParams(() => { const n = liveParams(); if (v) n.set(k, v); else n.delete(k); return n }, { replace: true })
   const [text, setText] = useState(get('q'))
   const q = useDebounced(text, 150)
   const [limit, setLimit] = useState(PAGE)
@@ -26,7 +25,7 @@ export default function SignsPage() {
   const shared = useMemo(() => ix.semanticsWith(2), [ix])
   if (same) return <SameMeaning ix={ix} id={same} />
   const select = (key: string, label: string, options: [string, string][]) => (
-    <label className="text-sm"><span className="label">{label}</span><select className="input" value={get(key)} onChange={(e) => { set(key, e.target.value); setLimit(PAGE) }}><option value="">{tr('全部', 'All')}</option>{options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
+    <label className="text-sm"><span className="label">{label}</span><select className="input" value={get(key)} onChange={(e) => { set({ [key]: e.target.value }); setLimit(PAGE) }}><option value="">{tr('全部', 'All')}</option>{options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
   )
   return (
     <TrafficFrame wide crumb={tr('標誌圖鑑', 'Signs')} title={tr('交通標誌圖鑑', 'Traffic Sign Encyclopedia')} intro={tr(`${ix.countries.length} 個國家與地區、${ix.signs.length} 個標誌。每個標誌都連到同一種意義在其他國家的樣子。`, `${ix.signs.length} signs from ${ix.countries.length} countries and areas. Every sign links to what other countries use for the same meaning.`)}>
@@ -40,7 +39,7 @@ export default function SignsPage() {
       <p className="mt-4 text-sm text-ink-2" role="status">{tr(`${signs.length} 個標誌`, `${signs.length} signs`)}</p>
       {signs.length ? (
         <ul className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-3" data-testid="sign-grid">{signs.slice(0, limit).map((s) => <li key={s.id}><SignTile ix={ix} s={s} /></li>)}</ul>
-      ) : <div className="mt-4"><Empty title={tr('沒有符合條件的標誌', 'No signs match')}><button type="button" className="btn mt-2" onClick={() => { setText(''); setParams({}) }}>{tr('清除篩選', 'Clear filters')}</button></Empty></div>}
+      ) : <div className="mt-4"><Empty title={tr('沒有符合條件的標誌', 'No signs match')}><button type="button" className="btn mt-2" onClick={() => { setText(''); set({ q: undefined, country: undefined, category: undefined, shape: undefined, status: undefined }) }}>{tr('清除篩選', 'Clear filters')}</button></Empty></div>}
       {signs.length > limit && <button type="button" className="btn mt-5 w-full" onClick={() => setLimit(limit + PAGE * 2)}>{tr(`再顯示一些（還有 ${signs.length - limit} 個）`, `Show more (${signs.length - limit} left)`)}</button>}
       <h2 className="mt-12 text-2xl">{tr('同一個意思，不同國家的標誌', 'One meaning, many signs')}</h2>
       <div className="mt-3 flex flex-wrap gap-2">{shared.slice(0, 40).map((s) => <Link key={s.id} to={`/atlas/signs?same=${s.id}`} className="btn min-h-9">{s.name}<span className="text-ink-3">{new Set(s.signs.map((x) => x.code)).size}</span></Link>)}</div>
