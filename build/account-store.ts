@@ -1,6 +1,6 @@
 /**
  * 本機帳號與個人資料：存在執行伺服器的電腦上（預設為專案下的 .campus-accounts/）。
- * 只供本機或區域網路使用；GitHub Pages 上沒有這個伺服器，網站會維持訪客模式。
+ * 本機由 vite 提供，正式環境由 server/main.ts 提供；GitHub Pages 上沒有這個伺服器，網站會維持訪客模式。
  */
 import { createHash, randomBytes, randomUUID, scrypt as scryptCb, timingSafeEqual } from 'node:crypto'
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
@@ -115,25 +115,60 @@ export class AccountStore {
     return token
   }
 
+  private async add(file: AccountsFile, { username, password }: { username: string; password: string }) {
+    if (find(file, username)) throw new AccountError(409, 'taken', '這個帳號名稱已經有人使用')
+    const account: Account = { id: randomUUID(), username, ...(await AccountStore.secret(password)), createdAt: now() }
+    file.accounts.push(account)
+    return account
+  }
+
+  private static async secret(password: string) {
+    const salt = randomBytes(16)
+    return { salt: salt.toString('hex'), hash: (await AccountStore.hash(password, salt)).toString('hex') }
+  }
+
+  /** 建立帳號並登入 */
   async register(input: unknown) {
+    const who = parseCredentials(input)
+    return this.serial(async () => {
+      const file = await this.accounts()
+      const account = await this.add(file, who)
+      return { token: await this.openSession(file, account.id), user: { username: account.username } }
+    })
+  }
+
+  /** 管理者建立帳號，不登入 */
+  async create(input: unknown) {
+    const who = parseCredentials(input)
+    return this.serial(async () => {
+      const file = await this.accounts()
+      await this.add(file, who)
+      await this.write('accounts.json', file)
+    })
+  }
+
+  /** 管理者更換密碼；已登入的裝置全部登出 */
+  async setPassword(input: unknown) {
     const { username, password } = parseCredentials(input)
     return this.serial(async () => {
       const file = await this.accounts()
-      if (file.accounts.some((a) => a.username.toLowerCase() === username.toLowerCase())) {
-        throw new AccountError(409, 'taken', '這個帳號名稱已經有人使用')
-      }
-      const salt = randomBytes(16)
-      const account: Account = { id: randomUUID(), username, salt: salt.toString('hex'), hash: (await AccountStore.hash(password, salt)).toString('hex'), createdAt: now() }
-      file.accounts.push(account)
-      return { token: await this.openSession(file, account.id), user: { username } }
+      const account = find(file, username)
+      if (!account) throw new AccountError(404, 'unknown', '沒有這個帳號')
+      Object.assign(account, await AccountStore.secret(password))
+      file.sessions = file.sessions.filter((s) => s.userId !== account.id)
+      await this.write('accounts.json', file)
     })
+  }
+
+  async list(): Promise<{ username: string; createdAt: string }[]> {
+    return (await this.accounts()).accounts.map(({ username, createdAt }) => ({ username, createdAt }))
   }
 
   async login(input: unknown) {
     const { username, password } = parseCredentials(input)
     return this.serial(async () => {
       const file = await this.accounts()
-      const account = file.accounts.find((a) => a.username.toLowerCase() === username.toLowerCase())
+      const account = find(file, username)
       // 帳號不存在時也計算一次雜湊，回應時間不洩漏帳號是否存在
       const salt = account ? Buffer.from(account.salt, 'hex') : randomBytes(16)
       const hash = await AccountStore.hash(password, salt)
@@ -181,6 +216,8 @@ export class AccountStore {
     })
   }
 }
+
+const find = (file: AccountsFile, username: string) => file.accounts.find((a) => a.username.toLowerCase() === username.toLowerCase())
 
 function parseCredentials(input: unknown) {
   const r = credentialsSchema.safeParse(input)

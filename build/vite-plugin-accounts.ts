@@ -1,10 +1,13 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { resolve } from 'node:path'
 import type { Connect, Plugin } from 'vite'
+import { LoginLimit, sourceOf } from './login-limit.ts'
 import { AccountError, AccountStore, SESSION_DAYS } from './account-store.ts'
 
 const COOKIE = 'kc_session'
 const MAX_BODY = 8 * 1024 * 1024
+/** 登入前的請求只需要帳號與密碼 */
+const SMALL_BODY = 4096
 
 function cookieOf(req: IncomingMessage) {
   for (const part of (req.headers.cookie ?? '').split(';')) {
@@ -22,17 +25,16 @@ function send(res: ServerResponse, status: number, body: unknown, cookie?: strin
   res.end(JSON.stringify(body))
 }
 
-const sessionCookie = (token: string) => `${COOKIE}=${token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${SESSION_DAYS * 86400}`
-const clearCookie = `${COOKIE}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0`
+const cookie = (token: string, seconds: number, secure: boolean) => `${COOKIE}=${token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${seconds}${secure ? '; Secure' : ''}`
 
-async function readJson(req: IncomingMessage): Promise<unknown> {
+async function readJson(req: IncomingMessage, max = MAX_BODY): Promise<unknown> {
   // 只接受 JSON：其他網站的表單無法在不經 CORS 預檢的情況下送出這種請求
   if (!req.headers['content-type']?.startsWith('application/json')) throw new AccountError(415, 'json-only', '只接受 JSON')
   const chunks: Buffer[] = []
   let size = 0
   for await (const chunk of req) {
     size += (chunk as Buffer).length
-    if (size > MAX_BODY) throw new AccountError(413, 'too-large', '資料太大')
+    if (size > max) throw new AccountError(413, 'too-large', '資料太大')
     chunks.push(chunk as Buffer)
   }
   try {
@@ -42,8 +44,20 @@ async function readJson(req: IncomingMessage): Promise<unknown> {
   }
 }
 
-/** /api/* 的處理器；開發伺服器與 vite preview 共用 */
-export function accountMiddleware(store: AccountStore): Connect.NextHandleFunction {
+export interface AccountOptions {
+  /** 是否開放任何人註冊 */
+  registration?: boolean
+  /** 只在 HTTPS 傳送登入憑證 */
+  secure?: boolean
+  /** 前面有自己的反向代理：以它填寫的 X-Forwarded-For 判斷來源。直接對外時不可開啟，否則來源可以偽造 */
+  proxied?: boolean
+  limit?: LoginLimit
+}
+
+/** /api/* 的處理器；開發伺服器、vite preview 與正式環境（server/main.ts）共用 */
+export function accountMiddleware(store: AccountStore, { registration = true, secure = false, proxied = false, limit = new LoginLimit() }: AccountOptions = {}): Connect.NextHandleFunction {
+  const sessionCookie = (token: string) => cookie(token, SESSION_DAYS * 86400, secure)
+  const sourceIp = (req: IncomingMessage) => (proxied && String(req.headers['x-forwarded-for'] ?? '').split(',').at(-1)!.trim()) || req.socket.remoteAddress || ''
   return (req, res, next) => {
     const path = (req.url ?? '').split('?')[0]
     if (!path.startsWith('/api/')) return next()
@@ -53,20 +67,25 @@ export function accountMiddleware(store: AccountStore): Connect.NextHandleFuncti
       switch (route) {
         case 'GET /api/session': {
           const me = await store.whoami(token)
-          return send(res, 200, { accounts: true, user: me && { username: me.username } })
+          return send(res, 200, { accounts: true, registration, user: me && { username: me.username } })
         }
         case 'POST /api/register': {
-          const r = await store.register(await readJson(req))
+          if (!registration) throw new AccountError(403, 'closed', '這個網站不開放註冊')
+          const r = await store.register(await readJson(req, SMALL_BODY))
           return send(res, 200, { user: r.user }, sessionCookie(r.token))
         }
         case 'POST /api/login': {
-          const r = await store.login(await readJson(req))
+          const body = await readJson(req, SMALL_BODY)
+          const source = sourceOf(sourceIp(req))
+          if (!limit.attempt(source)) throw new AccountError(429, 'too-many', '登入失敗太多次，請 15 分鐘後再試')
+          const r = await store.login(body)
+          limit.clear(source)
           return send(res, 200, { user: r.user }, sessionCookie(r.token))
         }
         case 'POST /api/logout':
-          await readJson(req)
+          await readJson(req, SMALL_BODY)
           await store.logout(token)
-          return send(res, 200, { ok: true }, clearCookie)
+          return send(res, 200, { ok: true }, cookie('', 0, secure))
       }
       const me = await store.whoami(token)
       if (!me) throw new AccountError(401, 'signed-out', '登入已失效，請重新登入')

@@ -35,6 +35,7 @@ function Unavailable() {
 }
 
 function SignIn() {
+  const { account } = useStore()
   const [mode, setMode] = useState<'login' | 'register'>('login')
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
@@ -61,7 +62,7 @@ function SignIn() {
   return (
     <>
       <h1 className="text-3xl">{registering ? tr('建立帳號', 'Create an account') : tr('登入', 'Sign in')}</h1>
-      <p className="mt-2 text-ink-2">{tr('登入後，閱讀進度、收藏、書籤與筆記會存在執行知識校園的電腦上。手機和電腦登入同一個帳號，就會看到同一份讀書紀錄。', 'Once you sign in, your reading progress, favorites, bookmarks and notes are kept on the computer running Knowledge Campus. Sign in with the same account on your phone and computer to share one reading history.')}</p>
+      <p className="mt-2 text-ink-2">{tr('登入後，閱讀進度、收藏、書籤與筆記會存在知識校園的伺服器上。手機和電腦登入同一個帳號，就會看到同一份讀書紀錄。', 'Once you sign in, your reading progress, favorites, bookmarks and notes are kept on the Knowledge Campus server. Sign in with the same account on your phone and computer to share one reading history.')}</p>
       <form onSubmit={(e) => void submit(e)} className="panel mt-6 grid gap-4 p-5" aria-label={registering ? tr('建立帳號', 'Create an account') : tr('登入', 'Sign in')}>
         <label className="grid gap-1"><span className="text-sm font-medium">{tr('帳號名稱', 'Username')}</span>
           <input className="input" name="username" autoComplete="username" autoCapitalize="none" required minLength={2} maxLength={32} value={username} onChange={(e) => setUsername(e.target.value)} /></label>
@@ -72,9 +73,11 @@ function SignIn() {
         {error && <p role="alert" className="rounded-lg bg-coral-soft px-3 py-2 text-sm text-coral-ink">{error}</p>}
         <button type="submit" className="btn btn-primary" disabled={busy}>{registering ? tr('建立帳號並登入', 'Create account and sign in') : tr('登入', 'Sign in')}</button>
       </form>
-      <p className="mt-4 text-sm text-ink-2">{registering ? tr('已經有帳號了？', 'Already have an account? ') : tr('還沒有帳號？', 'No account yet? ')}
+      {account.registration ? (<>
+        <p className="mt-4 text-sm text-ink-2">{registering ? tr('已經有帳號了？', 'Already have an account? ') : tr('還沒有帳號？', 'No account yet? ')}
         <button type="button" className="underline underline-offset-4" onClick={() => { setMode(registering ? 'login' : 'register'); setError('') }}>{registering ? tr('改為登入', 'Sign in instead') : tr('建立新帳號', 'Create one')}</button></p>
-      <p className="mt-6 text-sm text-ink-3">{tr('帳號只存在這台電腦，沒有忘記密碼的救援方式。密碼在區域網路上未加密傳送，請只在信任的網路上使用。', 'Accounts exist only on this computer, and there is no password recovery. Passwords travel unencrypted over the local network, so use this only on networks you trust.')}</p>
+        <p className="mt-6 text-sm text-ink-3">{tr('帳號只存在這台電腦，沒有忘記密碼的救援方式。密碼在區域網路上未加密傳送，請只在信任的網路上使用。', 'Accounts exist only on this computer, and there is no password recovery. Passwords travel unencrypted over the local network, so use this only on networks you trust.')}</p>
+      </>) : <p className="mt-4 text-sm text-ink-2">{tr('這個網站不開放註冊。忘記密碼或需要帳號時，請聯絡網站管理者。', 'This site is not open for registration. Contact the site owner if you need an account or forgot your password.')}</p>}
     </>
   )
 }
@@ -123,7 +126,7 @@ function SignedIn({ username }: { username: string }) {
       </div>
       <section className="panel mt-8 p-5">
         <h2 className="text-xl">{tr('資料存在哪裡', 'Where your data lives')}</h2>
-        <p className="mt-1 text-[0.95rem] text-ink-2">{tr('閱讀進度、收藏、書籤與筆記存在執行知識校園的電腦上，屬於這個帳號。自建或修改的書仍存在各自的瀏覽器裡。', 'Reading progress, favorites, bookmarks and notes are kept on the computer running Knowledge Campus, under this account. Books you write or edit still live in each browser.')}</p>
+        <p className="mt-1 text-[0.95rem] text-ink-2">{tr('閱讀進度、收藏、書籤與筆記存在知識校園的伺服器上，屬於這個帳號。自建或修改的書仍存在各自的瀏覽器裡。', 'Reading progress, favorites, bookmarks and notes are kept on the Knowledge Campus server, under this account. Books you write or edit still live in each browser.')}</p>
         {guestData && count(guestData) > 0 && <>
           <p className="mt-3 text-[0.95rem] text-ink-2">{tr(`這個瀏覽器還有登入前留下的 ${guestData.progress.length} 本閱讀進度、${guestData.notes.length} 則筆記等訪客紀錄。`, `This browser also holds guest records from before you signed in: progress on ${plural(guestData.progress.length, 'book')}, ${plural(guestData.notes.length, 'note')} and more.`)}</p>
           <button type="button" className="btn mt-3" onClick={() => void mergeGuest()}>{tr('併入這個帳號', 'Add them to this account')}</button>
