@@ -1,0 +1,147 @@
+# 鐵道與海運。合併到同一國家的交通檔案（countries.yaml），可以只寫查得到的項目。
+#   gauge：[[軌距（公厘），第一個是主要軌距], 來源鍵, 條文]
+#   side： [傳統鐵路雙線區間的行駛方向 left / right / mixed, 來源鍵, 條文]；捷運與高速鐵路不同時寫在 rail
+#   rail： [中文備註, 英文備註]
+#   buoy： [IALA 浮標分區 A / B；內陸國寫 none, 來源鍵, 條文]
+#   sea：  [中文備註, 英文備註]
+# 沒有來源鍵的一律標示待查證；「線索」只是之後查證的起點，不是來源。
+# 「汽車與火車方向相反」由程式比對行駛方向得出，不在這裡填寫。
+
+# ---------- 亞洲 ----------
+TWN:
+  gauge: [[1067, 1435, 762], tw-rail, 第 3、4 條]
+  side: [left, tw-tra, p. 11]
+  rail: [臺鐵雙線區間通常各靠左側行車，與靠右的汽車相反。臺鐵軌距為 1067 公厘，高速鐵路為 1435 公厘。, "On double track, TRA trains normally keep left, the opposite of cars. TRA uses 1067 mm gauge and high-speed rail uses 1435 mm."]
+  buoy: [B, iala, "§ 1.1, Fig. 15"]
+  sea: [與屬於 A 區的中國大陸、香港不同，航道兩側浮標的顏色正好相反。, "Unlike mainland China and Hong Kong in Region A, so the colours on the two sides of a channel are the other way round."]
+JPN: # 線索：鉄道に関する技術上の基準を定める省令
+  gauge: [[1067, 1435]]
+  side: [left]
+  rail: [一般鐵路多為 1067 公厘，新幹線為 1435 公厘。, Conventional lines are mostly 1067 mm and the Shinkansen is 1435 mm.]
+  buoy: [B, iala, "§ 1.1, Fig. 15"]
+KOR: # 線索：首爾市「내 손안에 서울」市民記者文章提到國鐵靠左、首爾地鐵除 1 號線外靠右，不是官方說明
+  gauge: [[1435], kr-rail, 제5조]
+  side: [left]
+  rail: [這裡指國家鐵路；首爾多數地鐵路線靠右行駛。行駛方向都還沒有查到官方條文。, "This is for the national railway. Most Seoul metro lines run on the right. No official text has been found for either yet."]
+  buoy: [B, iala, "§ 1.1, Fig. 15"]
+CHN: # 線索：铁路技术管理规程（2006）第 183 条；国家铁路局網站無法連線
+  gauge: [[1435]]
+  side: [left]
+  rail: [這裡指國家鐵路。城市軌道交通依交通運輸部規定採右側行車；廣東省管理的城際鐵路原則上靠左。, "This is for the national railway. Under Ministry of Transport rules, urban metros run on the right, while intercity lines managed by Guangdong run on the left in principle."]
+  buoy: [A, iala, "§ 1.1, Fig. 15"]
+HKG:
+  gauge: [[1435]]
+  side: [left]
+  buoy: [A, iala, "§ 1.1, Fig. 15"]
+SGP:
+  gauge: [[1435]]
+  side: [left]
+  rail: [新加坡以捷運為主，這裡的軌距與方向指捷運。, "Rail in Singapore is mostly the metro, which these values describe."]
+  buoy: [A, iala, "§ 1.1, Fig. 15"]
+THA:
+  gauge: [[1000], tar, "Vol. 2, Section 2"]
+  side: [left]
+  rail: [軌距依聯合國亞太經社會 1990 年代的泛亞鐵路研究；曼谷捷運等新路線不在其中。, "The gauge follows a UN ESCAP study from the 1990s, which does not cover newer lines such as the Bangkok metro."]
+  buoy: [A, iala, "§ 1.1, Fig. 15"]
+VNM:
+  gauge: [[1000], tar, "Vol. 2, Section 2"]
+  rail: [軌距依聯合國亞太經社會 1990 年代的泛亞鐵路研究；行駛方向還沒有資料。, The gauge follows a UN ESCAP study from the 1990s. There is no data on the running side yet.]
+  buoy: [A, iala, "§ 1.1, Fig. 15"]
+MYS:
+  gauge: [[1000], tar, "Vol. 2, Section 2"]
+  side: [left]
+  rail: [軌距依聯合國亞太經社會 1990 年代的泛亞鐵路研究；吉隆坡捷運等新路線不在其中。, "The gauge follows a UN ESCAP study from the 1990s, which does not cover newer lines such as the Kuala Lumpur metro."]
+  buoy: [A, iala, "§ 1.1, Fig. 15"]
+IND: # 線索：DFCCIL General Rules 2018 第 152(1) 條只適用貨運專線；Indian Railways General Rules 4.06 無法從官方網站讀取
+  gauge: [[1676, 1000, 762, 610], in-rail, Classification by gauge]
+  side: [left]
+  rail: [貨運專線的規章明定雙線靠左；全國鐵路的條文還沒有從官方網站查證。, The rules for the dedicated freight corridors require running on the left. The text for the national network has not been checked on an official site yet.]
+  buoy: [A, iala, "§ 1.1, Fig. 15"]
+
+# ---------- 歐洲 ----------
+GBR:
+  gauge: [[1435]]
+  side: [left]
+  buoy: [A, iala, "§ 1.1, Fig. 15"]
+  sea: [位於美洲的海外領地屬於 B 區。, Overseas territories in the Americas are in Region B.]
+FRA:
+  gauge: [[1435], eu-inf, 4.2.4.1]
+  side: [left, fr-rail, p. 19]
+  rail: [雙線區間通常靠左，與靠右的汽車相反；部分指定路線靠右。, "Trains normally keep left on double track, the opposite of cars. Some designated lines run on the right."]
+  buoy: [A, iala, "§ 1.1, Fig. 15"]
+  sea: [位於美洲的海外省與領地屬於 B 區。, Overseas departments and territories in the Americas are in Region B.]
+DEU:
+  gauge: [[1435], de-rail, § 5]
+  side: [right, de-rail, § 38]
+  buoy: [A, iala, "§ 1.1, Fig. 15"]
+ITA: # 線索：RFI 雙向運轉區間的行車規章，網站無法連線
+  gauge: [[1435], it-rail, 2.3.2]
+  side: [left]
+  buoy: [A, iala, "§ 1.1, Fig. 15"]
+CHE:
+  gauge: [[1435, 1000]]
+  side: [left, ch-rail, R 300.1–.15]
+  rail: [雙線區間原則上使用左側軌道，與靠右的汽車相反。1000 公厘用於部分山區與地方鐵路，軌距尚待查證。, "On double track the left track is used as a rule, the opposite of cars. Some mountain and local railways use 1000 mm; the gauges are not yet verified."]
+  buoy: [none]
+NLD:
+  gauge: [[1435], eu-inf, 4.2.4.1]
+  side: [right]
+  buoy: [A, iala, "§ 1.1, Fig. 15"]
+  sea: [位於加勒比海的領土屬於 B 區。, Territories in the Caribbean are in Region B.]
+CZE:
+  gauge: [[1435], eu-inf, 4.2.4.1]
+  side: [right]
+  buoy: [none]
+ESP:
+  gauge: [[1668, 1435], es-rail, Señales de cambio de ancho]
+  side: [mixed, es-rail, 1.5.1.12]
+  rail: [規章明定部分路線通常靠右、部分靠左。1668 公厘是伊比利軌距，另有 1435 公厘路線；兩者交會處設有軌距轉換設施。, "The regulations state that some lines normally run on the right and others on the left. 1668 mm is the Iberian gauge, and other lines use 1435 mm, with gauge changers where they meet."]
+  buoy: [A, iala, "§ 1.1, Fig. 15"]
+PRT:
+  gauge: [[1668]]
+  side: [left]
+  buoy: [A, iala, "§ 1.1, Fig. 15"]
+BEL: # 線索：Infrabel 安全規章只讀到網頁外框
+  gauge: [[1435], eu-inf, 4.2.4.1]
+  side: [left]
+  buoy: [A, iala, "§ 1.1, Fig. 15"]
+SWE:
+  gauge: [[1435], se-gauge, 3.3.1.2]
+  side: [left, se-rail, "nedspår, uppspår"]
+  rail: [雙線區間的正常軌道是行進方向的左側，與 1967 年改為靠右的汽車相反。哈帕蘭達有少數 1524 公厘的軌道，與芬蘭相接。, "On double track the normal track is the left one in the direction of travel, the opposite of cars, which moved to the right in 1967. Haparanda has a few 1524 mm tracks that connect with Finland."]
+  buoy: [A, iala, "§ 1.1, Fig. 15"]
+AUT: # 線索：ÖBB 路線清單對個別路線註明 Fahrordnung rechts，不是全國規定
+  gauge: [[1435], at-rail, 2.3.2]
+  side: [right]
+  rail: [軌距指 ÖBB-Infrastruktur 的路網。, The gauge is that of the ÖBB-Infrastruktur network.]
+  buoy: [none]
+RUS: # 線索：ПТЭ；讀到的運輸部文件是 2008 年的草案，不作為來源
+  gauge: [[1520]]
+  side: [right]
+  buoy: [A, iala, "§ 1.1, Fig. 15"]
+
+# ---------- 美洲 ----------
+USA: # 線索：49 CFR 213.53 只規定容許範圍（4 呎 8 吋以上），沒有寫明標稱軌距
+  gauge: [[1435]]
+  side: [right]
+  buoy: [B, iala, "§ 1.1, Fig. 15"]
+  sea: [國際換日線以西、北緯 10 度以南的美國屬地採用 A 區（33 CFR 62.21）。, US possessions west of the International Date Line and south of 10° N use Region A (33 CFR 62.21).]
+CAN:
+  gauge: [[1435]]
+  side: [right]
+  buoy: [B, iala, "§ 1.1, Fig. 15"]
+BRA:
+  gauge: [[1000, 1600]]
+  rail: [行駛方向還沒有資料。, There is no data on the running side yet.]
+  buoy: [B, iala, "§ 1.1, Fig. 15"]
+
+# ---------- 大洋洲 ----------
+AUS:
+  gauge: [[1435, 1067, 1600], au-rail, Australian rail gauges]
+  side: [left]
+  rail: [各州不同：昆士蘭州多為 1067 公厘，新南威爾斯州多為 1435 公厘，維多利亞州兼有 1435 與 1600 公厘。, "Differs by state: mostly 1067 mm in Queensland, mostly 1435 mm in New South Wales, and both 1435 and 1600 mm in Victoria."]
+  buoy: [A, iala, "§ 1.1, Fig. 15"]
+NZL:
+  gauge: [[1067]]
+  side: [left]
+  buoy: [A, iala, "§ 1.1, Fig. 15"]

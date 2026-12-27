@@ -8,7 +8,7 @@ import { Flag, MarkingFigure, SignImage } from '@/atlas/figures'
 import { useTraffic } from '@/atlas/useTraffic'
 import { tr } from '@/core/i18n'
 import type { KnowledgeBook } from '@/core/schema'
-import { MARKING_GROUP_LABELS, PERMISSION_LABELS, RULE_TOPIC_LABELS, SIDE_LABELS, SIGN_CATEGORY_LABELS, SIGN_COLOR_LABELS, SIGN_SHAPE_LABELS, type SignMetadata } from '@/core/traffic'
+import { BUOYAGE_LABELS, gaugeText, isVerified, MARKING_GROUP_LABELS, PERMISSION_LABELS, RAIL_SIDE_LABELS, RULE_TOPIC_LABELS, SIDE_LABELS, SIGN_CATEGORY_LABELS, SIGN_COLOR_LABELS, SIGN_SHAPE_LABELS, type ItemSource, type ProfileMetadata, type SignMetadata } from '@/core/traffic'
 
 export default function TrafficCard({ book }: { book: KnowledgeBook }) {
   const ix = useTraffic()
@@ -24,10 +24,15 @@ export default function TrafficCard({ book }: { book: KnowledgeBook }) {
   const verified = m.verification === 'verified' && !!m.officialSource
   const topic = (book.metadata as { topic?: keyof typeof RULE_TOPIC_LABELS }).topic
   const profile = book.type === 'traffic-profile' ? ix.sideAt(m.countryCode ?? '') : undefined
+  const { rail, maritime } = (book.type === 'traffic-profile' ? book.metadata : {}) as ProfileMetadata
+  const item = (text: string, source?: ItemSource) => <>{text}{!isVerified(source) && <Status verified={false} className="ml-2" />}</>
   const rows: [string, ReactNode][] = [
     [tr('國家', 'Country'), country && <Link to={`/atlas/country/${country.code}`} className="inline-flex items-center gap-2 underline underline-offset-4"><Flag country={country} className="h-3.5" />{country.name}</Link>],
     [tr('適用區域', 'Applies in'), m.jurisdiction ?? (book.type === 'traffic-profile' || book.type === 'quiz-question' || !verified ? undefined : tr('全國；地方可能另有規定', 'Nationwide; local rules may add to this'))],
     [tr('行駛方向', 'Driving side'), profile && SIDE_LABELS[profile.side]],
+    [tr('火車方向', 'Trains'), rail?.side && item(RAIL_SIDE_LABELS[rail.side], rail.sideSource)],
+    [tr('軌距', 'Track gauge'), rail?.gauges && item(gaugeText(rail.gauges), rail.gaugeSource)],
+    [tr('海上浮標', 'Sea marks'), maritime?.buoyage && (maritime.buoyage === 'none' ? BUOYAGE_LABELS.none : item(BUOYAGE_LABELS[maritime.buoyage], maritime.source))],
     [tr('主題', 'Topic'), topic && RULE_TOPIC_LABELS[topic]],
     [tr('官方編號', 'Official code'), m.officialCode && <span data-original-name>{m.officialCode as string}</span>],
     [tr('當地名稱', 'Local name'), m.localName && <span data-original-name>{m.localName}</span>],

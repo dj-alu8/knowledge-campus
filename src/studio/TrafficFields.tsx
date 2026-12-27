@@ -1,14 +1,14 @@
 /** 交通資料的結構化欄位。每種類型只顯示用得到的欄位；所有值寫進 metadata，儲存時由 schema 驗證。 */
 import { Plus, Trash2 } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { MarkingFigure, SignalFigure, SignImage } from '@/atlas/figures'
 import { useTraffic } from '@/atlas/useTraffic'
 import { toastError } from '@/app/ui'
 import { tr } from '@/core/i18n'
 import {
-  COMPLETENESS, COMPLETENESS_LABELS, LAMP_COLORS, LAMP_SHAPES, MARKING_GROUPS, MARKING_GROUP_LABELS, MARKING_PATTERNS, PAINTS, PERMISSIONS, PERMISSION_LABELS, QUIZ_LEVELS, QUIZ_MODES, QUIZ_MODE_LABELS, ROAD_CLASSES, ROAD_CLASS_LABELS, RULE_TOPICS, RULE_TOPIC_LABELS,
+  BUOYAGE_LABELS, BUOYAGE_REGIONS, COMPLETENESS, COMPLETENESS_LABELS, LAMP_COLORS, LAMP_SHAPES, MARKING_GROUPS, MARKING_GROUP_LABELS, MARKING_PATTERNS, PAINTS, PERMISSIONS, PERMISSION_LABELS, QUIZ_LEVELS, QUIZ_MODES, QUIZ_MODE_LABELS, RAIL_SIDES, RAIL_SIDE_LABELS, ROAD_CLASSES, ROAD_CLASS_LABELS, RULE_TOPICS, RULE_TOPIC_LABELS,
   SIDES, SIDE_LABELS, SIGNAL_KINDS, SIGNAL_KIND_LABELS, SIGN_CATEGORIES, SIGN_CATEGORY_LABELS, SIGN_COLORS, SIGN_COLOR_LABELS, SIGN_SHAPES, SIGN_SHAPE_LABELS, SIGN_STANDARDS, SIGN_STANDARD_LABELS, SPEED_UNITS, TRAITS, VERIFICATION, VERIFICATION_LABELS,
-  type Lamp, type MarkingMetadata, type Phase, type ProfileMetadata, type QuizMetadata, type SignalMetadata, type SignMetadata, type Trait,
+  type ItemSource, type Lamp, type MarkingMetadata, type Phase, type ProfileMetadata, type QuizMetadata, type SignalMetadata, type SignMetadata, type Trait,
 } from '@/core/traffic'
 import { DIFFICULTY_LABELS } from '@/core/labels'
 import { Field, imageToDataUrl } from './fields'
@@ -64,6 +64,50 @@ interface Sub<M> extends MetaFields {
 type WithLines<M> = Sub<M> & { lines(label: string, key: string, hint?: string): ReactNode }
 const Remove = ({ label, onClick }: { label: string; onClick(): void }) => <button type="button" className="btn btn-ghost btn-icon" aria-label={label} onClick={onClick}><Trash2 size={16} /></button>
 
+/** 去掉空白的欄位；全部清空時回傳 undefined，整個項目就不會寫入 */
+const prune = <T extends object>(v: T): T | undefined => { const kept = Object.entries(v).filter(([, x]) => x !== undefined && x !== '' && !(Array.isArray(x) && !x.length)); return kept.length ? Object.fromEntries(kept) as T : undefined }
+
+/** 單一項目的來源與查證狀態 */
+function ItemSourceFields({ name, value, onChange }: { name: string; value?: ItemSource; onChange(v?: ItemSource): void }) {
+  const source = value?.officialSource
+  const setSource = (v: Partial<NonNullable<typeof source>>) => onChange(prune({ ...value, officialSource: prune({ ...source, ...v }) as typeof source }))
+  return (
+    <div className="grid items-center gap-2 sm:grid-cols-2">
+      <input className="input" aria-label={tr(`${name}的官方來源`, `Official source for ${name}`)} placeholder={tr('官方來源名稱', 'Official source')} maxLength={300} value={source?.title ?? ''} onChange={(e) => setSource({ title: e.target.value })} />
+      <input className="input" type="url" aria-label={tr(`${name}的來源網址`, `Source URL for ${name}`)} placeholder="https://" value={source?.url ?? ''} onChange={(e) => setSource({ url: e.target.value })} />
+      <input className="input" type="date" aria-label={tr(`${name}的查證日期`, `Date ${name} was checked`)} value={value?.lastVerified ?? ''} onChange={(e) => onChange(prune({ ...value, lastVerified: e.target.value }))} />
+      <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="size-4 accent-[var(--moss)]" checked={value?.verification === 'verified'} onChange={(e) => onChange({ ...value, verification: e.target.checked ? 'verified' : 'pending' })} />{tr('已查證', 'Checked')}</label>
+    </div>
+  )
+}
+
+function RailMaritimeFields({ meta, set }: Pick<Sub<ProfileMetadata>, 'meta' | 'set'>) {
+  const rail = meta.rail ?? {}, sea = meta.maritime ?? {}
+  const setRail = (v: Partial<typeof rail>) => set({ rail: prune({ ...rail, ...v }) })
+  const setSea = (v: Partial<typeof sea>) => set({ maritime: prune({ ...sea, ...v }) })
+  // 逗號打到一半時還不是完整的數字，輸入框保留原文，只寫入解析得出的部分
+  const [gauges, setGauges] = useState(rail.gauges?.join(', ') ?? '')
+  const group = 'space-y-3 rounded-xl border border-line p-4'
+  return (
+    <>
+      <fieldset className={group} data-testid="rail-fields">
+        <legend className="label px-1">{tr('鐵道', 'Railways')}</legend>
+        <Field label={tr('火車行駛方向', 'Running side')} hint={tr('傳統鐵路的雙線區間；捷運或高鐵不同時寫在備註', 'Conventional double track; put metros or high-speed lines in the notes')}><select className="input" value={rail.side ?? ''} onChange={(e) => setRail({ side: (e.target.value || undefined) as typeof rail.side })}><option value="">{unset}</option>{RAIL_SIDES.map((x) => <option key={x} value={x}>{RAIL_SIDE_LABELS[x]}</option>)}</select></Field>
+        <ItemSourceFields name={tr('火車行駛方向', 'the running side')} value={rail.sideSource} onChange={(sideSource) => setRail({ sideSource })} />
+        <Field label={tr('軌距（mm）', 'Track gauges (mm)')} hint={tr('以逗號分隔，主要軌距放第一個', 'Separate with commas, main gauge first')}><input className="input" inputMode="numeric" placeholder="1435, 1067" value={gauges} onChange={(e) => { setGauges(e.target.value); setRail({ gauges: [...new Set((e.target.value.match(/\d+/g) ?? []).map(Number))] }) }} /></Field>
+        <ItemSourceFields name={tr('軌距', 'the gauge')} value={rail.gaugeSource} onChange={(gaugeSource) => setRail({ gaugeSource })} />
+        <Field label={tr('鐵道備註', 'Railway notes')}><textarea className="input min-h-16" maxLength={2000} value={rail.note ?? ''} onChange={(e) => setRail({ note: e.target.value })} /></Field>
+      </fieldset>
+      <fieldset className={group} data-testid="maritime-fields">
+        <legend className="label px-1">{tr('海上浮標', 'Sea marks')}</legend>
+        <Field label={tr('IALA 浮標分區', 'IALA buoyage region')}><select className="input" value={sea.buoyage ?? ''} onChange={(e) => setSea({ buoyage: (e.target.value || undefined) as typeof sea.buoyage })}><option value="">{unset}</option>{BUOYAGE_REGIONS.map((x) => <option key={x} value={x}>{BUOYAGE_LABELS[x]}</option>)}</select></Field>
+        {sea.buoyage !== 'none' && <ItemSourceFields name={tr('浮標分區', 'the buoyage region')} value={sea.source} onChange={(source) => setSea({ source })} />}
+        <Field label={tr('海運備註', 'Shipping notes')}><textarea className="input min-h-16" maxLength={2000} value={sea.note ?? ''} onChange={(e) => setSea({ note: e.target.value })} /></Field>
+      </fieldset>
+    </>
+  )
+}
+
 function ProfileFields({ meta, set, select, text, lines }: WithLines<ProfileMetadata>) {
   const limits = meta.speedLimits ?? []
   const unit = meta.speedUnit ?? 'km/h'
@@ -89,6 +133,7 @@ function ProfileFields({ meta, set, select, text, lines }: WithLines<ProfileMeta
         ))}</ul>
         <button type="button" className="btn mt-2" onClick={() => set({ speedLimits: [...limits, { road: 'urban', unit, verification: 'pending' }] })}><Plus size={16} aria-hidden />{tr('新增速限', 'Add a limit')}</button>
       </div>
+      <RailMaritimeFields meta={meta} set={set} />
       {text(tr('特別提醒', 'Special notes'), 'notes', '', { long: true, max: 2000 })}
     </>
   )

@@ -150,6 +150,7 @@ lastReviewed: 2026-12-20
 | 檔案 | 內容 |
 | --- | --- |
 | `countries.yaml` | 官方來源（`sources`）與國家檔案；速限沒有來源鍵就會標示待查證 |
+| `rail-maritime.yaml` | 每國的軌距、傳統鐵路行駛方向與 IALA 浮標分區，合併到國家檔案；每一項各自附來源，沒有來源鍵就會標示待查證 |
 | `semantics.yaml` | 各國共用的標誌意義（semanticId）、應採取的行動與容易混淆的標誌 |
 | `signs/*.yaml` | 各國標誌：`[官方編號, Commons 檔名, semanticId, 官方名稱, {覆寫}]` |
 | `signals.yaml`、`markings.yaml`、`rules.yaml`、`regulations.yaml`、`quiz.yaml` | 號誌、標線、特殊規則、法規版本、情境題 |

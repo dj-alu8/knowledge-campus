@@ -8,7 +8,7 @@ import { parseBook } from '@/core/migrate'
 import { recordAnswer } from '@/core/quiz-record'
 import { toSummary, type BookSummary } from '@/core/schema'
 import { shelfForType } from '@/core/families'
-import { signalMetadata, trafficImageSchema, type SignMetadata } from '@/core/traffic'
+import { gaugeClass, isVerified, profileMetadata, signalMetadata, trafficImageSchema, type SignMetadata } from '@/core/traffic'
 import { parseImportText } from '@/data/transfer'
 import { loadTraffic, type TrafficContent } from '../../build/traffic-content'
 
@@ -31,7 +31,7 @@ const own = (type: string, id: string, title: string, metadata: Record<string, u
 describe('交通資料', () => {
   it('可以載入，五個完整支援的國家各有 50 個以上的標誌、號誌與標線', () => {
     expect(content.errors).toEqual([])
-    expect(ix.countries.length).toBe(21)
+    expect(ix.countries.length).toBe(28)
     for (const code of ['TWN', 'JPN', 'KOR', 'USA', 'GBR']) {
       const c = ix.coverage(code)
       expect(c.verifiedSigns, code).toBeGreaterThanOrEqual(50)
@@ -44,7 +44,8 @@ describe('交通資料', () => {
     for (const e of ix.byId.values()) {
       const m = e.meta as SignMetadata
       if (m.verification === 'verified') {
-        expect(m.officialSource?.url, e.id).toMatch(/^https:/)
+        // 俄羅斯官方法規資料庫只有 HTTP
+        expect(m.officialSource?.url, e.id).toMatch(e.code === 'RUS' ? /^http:\/\/ips\.pravo\.gov\.ru\// : /^https:/)
         expect(m.lastVerified, e.id).toMatch(/^\d{4}-\d{2}-\d{2}$/)
       } else if (e.book.type === 'traffic-sign') expect(m.officialSource, e.id).toBeUndefined()
     }
@@ -101,6 +102,53 @@ describe('地圖主題', () => {
     expect(of('unit', 'GBR')).toBe('mph')
     expect(of('standard', 'DEU')).toBe('vienna')
     expect(of('unit', 'FIN')).toBeUndefined()
+  })
+})
+
+describe('鐵道與海運', () => {
+  const profile = (code: string) => ix.countryByCode.get(code)!.profile!.meta
+  const theme = (id: string, code: string, index = ix) => TRAFFIC_THEMES.find((t) => t.id === id)!.value(index, code)
+  it('28 個國家都有軌距與浮標分區；沒有官方來源的不會當作已查證', () => {
+    for (const { code } of ix.countries) {
+      const { rail, maritime } = profile(code)
+      expect(rail?.gauges?.length, code).toBeGreaterThan(0)
+      expect(maritime?.buoyage, code).toBeDefined()
+      for (const s of [rail?.gaugeSource, rail?.sideSource, maritime?.source]) {
+        if (!s) continue
+        expect(isVerified(s), code).toBe(!!s.officialSource)
+        if (isVerified(s)) { expect(s.officialSource!.url, code).toMatch(/^https:/); expect(s.lastVerified, code).toMatch(/^\d{4}-\d{2}-\d{2}$/) }
+      }
+    }
+  })
+  it('英文版只有來源名稱與備註不同，數值相同', () => {
+    for (const { book, en } of content.entries) if (book.type === 'traffic-profile') {
+      const a = profileMetadata.parse(book.metadata), b = profileMetadata.parse((en as { metadata: unknown }).metadata)
+      expect([b.rail?.gauges, b.rail?.side, b.maritime?.buoyage], book.id).toEqual([a.rail?.gauges, a.rail?.side, a.maritime?.buoyage])
+      expect(!!b.rail?.note, book.id).toBe(!!a.rail?.note)
+    }
+  })
+  it('比對出火車與汽車方向相反的國家；依路線而異或沒有資料時不判斷', () => {
+    for (const code of ['TWN', 'FRA', 'CHE', 'SWE', 'ITA']) expect(ix.railOpposite(code), code).toBe(true)
+    for (const code of ['DEU', 'JPN', 'GBR', 'USA']) expect(ix.railOpposite(code), code).toBe(false)
+    for (const code of ['ESP', 'BRA', 'VNM', 'FIN']) expect(ix.railOpposite(code), code).toBeUndefined()
+    expect(theme('rail-opposite', 'ESP')?.bucket).toBe('mixed')
+  })
+  it('軌距與浮標分區的主題；待查證與否逐項判斷', () => {
+    expect([1435, 1520, 1524, 1668, 1067, 1000].map(gaugeClass)).toEqual(['standard', 'russian', 'russian', 'broad', 'narrow', 'narrow'])
+    expect(theme('gauge', 'TWN')).toMatchObject({ bucket: 'narrow', pending: false })
+    expect(theme('gauge', 'JPN')).toMatchObject({ bucket: 'narrow', pending: true })
+    // 義大利的軌距已查證，火車方向還沒有
+    expect(theme('gauge', 'ITA')?.pending).toBe(false)
+    expect(theme('rail-side', 'ITA')?.pending).toBe(true)
+    for (const [code, bucket] of [['TWN', 'B'], ['JPN', 'B'], ['KOR', 'B'], ['USA', 'B'], ['CHN', 'A'], ['HKG', 'A'], ['GBR', 'A'], ['AUS', 'A'], ['CHE', 'none']]) expect(theme('buoyage', code), code).toMatchObject({ bucket, pending: false })
+  })
+  it('欄位都是選填：舊資料照常通過，標為已查證但沒有來源仍是待查證', () => {
+    expect(profileMetadata.safeParse({ countryCode: 'FIN', drivingSide: 'right' }).success).toBe(true)
+    expect(profileMetadata.safeParse({ rail: { side: 'up' } }).success).toBe(false)
+    expect(profileMetadata.safeParse({ rail: { gauges: [] } }).success).toBe(false)
+    expect(profileMetadata.safeParse({ maritime: { buoyage: 'C' } }).success).toBe(false)
+    const mine = new TrafficIndex([own('traffic-profile', 'u-fi', '芬蘭交通檔案', { countryCode: 'FIN', drivingSide: 'right', rail: { side: 'left', sideSource: { verification: 'verified' } } })], base)
+    expect(theme('rail-opposite', 'FIN', mine)).toMatchObject({ bucket: 'opposite', pending: true })
   })
 })
 

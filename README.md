@@ -111,6 +111,7 @@ systemctl start campus
 
 - 法規：各國官方條文，每筆資料都附來源、條文與查證日期；沒有對照過的標示「待查證」。
 - 行駛方向：[Wikidata](https://www.wikidata.org/)，CC0。維也納公約締約狀態：聯合國條約集。
+- 鐵道：各國鐵路法規、營運規章與路網說明。海上浮標分區：IALA 建議書 R1001，不可用於航行。
 - 景點照片：[Wikimedia Commons](https://commons.wikimedia.org/)，已縮小並轉成 WebP。每張照片下方有作者、授權與原始檔案連結，完整清單在 `content/landmarks/photos.json`；採用 CC BY-SA 的照片，縮小後的版本沿用同一授權。
 - 標誌與國旗圖檔：[Wikimedia Commons](https://commons.wikimedia.org/)，每張圖的作者與授權列在網站的「世界知識地圖 → 來源」與 `public/traffic/assets.json`。標示「示意圖」的是本專案自繪，不是官方圖樣。
 

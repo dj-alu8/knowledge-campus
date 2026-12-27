@@ -20,10 +20,37 @@ sources:
   ch-info: [Driving over the speed limit (ch.ch), "Driving over the speed limit (ch.ch, Swiss authorities)", "https://www.ch.ch/en/vehicles-and-traffic/how-to-behave-in-road-traffic/traffic-regulations/driving-over-the-speed-limit"]
   eu-info: [Going Abroad (European Commission), Going Abroad (European Commission), "https://road-safety.transport.ec.europa.eu/"]
   un-sign: [Convention on Road Signs and Signals (UN Treaty Collection XI-B-20), Convention on Road Signs and Signals (UN Treaty Collection XI-B-20), "https://treaties.un.org/Pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-20&chapter=11"]
+  es-rule: [Reglamento General de Circulación (BOE-A-2003-23514), General Traffic Regulations (Spain), "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514"]
+  pt-rule: [Código da Estrada (Lei n.º 72/2013), Highway Code as republished by Law 72/2013 (Portugal), "https://files.diariodarepublica.pt/1s/2013/09/16900/0544605499.pdf"]
+  be-rule: [Wegcode (KB 1 december 1975), Highway Code (Royal Decree of 1 December 1975; Belgium), "https://www.wegcode.be/nl/regelgeving/1975120109~hra8v386pu"]
+  se-rule: ["Trafikförordning (1998:1276)", "Traffic Ordinance (1998:1276; Sweden)", "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/trafikforordning-19981276_sfs-1998-1276/"]
+  se-sign: ["Vägmärkesförordning (2007:90)", "Road Signs Ordinance (2007:90; Sweden)", "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/vagmarkesforordning-200790_sfs-2007-90/"]
+  at-info: [General speed limits in Austria (oesterreich.gv.at), General speed limits in Austria (oesterreich.gv.at), "https://www.oesterreich.gv.at/en/themen/mobilitaet/kfz/10/Seite.063300"]
+  # 俄羅斯官方法規資料庫不提供 HTTPS
+  ru-rule: [Правила дорожного движения (Постановление № 1090), Traffic Rules (Government Resolution No. 1090; Russia), "http://ips.pravo.gov.ru/api/ips/legislation/document?baseid=None&hash=18a73228ecde3ccb2f85a61239496410777127e4d18a4fc5f206771f16c1e9c3"]
+  in-speed: ["S.O. 1522(E), 6 April 2018 (Gazette of India)", "S.O. 1522(E), 6 April 2018 (Gazette of India)", "https://www.acma.in/uploads/ciculer-attachement/FN-April2018-Speedlimits.pdf"]
+  # 鐵道與海運
+  iala: ["IALA Recommendation R1001, The IALA Maritime Buoyage System (Ed. 2.0)", "IALA Recommendation R1001, The IALA Maritime Buoyage System (Ed. 2.0)", "https://www.irishlights.ie/media/62985/R1001-Ed20-The-IALA-Maritime-Buoyage-System.pdf"]
+  eu-inf: ["Commission Regulation (EU) No 1299/2014 (INF TSI)", "Commission Regulation (EU) No 1299/2014 (INF TSI)", "https://www.legislation.gov.uk/eur/2014/1299/annex/division/4/adopted"]
+  tw-rail: [鐵路修建養護規則, Regulations for Railway Construction and Maintenance (Taiwan), "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0030002"]
+  tw-tra: [臺鐵資料季刊第 340 期（交通部臺灣鐵路管理局）, "Taiwan Railway Journal, No. 340 (Taiwan Railways Administration)", "https://www.railway.gov.tw/tra-tip-web/tip/file/9dcdec22-11a1-45e5-9da4-54b93fd03f7b"]
+  kr-rail: [철도의 건설기준에 관한 규정, Regulations on Railway Construction Standards (South Korea), "https://www.law.go.kr/LSW/flDownload.do?flSeq=151911285"]
+  de-rail: [Eisenbahn-Bau- und Betriebsordnung (EBO), Railway Construction and Operating Regulations (Germany), "https://www.gesetze-im-internet.de/ebo/"]
+  fr-rail: ["Les signaux, les régimes d'exploitation (EPSF)", "Signals and operating systems (EPSF, French rail safety authority)", "https://www.securite-ferroviaire.fr/sites/default/files/reglementations/pdf/2023-03/document-pedagogique-signaux-regimes-exploitation-v1.pdf"]
+  ch-rail: [Schweizerische Fahrdienstvorschriften FDV (BAV), Swiss Train Operating Rules FDV (Federal Office of Transport), "https://www.bav.admin.ch/dam/de/sd-web/pggvw0pgKi00/fdv-r-300-1-15-a2024.pdf"]
+  it-rail: [Prospetto Informativo della Rete 2027 (RFI), Network Statement 2027 (RFI; Italy), "https://www.rfi.it/content/dam/rfi/offerta/offertaaccessorete/prospetto-informativo-della-rete/pir_2027/maggio-2026/PIR_2027_edizione_maggio_2026.pdf"]
+  se-gauge: [Järnvägsnätsbeskrivning 2012 (Trafikverket), Network Statement 2012 (Swedish Transport Administration), "https://bransch.trafikverket.se/contentassets/ed256ce6a6874dfdaca190330ec553e7/kapitel_3_2012.pdf"]
+  se-rail: [Trafikbestämmelser för järnväg Modul 1 Termer (Trafikverket), "Rail Traffic Rules, Module 1: Terms (Swedish Transport Administration)", "https://bransch.trafikverket.se/contentassets/18aa4c18f60e48c398afa22e65079111/01-termer_2026-06-01.pdf"]
+  at-rail: [Schienennetz-Nutzungsbedingungen 2026 (ÖBB-Infrastruktur), Network Statement 2026 (ÖBB-Infrastruktur; Austria), "https://infrastruktur.oebb.at/de/geschaeftspartner/schienennetz/snnb/snnb-2026/schienennetz-nutzungsbedingungen-2026.pdf"]
+  es-rail: [Reglamento de Circulación Ferroviaria (Real Decreto 664/2015), Railway Traffic Regulations (Royal Decree 664/2015; Spain), "https://boe.es/boe/dias/2015/07/18/pdfs/BOE-A-2015-8042.pdf"]
+  in-rail: ["Statistical Year Book India, Chapter 19: Indian Railways (MoSPI)", "Statistical Year Book India, Chapter 19: Indian Railways (MoSPI)", "https://www.mospi.gov.in/sites/default/files/Statistical_year_book_india_chapters/INDIAN%20RAILWAYS-WRITEUP_0.pdf"]
+  au-rail: [What is dual gauge track? (Inland Rail), "What is dual gauge track? (Inland Rail, Australian Government-owned)", "https://inlandrail.com.au/what-is-dual-gauge-track/"]
+  tar: [Trans-Asian Railway in the Indo-China and ASEAN Subregion (UN ESCAP), "Trans-Asian Railway in the Indo-China and ASEAN Subregion (UN ESCAP)", "https://www.unescap.org/sites/default/d8files/Sec.1-2.pdf"]
   wikidata: [Wikidata P1622（行駛方向，CC0）, "Wikidata P1622 (driving side, CC0)", "https://www.wikidata.org/wiki/Property:P1622"]
 
 # 行駛方向與公約狀態一律取自 world.json，不在這裡重複。
 # limits：[道路, 數值, 中文說明, 英文說明, 來源鍵, 條文, 適用區域]；沒有來源鍵的一律標示待查證
+# checked：對照日期與其他國家不同時填寫。鐵道與海運資料在 rail-maritime.yaml
 countries:
   - code: TWN
     iso2: TW
@@ -364,3 +391,137 @@ countries:
     std: [警告標誌是黃底菱形，禁制標誌是紅邊圓形。, Warning signs are yellow diamonds and prohibitory signs are round with a red border.]
     level: core
     s: [靠左行駛，警告標誌是黃底菱形，圓環設有專用的讓路標誌。, "Drives on the left. Warning signs are yellow diamonds, and roundabouts have their own give-way sign."]
+  - code: IND
+    iso2: IN
+    zh: 印度
+    en: India
+    native: भारत / India
+    langs: [[印地語, 英語, 各邦官方語言], [Hindi, English, State official languages]]
+    continent: asia
+    unit: km/h
+    standard: vienna
+    level: core
+    checked: '2026-12-28'
+    sources: [in-speed]
+    limits:
+      - [urban, 70, 小客車在市鎮範圍內；各邦可以訂得更低。, Cars within municipal limits; states may set lower limits., in-speed, "S.O. 1522(E), table, row 1"]
+      - [rural, 70, 小客車在其他道路。, Cars on other roads., in-speed, "S.O. 1522(E), table, row 1"]
+      - [dual, 100, 小客車在四線以上的分隔道路。, Cars on divided roads with four or more lanes., in-speed, "S.O. 1522(E), table, row 1"]
+      - [expressway, 120, 小客車在設有出入管制的快速公路。, Cars on expressways with access control., in-speed, "S.O. 1522(E), table, row 1"]
+    note: [這些是中央公告的最高上限，各邦與地方可以訂定更低的速限，以當地標誌為準。紅燈轉彎等規則還沒有查到官方條文。, "These are the national maximums. States and local authorities may set lower limits, so follow the signs. No official text has been checked yet for rules such as turning on red."]
+    s: [靠左行駛，速限以公里計。中央政府訂出各類道路的最高上限，各邦可以再降低。, "Drives on the left, in km/h. The central government sets the maximum for each kind of road, and states may lower it."]
+  - code: ESP
+    iso2: ES
+    zh: 西班牙
+    en: Spain
+    native: España
+    langs: [[西班牙語, 加泰隆尼亞語, 加利西亞語, 巴斯克語], [Spanish, Catalan, Galician, Basque]]
+    continent: europe
+    unit: km/h
+    standard: vienna-like
+    traits: {centreLine: white, turnOnRed: sign-only}
+    level: partial
+    checked: '2026-12-28'
+    sources: [es-rule]
+    limits:
+      - [residential, 20, 車道與人行道同一平面、沒有高低差的市區道路。, Urban streets where the carriageway and pavement are on one level., es-rule, art. 50]
+      - [urban, 30, 每個方向只有一條車道的市區道路。, Urban streets with one lane in each direction., es-rule, art. 50]
+      - [urban, 50, 每個方向有兩條以上車道的市區道路。, Urban streets with two or more lanes in each direction., es-rule, art. 50]
+      - [rural, 90, 小客車在一般公路。, Cars on conventional roads., es-rule, art. 48]
+      - [motorway, 120, 小客車在高速公路與分隔快速公路（autopista、autovía）。, Cars on motorways and dual-carriageway expressways (autopistas and autovías)., es-rule, art. 48]
+    s: [靠右行駛。市區單車道道路的一般速限是 30 公里，只有每個方向兩條以上車道的道路才是 50 公里。, "Drives on the right. The default is 30 km/h on urban streets with one lane each way, and 50 only where there are two or more."]
+  - code: PRT
+    iso2: PT
+    zh: 葡萄牙
+    en: Portugal
+    native: Portugal
+    langs: [[葡萄牙語], [Portuguese]]
+    continent: europe
+    unit: km/h
+    standard: vienna
+    level: core
+    checked: '2026-12-28'
+    sources: [pt-rule]
+    limits:
+      - [urban, 50, 小客車在市區內。, Cars in built-up areas., pt-rule, Art. 27]
+      - [rural, 90, 小客車在市區以外的其他公路。, Cars on other public roads outside built-up areas., pt-rule, Art. 27]
+      - [expressway, 100, 小客車在汽車與機車專用道路。, Cars on roads reserved for cars and motorcycles., pt-rule, Art. 27]
+      - [motorway, 120, 小客車在高速公路。, Cars on motorways., pt-rule, Art. 27]
+    note: [速限依 2013 年重新公布的《道路法》全文；之後的修正還沒有逐一核對。, The limits follow the Highway Code as republished in 2013. Later amendments have not been checked one by one.]
+    s: [靠右行駛。小客車在市區 50、一般公路 90、高速公路 120 公里。, "Drives on the right. Cars are limited to 50 km/h in towns, 90 on ordinary roads and 120 on motorways."]
+  - code: BEL
+    iso2: BE
+    zh: 比利時
+    en: Belgium
+    native: België / Belgique / Belgien
+    langs: [[荷蘭語, 法語, 德語], [Dutch, French, German]]
+    continent: europe
+    unit: km/h
+    standard: vienna
+    traits: {centreLine: white, signalOrder: direct, turnOnRed: sign-only}
+    level: partial
+    checked: '2026-12-28'
+    sources: [be-rule]
+    limits:
+      - [urban, 30, 布魯塞爾首都大區的市區內。, Built-up areas in the Brussels-Capital Region., be-rule, art. 11.1, Brussels]
+      - [urban, 50, 弗拉芒大區與瓦隆大區的市區內。, Built-up areas in Flanders and Wallonia., be-rule, art. 11.1, Flanders / Wallonia]
+      - [rural, 70, 布魯塞爾首都大區與弗拉芒大區，市區以外的一般公路。, Ordinary roads outside built-up areas in Brussels and Flanders., be-rule, art. 11.2, Brussels / Flanders]
+      - [rural, 90, 瓦隆大區市區以外的一般公路。, Ordinary roads outside built-up areas in Wallonia., be-rule, art. 11.2, Wallonia]
+      - [motorway, 120, 高速公路，以及有實體分隔、每個方向至少兩條車道的公路。, Motorways and physically divided roads with at least two lanes each way., be-rule, art. 11.2]
+    note: [速限由三個大區各自訂定。跨越大區時，市區與一般公路的預設速限會改變。, "The three regions set their own limits, so the default changes when you cross from one to another."]
+    s: [靠右行駛，預設速限依大區而異：布魯塞爾市區是 30 公里，弗拉芒與瓦隆是 50 公里。, "Drives on the right. Default limits differ by region: 30 km/h in towns in Brussels, but 50 in Flanders and Wallonia."]
+  - code: SWE
+    iso2: SE
+    zh: 瑞典
+    en: Sweden
+    native: Sverige
+    langs: [[瑞典語], [Swedish]]
+    continent: europe
+    unit: km/h
+    standard: vienna
+    traits: {centreLine: white, signalOrder: red-amber, turnOnRed: sign-only}
+    level: partial
+    checked: '2026-12-28'
+    sources: [se-rule, se-sign]
+    limits:
+      - [urban, 50, 市區內；地方可以改為 30 或 40。, In built-up areas; local authorities may set 30 or 40., se-rule, 3 kap. 17 §]
+      - [rural, 70, 市區以外的基本速限；交通局可以依道路改為 80 至 110。, The base limit outside built-up areas; the transport agency may set 80 to 110 by road., se-rule, 3 kap. 17 §]
+      - [motorway, 110, 高速公路；交通局可以依道路改為 120。, Motorways; the transport agency may set 120 on some., se-rule, 9 kap. 1 §]
+    s: [1967 年 9 月 3 日由靠左改為靠右行駛，但火車仍然靠左。市區以外的基本速限是 70 公里。, "Switched from left to right on 3 September 1967, while trains still keep left. The base limit outside towns is 70 km/h."]
+  - code: AUT
+    iso2: AT
+    zh: 奧地利
+    en: Austria
+    native: Österreich
+    langs: [[德語], [German]]
+    continent: europe
+    unit: km/h
+    standard: vienna
+    level: core
+    checked: '2026-12-28'
+    sources: [at-info]
+    limits:
+      - [urban, 50, 小客車在市區內。, Cars in built-up areas., at-info]
+      - [rural, 100, 小客車在市區以外。, Cars outside built-up areas., at-info]
+      - [motorway, 130, 小客車在高速公路。, Cars on motorways., at-info]
+    note: [速限來自奧地利政府入口網站。道路交通法（StVO）的條文還沒有對照，其他規則先不收錄。, "The limits come from the Austrian government portal. The Road Traffic Act (StVO) itself has not been checked, so other rules are left out for now."]
+    s: [靠右行駛。小客車在市區 50、市區以外 100、高速公路 130 公里。, "Drives on the right. Cars are limited to 50 km/h in towns, 100 outside and 130 on motorways."]
+  - code: RUS
+    iso2: RU
+    zh: 俄羅斯
+    en: Russia
+    native: Россия
+    langs: [[俄語], [Russian]]
+    continent: europe
+    unit: km/h
+    standard: vienna
+    traits: {signalOrder: red-amber, turnOnRed: sign-only}
+    level: partial
+    checked: '2026-12-28'
+    sources: [ru-rule]
+    limits:
+      - [residential, 20, 住宅區、自行車區與庭院範圍。, "Residential zones, cycling zones and courtyards.", ru-rule, п. 10.2]
+      - [urban, 60, 市區內。, In built-up areas., ru-rule, п. 10.2]
+      - [rural, 90, 小客車在市區以外的其他道路。, Cars on other roads outside built-up areas., ru-rule, п. 10.3]
+      - [motorway, 110, 小客車在高速公路。, Cars on motorways., ru-rule, п. 10.3]
+    s: [靠右行駛。市區 60、一般公路 90、高速公路 110 公里；號誌由紅轉綠前會先亮紅燈加黃燈。, "Drives on the right. Limits are 60 km/h in towns, 90 on ordinary roads and 110 on motorways, and red and amber show together before green."]

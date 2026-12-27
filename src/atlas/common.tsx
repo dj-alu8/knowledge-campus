@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { TopBar } from '@/app/Shell'
 import { tr } from '@/core/i18n'
-import { DISCLAIMER, type OfficialSource } from '@/core/traffic'
+import { DISCLAIMER, isVerified, type ItemSource, type OfficialSource } from '@/core/traffic'
 import type { Entry } from './engine'
 import { ATLAS_LAYERS } from './layers'
 import { TrafficTabs } from './TrafficTabs'
@@ -60,6 +60,10 @@ export function Status({ verified, className = '' }: { verified: boolean; classN
     : <span className={`inline-flex items-center gap-1 whitespace-nowrap text-xs text-brass-ink ${className}`}><CircleAlert size={13} aria-hidden />{tr('待查證', 'Not yet verified')}</span>
 }
 export const Source = ({ source }: { source?: OfficialSource }) => source ? <>{source.url ? <a href={source.url} target="_blank" rel="noreferrer" className="underline underline-offset-4">{source.title}<ExternalLink size={12} aria-hidden className="ml-1 inline" /></a> : source.title}{source.locator && <span className="text-ink-2">{tr('，', ', ')}<span data-original-name>{source.locator}</span></span>}</> : <span className="text-ink-3">{tr('尚未附上官方來源', 'No official source yet')}</span>
+/** 國家檔案中單一項目（軌距、火車方向、浮標分區）的查證狀態、來源與日期 */
+export const ItemProvenance = ({ source }: { source?: ItemSource }) => (
+  <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-2"><Status verified={isVerified(source)} /><span><Source source={source?.officialSource} /></span>{isVerified(source) && source?.lastVerified && <span>{source.lastVerified}</span>}</p>
+)
 /** 查證狀態、來源與日期；每一筆法規資料都要附上 */
 export function Provenance({ e }: { e: Entry<{ officialSource?: OfficialSource; lastVerified?: string; jurisdiction?: string }> }) {
   return (

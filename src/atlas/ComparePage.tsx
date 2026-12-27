@@ -5,7 +5,7 @@ import { Link } from 'react-router'
 import { useTitle } from '@/app/ui'
 import { useUrlState } from '@/app/url'
 import { tr } from '@/core/i18n'
-import { PERMISSION_LABELS, ROAD_CLASSES, ROAD_CLASS_LABELS, SIDE_LABELS, SIGNAL_KINDS, SIGNAL_KIND_LABELS, SIGN_COLOR_LABELS, SIGN_SHAPE_LABELS, SIGN_STANDARD_LABELS, TRAITS, type SignalKind, type Trait } from '@/core/traffic'
+import { BUOYAGE_LABELS, gaugeText, isVerified, PERMISSION_LABELS, RAIL_SIDE_LABELS, ROAD_CLASSES, ROAD_CLASS_LABELS, SIDE_LABELS, SIGNAL_KINDS, SIGNAL_KIND_LABELS, SIGN_COLOR_LABELS, SIGN_SHAPE_LABELS, SIGN_STANDARD_LABELS, TRAITS, type ItemSource, type SignalKind, type Trait } from '@/core/traffic'
 import { SignalPlayer } from './blocks'
 import { Status, TrafficFrame } from './common'
 import type { TrafficCountry, TrafficIndex } from './engine'
@@ -63,6 +63,7 @@ export default function ComparePage() {
 
 function countryRows(ix: TrafficIndex, list: TrafficCountry[]): Row[] {
   const row = (label: string, of: (c: TrafficCountry) => Row['cells'][number]): Row => ({ label, cells: list.map(of) })
+  const checked = (text: string | undefined, source?: ItemSource): Row['cells'][number] => ({ text, view: text && !isVerified(source) ? <>{text}<span className="block"><Status verified={false} /></span></> : undefined })
   const sign = (id: string) => row(ix.semanticName(id), (c) => { const s = ix.signFor(c.code, id); return s ? { text: `${s.meta.shape} ${s.meta.colors?.join()}`, view: <Link to={`/book/${s.slug}`}><SignImage sign={s} className="size-20" /></Link> } : {} })
   const topics = [...new Set(ix.rules.filter((r) => list.some((c) => c.code === r.code)).map((r) => r.meta.topic))]
   return [
@@ -74,6 +75,10 @@ function countryRows(ix: TrafficIndex, list: TrafficCountry[]): Row[] {
       return all.length ? { text: all.map((l) => (l.value ? `${l.value} ${l.unit}` : tr('依地區', 'Varies'))).join(' / '), view: all.map((l, i) => <p key={i} className={i ? 'mt-2' : ''}><b className="tabular-nums">{l.value ? `${l.value} ${l.unit}` : tr('依地區', 'Varies')}</b>{l.jurisdiction && <span className="ml-1.5 text-xs text-ink-2">{l.jurisdiction}</span>}<span className="block text-xs text-ink-2">{l.note}</span>{l.verification !== 'verified' && <Status verified={false} />}</p>) } : {}
     })),
     ...(Object.keys(TRAITS) as Trait[]).map((t) => row(TRAITS[t].label, (c) => { const v = c.profile?.meta.traits?.[t]; return { text: v && (TRAITS[t].values as Record<string, string>)[v] } })),
+    row(tr('火車行駛方向', 'Trains run on'), (c) => { const r = c.profile?.meta.rail; return checked(r?.side && RAIL_SIDE_LABELS[r.side], r?.sideSource) }),
+    row(tr('火車與汽車', 'Trains and cars'), (c) => { const o = ix.railOpposite(c.code); return checked(o === undefined ? undefined : o ? tr('方向相反', 'Opposite sides') : tr('方向相同', 'Same side'), c.profile?.meta.rail?.sideSource) }),
+    row(tr('軌距', 'Track gauge'), (c) => { const r = c.profile?.meta.rail; return checked(r?.gauges && gaugeText(r.gauges), r?.gaugeSource) }),
+    row(tr('海上浮標', 'Sea marks'), (c) => { const s = c.profile?.meta.maritime; return s?.buoyage === 'none' ? { text: BUOYAGE_LABELS.none } : checked(s?.buoyage && BUOYAGE_LABELS[s.buoyage], s?.source) }),
     sign('stop'), sign('give-way'),
     row(tr('警告標誌樣式', 'Warning sign style'), (c) => { const w = ix.signsOf.get(c.code)?.find((s) => s.meta.category === 'warning'); const style = ix.warningStyle(c.code); return w && style ? { text: style, view: <Link to={`/book/${w.slug}`}><SignImage sign={w} className="size-20" /></Link> } : {} }),
     ...topics.flatMap((t) => (t ? [{ prose: true, ...row(ix.rules.find((r) => r.meta.topic === t)!.name, (c) => { const r = ix.rules.find((x) => x.code === c.code && x.meta.topic === t); return r ? { text: r.summary, view: <><Link to={`/book/${r.slug}`} className="hover:underline">{r.summary}</Link><span className="mt-1 block"><Status verified={r.verified} /></span></> } : {} }) }] : [])),

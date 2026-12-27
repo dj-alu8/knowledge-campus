@@ -160,3 +160,27 @@ export function MarkingFigure({ marking, side = 'right', className = 'w-full', l
     </svg>
   )
 }
+
+/** 進港時航道兩側的側面標誌。圖形依 IALA R1001：左舷標為罐形，右舷標為錐形，顏色依分區相反 */
+export function BuoyFigure({ region, className = 'w-full' }: { region: 'A' | 'B'; className?: string }) {
+  const red = { fill: '#c23b32', name: tr('紅色', 'red') }, green = { fill: '#2f8f5b', name: tr('綠色', 'green') }
+  const [port, starboard] = region === 'A' ? [red, green] : [green, red]
+  const label = 'fill-white text-[11px] font-semibold'
+  return (
+    <svg viewBox="0 0 240 190" className={className} role="img" aria-label={tr(`示意圖：${region} 區進港時，左舷是${port.name}罐形浮標，右舷是${starboard.name}錐形浮標`, `Diagram: entering harbour in Region ${region}, ${port.name} can-shaped marks to port and ${starboard.name} cone-shaped marks to starboard`)}>
+      <rect width="240" height="190" rx="8" fill="#2f5f7d" />
+      <path d="M78 0h84l22 190H56z" fill="#4682a3" />
+      {[[62, 34, 0.75], [50, 104, 1]].map(([x, y, s]) => (
+        <g key={y}>
+          <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M-11-14h22v28h-22z" fill={port.fill} stroke="#fff" strokeWidth="1.5" /><path d="M-18 16q9 6 18 0t18 0" fill="none" stroke="#cfe3ee" strokeWidth="2" /></g>
+          <g transform={`translate(${240 - x} ${y}) scale(${s})`}><path d="M0-18 14 14h-28z" fill={starboard.fill} stroke="#fff" strokeWidth="1.5" /><path d="M-18 16q9 6 18 0t18 0" fill="none" stroke="#cfe3ee" strokeWidth="2" /></g>
+        </g>
+      ))}
+      <path d="M120 82q15 18 15 38v26h-30v-26q0-20 15-38z" fill="#f4f1e8" stroke="#24323a" strokeWidth="2" /><rect x="112" y="118" width="16" height="16" rx="2" fill="#8fa3ad" />
+      <path d="M120 62V28m-8 9 8-9 8 9" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="120" y="18" textAnchor="middle" className={label}>{tr('港口方向', 'To harbour')}</text>
+      <text x="46" y="142" textAnchor="middle" className={label}>{tr('左舷', 'Port')}</text>
+      <text x="194" y="142" textAnchor="middle" className={label}>{tr('右舷', 'Starboard')}</text>
+    </svg>
+  )
+}

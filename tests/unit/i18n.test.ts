@@ -58,8 +58,9 @@ describe('英文版書籍', () => {
         .toEqual({ ...b, title: 0, summary: 0, coreIdea: 0, tags: 0, metadata: 0, chapters: 0, relationships: 0, evidence: 0 })
       expect(e.relationships.map((r) => [r.type, r.targetId])).toEqual(b.relationships.map((r) => [r.type, r.targetId]))
       expect(e.evidence?.map((x) => x.level), b.id).toEqual(b.evidence?.map((x) => x.level))
-      // 複雜度等不含文字的資料必須與中文版相同
-      for (const [k, v] of Object.entries(b.metadata)) if (k !== 'officialSource' && !HAN.test(JSON.stringify(v))) expect(e.metadata[k], `${b.id}.${k}`).toEqual(v)
+      // 複雜度等不含文字的資料必須與中文版相同；官方來源（包括單一項目的來源）的名稱會翻譯
+      const plain = (v: unknown) => JSON.stringify(v, (k, x: unknown) => (k === 'officialSource' ? undefined : x))
+      for (const [k, v] of Object.entries(b.metadata)) if (k !== 'officialSource' && !HAN.test(plain(v))) expect(plain(e.metadata[k]), `${b.id}.${k}`).toBe(plain(v))
     }
     expect(en.collections.map((c) => c.id)).toEqual(collections.map((c) => c.id))
     for (const c of en.collections) expect(HAN.test(JSON.stringify([c.name, c.description, c.domain, c.shelves.map((s) => [s.name, s.description])])), c.id).toBe(false)

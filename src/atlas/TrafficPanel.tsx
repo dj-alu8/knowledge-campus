@@ -2,7 +2,7 @@
 import { ArrowRight, Scale } from 'lucide-react'
 import { Link } from 'react-router'
 import { tr } from '@/core/i18n'
-import { COMPLETENESS_LABELS, ROAD_CLASS_LABELS, SIDE_LABELS, SIGN_STANDARD_LABELS } from '@/core/traffic'
+import { BUOYAGE_LABELS, COMPLETENESS_LABELS, gaugeText, isVerified, RAIL_SIDE_LABELS, ROAD_CLASS_LABELS, SIDE_LABELS, type ItemSource, SIGN_STANDARD_LABELS } from '@/core/traffic'
 import { CrossLinks } from '@/links/CrossLinks'
 import { Source, Status } from './common'
 import type { TrafficIndex } from './engine'
@@ -20,6 +20,8 @@ export default function TrafficPanel({ data: ix, code, name, theme, year, compar
   const cover = ix.coverage(code)
   const shown = [...new Set([theme.semantic, ...KEY_SIGNS])].flatMap((s) => (s ? ix.signFor(code, s) ?? [] : [])).slice(0, 6)
   const limits = m?.speedLimits?.filter((l) => l.road === 'urban' || l.road === 'motorway' || l.road === 'expressway') ?? []
+  const rail = m?.rail, buoyage = m?.maritime?.buoyage
+  const unverified = (s?: ItemSource) => !isVerified(s) && <span className="ml-2 text-xs text-brass-ink">{tr('待查證', 'unverified')}</span>
   return (
     <div className="space-y-5 text-sm">
       <div>
@@ -30,6 +32,7 @@ export default function TrafficPanel({ data: ix, code, name, theme, year, compar
       <div className="rounded-lg bg-sunken p-3" data-testid="theme-value">
         <p className="text-xs text-ink-2">{theme.name}{year !== undefined && ` · ${year}`}</p>
         <p className="mt-0.5 flex items-center gap-2 font-semibold"><span aria-hidden className="size-3 rounded-full" style={{ background: bucket?.color ?? '#c6c8c2' }} />{bucket?.label ?? tr('沒有資料', 'No data')}</p>
+        {value?.pending && <Status verified={false} className="mt-1" />}
         {value?.note && <p className="mt-1 text-ink-2">{value.note}</p>}
       </div>
       <dl className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3 gap-y-2">
@@ -37,6 +40,9 @@ export default function TrafficPanel({ data: ix, code, name, theme, year, compar
         {m?.speedUnit && <><dt className="text-ink-3">{tr('速度單位', 'Speed unit')}</dt><dd>{m.speedUnit}</dd></>}
         <dt className="text-ink-3">{tr('標誌體系', 'Sign system')}</dt><dd>{m?.signStandard ? SIGN_STANDARD_LABELS[m.signStandard] : w?.vienna ? tr(`維也納公約締約方（${w.vienna.slice(0, 4)}）`, `Vienna Convention party (${w.vienna.slice(0, 4)})`) : w?.signed ? tr('已簽署公約，尚未批准', 'Signed the convention, not ratified') : tr('未知', 'Unknown')}</dd>
         {limits.map((l, i) => <div key={i} className="contents"><dt className="text-ink-3">{ROAD_CLASS_LABELS[l.road]}</dt><dd>{l.value ? <span className="font-semibold tabular-nums">{l.value} {l.unit}</span> : tr('沒有全國一致的數值', 'No single national value')}{l.verification === 'pending' && <span className="ml-2 text-xs text-brass-ink">{tr('待查證', 'unverified')}</span>}{l.note && <span className="block text-xs text-ink-2">{l.note}</span>}</dd></div>)}
+        {rail?.side && <><dt className="text-ink-3">{tr('火車方向', 'Trains')}</dt><dd>{RAIL_SIDE_LABELS[rail.side]}{unverified(rail.sideSource)}{ix.railOpposite(code) && <span className="block text-xs text-brass-ink">{tr('與汽車方向相反', 'Opposite to cars')}</span>}</dd></>}
+        {rail?.gauges && <><dt className="text-ink-3">{tr('軌距', 'Track gauge')}</dt><dd><span className="tabular-nums">{gaugeText(rail.gauges)}</span>{unverified(rail.gaugeSource)}</dd></>}
+        {buoyage && <><dt className="text-ink-3">{tr('海上浮標', 'Sea marks')}</dt><dd>{BUOYAGE_LABELS[buoyage]}{buoyage !== 'none' && unverified(m?.maritime?.source)}</dd></>}
       </dl>
       {shown.length > 0 && <ul className="grid grid-cols-3 gap-3">{shown.map((s) => <li key={s.id}><Link to={`/book/${s.slug}`} className="block rounded-lg p-1.5 text-center hover:bg-sunken"><SignImage sign={s} className="size-16" /><span className="mt-1 block text-xs">{s.name}</span></Link></li>)}</ul>}
       {c ? (

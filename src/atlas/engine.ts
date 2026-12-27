@@ -101,6 +101,12 @@ export class TrafficIndex {
     return { side, certain: !!changed || year >= NOW, changed }
   }
 
+  /** 火車與汽車是否靠相反的一側；火車依路線而異，或缺少任一方時不判斷 */
+  railOpposite(code: string): boolean | undefined {
+    const rail = this.countryByCode.get(code)?.profile?.meta.rail?.side, road = this.sideAt(code)?.side
+    return rail && rail !== 'mixed' && road ? rail !== road : undefined
+  }
+
   /** 代表性標誌：同一國家可能有多個，優先取已查證且有圖片的 */
   signFor(code: string, semantic: string): SignEntry | undefined {
     const list = this.signsOf.get(code)?.filter((s) => s.meta.semanticId === semantic) ?? []

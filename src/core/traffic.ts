@@ -58,6 +58,24 @@ export const ROAD_CLASS_LABELS: Record<RoadClass, string> = {
   urban: tr('市區道路', 'Built-up areas'), residential: tr('住宅區或小路', 'Residential or minor roads'), rural: tr('市區以外', 'Outside built-up areas'), dual: tr('分隔車道', 'Dual carriageways'), expressway: tr('快速公路', 'Expressways'), motorway: tr('高速公路', 'Motorways'), other: tr('其他', 'Other'),
 }
 
+/** 傳統鐵路雙線區間的行駛方向；捷運與高速鐵路可能不同，寫在備註 */
+export const RAIL_SIDES = ['left', 'right', 'mixed'] as const
+export type RailSide = (typeof RAIL_SIDES)[number]
+export const RAIL_SIDE_LABELS: Record<RailSide, string> = { left: tr('靠左行駛', 'Runs on the left'), right: tr('靠右行駛', 'Runs on the right'), mixed: tr('依路線而異', 'Differs by line') }
+
+export const GAUGE_CLASSES = ['standard', 'russian', 'broad', 'narrow'] as const
+export type GaugeClass = (typeof GAUGE_CLASSES)[number]
+export const GAUGE_CLASS_LABELS: Record<GaugeClass, string> = { standard: tr('標準軌（1435 mm）', 'Standard gauge (1435 mm)'), russian: tr('1520 mm 寬軌', '1520 mm broad gauge'), broad: tr('其他寬軌', 'Other broad gauges'), narrow: tr('窄軌', 'Narrow gauge') }
+/** 1524 mm 與 1520 mm 屬於同一系統，車輛可以通行 */
+export const gaugeClass = (mm: number): GaugeClass => (mm === 1435 ? 'standard' : mm === 1520 || mm === 1524 ? 'russian' : mm > 1435 ? 'broad' : 'narrow')
+
+export const gaugeText = (list: readonly number[]): string => `${list.join(tr('、', ', '))} mm`
+
+/** IALA 海上浮標制度的分區；none 為沒有海岸的內陸國 */
+export const BUOYAGE_REGIONS = ['A', 'B', 'none'] as const
+export type BuoyageRegion = (typeof BUOYAGE_REGIONS)[number]
+export const BUOYAGE_LABELS: Record<BuoyageRegion, string> = { A: tr('A 區：左紅右綠', 'Region A: red to port, green to starboard'), B: tr('B 區：左綠右紅', 'Region B: green to port, red to starboard'), none: tr('內陸國，不適用', 'Landlocked, not applicable') }
+
 /** 國家之間可以直接比較的特徵；沒有查證的特徵不填，地圖顯示灰色 */
 export const TRAITS = {
   centreLine: { label: tr('對向車流分隔線', 'Line between opposing traffic'), values: { yellow: tr('黃色', 'Yellow'), white: tr('白色', 'White') } },
@@ -114,6 +132,24 @@ export const trafficImageSchema = z.string().max(3_000_000).regex(/^([a-z0-9-]+\
 export const officialSourceSchema = z.object({ title: z.string().min(1).max(300), url: httpUrl.optional(), locator: short })
 export type OfficialSource = z.infer<typeof officialSourceSchema>
 
+/** 單一項目的來源與查證狀態。國家檔案標為已查證，不代表其中的鐵道與海運資料也查證過 */
+const itemSourceSchema = z.object({ officialSource: officialSourceSchema.optional(), verification: z.enum(VERIFICATION).optional(), lastVerified: isoDate.optional() })
+export type ItemSource = z.infer<typeof itemSourceSchema>
+/** 標為已查證，而且附有官方來源 */
+export const isVerified = (s?: ItemSource): boolean => s?.verification === 'verified' && !!s.officialSource
+
+const railSchema = z.object({
+  /** 軌距（mm），第一個是主要軌距 */
+  gauges: z.array(z.number().int().min(300).max(3000)).min(1).max(8).optional(),
+  gaugeSource: itemSourceSchema.optional(),
+  side: z.enum(RAIL_SIDES).optional(),
+  sideSource: itemSourceSchema.optional(),
+  note: text,
+})
+export type RailInfo = z.infer<typeof railSchema>
+const maritimeSchema = z.object({ buoyage: z.enum(BUOYAGE_REGIONS).optional(), source: itemSourceSchema.optional(), note: text })
+export type MaritimeInfo = z.infer<typeof maritimeSchema>
+
 /** 每一種交通資料都有的欄位 */
 const common = {
   countryCode: countryCodeSchema.optional(),
@@ -142,6 +178,8 @@ export const profileMetadata = z.looseObject({
   traits: z.partialRecord(z.enum(Object.keys(TRAITS) as [Trait, ...Trait[]]), z.string().max(40)).optional(),
   completeness: z.enum(COMPLETENESS).optional(),
   notes: text,
+  rail: railSchema.optional(),
+  maritime: maritimeSchema.optional(),
 })
 export type ProfileMetadata = z.infer<typeof profileMetadata>
 

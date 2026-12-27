@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { useTitle } from '@/app/ui'
 import { tr } from '@/core/i18n'
-import { COMPLETENESS_LABELS, type OfficialSource } from '@/core/traffic'
+import { COMPLETENESS_LABELS, isVerified, type OfficialSource, type ProfileMetadata } from '@/core/traffic'
 import { Source, TrafficFrame } from './common'
 import { assetUrl } from './figures'
 import { useTraffic } from './useTraffic'
@@ -15,6 +15,9 @@ const GAPS = [
   tr('新加坡、泰國、越南、馬來西亞與紐西蘭的速限沒有找到可以對照的官方頁面，標為待查證或留白。', 'No official page was found to check speed limits for Singapore, Thailand, Vietnam, Malaysia and New Zealand, so they are unverified or blank.'),
   tr('美國、加拿大與澳洲的規則由各州或省決定。頁面會列出適用區域，不會寫成全國統一。', 'Rules in the US, Canada and Australia are set by states or provinces. Pages name the area a rule applies to instead of calling it national.'),
   tr('行駛方向的歷史只收錄 Wikidata 有明確日期的變更，其他國家在過去年份以淡色顯示現行方向。', 'Past driving sides include only changes with an exact date in Wikidata. For past years, other countries show their current side in a pale colour.'),
+  tr('鐵道資料的查證狀態逐項標示。中國、日本、韓國、義大利、比利時等國的火車行駛方向，以及日本、中國、美國、加拿大等國的軌距，沒有讀到官方條文，標為待查證；越南與巴西的火車行駛方向留白。', 'Railway items are checked one by one. No official text was read for the running side in China, Japan, South Korea, Italy, Belgium and others, or for the gauge in Japan, China, the US, Canada and others, so they are unverified. The running side in Vietnam and Brazil is blank.'),
+  tr('印度、葡萄牙與奧地利只收錄速限，還沒有其他交通規則。西班牙、葡萄牙、比利時、瑞典、奧地利、俄羅斯與印度還沒有標誌圖。', 'India, Portugal and Austria have speed limits only and no other rules yet. Spain, Portugal, Belgium, Sweden, Austria, Russia and India have no sign images yet.'),
+  tr('IALA 分區圖的資訊以 2010 年 3 月為準，只供了解制度，不可用於航行。', 'The IALA regional map dates from March 2010. It is here to explain the system and must not be used for navigation.'),
   tr('標線圖與沒有圖檔的標誌是本站繪製的示意圖，不是官方圖樣，也不會用來出題。號誌的播放秒數只供示範。', 'Marking diagrams, and signs without an image file, are sketches made for this site. They are not official artwork; sketched signs are never used in quizzes. Signal playback timing is only a demonstration.'),
 ]
 
@@ -30,7 +33,12 @@ export default function SourcesPage() {
   }, [])
   const official = useMemo(() => {
     const m = new Map<string, { source: OfficialSource; n: number }>()
-    for (const e of ix.byId.values()) { const s = (e.meta as { officialSource?: OfficialSource }).officialSource; if (!s?.url || !e.verified) continue; const old = m.get(s.url); if (old) old.n++; else m.set(s.url, { source: { title: s.title, url: s.url }, n: 1 }) }
+    const add = (s?: OfficialSource) => { if (!s?.url) return; const old = m.get(s.url); if (old) old.n++; else m.set(s.url, { source: { title: s.title, url: s.url }, n: 1 }) }
+    for (const e of ix.byId.values()) {
+      const meta = e.meta as ProfileMetadata
+      if (e.verified) add(meta.officialSource)
+      for (const s of [meta.rail?.sideSource, meta.rail?.gaugeSource, meta.maritime?.source]) if (isVerified(s)) add(s!.officialSource)
+    }
     return [...m.values()].sort((a, b) => b.n - a.n)
   }, [ix])
   const files = Object.entries(assets ?? {})

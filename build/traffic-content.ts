@@ -9,10 +9,12 @@ import { z } from 'zod'
 import { labelOf, openSource, toEntry, type GeneratedEntry, type GenerationError, type Pair } from './generator.ts'
 import { FAMILIES } from '../src/core/families.ts'
 import { type KnowledgeBook, type KnowledgeType } from '../src/core/schema.ts'
-import { QUIZ_LEVELS, RULE_TOPICS, SIGN_CATEGORIES, TRAFFIC_COLLECTION, TRAITS, trafficShelf, type CountryInfo, type SignCategory, type Trait, type WorldEntry } from '../src/core/traffic.ts'
+import { BUOYAGE_REGIONS, QUIZ_LEVELS, RAIL_SIDES, RULE_TOPICS, SIGN_CATEGORIES, TRAFFIC_COLLECTION, TRAITS, trafficShelf, type CountryInfo, type SignCategory, type Trait, type WorldEntry } from '../src/core/traffic.ts'
 
 /** 內建交通資料對照官方條文的日期；重新執行 verify.mjs 後一併修改 */
 const VERIFIED_ON = '2026-12-23'
+/** 鐵道與海運資料的查證日期 */
+const RAIL_MARITIME_ON = '2026-12-28'
 
 const pair = z.tuple([z.string().min(1), z.string().min(1)])
 const semanticSchema = z.tuple([z.enum(SIGN_CATEGORIES), z.string(), z.string(), z.string(), z.string(), z.string(), z.string(), z.array(z.string())])
@@ -28,8 +30,16 @@ const signOptions = z.strictObject({
 const source = z.tuple([z.string(), z.string()])
 const countrySchema = z.strictObject({
   code: z.string().length(3), iso2: z.string().length(2), zh: z.string(), en: z.string(), native: z.string(), langs: z.tuple([z.array(z.string()), z.array(z.string())]), continent: z.string(),
+  /** 與 VERIFIED_ON 不同時填寫 */
+  checked: z.iso.date().optional(),
   unit: z.string(), standard: z.string(), std: pair.optional(), traits: z.record(z.string(), z.string()).default({}), level: z.string(), sources: z.array(z.string()).default([]),
   limits: z.array(z.array(z.union([z.string(), z.number(), z.null()])).min(4).max(7)).default([]), note: pair.optional(), s: pair,
+})
+/** [值, 來源鍵, 條文]；沒有來源鍵的一律標示待查證 */
+const item = <T extends z.ZodType>(value: T) => z.union([z.tuple([value]), z.tuple([value, z.string()]), z.tuple([value, z.string(), z.string()])])
+const railMaritimeSchema = z.strictObject({
+  gauge: item(z.array(z.number().int()).min(1)).optional(), side: item(z.enum(RAIL_SIDES)).optional(), rail: pair.optional(),
+  buoy: item(z.enum(BUOYAGE_REGIONS)).optional(), sea: pair.optional(),
 })
 const markingSchema = z.strictObject({
   c: z.string(), key: z.string(), kind: z.string().optional(), zh: z.string(), en: z.string(), local: z.string().optional(), l: z.string(), x: z.string(), k: z.string(), src: source, m: pair,
@@ -90,6 +100,9 @@ export function loadTraffic(root: string): TrafficContent {
     return { zh: { title: s[0], url: s[2], ...(locator ? { locator } : {}) }, en: { title: s[1], url: s[2], ...(locator ? { locator: articleEn(locator) } : {}) }, ref: { title: s[0] === s[1] ? s[0] : `${s[0]}（${s[1]}）`, url: s[2], verified: true } }
   }
 
+  /** 這個國家的資料對照官方條文的日期 */
+  const checkedOn = (code: unknown) => countries.get(code as string)?.checked ?? VERIFIED_ON
+
   const seen = new Set<string>()
   const push = (b: { id: string; type: KnowledgeType; title: Pair; summary: Pair; core: Pair; tags: Pair[]; metadata: Record<string, unknown>; metadataEn?: Record<string, unknown>; chapters: (Pair | undefined)[]; refs?: { title: string; url: string; verified: boolean }[]; related?: string[]; level?: KnowledgeBook['difficulty']; verified: boolean }) => {
     if (seen.has(b.id)) bad(b.id, 'ID 重複')
@@ -97,12 +110,12 @@ export function loadTraffic(root: string): TrafficContent {
     out.entries.push(toEntry({
       id: b.id, type: b.type, title: b.title, summary: b.summary, core: b.core, tags: b.tags, collection: TRAFFIC_COLLECTION, shelves: [trafficShelf(b.type)!], difficulty: b.level,
       chapters: b.chapters.flatMap((text, i) => { const l = FAMILIES.traffic.levels[i]; return text ? [{ id: l.id, level: l.level, title: [l.zh, l.en] as Pair, text }] : [] }),
-      metadata: { ...b.metadata, verification: b.verified ? 'verified' : 'pending', ...(b.verified ? { lastVerified: VERIFIED_ON } : {}) }, metadataEn: b.metadataEn ?? {},
-      relationships: (b.related ?? []).map((targetId) => ({ type: 'related' as const, targetId })), references: b.refs ?? [], date: VERIFIED_ON, reviewed: b.verified,
+      metadata: { ...b.metadata, verification: b.verified ? 'verified' : 'pending', ...(b.verified ? { lastVerified: checkedOn(b.metadata.countryCode) } : {}) }, metadataEn: b.metadataEn ?? {},
+      relationships: (b.related ?? []).map((targetId) => ({ type: 'related' as const, targetId })), references: b.refs ?? [], date: checkedOn(b.metadata.countryCode), reviewed: b.verified,
     }))
   }
-  const checkedText = (verified: boolean, src: ReturnType<typeof officialSource>): Pair => (verified && src
-    ? [`已在 ${VERIFIED_ON} 對照《${src.zh.title}》${src.zh.locator ? `（${src.zh.locator}）` : ''}。法規可能再修訂，上路前請確認最新版本。`, `Checked on ${VERIFIED_ON} against ${src.en.title}. The law may change again, so check the latest version before you drive.`]
+  const checkedText = (code: string, verified: boolean, src: ReturnType<typeof officialSource>): Pair => (verified && src
+    ? [`已在 ${checkedOn(code)} 對照《${src.zh.title}》${src.zh.locator ? `（${src.zh.locator}）` : ''}。法規可能再修訂，上路前請確認最新版本。`, `Checked on ${checkedOn(code)} against ${src.en.title}. The law may change again, so check the latest version before you drive.`]
     : ['這筆資料還沒有逐條對照官方文件，標示為待查證，也不會用來出駕駛判斷題。', 'This entry has not been checked against the official text line by line. It is marked as unverified and is not used in questions about driving decisions.'])
 
   /* ---------- 語意 ---------- */
@@ -153,11 +166,36 @@ export function loadTraffic(root: string): TrafficContent {
             exceptions: r.o.exceptions && [r.o.exceptions[0]], similarSigns: rows.filter((x) => x !== r && (nearby.has(x.semantic) || x.semantic === r.semantic)).map(idOf).slice(0, 12), officialSource: official?.zh,
           },
           metadataEn: { ...(!r.o.jur && file.country in SCOPE ? { jurisdiction: SCOPE[file.country][1] } : {}), exceptions: r.o.exceptions && [r.o.exceptions[1]], officialSource: official?.en },
-          chapters: [meaning, action, r.o.exceptions && [`**例外**：${r.o.exceptions[0]}`, `**Exceptions**: ${r.o.exceptions[1]}`], undefined, checkedText(!!official, official)],
+          chapters: [meaning, action, r.o.exceptions && [`**例外**：${r.o.exceptions[0]}`, `**Exceptions**: ${r.o.exceptions[1]}`], undefined, checkedText(file.country, !!official, official)],
           refs: official ? [official.ref] : [{ ...src.ref, verified: false }].filter(() => src.zh.title !== undefined && file.country in checked), verified: !!official,
         })
       }
     }
+  }
+
+  /* ---------- 鐵道與海運 ---------- */
+  const railMaritime = new Map<string, z.infer<typeof railMaritimeSchema>>()
+  for (const [code, raw] of Object.entries((read('rail-maritime.yaml') ?? {}) as Record<string, unknown>)) {
+    const where = `rail-maritime.yaml#${code}`
+    const r = check(railMaritimeSchema, raw, where)
+    if (!countries.has(code)) bad(where, `countries.yaml 沒有這個國家：${code}`)
+    else if (r) railMaritime.set(code, r)
+  }
+  const railMaritimeOf = (code: string) => {
+    const where = `rail-maritime.yaml#${code}`
+    const r = railMaritime.get(code)
+    const from = ([, key, locator]: readonly unknown[]) => (key ? officialSource(key as string, where, locator as string | undefined) : undefined)
+    const provenance = (s: ReturnType<typeof officialSource>, l: 'zh' | 'en') => (s ? { officialSource: s[l], verification: 'verified', lastVerified: RAIL_MARITIME_ON } : { verification: 'pending' })
+    const gauge = r?.gauge && from(r.gauge), side = r?.side && from(r.side), buoy = r?.buoy && from(r.buoy)
+    const of = (k: 0 | 1) => {
+      const l = k ? 'en' : 'zh'
+      return {
+        ...(r?.gauge || r?.side || r?.rail ? { rail: { ...(r.gauge ? { gauges: r.gauge[0], gaugeSource: provenance(gauge, l) } : {}), ...(r.side ? { side: r.side[0], sideSource: provenance(side, l) } : {}), ...(r.rail ? { note: r.rail[k] } : {}) } } : {}),
+        // 內陸國沒有浮標制度可查證，不附來源
+        ...(r?.buoy ? { maritime: { buoyage: r.buoy[0], ...(r.buoy[0] === 'none' ? {} : { source: provenance(buoy, l) }), ...(r.sea ? { note: r.sea[k] } : {}) } } : {}),
+      }
+    }
+    return { zh: of(0), en: of(1), refs: [gauge, side, buoy].flatMap((s) => s?.ref ?? []) }
   }
 
   /* ---------- 國家檔案 ---------- */
@@ -175,6 +213,7 @@ export function loadTraffic(root: string): TrafficContent {
       return { zh: row(zh), en: row(en) }
     })
     const refs = c.sources.flatMap((k) => officialSource(k, where)?.ref ?? [])
+    const extra = railMaritimeOf(c.code)
     const vienna: Pair = w.vienna ? [`${c.zh}在 ${w.vienna.slice(0, 4)} 年成為《維也納道路標誌公約》的締約方。`, `${c.en} became a party to the Vienna Convention on Road Signs and Signals in ${w.vienna.slice(0, 4)}.`]
       : w.signed ? [`${c.zh}簽署了《維也納道路標誌公約》，但尚未批准。`, `${c.en} has signed the Vienna Convention on Road Signs and Signals but not ratified it.`]
         : ['聯合國的《維也納道路標誌公約》締約方名單沒有列出這個國家或地區。', 'It is not listed among the parties to the Vienna Convention on Road Signs and Signals in the UN Treaty Collection.']
@@ -184,10 +223,10 @@ export function loadTraffic(root: string): TrafficContent {
     push({
       id, type: 'traffic-profile', title: [`${c.zh}交通檔案`, `Traffic in ${c.en === 'United States' || c.en === 'United Kingdom' || c.en === 'Netherlands' ? `the ${c.en}` : c.en}`], summary: c.s, core: [`${w.side === 'left' ? '靠左' : '靠右'}行駛，速度單位是 ${c.unit}。`, `Traffic keeps ${w.side}, and speed is in ${c.unit}.`],
       tags: [[c.zh, c.en], ['國家交通檔案', 'traffic profile']],
-      metadata: { countryCode: c.code, nativeName: c.native, languages: c.langs[0], drivingSide: w.side, speedUnit: c.unit, signStandard: c.standard, signStandardNote: std[0], speedLimits: limits.map((x) => x.zh), traits: Object.keys(c.traits).length ? c.traits : undefined, completeness: c.level, notes: c.note?.[0], officialSource: first?.zh },
-      metadataEn: { languages: c.langs[1], signStandardNote: std[1], speedLimits: limits.map((x) => x.en), notes: c.note?.[1], officialSource: first?.en },
+      metadata: { countryCode: c.code, nativeName: c.native, languages: c.langs[0], drivingSide: w.side, speedUnit: c.unit, signStandard: c.standard, signStandardNote: std[0], speedLimits: limits.map((x) => x.zh), traits: Object.keys(c.traits).length ? c.traits : undefined, completeness: c.level, notes: c.note?.[0], officialSource: first?.zh, ...extra.zh },
+      metadataEn: { languages: c.langs[1], signStandardNote: std[1], speedLimits: limits.map((x) => x.en), notes: c.note?.[1], officialSource: first?.en, ...extra.en },
       chapters: [c.s, undefined, c.note, vienna, main ? [`行駛方向來自 Wikidata（CC0），公約狀態來自聯合國條約集，速限與規則逐項標示來源。沒有列出來源的項目都是待查證。`, 'The driving side comes from Wikidata (CC0) and the treaty status from the UN Treaty Collection. Each limit and rule shows its own source, and anything without one is unverified.'] : ['行駛方向來自 Wikidata（CC0），公約狀態來自聯合國條約集。速限與交通規則還沒有找到可以對照的官方條文，因此標示為待查證。', 'The driving side comes from Wikidata (CC0) and the treaty status from the UN Treaty Collection. No official text has been checked for speed limits and rules yet, so they are marked as unverified.']],
-      refs: [...refs, ...['un-sign', 'wikidata'].flatMap((k) => officialSource(k, where)?.ref ?? [])], verified: main,
+      refs: [...new Map([...refs, ...['un-sign', 'wikidata'].flatMap((k) => officialSource(k, where)?.ref ?? []), ...extra.refs].map((x) => [x.url, x])).values()], verified: main,
     })
   }
 
@@ -212,7 +251,7 @@ export function loadTraffic(root: string): TrafficContent {
       tags: [[c.zh, c.en], ['交通號誌', 'traffic signal']],
       metadata: { countryCode: s.c, jurisdiction: SCOPE[s.c]?.[0], kind: s.kind, layout: s.layout, lamps, phases: phases(0), timingNote: s.timing?.[0], officialSource: src.zh },
       metadataEn: { jurisdiction: SCOPE[s.c]?.[1], phases: phases(1), timingNote: s.timing?.[1], officialSource: src.en },
-      chapters: [[list(0), list(1)], [s.phases.map((p) => `- **${p[2]}**：${p[6]}`).join('\n'), s.phases.map((p) => `- **${p[3]}**: ${p[7]}`).join('\n')], s.timing, undefined, checkedText(!s.status, src)],
+      chapters: [[list(0), list(1)], [s.phases.map((p) => `- **${p[2]}**：${p[6]}`).join('\n'), s.phases.map((p) => `- **${p[3]}**: ${p[7]}`).join('\n')], s.timing, undefined, checkedText(s.c, !s.status, src)],
       refs: [{ ...src.ref, verified: !s.status }], verified: !s.status,
     })
   }
@@ -234,7 +273,7 @@ export function loadTraffic(root: string): TrafficContent {
       id: `marking-${c.iso2.toLowerCase()}-${m.key}`, type: 'road-marking', title: [`${m.zh}（${c.zh}）`, `${m.en} (${c.en})`], summary: m.m, core: m.xn ?? m.kn ?? m.m, tags: [[c.zh, c.en], ['道路標線', 'road marking'], [kind[2], kind[3]]],
       metadata: { countryCode: m.c, jurisdiction: SCOPE[m.c]?.[0], semanticId: kindKey, localName: m.local, group: kind[0], pattern: m.p ?? kind[1], lines: m.l.split(',').map((x) => { const [color, style] = x.trim().split(' '); return { color, style } }), crossing: m.x, crossingNote: m.xn?.[0], parking: m.k, parkingNote: m.kn?.[0], officialSource: src.zh },
       metadataEn: { jurisdiction: SCOPE[m.c]?.[1], crossingNote: m.xn?.[1], parkingNote: m.kn?.[1], officialSource: src.en },
-      chapters: [m.m, [todo(0), todo(1)], undefined, undefined, checkedText(!m.status, src)], refs: [{ ...src.ref, verified: !m.status }], verified: !m.status,
+      chapters: [m.m, [todo(0), todo(1)], undefined, undefined, checkedText(m.c, !m.status, src)], refs: [{ ...src.ref, verified: !m.status }], verified: !m.status,
     })
   }
 
@@ -251,7 +290,7 @@ export function loadTraffic(root: string): TrafficContent {
       push({
         id: `rule-${c.iso2.toLowerCase()}-${topic}`, type: 'traffic-rule', title: [`${zh}（${c.zh}）`, `${en} (${c.en})`], summary: [rz, re], core: [az, ae], tags: [[c.zh, c.en], ['交通規則', 'traffic rule']],
         metadata: { countryCode: code, jurisdiction: o.jur ?? SCOPE[code]?.[0], topic, exceptions: o.ex && [o.ex[0]], officialSource: src.zh }, metadataEn: { ...(!o.jur && code in SCOPE ? { jurisdiction: SCOPE[code][1] } : {}), exceptions: o.ex && [o.ex[1]], officialSource: src.en },
-        chapters: [[rz, re], [az, ae], o.ex && [`**例外**：${o.ex[0]}`, `**Exceptions**: ${o.ex[1]}`], undefined, checkedText(!o.status, src)], refs: [{ ...src.ref, verified: !o.status }], verified: !o.status, level: 'intermediate',
+        chapters: [[rz, re], [az, ae], o.ex && [`**例外**：${o.ex[0]}`, `**Exceptions**: ${o.ex[1]}`], undefined, checkedText(code, !o.status, src)], refs: [{ ...src.ref, verified: !o.status }], verified: !o.status, level: 'intermediate',
       })
     }
   }
@@ -267,7 +306,7 @@ export function loadTraffic(root: string): TrafficContent {
       id: `regulation-${r.id}`, type: 'traffic-regulation', title: [`${r.zh}（${c.zh}）`, `${r.en} (${c.en})`], summary: r.scope, core: r.changes[0] ?? r.scope, tags: [[c.zh, c.en], ['法規版本', 'regulation']],
       metadata: { countryCode: r.c, version: r.version, validFrom: r.from, validTo: r.to, scope: r.scope[0], changes: r.changes.length ? r.changes.map((x) => x[0]) : undefined, officialSource: src.zh },
       metadataEn: { ...(r.version && /[\u3400-\u9fff]/.test(r.version) ? { version: r.en } : {}), scope: r.scope[1], changes: r.changes.length ? r.changes.map((x) => x[1]) : undefined, officialSource: src.en },
-      chapters: [r.scope, r.changes.length ? [r.changes.map((x) => `- ${x[0]}`).join('\n'), r.changes.map((x) => `- ${x[1]}`).join('\n')] : undefined, undefined, undefined, checkedText(true, src)], refs: [src.ref], verified: true, level: 'advanced',
+      chapters: [r.scope, r.changes.length ? [r.changes.map((x) => `- ${x[0]}`).join('\n'), r.changes.map((x) => `- ${x[1]}`).join('\n')] : undefined, undefined, undefined, checkedText(r.c, true, src)], refs: [src.ref], verified: true, level: 'advanced',
     })
   }
 

@@ -1,6 +1,6 @@
 /** 交通地圖的主題：每個主題決定國家顏色、圖例、說明與資料來源。沒有資料就回傳 undefined，地圖顯示灰色。 */
 import { tr } from '@/core/i18n'
-import { SIDE_LABELS, SIGN_STANDARD_LABELS, TRAITS, type RuleTopic, type Trait } from '@/core/traffic'
+import { BUOYAGE_LABELS, GAUGE_CLASS_LABELS, gaugeClass, gaugeText, isVerified, RAIL_SIDE_LABELS, SIDE_LABELS, SIGN_STANDARD_LABELS, TRAITS, type RuleTopic, type Trait } from '@/core/traffic'
 import type { TrafficIndex } from './engine'
 import type { MapTheme } from './layers'
 
@@ -18,7 +18,11 @@ const trait = (id: Trait, name: string, hint: string, colors: string[], topic?: 
   },
 })
 
-export const TRAFFIC_THEMES: TrafficTheme[] = [
+const RAIL_SOURCE = tr('各國鐵路法規、營運規章與路網說明；逐項來源列在國家頁面。沒有官方來源的以淡色顯示並標示待查證。', 'National railway laws, operating rules and network statements, listed on each country page. Items without an official source are pale and marked as unverified.')
+const railOf = (ix: TrafficIndex, code: string) => ix.countryByCode.get(code)?.profile?.meta.rail
+const inGroup = (group: string, themes: TrafficTheme[]) => themes.map((t) => ({ ...t, group }))
+
+const ROAD_THEMES: TrafficTheme[] = [
   {
     id: 'side', name: tr('左側與右側通行', 'Driving side'), hint: tr('車輛靠哪一側行駛', 'Which side of the road traffic keeps to'),
     source: tr('Wikidata P1622（CC0）；變更日期只採用有明確日期的紀錄。', 'Wikidata P1622 (CC0). Changes are used only where an exact date is recorded.'),
@@ -69,4 +73,39 @@ export const TRAFFIC_THEMES: TrafficTheme[] = [
   trait('centreLine', tr('道路標線制度', 'Road markings'), tr('分隔對向車流的線是什麼顏色', 'The colour of lines between opposing traffic'), [YELLOW, BLUE]),
   trait('signalOrder', tr('交通號誌配置', 'Signal sequence'), tr('紅燈變成綠燈之前會不會亮黃燈', 'Whether amber shows before green'), [TEAL, ORANGE]),
   trait('turnOnRed', tr('紅燈轉彎規則', 'Turning on red'), tr('圓形紅燈時能不能轉彎', 'Whether you may turn on a circular red'), [TEAL, YELLOW, RED, PURPLE], 'turn-on-red'),
+]
+
+const RAIL_THEMES: TrafficTheme[] = [
+  {
+    id: 'rail-side', name: tr('火車行駛方向', 'Which side trains run on'), hint: tr('傳統鐵路在雙線區間靠哪一側行駛；捷運與高速鐵路可能不同', 'The side conventional trains keep to on double track; metros and high-speed lines may differ'), source: RAIL_SOURCE,
+    buckets: [{ id: 'right', label: RAIL_SIDE_LABELS.right, color: BLUE }, { id: 'left', label: RAIL_SIDE_LABELS.left, color: ORANGE }, { id: 'mixed', label: RAIL_SIDE_LABELS.mixed, color: PURPLE }],
+    value: (ix, code) => { const r = railOf(ix, code); return r?.side && { bucket: r.side, pending: !isVerified(r.sideSource), note: r.note } },
+  },
+  {
+    id: 'rail-opposite', name: tr('火車與汽車的方向', 'Trains compared with cars'), hint: tr('火車與汽車是否靠同一側行駛，由兩者的行駛方向比對得出', 'Whether trains and cars keep to the same side, worked out from the two directions'), source: RAIL_SOURCE,
+    buckets: [{ id: 'opposite', label: tr('方向相反', 'Opposite sides'), color: RED }, { id: 'same', label: tr('方向相同', 'Same side'), color: TEAL }, { id: 'mixed', label: tr('依路線而異', 'Differs by line'), color: PURPLE }],
+    value: (ix, code) => {
+      const r = railOf(ix, code), opposite = ix.railOpposite(code)
+      const bucket = r?.side === 'mixed' ? 'mixed' : opposite === undefined ? undefined : opposite ? 'opposite' : 'same'
+      return bucket && { bucket, pending: !isVerified(r?.sideSource), note: r?.note }
+    },
+  },
+  {
+    id: 'gauge', name: tr('主要軌距', 'Main track gauge'), hint: tr('傳統鐵路最主要的軌距；同一國家可能並用多種', 'The main gauge of conventional railways; a country may use several'), source: RAIL_SOURCE,
+    buckets: [{ id: 'standard', label: GAUGE_CLASS_LABELS.standard, color: BLUE }, { id: 'russian', label: GAUGE_CLASS_LABELS.russian, color: RED }, { id: 'broad', label: GAUGE_CLASS_LABELS.broad, color: YELLOW }, { id: 'narrow', label: GAUGE_CLASS_LABELS.narrow, color: TEAL }],
+    value: (ix, code) => { const r = railOf(ix, code); return r?.gauges && { bucket: gaugeClass(r.gauges[0]), pending: !isVerified(r.gaugeSource), note: gaugeText(r.gauges) } },
+  },
+]
+
+const MARITIME_THEMES: TrafficTheme[] = [
+  {
+    id: 'buoyage', name: tr('IALA 浮標分區', 'IALA buoyage regions'), hint: tr('進港時，航道左右兩側浮標的顏色；A 區與 B 區正好相反。地圖以整個國家上色，海外領地可能屬於另一區', 'The colours of the marks on each side of a channel when entering from the sea; Regions A and B are the reverse of each other. Whole countries are coloured, so overseas territories may belong to the other region'),
+    source: tr('IALA 建議書 R1001（2.0 版）的分區圖；圖中資訊以 2010 年 3 月為準，不可用於航行。', 'Regional map in IALA Recommendation R1001 (Ed. 2.0). The map information dates from March 2010 and is not to be used for navigation.'),
+    buckets: [{ id: 'A', label: BUOYAGE_LABELS.A, color: RED }, { id: 'B', label: BUOYAGE_LABELS.B, color: TEAL }, { id: 'none', label: BUOYAGE_LABELS.none, color: '#a99b80' }],
+    value: (ix, code) => { const m = ix.countryByCode.get(code)?.profile?.meta.maritime; return m?.buoyage && { bucket: m.buoyage, pending: m.buoyage !== 'none' && !isVerified(m.source), note: m.note } },
+  },
+]
+
+export const TRAFFIC_THEMES: TrafficTheme[] = [
+  ...inGroup(tr('公路', 'Roads'), ROAD_THEMES), ...inGroup(tr('鐵道', 'Railways'), RAIL_THEMES), ...inGroup(tr('海運', 'Shipping'), MARITIME_THEMES),
 ]

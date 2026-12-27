@@ -402,3 +402,48 @@ signals:
     phases:
       - ["~a ~b", 6, 兩個紅燈交替閃爍, Two alternating red lights, 禁止車輛與行人通行；只亮一個紅燈也一樣。, Vehicles and pedestrians may not cross. A single red light means the same., 停車等候。, Stop and wait.]
       - ["", 4, 紅燈熄滅, Lights off, 允許車輛與行人通行。, Vehicles and pedestrians may cross., 確認安全後通過。, Cross when it is safe.]
+  # ---------- 比利時 ----------
+  - c: BEL
+    key: vehicle
+    kind: vehicle
+    zh: 車輛號誌
+    en: Vehicle signal
+    layout: vertical
+    lamps: "r:red y:yellow g:green"
+    src: [be-rule, "art. 61.1, 61.3.1"]
+    timing: [順序為綠、黃、紅，紅燈之後直接變綠燈。, "The order is green, amber, red, and red changes straight to green."]
+    phases:
+      - [g, 5, 綠燈, Green, 可以通過號誌。, "You may pass the signal.", 確認路口淨空再通過。, Check that the junction is clear before you go.]
+      - [y, 2, 黃燈, Amber, 不得越過停止線或號誌，除非亮燈時已經太近而無法安全停車。, "You may not pass the stop line or signal unless you are already too close to stop safely.", 能安全停下就停車。, Stop if you can do so safely.]
+      - [r, 5, 紅燈, Red, 不得越過停止線；沒有停止線時，不得越過號誌。, "You may not pass the stop line or, without one, the signal.", 完全停車；有綠色箭頭時才能依箭頭方向行進。, Stop fully. Go only where a green arrow points.]
+  # ---------- 瑞典 ----------
+  - c: SWE
+    key: vehicle
+    kind: vehicle
+    zh: 車輛號誌
+    en: Vehicle signal
+    layout: vertical
+    lamps: "r:red y:yellow g:green"
+    src: [se-sign, 3 kap. 5–6 §§]
+    timing: [順序為紅、紅加黃、綠、黃、紅。, "The order is red, red and amber, green, amber, red."]
+    phases:
+      - [g, 5, 綠燈, Green, 可以前進。, "You may go on.", 確認路口淨空再通過。, Check that the junction is clear before you go.]
+      - [y, 2, 黃燈, Amber, 停車。只有燈號轉換時已經太近而無法安全停車，才可以通過。, "Stop. You may pass only if you were already too close to stop safely when it changed.", 能安全停下就停車。, Stop if you can do so safely.]
+      - ["r y", 1, 紅燈加黃燈, Red and amber, 即將轉為綠燈，但仍然禁止通行。, "Green is about to show, but passing is still forbidden.", 準備起步，等綠燈亮起。, Get ready and wait for green.]
+      - [r, 5, 紅燈, Red, 停車，不得越過停止線；沒有停止線時，不得越過號誌。, "Stop. You may not pass the stop line or, without one, the signal.", 完全停車；有綠色箭頭時才能依箭頭方向行進。, Stop fully. Go only where a green arrow points.]
+  # ---------- 俄羅斯 ----------
+  - c: RUS
+    key: vehicle
+    kind: vehicle
+    zh: 車輛號誌
+    en: Vehicle signal
+    layout: vertical
+    lamps: "r:red y:yellow g:green"
+    src: [ru-rule, п. 6.2–6.3]
+    timing: [紅燈變綠燈前會先亮紅燈加黃燈；綠燈結束前可能閃爍。, "Red and amber show together before green, and green may flash before it ends."]
+    phases:
+      - [g, 5, 綠燈, Green, 可以通行。, "You may go.", 確認路口淨空再通過。, Check that the junction is clear before you go.]
+      - ["~g", 2, 閃爍綠燈, Flashing green, 可以通行，但時間即將結束。, "You may still go, but time is running out.", 還沒到路口就準備停車。, Prepare to stop if you have not reached the junction.]
+      - [y, 2, 黃燈, Amber, 禁止通行，並預告燈號即將改變；無法不急煞停車時除外。, "Passing is forbidden and the signal is about to change, unless you could stop only by braking hard.", 能安全停下就停車。, Stop if you can do so safely.]
+      - ["r y", 1, 紅燈加黃燈, Red and amber, 即將轉為綠燈，但仍然禁止通行。, "Green is about to show, but passing is still forbidden.", 準備起步，等綠燈亮起。, Get ready and wait for green.]
+      - [r, 5, 紅燈, Red, 禁止通行，閃爍的紅燈也一樣。, "Passing is forbidden, and the same goes for a flashing red.", 完全停車；有綠色箭頭時才能依箭頭方向行進。, Stop fully. Go only where a green arrow points.]

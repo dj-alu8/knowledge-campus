@@ -57,27 +57,30 @@ function Atlas({ layer }: { layer: AnyLayer }) {
   /** 地區篩選：範圍外的國家變淡 */
   const inScope = useCallback((id: string) => (region ? region.countries.includes(id) : group ? known.some((c) => c.code === id && c.group === group) : true), [region, group, known])
 
-  const { fills, counts } = useMemo(() => {
+  const { fills, counts, pending } = useMemo(() => {
     const fills = new Map<string, CountryFill>()
     const counts = new Map<string, number>()
     const colors = new Map(theme.buckets.map((b) => [b.id, b.color]))
+    let pending = 0
     for (const c of base?.countries ?? []) {
       const v = theme.value(data, c.id, year)
       if (!v) continue
       if (v.certain !== false) counts.set(v.bucket, (counts.get(v.bucket) ?? 0) + 1)
       if (solo.size && !solo.has(v.bucket)) continue
-      fills.set(c.id, { color: colors.get(v.bucket) ?? UNKNOWN_COLOR, faded: v.certain === false || !inScope(c.id), dot: knownCodes.has(c.id) })
+      if (v.pending) pending++
+      fills.set(c.id, { color: colors.get(v.bucket) ?? UNKNOWN_COLOR, faded: v.certain === false || !!v.pending || !inScope(c.id), dot: knownCodes.has(c.id) })
     }
-    return { fills, counts }
+    return { fills, counts, pending }
   }, [base, theme, data, year, solo, inScope, knownCodes])
   const outlined = useMemo(() => new Set([...(code ? [code] : []), ...comparing, ...(region && region.countries.length <= 12 ? region.countries : [])]), [code, comparing, region])
+  const themeGroups = [...new Set(layer.themes.map((t) => t.group))].map((g) => [g, layer.themes.filter((t) => t.group === g)] as const)
   const uncertain = year !== undefined && year < NOW
 
   const describe = useCallback((p: Pick) => {
     if (!p.country) return ''
     const v = theme.value(data, p.country.id, year)
     const label = v && theme.buckets.find((b) => b.id === v.bucket)?.label
-    return [nameOf(p.country.id), label ?? tr('沒有資料', 'No data'), v?.note].filter(Boolean).join(' · ')
+    return [nameOf(p.country.id), label ?? tr('沒有資料', 'No data'), v?.pending && tr('待查證', 'Not yet verified'), v?.note].filter(Boolean).join(' · ')
   }, [theme, data, year, nameOf])
 
   const locate = useCallback((c: Country) => {
@@ -136,7 +139,7 @@ function Atlas({ layer }: { layer: AnyLayer }) {
               </select>
             </div>
             <select className="input min-h-10 py-1 text-sm font-semibold shadow-soft" aria-label={tr('地圖主題', 'Map theme')} value={theme.id} onChange={(e) => { setSolo(EMPTY); set({ theme: e.target.value, y: undefined }) }}>
-              {layer.themes.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+              {themeGroups.map(([group, list]) => { const options = list.map((t) => <option key={t.id} value={t.id}>{t.name}</option>); return group ? <optgroup key={group} label={group}>{options}</optgroup> : options })}
             </select>
           </div>
 
@@ -157,6 +160,7 @@ function Atlas({ layer }: { layer: AnyLayer }) {
             })}
             <span className="inline-flex items-center gap-2 px-2 text-ink-2"><span aria-hidden className="size-3.5 rounded-sm" style={{ background: UNKNOWN_COLOR }} />{tr('沒有資料', 'No data')}</span>
             {uncertain && <span className="inline-flex items-center gap-2 px-2 text-ink-2"><span aria-hidden className="size-3.5 rounded-sm bg-ink/20" />{tr('淡色：現行資料，沒有這一年的紀錄', 'Pale: current data, no record for this year')}</span>}
+            {pending > 0 && <span className="inline-flex items-center gap-2 px-2 text-ink-2"><span aria-hidden className="size-3.5 rounded-sm bg-ink/20" />{tr(`淡色：待查證（${pending}）`, `Pale: not yet verified (${pending})`)}</span>}
             {theme.timeline && <button type="button" className="btn ml-auto min-h-9" aria-pressed={year !== undefined} onClick={() => set({ y: year === undefined ? String(NOW) : undefined })}><Clock size={15} aria-hidden />{year === undefined ? tr('查看過去年份', 'See past years') : tr('回到現行資料', 'Back to current data')}</button>}
           </div>
           {theme.timeline && year !== undefined && (

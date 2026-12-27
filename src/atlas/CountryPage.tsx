@@ -1,13 +1,13 @@
 /** 國家交通檔案：把同一國家的速限、標誌、號誌、標線、規則與法規版本集中在一頁。 */
-import { BookOpen, Map as MapIcon, Scale } from 'lucide-react'
+import { ArrowDownUp, BookOpen, Map as MapIcon, Scale } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { Empty, useTitle } from '@/app/ui'
 import { tr } from '@/core/i18n'
-import { COMPLETENESS_LABELS, ROAD_CLASS_LABELS, SIDE_LABELS, SIGN_CATEGORIES, SIGN_CATEGORY_LABELS, SIGN_STANDARD_LABELS, TRAITS, type Trait } from '@/core/traffic'
+import { BUOYAGE_LABELS, COMPLETENESS_LABELS, GAUGE_CLASS_LABELS, gaugeClass, isVerified, RAIL_SIDE_LABELS, ROAD_CLASS_LABELS, SIDE_LABELS, SIGN_CATEGORIES, SIGN_CATEGORY_LABELS, SIGN_STANDARD_LABELS, TRAITS, type Trait } from '@/core/traffic'
 import { MarkingCard, RuleItem, SignalCard } from './blocks'
-import { Source, Status, TrafficFrame } from './common'
-import { Flag } from './figures'
+import { ItemProvenance, Source, Status, TrafficFrame } from './common'
+import { BuoyFigure, Flag } from './figures'
 import { SignTile } from './SignsPage'
 import { useTraffic } from './useTraffic'
 
@@ -31,6 +31,8 @@ export default function CountryPage() {
     [tr('主要來源', 'Main source'), m?.officialSource && <Source source={m.officialSource} />],
     [tr('最近查證', 'Last checked'), p?.verified && m?.lastVerified],
   ]
+  const rail = m?.rail, sea = m?.maritime
+  const item = (label: string, body: ReactNode, source: ReactNode) => <div className="py-3 sm:grid sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-x-6"><dt className="text-sm text-ink-3">{label}</dt><dd>{body}{source}</dd></div>
   const section = (id: string, title: string, body: ReactNode) => <section aria-labelledby={id} className="mt-12"><h2 id={id} className="text-2xl">{title}</h2>{body}</section>
   const none = (what: string) => <p className="mt-2 text-ink-2">{tr(`還沒有${what}資料。`, `No ${what} yet.`)}</p>
   return (
@@ -50,6 +52,28 @@ export default function CountryPage() {
       {m?.notes && section('notes', tr('特別提醒', 'Special notes'), <p className="mt-2">{m.notes}</p>)}
       {section('signals', tr('交通號誌', 'Signals'), cover.signals.length ? <div className="mt-3 grid gap-4 lg:grid-cols-2">{cover.signals.map((s) => <SignalCard key={s.id} ix={ix} s={s} />)}</div> : none(tr('號誌', 'signals')))}
       {section('markings', tr('道路標線', 'Road markings'), cover.markings.length ? <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{cover.markings.map((x) => <MarkingCard key={x.id} ix={ix} m={x} showCountry={false} />)}</div> : none(tr('標線', 'markings')))}
+      {section('rail', tr('鐵道', 'Railways'), rail ? (
+        <>
+          {ix.railOpposite(code) && side && rail.side && <p className="mt-3 flex items-start gap-2 rounded-lg bg-brass-soft px-4 py-3 text-brass-ink" data-testid="rail-opposite"><ArrowDownUp size={18} aria-hidden className="mt-0.5 shrink-0" /><span><b>{tr('火車與汽車方向相反', 'Trains and cars keep to opposite sides')}</b><span className="block text-sm">{tr(`汽車${SIDE_LABELS[side.side]}，火車${RAIL_SIDE_LABELS[rail.side]}。`, `Cars drive on the ${side.side}, trains run on the ${rail.side}.`)}{!isVerified(rail.sideSource) && tr('火車的行駛方向待查證。', ' The running side of trains is not yet verified.')}</span></span></p>}
+          <dl className="mt-3 divide-y divide-line border-y border-line">
+            {rail.side && item(tr('行駛方向', 'Running side'), <span className="font-semibold">{RAIL_SIDE_LABELS[rail.side]}</span>, <ItemProvenance source={rail.sideSource} />)}
+            {rail.gauges && item(tr('軌距', 'Track gauge'), <ul className="flex flex-wrap gap-x-5 gap-y-1">{rail.gauges.map((g, i) => <li key={g}><span className="font-semibold tabular-nums">{g} mm</span><span className="ml-1.5 text-sm text-ink-2">{GAUGE_CLASS_LABELS[gaugeClass(g)].replace(/\s*[（(].*$/, '')}{i === 0 && rail.gauges!.length > 1 && tr('，主要', ', main')}</span></li>)}</ul>, <ItemProvenance source={rail.gaugeSource} />)}
+            {rail.note && item(tr('備註', 'Notes'), rail.note, null)}
+          </dl>
+          <p className="mt-2 text-sm text-ink-2">{tr('行駛方向指傳統鐵路的雙線區間；捷運與高速鐵路可能不同。', 'The running side is for conventional double track. Metros and high-speed lines may differ.')}</p>
+        </>
+      ) : none(tr('鐵道', 'railway data')))}
+      {section('maritime', tr('海上浮標', 'Sea marks'), sea?.buoyage ? (sea.buoyage === 'none' ? <p className="mt-2 text-ink-2">{tr('內陸國，沒有海岸，不屬於 IALA 的任何一區。', 'A landlocked country with no coast, so it is in neither IALA region.')}</p> : (
+        <div className="mt-3 grid items-start gap-6 sm:grid-cols-[15rem_minmax(0,1fr)]">
+          <figure><BuoyFigure region={sea.buoyage} /><figcaption className="mt-1 text-xs text-ink-3">{tr('進港方向的示意圖，不是官方圖樣，不可用於航行', 'A diagram of entering harbour. Not official artwork and not for navigation')}</figcaption></figure>
+          <div>
+            <p className="font-semibold">{tr(`IALA ${BUOYAGE_LABELS[sea.buoyage]}`, `IALA ${BUOYAGE_LABELS[sea.buoyage]}`)}</p>
+            <p className="mt-1 text-ink-2">{sea.buoyage === 'A' ? tr('由海上進港時，左舷是紅色浮標，右舷是綠色浮標。', 'Coming in from the sea, red marks are to port (left) and green marks to starboard (right).') : tr('由海上進港時，左舷是綠色浮標，右舷是紅色浮標。', 'Coming in from the sea, green marks are to port (left) and red marks to starboard (right).')}</p>
+            {sea.note && <p className="mt-2">{sea.note}</p>}
+            <ItemProvenance source={sea.source} />
+          </div>
+        </div>
+      )) : none(tr('海上浮標', 'sea-mark data')))}
       {local.length > 0 && section('local', tr('當地特有的標誌', 'Signs particular to this country'), <><p className="mt-1 text-sm text-ink-2">{tr('圖鑑中只有這裡收錄，或官方規範特別設置的標誌。', 'Signs only this country has in the atlas, or that its rules define separately.')}</p><ul className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-3">{local.slice(0, 12).map((s) => <li key={s.id}><SignTile ix={ix} s={s} /></li>)}</ul></>)}
       {section('signs', tr(`標誌（${cover.signs.length}）`, `Signs (${cover.signs.length})`), cover.signs.length ? (
         <><p className="mt-1 text-sm text-ink-2">{tr(`其中 ${cover.verifiedSigns} 個已逐一對照官方條文。`, `${cover.verifiedSigns} have been checked one by one against the official text.`)}</p>

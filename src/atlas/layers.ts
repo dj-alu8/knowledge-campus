@@ -11,10 +11,19 @@ import { TrafficTabs } from './TrafficTabs'
 import { TRAFFIC_THEMES } from './themes'
 import { useTraffic } from './useTraffic'
 
-export interface ThemeValue { bucket: string; note?: string; /** false：顯示的是現行資料，沒有該年份的查證紀錄 */ certain?: boolean }
+export interface ThemeValue {
+  bucket: string
+  note?: string
+  /** false：顯示的是現行資料，沒有該年份的查證紀錄 */
+  certain?: boolean
+  /** 現行資料，但還沒有官方來源；以淡色顯示，仍計入圖例 */
+  pending?: boolean
+}
 export interface MapTheme<T> {
   id: string
   name: string
+  /** 主題選單的分組；同一組要排在一起 */
+  group?: string
   hint: string
   source: string
   buckets: { id: string; label: string; color: string }[]
