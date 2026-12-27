@@ -5,7 +5,7 @@ import { Suspense, useCallback, useId, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { TopBar } from '@/app/Shell'
 import { Loading, useTitle } from '@/app/ui'
-import { useUrlState } from '@/app/url'
+import { useLocate, useUrlState } from '@/app/url'
 import { language, tr } from '@/core/i18n'
 import { useStore } from '@/data/store'
 import { boxToBbox, type Country } from '@/history/geo'
@@ -80,12 +80,17 @@ function Atlas({ layer }: { layer: AnyLayer }) {
     return [nameOf(p.country.id), label ?? tr('沒有資料', 'No data'), v?.note].filter(Boolean).join(' · ')
   }, [theme, data, year, nameOf])
 
-  const goCountry = useCallback((c: Country) => {
-    set({ c: c.id })
+  const locate = useCallback((c: Country) => {
     const box = boxToBbox(c.shape.box)
     // 跨越換日線的國家外框會涵蓋整個世界，改以標籤位置為中心
     map.current?.fit(box[2] - box[0] > 180 ? [c.id === 'USA' ? -128 : 20, c.id === 'USA' ? 22 : 40, c.id === 'USA' ? -64 : 180, c.id === 'USA' ? 52 : 76] : box, { maxZoom: 12 })
-  }, [set])
+  }, [])
+  const goCountry = useCallback((c: Country) => { set({ c: c.id }); locate(c) }, [set, locate])
+  // 從搜尋、其他館或分享的連結帶著國家進來時，移到該國
+  useLocate(!!base, () => {
+    const c = code && base?.countryById.get(code)
+    if (c) locate(c)
+  })
   const goRegion = (id: string) => {
     set({ region: id })
     const r = regions.find((x) => x.id === id)

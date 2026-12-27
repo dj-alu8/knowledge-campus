@@ -1,11 +1,11 @@
 /** 世界歷史博物館：以歷史地圖為主畫面，時間軸、地區面板與歷史播放共用同一個年份。 */
 import { Clapperboard, Info, Layers, Maximize, Minimize, Rows3, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useLocation, useSearchParams } from 'react-router'
 import { TopBar } from '@/app/Shell'
 import { LayerSwitcher } from '@/atlas/common'
 import { useTitle } from '@/app/ui'
-import { stillAt } from '@/app/url'
+import { stillAt, wantsLocate } from '@/app/url'
 import { formatYear, parseHistoryDate, parseYearInput, shortYear, stepYear, yearToText, type Tour } from '@/core/history'
 import { language, tr } from '@/core/i18n'
 import { boundaryStore, type Boundary } from './boundaries'
@@ -42,8 +42,10 @@ const around = (a: number, b: number): Domain => clampDomain([a - Math.max(10, (
 export default function MuseumPage() {
   const [params] = useSearchParams()
   const current = params.toString()
-  const seen = useRef({ url: current, turn: 0 })
-  if (seen.current.url !== current) seen.current = { url: current, turn: seen.current.turn + 1 }
+  const { key, state } = useLocation()
+  const seen = useRef({ url: current, key, turn: 0 })
+  // 由搜尋或其他館前來時，即使網址相同也要重新定位
+  if (seen.current.url !== current || (wantsLocate(state) && seen.current.key !== key)) seen.current = { url: current, key, turn: seen.current.turn + 1 }
   return <Museum key={seen.current.turn} onWrite={(url) => { seen.current.url = url }} />
 }
 

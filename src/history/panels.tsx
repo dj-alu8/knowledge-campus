@@ -6,6 +6,7 @@ import { CONFIDENCE_LABELS, EVENT_KIND_LABELS, formatSpan, formatYear, isApproxi
 import { language, tr } from '@/core/i18n'
 import { TYPE_LABELS } from '@/core/labels'
 import { RELATION_LABELS } from '@/core/relationships'
+import { CrossLinks } from '@/links/CrossLinks'
 import type { Boundary } from './boundaries'
 import type { HistoryEntity, HistoryIndex } from './engine'
 import { contains, project, type Country } from './geo'
@@ -99,6 +100,7 @@ export function RegionPanel({ index, place, year, periodId, entityId, onOpen, on
           <div className="flex flex-wrap gap-1.5">{region.neighbors.map((n) => <button key={n} type="button" onClick={() => onRegion(n)} className="rounded-md border border-line bg-paper px-2.5 py-1 text-sm hover:border-ink-3">{regionName(index.regionById.get(n)!)}</button>)}</div>
         </Section>
       )}
+      <CrossLinks own="museum" codes={country ? [country.id] : (region?.countries ?? [])} />
       <Section title={tr('延伸閱讀', 'Further reading')}>
         <div className="flex flex-col gap-1">
           {books.slice(0, 5).map((e) => <Link key={e.id} to={`/book/${e.id}`} className="flex items-center gap-2 rounded px-1 py-1 text-sm text-moss-ink hover:underline"><BookOpen size={15} aria-hidden />{e.title}</Link>)}
@@ -232,6 +234,7 @@ export function EntityPanel({ index, e, year, heldBy, onOpen, onRegion, onLocate
         </Section>
       )}
       {contemporaries.length > 0 && <Section title={tr('同一時期，世界其他地方', 'Meanwhile, elsewhere')} note={tr('只表示時間相近，不代表有因果關係。', 'Close in time only; this does not imply cause and effect.')}><Rows list={contemporaries} onOpen={onOpen} limit={5} /></Section>}
+      <CrossLinks own="museum" id={e.id} coords={e.coords} names={[e.title]} />
     </div>
   )
 }

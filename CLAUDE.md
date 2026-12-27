@@ -58,6 +58,9 @@
 
 - **知識家族**：`src/core/families.ts` 是閱讀層次、預設書架、不翻譯欄位與是否有結構化欄位的唯一來源；`structured: true` 的家族要在 `src/studio/FamilyFields.tsx` 補表單、在 `src/reader/FamilyCard.tsx` 補資料卡，缺少時型別檢查會失敗。不要在頁面裡用 `isHistory`、`isTraffic`、`isLandmark` 判斷共通行為。表單用 `src/studio/metadata.tsx` 的 `metaFields`。
 - **備份與匯出**：還原的差異只由 `src/data/restore-plan.ts` 的 `planRestore` 計算，預覽與寫入共用，不要另外判斷；個人資料的合併規則在 `src/core/merge-user-data.ts`，伺服器共用。未備份提醒的條件在 `src/data/backup-reminder.ts`。匯出成專案目錄在 `src/data/repo-export.ts`。
+- **館與跨館連結**：`src/links/halls.ts` 是每個家族屬於哪一館、點選後到哪個網址的唯一來源，搜尋與跨館連結共用。國家與地點的對應只由 `src/links/engine.ts` 的 `CrossIndex` 計算（館藏改變時才重建、查詢有快取），面板放 `<CrossLinks>` 即可，不要在頁面裡自行掃描書籍。歷史條目依座標與三國以內的小地區歸類，不把大地區的條目掛到每一國。內文提及由 `knowledge.mentions()` 查詢，容易誤判的詞加在 `src/search/mentions.ts`。
+- **全站搜尋**：排序在 `src/search/engine.ts`，分組在 `src/search/groups.ts`。新的 metadata 名稱欄位要能被搜尋時，加進 `NAME_FIELDS`。
+- **前往地圖上的目標**：連結附上 `LOCATE` 狀態，地圖頁用 `useLocate()`（`src/app/url.ts`）定位；頁面自己改寫網址時不附，避免使用者正在看的位置跳走。
 - **內建資料產生器**：讀檔、錯誤回報與書籍外殼共用 `build/generator.ts`（`openSource`、`toEntry`）。內容有錯時記錄並略過，不可丟出例外。
 - **網址狀態**：查詢參數一律用 `useUrlState()`（`src/app/url.ts`），不要直接呼叫 `setParams`；新值取決於舊值時傳入函式。博物館與平行歷史是把本機狀態延後寫入網址，另外處理。
 - **地圖頁**：用 `src/history/MapFrame.tsx` 的 `MapFrame`、`MapPanel`、`PanelBelow`，載入、縮放按鈕與面板都在裡面。移動地圖直接呼叫 `fit`，不需要等待或計時。博物館選到什麼由 `src/history/selection.ts` 決定。

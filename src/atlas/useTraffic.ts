@@ -1,6 +1,7 @@
 /** 把建置時的共用資料接到 TrafficIndex；語言在載入時決定，所以只需要做一次。 */
 import { countries, markingKinds, semantics, world } from 'virtual:kc/traffic'
 import { useMemo } from 'react'
+import { MAP_CODES } from '@/core/country-codes'
 import { language } from '@/core/i18n'
 import type { BookSummary } from '@/core/schema'
 import type { Semantic } from '@/core/traffic'
@@ -8,8 +9,6 @@ import { useStore } from '@/data/store'
 import { TrafficIndex, type TrafficBase } from './engine'
 
 const en = language === 'en'
-/** 底圖（Natural Earth）對少數地區使用自己的代碼 */
-const MAP_CODES: Record<string, string> = { SDS: 'SSD', SAH: 'ESH', PSX: 'PSE', ALD: 'ALA', KOS: 'XKS' }
 export const base: TrafficBase = {
   countries: countries.map((c) => (en ? { ...c, name: c.englishName } : c)),
   semantics: new Map(Object.entries(semantics).map(([id, s]): [string, Semantic] => [id, { category: s[0], name: s[en ? 2 : 1], meaning: s[en ? 4 : 3], similar: s[5] }])),

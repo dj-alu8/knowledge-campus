@@ -185,6 +185,11 @@ export class DexieKnowledgeRepository implements KnowledgeRepository {
     return (await this.engine).search(query, filters)
   }
 
+  async mentions(names: readonly string[], others?: readonly string[]) {
+    this.engine ??= this.buildEngine()
+    return (await this.engine).mentions(names, others)
+  }
+
   async import(items: ImportItem[], collections: Collection[] = []): Promise<ImportReport> {
     const report: ImportReport = { created: 0, overwritten: 0, skipped: 0, ids: [] }
     const existing = new Map((await this.listAll(true)).map((b) => [b.id, b]))

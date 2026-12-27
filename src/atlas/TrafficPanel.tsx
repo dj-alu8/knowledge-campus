@@ -3,6 +3,7 @@ import { ArrowRight, Scale } from 'lucide-react'
 import { Link } from 'react-router'
 import { tr } from '@/core/i18n'
 import { COMPLETENESS_LABELS, ROAD_CLASS_LABELS, SIDE_LABELS, SIGN_STANDARD_LABELS } from '@/core/traffic'
+import { CrossLinks } from '@/links/CrossLinks'
 import { Source, Status } from './common'
 import type { TrafficIndex } from './engine'
 import { Flag, SignImage } from './figures'
@@ -48,6 +49,7 @@ export default function TrafficPanel({ data: ix, code, name, theme, year, compar
           {m?.officialSource && <p className="text-xs text-ink-2">{tr('主要來源：', 'Main source: ')}<Source source={m.officialSource} /></p>}
         </>
       ) : <p className="text-ink-2">{tr('這個國家或地區還沒有交通檔案，只顯示行駛方向與公約狀態。', 'There is no traffic profile for this place yet, so only the driving side and treaty status are shown. ')}<Link to={`/studio/new?type=traffic-profile&country=${code}`} className="underline underline-offset-4">{tr('新增國家交通檔案', 'Add a traffic profile')}</Link></p>}
+      <CrossLinks own="traffic" codes={[code]} />
     </div>
   )
 }

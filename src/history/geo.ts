@@ -168,4 +168,4 @@ async function build(): Promise<BaseMap> {
     relief,
   }
 }
-export const countryAt = (b: BaseMap, x: number, y: number): Country | undefined => b.countries.find((c) => contains(c.shape, x, y))
+export const countryAt = (b: Pick<BaseMap, 'countries'>, x: number, y: number): Country | undefined => b.countries.find((c) => contains(c.shape, x, y))

@@ -1,10 +1,10 @@
 /** 世界景觀地圖：依類型、洲與世界遺產篩選，點標記看摘要，再進入書籍。 */
 import { ArrowRight, Landmark as HeritageIcon, List, Map as MapIcon, Search, X } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { TopBar } from '@/app/Shell'
 import { useTitle } from '@/app/ui'
-import { useUrlState } from '@/app/url'
+import { useLocate, useUrlState } from '@/app/url'
 import { plural, tr } from '@/core/i18n'
 import { isNatural, KIND_INFO, LANDMARK_COLLECTION, LANDMARK_CONTINENTS, LANDMARK_KINDS } from '@/core/landmark'
 import { BookCover } from '@/covers/BookCover'
@@ -13,6 +13,7 @@ import type { MapHandle } from '@/history/MapCanvas'
 import { MapFrame, MapPanel, PanelBelow } from '@/history/MapFrame'
 import type { Layer } from '@/history/style'
 import { useBaseMap } from '@/history/useHistory'
+import { CrossLinks } from '@/links/CrossLinks'
 import { LayerSwitcher } from './common'
 import { LandmarkPhoto } from './LandmarkPhoto'
 import { countKinds, filterLandmarks, toLandmarks, type Landmark } from './landmarks'
@@ -46,14 +47,12 @@ export default function LandmarksPage() {
   const select = useCallback((id: string) => { setMany([]); set({ id }) }, [set])
   const close = () => { setMany([]); set({ id: undefined }) }
   // 從網址帶著景點進來，或由清單切回地圖時，移到該景點
-  const arrived = useRef(false)
-  useEffect(() => {
-    if (!base || arrived.current || listing) return
-    arrived.current = true
+  const locateAgain = useLocate(!!base && !listing, () => {
+    setMany([])
     if (!selected?.coords) return
     const [x, y] = selected.coords
     map.current?.fit([x - 12, Math.max(-85, y - 8), x + 12, Math.min(85, y + 8)], { maxZoom: 6 })
-  }, [base, selected, listing])
+  })
 
   const toggle = (k: string) => { const n = new Set(kinds); if (!n.delete(k)) n.add(k); set({ kind: [...n].join(',') }) }
   const goContinent = (id: string) => {
@@ -108,7 +107,7 @@ export default function LandmarksPage() {
         <p className="mt-1.5 text-xs text-ink-3">{tr('座標來自 Wikidata，世界遺產編號與 UNESCO 名錄核對過。', 'Coordinates come from Wikidata; World Heritage numbers are checked against the UNESCO list. ')}<Link className="underline underline-offset-4" to={`/library/${LANDMARK_COLLECTION}`}>{tr('到圖書館看整個館藏', 'Browse the whole collection in the library')}</Link></p>
       </section>
 
-      {listing && <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6"><Rows items={shown} columns onPick={(l) => { arrived.current = false; set({ view: undefined, id: l.id }) }} />{!shown.length && <p className="py-10 text-center text-ink-2">{nothing}</p>}</div>}
+      {listing && <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6"><Rows items={shown} columns onPick={(l) => { locateAgain(); set({ view: undefined, id: l.id }) }} />{!shown.length && <p className="py-10 text-center text-ink-2">{nothing}</p>}</div>}
     </div>
   )
 }
@@ -141,6 +140,7 @@ function Detail({ l }: { l: Landmark }) {
         {l.unescoId && <><dt className="text-ink-3">{tr('世界遺產', 'World Heritage')}</dt><dd><a href={`https://whc.unesco.org/en/list/${l.unescoId}`} target="_blank" rel="noreferrer" className="underline underline-offset-4">{tr(`編號 ${l.unescoId}`, `No. ${l.unescoId}`)}</a></dd></>}
       </dl>
       <Link to={`/book/${l.slug}`} className="btn btn-primary mt-5">{isNatural(l.kind) ? tr('讀它的成因', 'Read how it formed') : tr('讀它的歷史', 'Read its history')}<ArrowRight size={16} aria-hidden /></Link>
+      <CrossLinks own="landmarks" id={l.id} codes={l.codes} coords={l.coords} names={[l.title]} />
     </div>
   )
 }

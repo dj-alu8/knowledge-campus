@@ -47,6 +47,8 @@ export interface KnowledgeRepository {
   /** 捨棄 Local Override，恢復內建原始內容 */
   resetToBuiltin(id: string): Promise<void>
   search(query: string, filters?: SearchFilters): Promise<SearchHit[]>
+  /** 內文提到這些地名的書；others 是其他地名，用來排除「較長地名的一部分」 */
+  mentions(names: readonly string[], others?: readonly string[]): Promise<BookSummary[]>
   import(items: ImportItem[], collections?: Collection[]): Promise<ImportReport>
   export(ids?: string[]): Promise<KnowledgeBundle>
   getRelated(id: string): Promise<RelatedLink<BookSummary>[]>
