@@ -1,6 +1,7 @@
 /** Wikidata（CC0）查詢工具。使用一般的用戶端名稱，不附帶個人資料；結果快取在 .geo-cache/。 */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { politeGet } from '../lib/commons.ts'
+import { infobox } from '../lib/wikitext.ts'
 
 mkdirSync('.geo-cache', { recursive: true })
 export function cache(name) {
@@ -56,6 +57,17 @@ export async function extracts(titles) {
   for (const t of [...new Set(titles)].filter((x) => !(x in c.data))) {
     const j = await get(`https://en.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&titles=${encodeURIComponent(t)}`)
     c.data[t] = Object.values(j.query.pages)[0]?.extract ?? ''
+    c.save()
+  }
+  return c.data
+}
+
+/** 英文維基百科資訊框的原始碼（去掉註解與註腳）；沒有資訊框時是空字串 */
+export async function infoboxes(titles) {
+  const c = cache('infoboxes')
+  for (const t of [...new Set(titles)].filter((x) => !(x in c.data))) {
+    const j = await get(`https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=content&rvslots=main&rvsection=0&titles=${encodeURIComponent(t)}`)
+    c.data[t] = infobox(j.query.pages[0]?.revisions?.[0]?.slots.main.content ?? '')
     c.save()
   }
   return c.data

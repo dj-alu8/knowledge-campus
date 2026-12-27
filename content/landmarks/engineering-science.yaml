@@ -1,0 +1,354 @@
+# 現代超級工程與科學設施。sp 是核心規格：[中文名稱, 英文名稱, 中文數值, 英文數值]
+- id: akashi-kaikyo-bridge
+  zh: 明石海峽大橋
+  en: Akashi Kaikyō Bridge
+  wiki: Akashi Kaikyo Bridge
+  k: mega-engineering
+  also: [modern]
+  cont: asia
+  cc: [JPN]
+  c: 日本
+  C: Japan
+  i: 1
+  d: 1988 年動工，1998 年 4 月 5 日通車
+  D: Begun in 1988, opened to traffic on 5 April 1998
+  s: 連接神戶與淡路島的懸索橋，中央跨距 1,991 公尺。完工時是世界最長，直到 2022 年才被土耳其的恰納卡萊 1915 大橋超越。
+  S: A suspension bridge between Kobe and Awaji Island with a central span of 1,991 m. It was the longest in the world when it was completed and kept the record until the 1915 Çanakkale Bridge opened in Turkey in 2022.
+  o: 明石海峽水流湍急、風暴頻繁，船運又繁忙。1945 年渡輪在暴風中沉沒，304 人死亡；1955 年又有兩艘渡輪沉沒，168 人死亡，日本政府因此決定規劃跨海大橋。原計畫是鐵路與公路兩用，1988 年動工時改為只供汽車行駛，共六線道。1995 年阪神大地震發生時只有兩座橋塔已經立起，地震使它們移位，中央跨距因此增加 1 公尺。
+  O: The Akashi Strait has strong currents, frequent storms and heavy shipping. A ferry sank in a storm in 1945, killing 304 people, and two more sank in 1955, killing 168, which led the Japanese government to plan a bridge. It was first meant for both trains and cars, but when work began in 1988 it was limited to a six-lane road. Only the two towers were standing when the Great Hanshin earthquake struck in 1995. It moved them, and the central span had to be made 1 m longer.
+  l: 橋面會隨氣溫伸縮，一天之內最多可以差到 2 公尺。
+  L: The bridge stretches and shrinks with the temperature, by up to 2 m in a single day.
+  n: 橋的設計可承受時速 286 公里的強風與規模 8.5 的地震。建造費約 5,000 億日圓，預計以過橋費償還。
+  N: The bridge is designed to withstand winds of 286 km/h and earthquakes of magnitude 8.5. It cost about 500 billion yen, to be repaid through tolls.
+  sp:
+    - [全長, Total length, "3,911 公尺", "3,911 m"]
+    - [中央跨距, Central span, "1,991 公尺", "1,991 m"]
+    - [橋塔高度, Tower height, 海面上 282.8 公尺, 282.8 m above sea level]
+    - [主纜直徑, Main cable diameter, 112 公分, 112 cm]
+  rel:
+    related: [golden-gate-bridge, sydney-harbour-bridge]
+- id: hoover-dam
+  zh: 胡佛水壩
+  en: Hoover Dam
+  wiki: Hoover Dam
+  k: mega-engineering
+  also: [modern]
+  cont: americas
+  cc: [USA]
+  c: 美國
+  C: United States
+  i: 1
+  d: 1931 至 1936 年建造，1935 年 9 月 30 日舉行落成典禮
+  D: Built 1931–1936, dedicated on 30 September 1935
+  s: 橫跨科羅拉多河黑峽谷的混凝土重力拱壩，位在內華達州與亞利桑那州交界，攔出米德湖。
+  S: A concrete arch-gravity dam in the Black Canyon of the Colorado River, on the border of Nevada and Arizona. It holds back Lake Mead.
+  o: 為了防洪、灌溉與發電，美國國會在 1928 年批准興建。1931 年動工，正值經濟大蕭條，吸引數千名工人投入。施工前先鑿隧道讓河水改道。混凝土凝固時會發熱，若一次澆置完成，要 125 年才會冷卻，還會裂開，所以分成許多方塊澆置，並埋設冷卻水管，總長超過 937 公里。水壩在 1936 年 3 月 1 日移交聯邦政府，比期限提早兩年多。
+  O: Congress approved the dam in 1928 to control floods, water farmland and generate power. Work began in 1931, during the Great Depression, and involved thousands of workers. Tunnels were first cut to carry the river around the site. Concrete heats up as it sets, and a single pour would have taken 125 years to cool and would have cracked. It was poured in blocks instead, with more than 937 km of cooling pipes inside. The dam was handed to the federal government on 1 March 1936, more than two years early.
+  l: 壩底厚約 200 公尺，往上逐漸收窄，到壩頂只剩約 14 公尺。
+  L: The dam is about 200 m thick at the bottom and narrows to about 14 m at the top.
+  n: 施工期間工地有 96 人死亡，另有 42 名工人登記為死於肺炎，沒有列入；工人認為真正原因是隧道內的一氧化碳中毒。羅斯福政府曾把它稱為博爾德水壩，國會在 1947 年恢復胡佛的名字。長期乾旱使米德湖水位下降，發電量也跟著減少。
+  N: During construction 96 people died at the site. Another 42 workers recorded as dying of pneumonia were not counted, and workers claimed the real cause was carbon monoxide in the tunnels. The Roosevelt administration called it Boulder Dam until Congress restored the name Hoover in 1947. Long drought has lowered Lake Mead and reduced the power produced.
+  sp:
+    - [壩高, Height, 221.4 公尺（726.4 英尺）, 726.4 ft]
+    - [壩頂長, Length, "379 公尺（1,244 英尺）", "1,244 ft"]
+    - [壩體混凝土, Concrete in the dam, 約 248 萬立方公尺, "About 2,480,000 cubic metres"]
+    - [裝置容量, Installed capacity, "2,078.8 百萬瓦", "2,078.8 MW"]
+  rel:
+    related: [grand-canyon, three-gorges-dam]
+- id: gotthard-base-tunnel
+  zh: 聖哥達基線隧道
+  en: Gotthard Base Tunnel
+  wiki: Gotthard Base Tunnel
+  k: mega-engineering
+  also: [modern]
+  cont: europe
+  cc: [CHE]
+  c: 瑞士
+  C: Switzerland
+  i: 1
+  d: 1999 年動工，2016 年 6 月 1 日啟用，12 月全面營運
+  D: Begun in 1999, opened on 1 June 2016, in full service from December
+  s: 穿過阿爾卑斯山底部的鐵路隧道，長 57.09 公里，是世界最長、也最深的鐵路隧道。
+  S: A railway tunnel through the base of the Alps, 57.09 km long. It is the longest and deepest railway tunnel in the world.
+  o: 原本的聖哥達鐵路在 1882 年通車，要沿山路盤旋而上，運量已經飽和。1992 年瑞士公民投票以 64% 贊成通過新的阿爾卑斯鐵路計畫，希望把卡車貨運移到鐵路上。隧道在 1999 年動工，2010 年 10 月 15 日東側隧道貫通，2011 年 3 月西側貫通。因為路線幾乎平坦，重型貨運列車與高速列車都能通過。
+  O: The older Gotthard railway opened in 1882, climbs a winding mountain route and had reached its capacity. In 1992, 64 percent of Swiss voters backed a plan for new rail links through the Alps, meant to move freight from trucks to trains. Work on the tunnel began in 1999. The east tube was broken through on 15 October 2010 and the west tube in March 2011. Because the route is almost flat, heavy freight and high-speed trains can both use it.
+  l: 最深處上方有 2,450 公尺厚的岩層，不通風時溫度會達到 46°C。
+  L: At its deepest point 2,450 m of rock lie overhead, and without ventilation it would reach 46 °C.
+  n: 施工期間有九名工人死亡。2023 年 8 月一列貨運列車在隧道內出軌，直到 2024 年 9 月才完全恢復通行。
+  N: Nine workers died during construction. A freight train derailed in the tunnel in August 2023, and it did not fully reopen until September 2024.
+  sp:
+    - [長度, Length, 57.09 公里, 57.09 km]
+    - [隧道、豎井與通道總長, "All tunnels, shafts and passages", 151.84 公里, 151.84 km]
+    - [最大深度, Greatest depth, "地表下 2,450 公尺", "2,450 m below the surface"]
+    - [建造費用, Cost, 122 億瑞士法郎, 12.2 billion Swiss francs]
+  rel:
+    related: [channel-tunnel, matterhorn]
+- id: delta-works
+  zh: 三角洲工程
+  en: Delta Works
+  wiki: Delta Works
+  k: mega-engineering
+  also: [engineering]
+  cont: europe
+  cc: [NLD]
+  c: 荷蘭
+  C: Netherlands
+  i: 1
+  d: 1954 至 1997 年建造
+  D: Built 1954–1997
+  s: 荷蘭西南部的一系列水壩、水閘、堤防與防潮閘，保護萊茵河、馬士河與斯海爾德河三角洲不被海水淹沒。
+  S: A series of dams, sluices, dykes and storm surge barriers in the southwest of the Netherlands. They protect the delta of the Rhine, Meuse and Scheldt from the sea.
+  o: 1953 年北海風暴潮沖垮堤防，荷蘭有 1,836 人死亡。政府隨即成立三角洲委員會，提出封閉多個河口、縮短海岸線的計畫，需要加高的堤防因此減少。委員會也改變了設計方法：不只防範過去發生過的洪水，而是先計算每個地區可以接受的風險，再決定堤防要多強。
+  O: In 1953 a North Sea storm surge broke the dykes and killed 1,836 people in the Netherlands. A Delta Commission was set up and proposed closing off several estuaries, which shortened the coastline and left fewer dykes to raise. It also changed how defences are designed. Instead of guarding only against past floods, it worked out an acceptable risk for each area and set the strength of the dykes from that.
+  l: 馬斯朗特防潮閘平時敞開讓船通過，風暴來時才由兩扇各 210 公尺長的閘門合攏。
+  L: The Maeslant barrier stays open for ships and closes only in a storm, when two gates, each 210 m long, swing together.
+  n: 東斯海爾德河口原本要完全封閉。漁民與環保人士反對，因為會失去鹹水生態與牡蠣養殖，國會才改為可以開關的防潮閘。其他被封閉的河口失去潮汐，生態也受到影響。海平面上升後，堤防還需要繼續加強。
+  N: The Eastern Scheldt was to be dammed completely. Fishermen and environmentalists objected, because its saltwater life and oyster harvest would be lost, and parliament chose a barrier that can open and close. Estuaries that were closed lost their tides, and their ecology suffered. As the sea rises, the dykes will have to be strengthened further.
+  sp:
+    - [工期, Construction, 1954 至 1997 年, 1954–1997]
+    - [完工時的總經費, Cost at completion, 82 億荷蘭盾, 8.2 billion guilders]
+    - [東斯海爾德防潮閘關閉條件, Eastern Scheldt barrier closes at, 預測水位高於平均海面 3 公尺, An expected 3 m above mean sea level]
+    - [馬斯朗特防潮閘閘門, Maeslant barrier gates, 兩扇，各長 210 公尺、高 22 公尺, "Two, each 210 m long and 22 m high"]
+  rel:
+    related: [kinderdijk]
+- id: channel-tunnel
+  zh: 英法海底隧道
+  en: Channel Tunnel
+  wiki: Channel Tunnel
+  k: mega-engineering
+  also: [modern]
+  cont: europe
+  cc: [GBR, FRA]
+  c: 英國、法國
+  C: United Kingdom, France
+  i: 2
+  d: 1988 年開始挖掘，1994 年啟用
+  D: Tunnelling began in 1988, opened in 1994
+  s: 穿過英吉利海峽底下的鐵路隧道，連接英國福克斯通與法國科凱勒，是大不列顛與歐洲大陸之間唯一的固定通道。
+  S: A railway tunnel beneath the English Channel between Folkestone in the United Kingdom and Coquelles in France. It is the only fixed link between Great Britain and the European mainland.
+  o: 1802 年就有法國工程師提議在海峽下挖隧道。1880 年代英法兩邊都曾試挖，但英國軍方擔心隧道成為入侵路線，工程在 1883 年中止。現在的隧道由民間出資，1988 年動工，十一部鑽掘機從兩岸同時挖進白堊泥灰岩；這層岩石不易透水、容易開挖又夠堅固。整個工程有兩條鐵路隧道，中間夾著一條服務隧道。
+  O: A French engineer proposed a tunnel under the Channel as early as 1802. Both sides made trial borings in the 1880s, but the British military feared an invasion route and the work was dropped in 1883. The present tunnel was privately funded. From 1988 eleven boring machines cut from both shores through chalk marl, a rock that keeps water out, is easy to dig and is strong enough to stand. There are two rail tunnels with a service tunnel between them.
+  l: 英國這一側挖出的部分土石填成了海邊的新土地，後來變成薩菲爾崖公園。
+  L: Part of the rock dug out on the British side was used to make new land by the sea, now the country park of Samphire Hoe.
+  n: 施工期間有十名工人死亡。最後花費 46.5 億英鎊，超出預算 80%。
+  N: Ten workers were killed during construction. The final cost of £4.65 billion was 80% over budget.
+  sp:
+    - [長度, Length, 50.46 公里, 50.46 km]
+    - [海底段長度, Undersea section, 37.9 公里（世界最長）, 37.9 km (the longest in the world)]
+    - [最低點, Lowest point, 海面下 75 公尺, 75 m below sea level]
+    - [列車最高時速, Top train speed, 160 公里, 160 km/h]
+  rel:
+    related: [gotthard-base-tunnel, white-cliffs-of-dover]
+- id: three-gorges-dam
+  zh: 三峽大壩
+  en: Three Gorges Dam
+  wiki: Three Gorges Dam
+  k: mega-engineering
+  also: [modern]
+  cont: asia
+  cc: [CHN]
+  c: 中國
+  C: China
+  i: 1
+  d: 1994 年 12 月 14 日動工，2006 年壩體完工，2012 年電廠全面運轉
+  D: Begun on 14 December 1994, dam body completed in 2006, power plant in full operation in 2012
+  s: 橫跨長江的混凝土重力壩，位在湖北宜昌，是世界裝置容量最大的發電廠。
+  S: A concrete gravity dam across the Yangtze River at Yichang in Hubei. It is the largest power station in the world by installed capacity.
+  o: 孫中山在 1919 年就提出在長江建大壩的構想，1944 年美國墾務局的工程師也曾勘察並提出方案。全國人民代表大會在 1992 年表決通過，2,633 名代表中有 1,767 人贊成，贊成比例異常地低。工程在 1994 年動工，2012 年最後一部主要水輪機開始發電，升船機在 2015 年完成。大壩同時用於發電、防洪與改善長江航運。
+  O: Sun Yat-sen suggested a great dam on the Yangtze in 1919, and an engineer from the United States Bureau of Reclamation surveyed the area and drew up a plan in 1944. The National People’s Congress approved the project in 1992, with 1,767 of 2,633 delegates in favour, an unusually low share. Work began in 1994. The last main turbine started in 2012 and the ship lift was finished in 2015. The dam serves power generation, flood control and shipping on the Yangtze.
+  l: 蓄水到最高的 175 公尺時，上下游水位相差約 110 公尺。
+  L: With the reservoir at its highest level of 175 m, the water upstream stands about 110 m above the river below.
+  n: 因建壩而搬遷的人數，估計從 113 萬到約 140 萬不等。水庫淹沒了古蹟與文化遺址，也增加了山崩的風險，因此在中國國內外都有爭議。
+  N: Estimates of the number of people displaced range from 1.13 million to about 1.4 million. The reservoir flooded ancient and cultural sites and raised the risk of landslides, and the dam is controversial inside and outside China.
+  sp:
+    - [壩長, Length, "2,335 公尺", "2,335 m"]
+    - [壩高, Height, 自岩基起 181 公尺, 181 m above the bedrock]
+    - [裝置容量, Installed capacity, "22,500 百萬瓦", "22,500 MW"]
+    - [水庫總容量, Reservoir capacity, 393 億立方公尺, 39.3 km³]
+  rel:
+    related: [hoover-dam, dujiangyan]
+- id: large-hadron-collider
+  zh: 大型強子對撞機（CERN）
+  en: Large Hadron Collider (CERN)
+  wiki: Large Hadron Collider
+  k: science-facility
+  cont: europe
+  cc: [CHE, FRA]
+  c: 瑞士、法國
+  C: Switzerland, France
+  i: 1
+  d: 1998 至 2008 年建造，2010 年首次以高能量對撞
+  D: Built 1998–2008, first high-energy collisions in 2010
+  s: 歐洲核子研究組織（CERN）的環形粒子加速器，位在日內瓦附近的瑞法邊界地下，是世界最大、能量最高的加速器。
+  S: A ring-shaped particle accelerator of the European Organization for Nuclear Research (CERN), underground on the French–Swiss border near Geneva. It is the largest and highest-energy accelerator in the world.
+  o: 隧道挖於 1983 到 1988 年，原本供前一代的大型電子正子對撞機使用。兩道質子束在相鄰的管道中以相反方向繞行，在四個交會點對撞，偵測器記錄產生的粒子。2012 年，科學家在這裡宣布發現希格斯玻色子，補上標準模型最後缺少的粒子。
+  O: The tunnel was dug between 1983 and 1988 for an earlier machine, the Large Electron–Positron Collider. Two proton beams circle in opposite directions in neighbouring pipes and collide at four crossing points, where detectors record the particles produced. In 2012 scientists announced the discovery of the Higgs boson here, which completed the Standard Model.
+  l: 整個環都在地下，並四次穿過瑞士與法國的邊界，地面上只看得到附屬建築。
+  L: The whole ring is underground and crosses the border between Switzerland and France at four points, so only service buildings show on the surface.
+  n: 磁鐵要冷卻到 1.9 K 才能運作。加速器定期停機升級，下一階段的高亮度計畫預計 2030 年開始。能否找到超對稱粒子或暗物質，目前仍沒有答案。
+  N: The magnets work only when cooled to 1.9 K. The machine is shut down at intervals for upgrades, and its next stage, the High Luminosity project, is expected to start in 2030. Whether it can find supersymmetric particles or dark matter is still an open question.
+  sp:
+    - [環形隧道周長, Circumference, 26.7 公里, 26.7 km]
+    - [深度, Depth, 地下 50 至 175 公尺, 50 to 175 m underground]
+    - [對撞能量, Collision energy, 13.6 TeV（每束 6.8 TeV）, 13.6 TeV (6.8 TeV per beam)]
+    - [偶極磁鐵, Dipole magnets, "1,232 個，每個 35 公噸", "1,232, each weighing 35 tonnes"]
+- id: alma-observatory
+  zh: ALMA 電波望遠鏡陣列
+  en: Atacama Large Millimeter Array (ALMA)
+  wiki: Atacama Large Millimeter Array
+  k: science-facility
+  cont: americas
+  cc: [CHL]
+  c: 智利
+  C: Chile
+  i: 1
+  d: 2003 年動土，2011 年開始觀測，2013 年 3 月全面運作
+  D: Ground broken in 2003, first observations in 2011, fully operational since March 2013
+  s: 由 66 座天線組成的電波望遠鏡，位在智利北部阿塔卡馬沙漠海拔 5,000 公尺的查南托高原。
+  S: A radio telescope made of 66 antennas on the Chajnantor plateau in the Atacama Desert of northern Chile, 5,000 m above sea level.
+  o: 美國、歐洲與日本原本各自規劃一座毫米波陣列，後來合併成一個計畫。選在這裡是因為海拔高、空氣乾燥，大氣中的水氣較少，不會吸收來自太空的微弱訊號。各座天線收到的訊號合在一起分析，效果如同一座巨大的望遠鏡，能看到恆星與行星正在形成的細節。
+  O: The United States, Europe and Japan each planned a millimetre-wave array of their own before the projects were merged. The site was chosen because it is high and dry, which cuts noise and keeps the atmosphere from weakening the faint signals. The signals from all the antennas are combined, so that they work like one giant telescope and show details of stars and planets as they form.
+  l: 每座天線重約 115 公噸，由兩部特製的 28 輪運輸車搬動，藉此改變陣列的大小。
+  L: The 115-tonne antennas are moved by two custom-built transporters with 28 wheels each, which changes the size of the array.
+  n: 由歐洲、美國、加拿大、日本、韓國、台灣與智利合作，造價約 14 億美元，是運作中最昂貴的地面望遠鏡。
+  N: It is a partnership of Europe, the United States, Canada, Japan, South Korea, Taiwan and Chile. At about US$1.4 billion it is the most expensive ground-based telescope in operation.
+  sp:
+    - [天線, Antennas, 66 座（口徑 12 與 7 公尺）, 66 (12 m and 7 m across)]
+    - [海拔, Elevation, "5,000 公尺", "5,000 m"]
+    - [天線最大間距, Widest spacing, 16 公里, 16 km]
+    - [觀測波長, Wavelengths, 0.32 至 3.6 毫米, 0.32 to 3.6 mm]
+  rel:
+    related: [atacama-desert, mauna-kea-observatories, fast-telescope]
+- id: mauna-kea-observatories
+  zh: 毛納基峰天文台
+  en: Maunakea Observatories
+  wiki: Mauna Kea Observatories
+  k: science-facility
+  cont: americas
+  cc: [USA]
+  c: 美國
+  C: United States
+  i: 1
+  d: 1967 年設立天文區並動工，1970 年 2.24 公尺望遠鏡首次觀測
+  D: Astronomy Precinct set up and building begun in 1967, first light of the 2.24-meter telescope in 1970
+  s: 夏威夷島毛納基火山頂上的一群天文台，共有 13 座望遠鏡，是觀測可見光、紅外線與次毫米波的最佳地點之一。
+  S: A group of observatories with 13 telescopes on the summit of the volcano Mauna Kea in Hawaiʻi. It is one of the best places on Earth to observe visible, infrared and submillimetre light.
+  o: 1960 年代，天文學家古柏在尋找適合紅外線觀測的乾燥地點，發現山頂空氣極為乾燥，並說服州長開闢上山的道路。夏威夷大學隨後取得 NASA 的計畫，建造第一座大型望遠鏡。山頂高過大部分的水氣，天空黑暗、氣流穩定，各國陸續在此設站，包括由 36 片六角形鏡片拼成主鏡的凱克望遠鏡。
+  O: The astronomer Gerard Kuiper was looking for a dry site for infrared studies, found the air at the summit extremely dry and persuaded the governor to open a road. The University of Hawaiʻi then won a NASA contract and built the first large telescope. The summit stands above most of the water vapour, and its sky is dark and steady. Many countries followed, and the twin Keck telescopes there have mirrors made of 36 hexagonal segments.
+  l: 遊客服務站在海拔約 2,800 公尺，再往山頂前要先停留至少 30 分鐘適應高度。
+  L: Visitors should stop for at least 30 minutes at the station, about 2,800 m up, to get used to the altitude before going on to the summit.
+  n: 毛納基山是夏威夷原住民的聖山，在山頂興建望遠鏡長期引發爭議，三十米望遠鏡計畫尤其受到反對。部分現有望遠鏡必須拆除，土地租約在 2033 年到期。
+  N: Mauna Kea is sacred to Native Hawaiians, and building telescopes there has long been disputed, above all the planned Thirty Meter Telescope. Some of the existing telescopes must be removed, and the lease on the land ends in 2033.
+  sp:
+    - [海拔, Elevation, "4,207 公尺", "4,207 m"]
+    - [望遠鏡, Telescopes, 13 座, "13"]
+    - [凱克望遠鏡, Keck telescopes, 兩座，主鏡口徑各 10 公尺, "Two, each with a 10 m mirror"]
+    - [昴星團望遠鏡, Subaru Telescope, 主鏡口徑 8.2 公尺, 8.2 m mirror]
+  rel:
+    related: [kilauea, alma-observatory]
+- id: kennedy-space-center
+  zh: 甘迺迪太空中心
+  en: Kennedy Space Center
+  wiki: Kennedy Space Center
+  k: science-facility
+  cont: americas
+  cc: [USA]
+  c: 美國
+  C: United States
+  i: 1
+  d: 1962 年 7 月 1 日成立，1967 年 11 月 9 日首次發射火箭
+  D: Founded on 1 July 1962, first rocket launch on 9 November 1967
+  s: NASA 在佛羅里達州梅里特島的太空發射中心，阿波羅登月、天空實驗室與太空梭任務都從這裡出發。
+  S: NASA’s launch centre on Merritt Island in Florida. The Apollo Moon flights, Skylab and the Space Shuttle were all launched from here.
+  o: 1961 年甘迺迪總統提出在 1970 年前送人登月的目標，原有的卡納維爾角容納不下 111 公尺高的農神五號火箭，NASA 於是收購旁邊的梅里特島。1963 年甘迺迪遇刺後，這裡以他命名。1969 年 7 月 16 日，阿波羅 11 號從 39A 發射台升空，首次把人送上月球。現在民間公司也在這裡發射火箭。
+  O: In 1961 President Kennedy set the goal of landing people on the Moon by 1970. Cape Canaveral had no room for the 111 m tall Saturn V rocket, so NASA bought land on neighbouring Merritt Island. The centre was named after Kennedy in 1963, a week after his assassination. Apollo 11, the first mission to land people on the Moon, lifted off from Pad 39A on 16 July 1969. Private companies now launch from here as well.
+  l: 載具組裝大樓可以同時容納四枚直立的農神五號，1965 年完工時是世界上體積最大的建築。
+  L: The Vehicle Assembly Building can hold four Saturn V rockets, and was the largest structure in the world by volume when it was completed in 1965.
+  n: 收地建造時，包括夏洛與艾倫赫斯特在內的幾個小鎮因此消失。這裡靠海又低，NASA 估計海平面上升會使發射台更容易淹水。
+  N: Several small communities, including Shiloh and Allenhurst, disappeared when the land was taken. The site is low and by the sea, and NASA expects rising water to threaten the launch pads.
+  sp:
+    - [面積, Area, 約 580 平方公里, About 580 km²]
+    - [載具組裝大樓高度, Vehicle Assembly Building height, 160 公尺, 160 m]
+    - [載具組裝大樓容積, Vehicle Assembly Building volume, 約 370 萬立方公尺, "About 3,700,000 m³"]
+    - [太空梭跑道長度, Shuttle runway length, 約 4.7 公里, About 4.7 km]
+  rel:
+    related: [guiana-space-centre]
+- id: guiana-space-centre
+  zh: 圭亞那太空中心
+  en: Guiana Space Centre
+  wiki: Guiana Space Centre
+  k: science-facility
+  cont: americas
+  cc: [FRA]
+  c: 法屬圭亞那
+  C: French Guiana
+  i: 2
+  d: 1964 年選址，1968 年啟用
+  D: Site chosen in 1964, in operation since 1968
+  s: 位在南美洲庫魯附近的發射場，又稱歐洲太空港，亞利安系列火箭從這裡升空。
+  S: A spaceport near Kourou in South America, also called Europe’s Spaceport. The Ariane rockets are launched from here.
+  o: 阿爾及利亞獨立後，法國失去原本的火箭發射場，1964 年選定圭亞那作為新址。這裡靠近赤道，火箭往東發射時能充分利用地球自轉的速度，把衛星送上地球靜止軌道比較省燃料；東邊與北邊都是大海，墜落的火箭段不會落在有人居住的地方。1975 年起，法國與歐洲太空總署共用這座發射場。
+  O: After Algerian independence France needed a new launch site and chose Guiana in 1964. It is close to the equator, so rockets heading east make good use of the Earth’s rotation and need less energy to reach geostationary orbit. The sea lies to the east and north, away from towns, if rocket stages fall. In 1975 France offered to share the site with the European Space Agency.
+  l: 2021 年 12 月 25 日，韋伯太空望遠鏡由亞利安 5 號火箭從這裡送上太空。
+  L: On 25 December 2021 an Ariane 5 launched the James Webb Space Telescope from here.
+  n: 2017 年 4 月，法屬圭亞那的社會抗爭蔓延到這裡，工會與原住民領袖占領太空中心，法國政府同意提供緊急援助後才恢復運作。
+  N: During the unrest in French Guiana in April 2017, unions and indigenous leaders occupied the centre. It resumed work after the French government agreed to an emergency relief plan.
+  sp:
+    - [緯度, Latitude, 約北緯 5°, About 5° north]
+    - [可直接發射的最低軌道傾角, Lowest direct orbital inclination, 約 6°, About 6°]
+    - [現役火箭（2026 年）, Rockets in use (2026), 亞利安 6 號、織女星 C, "Ariane 6, Vega C"]
+    - [亞利安 5 號發射場面積, Ariane 5 launch complex area, 21 平方公里, 21 km²]
+  rel:
+    related: [kennedy-space-center]
+- id: svalbard-seed-vault
+  zh: 斯瓦爾巴全球種子庫
+  en: Svalbard Global Seed Vault
+  wiki: Svalbard Global Seed Vault
+  k: science-facility
+  cont: europe
+  cc: [NOR]
+  c: 挪威
+  C: Norway
+  i: 1
+  d: 2006 年 6 月 19 日奠基，2008 年 2 月 26 日啟用
+  D: First stone laid on 19 June 2006, opened on 26 February 2008
+  s: 建在北極斯匹茲卑爾根島山體內的種子備份庫，替世界各地的基因庫保存農作物種子的複本。
+  S: A backup store for seeds inside a mountain on the Arctic island of Spitsbergen. It keeps duplicates of crop seeds from gene banks around the world.
+  o: 各國基因庫的收藏可能因戰爭、天災、設備故障或經費不足而消失，菲律賓、阿富汗與伊拉克都發生過。2004 年的可行性研究認為斯瓦爾巴適合長期保存：地質穩定，又有永凍土，即使停電，種子也能長時間維持低溫。建造費用由挪威政府全額負擔，存放種子不收費。
+  O: Collections in national gene banks can be lost through war, disaster, broken equipment or lack of money, as happened in the Philippines, Afghanistan and Iraq. A study in 2004 found Svalbard suitable for long-term storage. The ground is stable and frozen all year, so seeds stay cold for a long time even without power. Norway paid the whole cost of building it, and storing seeds is free.
+  l: 入口的鏡面與稜鏡裝置夏天反射極地的陽光，冬天由光纖發出藍綠色的光。
+  L: Mirrors and prisms at the entrance reflect the polar light in summer, and in winter optical fibres give off a greenish-turquoise glow.
+  n: 2016 年 10 月異常的高溫與大雨使水滲進入口隧道，種子沒有受損，隧道在 2019 年完成防水改善。它主要用來補回基因庫平時的損失，不只是為了「末日」準備。
+  N: In October 2016 unusual warmth and heavy rain let water into the entrance tunnel. The seeds were not harmed, and work to waterproof the tunnel was completed in 2019. The vault mainly makes good the everyday losses of gene banks and is not only meant for a doomsday.
+  sp:
+    - [保存溫度, Storage temperature, −18°C, −18 °C]
+    - [容量, Capacity, 450 萬份種子樣本, 4.5 million seed samples]
+    - [已存放（2026 年 10 月）, Stored (October 2026), 超過 140 萬份, More than 1.4 million samples]
+    - [位置, Position, 深入山體 130 公尺、海拔 130 公尺, "130 m inside the mountain, 130 m above sea level"]
+- id: fast-telescope
+  zh: 五百公尺口徑球面電波望遠鏡（中國天眼）
+  en: Five-hundred-meter Aperture Spherical Telescope (FAST)
+  wiki: Five-hundred-meter Aperture Spherical Telescope
+  k: science-facility
+  cont: asia
+  cc: [CHN]
+  c: 中國
+  C: China
+  i: 2
+  d: 2011 年動工，2016 年 9 月首次觀測，2020 年 1 月 11 日全面運作
+  D: Begun in 2011, first light in September 2016, fully operational on 11 January 2020
+  s: 建在貴州喀斯特窪地裡的電波望遠鏡，反射面直徑 500 公尺，是世界最大的單一碟面望遠鏡。
+  S: A radio telescope built in a karst hollow in Guizhou. Its reflector is 500 m across, the largest single dish in the world.
+  o: 計畫在 1994 年提出，由天文學家南仁東推動，並擔任首席科學家與總工程師。天然的圓形窪地正好容納巨大的碟面。反射面由 4,450 片三角形面板組成，下方的鋼索與絞盤可以把其中一塊區域拉成拋物面，對準要觀測的方向；接收機則以纜索懸吊在上方約 140 公尺處移動。
+  O: The telescope was proposed in 1994 and driven by the astronomer Nan Rendong, its chief scientist and chief engineer. A natural sinkhole holds the huge dish. The reflector is made of 4,450 triangular panels. Cables and winches beneath pull part of it into a parabola facing the chosen direction, while the receiver hangs from cables 140 m above and moves with it.
+  l: 望遠鏡周圍五公里內禁止遊客使用手機，避免干擾來自太空的微弱訊號。
+  L: Visitors may not use mobile phones within five kilometres of the telescope, because they would drown out faint signals from space.
+  n: 為了建立電波寧靜區，約 9,110 名居民遷離。雖然碟面直徑 500 公尺，同一時間實際使用的是其中直徑 300 公尺的範圍。截至 2024 年 11 月，它已發現超過 1,000 顆脈衝星。
+  N: About 9,110 people were moved to create a radio-quiet zone. The dish is 500 m across, but only a circle of 300 m is used at any one time. By November 2024 it had found more than 1,000 pulsars.
+  sp:
+    - [反射面直徑, Dish diameter, 500 公尺, 500 m]
+    - [同時使用的口徑, Aperture used at one time, 300 公尺, 300 m]
+    - [反射面板, Reflector panels, "4,450 片", "4,450"]
+    - [觀測頻率, Frequencies, 70 MHz 至 3 GHz, 70 MHz to 3.0 GHz]
+  rel:
+    related: [alma-observatory, li-river]

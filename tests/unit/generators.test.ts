@@ -58,5 +58,7 @@ describe('內建資料產生器遇到錯誤的內容', () => {
     const base = 'id: x, zh: 某地, en: Place, wiki: Place, k: water, cont: asia, cc: [TWN], d: 古, D: old, s: 簡介。, S: Text., o: 成因, O: Origin, l: 看點, L: Look, at: [1, 2]'
     const r = loadLandmarks(site({ 'landmarks/a.yaml': `- { ${base}, c: 甲、乙, C: A, n: 補充 }\n` }))
     expect(said(r.errors)).toBe('landmarks#x｜c 與 C 的國家數量必須相同\nlandmarks#x｜n 與 N 必須同時提供中文與英文')
+    const mega = loadLandmarks(site({ 'landmarks/a.yaml': `- { ${base.replace('k: water', 'k: mega-engineering')}, c: 甲, C: A }\n` }))
+    expect(said(mega.errors)).toBe('landmarks#x｜超級工程與科學設施必須提供核心規格 sp')
   })
 })

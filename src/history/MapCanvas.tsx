@@ -312,13 +312,14 @@ const Pins = memo(function Pins({ ref, clusters, selectedId, onEntity, onCluster
             type="button"
             className={`map-pin map-pin-${tone}`}
             data-many={many || undefined}
+            data-glyph={(!many && !!e.pin?.glyph) || undefined}
             data-selected={selected || undefined}
             style={{ transform: `translate(calc(var(--k) * ${c.x}px), calc(var(--k) * ${c.y}px)) translate(-50%, -50%)`, ...(e.pin && !many ? { '--tone': e.pin.color } : {}) } as React.CSSProperties}
             aria-label={many ? tr(`${c.items.length} 個項目：${c.items.slice(0, 3).map((x) => x.title).join('、')}`, `${c.items.length} items: ${c.items.slice(0, 3).map((x) => x.title).join(', ')}`) : `${e.title}, ${note}`}
             title={many ? c.items.slice(0, 8).map((x) => x.title).join('\n') : `${e.title}（${note}）`}
             onClick={() => (!many ? onEntity(e.id) : c.spread ? onCluster(c) : onMany(c.items))}
           >
-            <span aria-hidden>{many ? c.items.length : ''}</span>
+            {!many && e.pin?.glyph ? <svg aria-hidden viewBox="0 0 24 24"><path d={e.pin.glyph} /></svg> : <span aria-hidden>{many ? c.items.length : ''}</span>}
             {!many && c.label && <span className="map-pin-label" aria-hidden>{e.title}</span>}
           </button>
         )

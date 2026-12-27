@@ -33,6 +33,19 @@
   "source": "https://commons.wikimedia.org/wiki/File:Ajanta_(63).jpg",
   "checked": "2026-12-24"
  },
+ "akashi-kaikyo-bridge": {
+  "file": "akashi-kaikyo-bridge.webp",
+  "title": "Akashi Kaikyo Bridge from Akashi side.jpg",
+  "width": 960,
+  "height": 720,
+  "author": "Vickerman625",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Akashi_Kaikyo_Bridge_from_Akashi_side.jpg",
+  "checked": "2026-12-27",
+  "zh": "從明石一側望向淡路島",
+  "en": "Seen from the Akashi side"
+ },
  "aksum-obelisk": {
   "file": "aksum-obelisk.webp",
   "title": "Aksum, parco delle stele settentrionali, 11.jpg",
@@ -69,6 +82,19 @@
   "checked": "2026-12-24",
   "zh": "阿里山林業鐵路",
   "en": "The Alishan Forest Railway"
+ },
+ "alma-observatory": {
+  "file": "alma-observatory.webp",
+  "title": "ALMA antennas on Chajnantor (malin-dsc 3694).jpg",
+  "width": 960,
+  "height": 639,
+  "author": "ESO/C. Malin",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:ALMA_antennas_on_Chajnantor_(malin-dsc_3694).jpg",
+  "checked": "2026-12-27",
+  "zh": "查南托高原上的 12 公尺天線",
+  "en": "12 m antennas on the Chajnantor plateau"
  },
  "amazon-rainforest": {
   "file": "amazon-rainforest.webp",
@@ -233,6 +259,19 @@
   "zh": "安東尼浴場",
   "en": "The Antonine Baths"
  },
+ "channel-tunnel": {
+  "file": "channel-tunnel.webp",
+  "title": "Overlooking Channel tunnel entrance - panoramio.jpg",
+  "width": 960,
+  "height": 720,
+  "author": "Mutzy",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Overlooking_Channel_tunnel_entrance_-_panoramio.jpg",
+  "checked": "2026-12-27",
+  "zh": "英國一側的隧道入口",
+  "en": "The tunnel entrance on the British side"
+ },
  "chichen-itza": {
   "file": "chichen-itza.webp",
   "title": "Chichen Itza 3.jpg",
@@ -298,6 +337,19 @@
   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source": "https://commons.wikimedia.org/wiki/File:Dead_Sea_by_David_Shankbone.jpg",
   "checked": "2026-12-24"
+ },
+ "delta-works": {
+  "file": "delta-works.webp",
+  "title": "Vrouwenpolder (NL), Oosterscheldekering -- 2022 -- 5023.jpg",
+  "width": 960,
+  "height": 640,
+  "author": "Dietmar Rabich",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Vrouwenpolder_(NL),_Oosterscheldekering_--_2022_--_5023.jpg",
+  "checked": "2026-12-27",
+  "zh": "東斯海爾德防潮閘",
+  "en": "The Eastern Scheldt storm surge barrier"
  },
  "dolomites": {
   "file": "dolomites.webp",
@@ -378,6 +430,17 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Fasilides_Palace_01.jpg",
   "checked": "2026-12-24"
+ },
+ "fast-telescope": {
+  "file": "fast-telescope.webp",
+  "title": "202508 FAST (Five-hundred-meter Aperture Spherical radio Telescope).jpg",
+  "width": 960,
+  "height": 660,
+  "author": "SCJiang",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:202508_FAST_(Five-hundred-meter_Aperture_Spherical_radio_Telescope).jpg",
+  "checked": "2026-12-27"
  },
  "fish-river-canyon": {
   "file": "fish-river-canyon.webp",
@@ -484,6 +547,19 @@
   "source": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg",
   "checked": "2026-12-24"
  },
+ "gotthard-base-tunnel": {
+  "file": "gotthard-base-tunnel.webp",
+  "title": "SBB - Gotthard Base Tunnel GBT (29814272146).jpg",
+  "width": 960,
+  "height": 640,
+  "author": "Kecko",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:SBB_-_Gotthard_Base_Tunnel_GBT_(29814272146).jpg",
+  "checked": "2026-12-27",
+  "zh": "隧道內的塞德倫緊急停車站",
+  "en": "The emergency stop station at Sedrun, inside the tunnel"
+ },
  "grand-canyon": {
   "file": "grand-canyon.webp",
   "title": "Canyon River Tree (165872763).jpeg",
@@ -554,6 +630,19 @@
   "zh": "大圍場的錐形塔",
   "en": "The Conical Tower in the Great Enclosure"
  },
+ "guiana-space-centre": {
+  "file": "guiana-space-centre.webp",
+  "title": "Centre spatial guyanais - MSG-4 on the launchpad - 19707126322.jpg",
+  "width": 960,
+  "height": 508,
+  "author": "ESA_events",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Centre_spatial_guyanais_-_MSG-4_on_the_launchpad_-_19707126322.jpg",
+  "checked": "2026-12-27",
+  "zh": "發射台上的亞利安 5 號火箭",
+  "en": "An Ariane 5 rocket on the launch pad"
+ },
  "ha-long-bay": {
   "file": "ha-long-bay.webp",
   "title": "Ha Long Bay in 2019.jpg",
@@ -608,6 +697,17 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Himeji_castle_in_may_2015.jpg",
   "checked": "2026-12-24"
+ },
+ "hoover-dam": {
+  "file": "hoover-dam.webp",
+  "title": "Aerial view Hoover Dam 09 2017 4773 6x8.jpg",
+  "width": 960,
+  "height": 720,
+  "author": "Mariordo (Mario Roberto Durán Ortiz)",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_Hoover_Dam_09_2017_4773_6x8.jpg",
+  "checked": "2026-12-27"
  },
  "iguazu-falls": {
   "file": "iguazu-falls.webp",
@@ -671,6 +771,18 @@
   "checked": "2026-12-24",
   "zh": "大多柱廳",
   "en": "The Great Hypostyle Hall"
+ },
+ "kennedy-space-center": {
+  "file": "kennedy-space-center.webp",
+  "title": "Launch Control Center and Vehicle Assembly Building.jpg",
+  "width": 960,
+  "height": 640,
+  "author": "NASA/Troy Cryder",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Launch_Control_Center_and_Vehicle_Assembly_Building.jpg",
+  "checked": "2026-12-27",
+  "zh": "載具組裝大樓與左側的發射控制中心",
+  "en": "The Vehicle Assembly Building, with the Launch Control Center at left"
  },
  "kgari": {
   "file": "kgari.webp",
@@ -773,6 +885,19 @@
   "zh": "聖喬治教堂",
   "en": "The Church of Saint George"
  },
+ "large-hadron-collider": {
+  "file": "large-hadron-collider.webp",
+  "title": "Large Hadron Collider dipole magnets IMG 0955.jpg",
+  "width": 960,
+  "height": 720,
+  "author": "alpinethread",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Large_Hadron_Collider_dipole_magnets_IMG_0955.jpg",
+  "checked": "2026-12-27",
+  "zh": "隧道裡的偶極磁鐵",
+  "en": "Dipole magnets in the tunnel"
+ },
  "leaning-tower-of-pisa": {
   "file": "leaning-tower-of-pisa.webp",
   "title": "Italy - Pisa - Leaning Tower.jpg",
@@ -839,6 +964,19 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Matterhorn_from_Domh%C3%BCtte_-_2.jpg",
   "checked": "2026-12-24"
+ },
+ "mauna-kea-observatories": {
+  "file": "mauna-kea-observatories.webp",
+  "title": "Mauna Kea Eastern Telescopes.jpg",
+  "width": 960,
+  "height": 640,
+  "author": "Generic1139",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mauna_Kea_Eastern_Telescopes.jpg",
+  "checked": "2026-12-27",
+  "zh": "山頂附近的部分望遠鏡",
+  "en": "Some of the telescopes near the summit"
  },
  "meroe-pyramids": {
   "file": "meroe-pyramids.webp",
@@ -1425,6 +1563,18 @@
   "source": "https://commons.wikimedia.org/wiki/File:2008-12-25_Sun_Moon_Lake_01.jpg",
   "checked": "2026-12-24"
  },
+ "svalbard-seed-vault": {
+  "file": "svalbard-seed-vault.webp",
+  "title": "Entrance tunnel for Svalbard Global Seed Vault.jpg",
+  "width": 960,
+  "height": 720,
+  "author": "NordGen/Johan Bäckman",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Entrance_tunnel_for_Svalbard_Global_Seed_Vault.jpg",
+  "checked": "2026-12-27",
+  "zh": "通往儲藏室的入口隧道",
+  "en": "The entrance tunnel leading to the vault"
+ },
  "sydney-harbour-bridge": {
   "file": "sydney-harbour-bridge.webp",
   "title": "Sydney Harbour Bridge-16 October 2025.jpg",
@@ -1549,6 +1699,17 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Thingvellir.jpg",
   "checked": "2026-12-24"
+ },
+ "three-gorges-dam": {
+  "file": "three-gorges-dam.webp",
+  "title": "ThreeGorgesDam-China2009.jpg",
+  "width": 960,
+  "height": 596,
+  "author": "Source file : Le Grand Portage Derivative work: Rehman",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:ThreeGorgesDam-China2009.jpg",
+  "checked": "2026-12-27"
  },
  "timbuktu-old-city": {
   "file": "timbuktu-old-city.webp",

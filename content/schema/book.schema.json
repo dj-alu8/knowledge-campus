@@ -6186,7 +6186,9 @@
                   "palace",
                   "sacred",
                   "modern",
-                  "engineering"
+                  "engineering",
+                  "mega-engineering",
+                  "science-facility"
                 ]
               },
               "continent": {
@@ -6230,6 +6232,32 @@
                 "maxLength": 400
               },
               "formed": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "specs": {
+                "maxItems": 8,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "maxLength": 60
+                    },
+                    "value": {
+                      "type": "string",
+                      "maxLength": 120
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "highlight": {
                 "type": "string",
                 "maxLength": 400
               },

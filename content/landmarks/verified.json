@@ -879,6 +879,136 @@
   ],
   "text": true
  },
+ "akashi-kaikyo-bridge": {
+  "q": "Q184213",
+  "enwiki": "Akashi Kaikyo Bridge",
+  "zhwiki": "明石海峡大桥",
+  "at": [
+   135.0203,
+   34.6164
+  ],
+  "text": true
+ },
+ "hoover-dam": {
+  "q": "Q172822",
+  "enwiki": "Hoover Dam",
+  "zhwiki": "胡佛水壩",
+  "at": [
+   -114.7378,
+   36.0158
+  ],
+  "text": true
+ },
+ "gotthard-base-tunnel": {
+  "q": "Q193002",
+  "enwiki": "Gotthard Base Tunnel",
+  "zhwiki": "聖哥達基線隧道",
+  "at": [
+   8.765,
+   46.6
+  ],
+  "text": true
+ },
+ "delta-works": {
+  "q": "Q217480",
+  "enwiki": "Delta Works",
+  "zhwiki": "三角洲工程",
+  "at": [
+   3.72,
+   51.65
+  ],
+  "text": true
+ },
+ "channel-tunnel": {
+  "q": "Q10257",
+  "enwiki": "Channel Tunnel",
+  "zhwiki": "英法海底隧道",
+  "at": [
+   1.45,
+   51.0167
+  ],
+  "text": true
+ },
+ "three-gorges-dam": {
+  "q": "Q12514",
+  "enwiki": "Three Gorges Dam",
+  "zhwiki": "长江三峡水利枢纽工程",
+  "at": [
+   111.0037,
+   30.8239
+  ],
+  "text": true
+ },
+ "large-hadron-collider": {
+  "q": "Q40605",
+  "enwiki": "Large Hadron Collider",
+  "zhwiki": "大型強子對撞機",
+  "at": [
+   6.045,
+   46.235
+  ],
+  "text": true
+ },
+ "alma-observatory": {
+  "q": "Q725364",
+  "enwiki": "Atacama Large Millimeter Array",
+  "zhwiki": "阿塔卡馬大型毫米波/亞毫米波陣列",
+  "at": [
+   -67.7532,
+   -23.0193
+  ],
+  "text": true
+ },
+ "mauna-kea-observatories": {
+  "q": "Q831790",
+  "enwiki": "Maunakea Observatories",
+  "zhwiki": "毛納基山天文台",
+  "at": [
+   -155.4749,
+   19.8222
+  ],
+  "text": true
+ },
+ "kennedy-space-center": {
+  "q": "Q48821",
+  "enwiki": "Kennedy Space Center",
+  "zhwiki": "肯尼迪航天中心",
+  "at": [
+   -80.6486,
+   28.5247
+  ],
+  "text": true
+ },
+ "guiana-space-centre": {
+  "q": "Q308987",
+  "enwiki": "Guiana Space Centre",
+  "zhwiki": "圭亞那太空中心",
+  "at": [
+   -52.7606,
+   5.2372
+  ],
+  "text": true
+ },
+ "svalbard-seed-vault": {
+  "q": "Q201013",
+  "enwiki": "Svalbard Global Seed Vault",
+  "zhwiki": "斯瓦尔巴全球种子库",
+  "at": [
+   15.4914,
+   78.2359
+  ],
+  "text": true
+ },
+ "fast-telescope": {
+  "q": "Q1827255",
+  "enwiki": "Five-hundred-meter Aperture Spherical Telescope",
+  "zhwiki": "500米口径球面射电望远镜",
+  "at": [
+   106.8567,
+   25.6531
+  ],
+  "text": true
+ },
  "grand-canyon": {
   "q": "Q118841",
   "enwiki": "Grand Canyon",

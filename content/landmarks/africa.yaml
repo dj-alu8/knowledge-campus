@@ -263,14 +263,15 @@
   zh: 蘇伊士運河
   en: Suez Canal
   wiki: Suez Canal
-  k: engineering
+  k: mega-engineering
+  also: [engineering]
   cont: africa
   cc: [EGY]
   c: 埃及
   C: Egypt
   i: 1
-  d: 1869 年 11 月 17 日通航
-  D: Opened on 17 November 1869
+  d: 1859 年動工，1869 年 11 月 17 日通航
+  D: Begun in 1859, opened on 17 November 1869
   s: 連接地中海與紅海的人工水道，船隻不必再繞過非洲南端。
   S: An artificial waterway joining the Mediterranean and the Red Sea, sparing ships the voyage around Africa.
   o: 法國外交官雷賽布在 1858 年成立公司，隔年動工，1869 年通航。因為兩端海面沒有明顯落差，運河不需要船閘，海水可以自由流動。初建時長 164 公里、深 8 公尺，歷次擴建後長 193.3 公里、深 24 公尺。
@@ -279,6 +280,11 @@
   L: From the banks, huge cargo ships seem to sail through the desert.
   n: 1967 年戰爭後運河關閉到 1975 年。2021 年貨輪長賜號擱淺，堵住整條航道。
   N: The canal was closed from the war of 1967 until 1975. In 2021 the container ship Ever Given ran aground and blocked it completely.
+  sp:
+    - [長度, Length, 193.3 公里, 193.3 km]
+    - [深度, Depth, 24 公尺, 24 m]
+    - [寬度, Width, 205 公尺, 205 m]
+    - [船隻最大吃水, Largest ship draught, 20.1 公尺, 20.1 m]
   rel:
     related: [opening-of-suez-canal, suez-crisis, panama-canal]
 - id: drakensberg

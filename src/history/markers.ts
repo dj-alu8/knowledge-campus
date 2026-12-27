@@ -11,7 +11,8 @@ export interface MapItem {
   start: number
   startYear?: number
   kind?: string
-  pin?: { color: string; note: string }
+  /** glyph 是 24×24 的線條路徑；有圖示的標記較大，形狀是方形 */
+  pin?: { color: string; note: string; glyph?: string }
 }
 
 export interface Marker<T extends MapItem = MapItem> {

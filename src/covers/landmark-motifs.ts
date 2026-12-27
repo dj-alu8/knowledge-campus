@@ -55,6 +55,16 @@ const DRAW: Record<LandmarkKind, Motif['draw']> = {
     const lift = r() * 10
     return [area(`M20 ${f(96 - lift)}H240V${f(116 - lift)}H20Z`, p.ink), ...[0, 1, 2].map((i) => { const x = 24 + i * 73; return area(`M${x} ${f(116 - lift)}H${x + 66}V196H${x + 54}V158Q${x + 33} 118 ${x + 12} 158V196H${x}Z`, p.main) }), dot(200, 56, 18, p.pop), line(wave(202, 8), p.pop, 4), line(wave(218, 8), p.soft, 4)]
   },
+  'mega-engineering': (r, p) => {
+    const top = 52 + r() * 26, sag = 150
+    const cable = (x: number) => { const t = (x - 130) / 52; return sag - (sag - top) * t * t }
+    return [dot(r() > 0.5 ? 40 : 220, 52, 16, p.pop), line(`M20 ${f(sag)}L78 ${f(top)}Q130 ${f(2 * sag - top)} 182 ${f(top)}L240 ${f(sag)}`, p.pop, 5), ...[95, 112, 130, 148, 165].map((x) => line(`M${x} ${f(cable(x))}V166`, p.soft, 3)), rect(70, top - 8, 16, 204 - top, p.main, 2), rect(174, top - 8, 16, 204 - top, p.main, 2), rect(20, 162, 220, 12, p.ink), line(wave(204, 8), p.main, 4), line(wave(220, 8), p.soft, 4)]
+  },
+  'science-facility': (r, p) => {
+    const turn = -8 + r() * 16
+    const stars = Array.from({ length: 6 }, () => dot(28 + r() * 204, 26 + r() * 50, 2 + r() * 2.5, p.pop))
+    return [...stars, area('M118 150H142L166 212H94Z', p.ink), area(`M${f(62 + turn)} 84Q${f(74 + turn)} 168 ${f(198 + turn)} 152Z`, p.main), line(`M${f(62 + turn)} 84L${f(198 + turn)} 152`, p.soft, 6), line(`M${f(130 + turn)} 118L${f(164 + turn)} 76`, p.ink, 4), dot(164 + turn, 74, 9, p.pop), rect(24, 210, 212, 6, p.soft)]
+  },
 }
 
 export const LANDMARK_MOTIFS: Record<string, Motif> = Object.fromEntries(LANDMARK_KINDS.map((k) => [`landmark/${k}`, { label: KIND_INFO[k].name, draw: DRAW[k] }]))

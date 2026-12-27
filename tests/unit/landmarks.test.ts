@@ -2,12 +2,13 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { countKinds, filterLandmarks, formatLonLat, toLandmarks } from '@/atlas/landmarks'
 import { ATLAS_LAYERS } from '@/atlas/layers'
-import { LANDMARK_COLLECTION, LANDMARK_CONTINENTS, LANDMARK_KINDS, landmarkMetadata, type LandmarkMetadata } from '@/core/landmark'
+import { KIND_INFO, LANDMARK_COLLECTION, LANDMARK_CONTINENTS, LANDMARK_KINDS, landmarkMetadata, type LandmarkMetadata } from '@/core/landmark'
 import { parseBook } from '@/core/migrate'
 import { toSummary } from '@/core/schema'
 import { MOTIFS, motifFor } from '@/covers/generate'
 import { cluster } from '@/history/markers'
 import { loadLandmarks } from '../../build/landmark-content'
+import { infobox } from '../../scripts/lib/wikitext'
 
 const { entries, errors } = loadLandmarks(process.cwd())
 const collection = JSON.parse(readFileSync(`content/collections/${LANDMARK_COLLECTION}.json`, 'utf8')) as { shelves: { id: string }[] }
@@ -18,7 +19,7 @@ const countries = new Set((JSON.parse(readFileSync('public/history/base.json', '
 describe('世界景觀資料', () => {
   it('可以載入，每一筆都有座標、國家、中英文與來源', () => {
     expect(errors).toEqual([])
-    expect(books.length).toBeGreaterThanOrEqual(149)
+    expect(books.length).toBeGreaterThanOrEqual(162)
     for (const { book, en } of entries) {
       const m = book.metadata as LandmarkMetadata
       expect(m.coordinates, book.id).toHaveLength(2)
@@ -30,6 +31,33 @@ describe('世界景觀資料', () => {
       expect(book.references.some((r) => r.verified && r.url?.includes('en.wikipedia.org')), book.id).toBe(true)
       expect(JSON.stringify(en), book.id).not.toMatch(/\p{Script=Han}/u)
     }
+  })
+  it('超級工程與科學設施有中英文規格、一句話看點與專屬圖示', () => {
+    const special = entries.filter(({ book }) => ['mega-engineering', 'science-facility'].includes((book.metadata as LandmarkMetadata).kind!))
+    expect(special.length).toBeGreaterThanOrEqual(15)
+    for (const { book, en } of special) {
+      const m = landmarkMetadata.parse(book.metadata), t = landmarkMetadata.parse((en as { metadata: unknown }).metadata)
+      expect(m.specs!.length, book.id).toBeGreaterThanOrEqual(3)
+      expect(t.specs, book.id).toHaveLength(m.specs!.length)
+      for (const s of [...m.specs!, ...t.specs!]) expect(s.label && s.value, book.id).toBeTruthy()
+      expect(m.highlight, book.id).toMatch(/^[^。]+。$/)
+      expect(t.highlight, book.id).toMatch(/\.$/)
+      expect(m.formed, book.id).toMatch(/\d{4}/)
+    }
+    // 運河沿用原本的 ID，只換類型，原來的書架仍找得到
+    for (const id of ['panama-canal', 'suez-canal']) {
+      const found = books.filter((b) => b.id === id)
+      expect(found).toHaveLength(1)
+      expect(found[0].categoryIds).toEqual(expect.arrayContaining([`${LANDMARK_COLLECTION}/mega-engineering`, `${LANDMARK_COLLECTION}/engineering`]))
+    }
+    const glyphs = LANDMARK_KINDS.flatMap((k) => KIND_INFO[k].glyph ?? [])
+    expect(new Set(glyphs).size).toBe(2)
+    expect(new Set(LANDMARK_KINDS.map((k) => KIND_INFO[k].color)).size).toBe(LANDMARK_KINDS.length)
+    for (const l of all) expect(l.pin.glyph, l.id).toBe(KIND_INFO[l.kind!].glyph)
+  })
+  it('資訊框的數字：去掉註腳與註解，巢狀樣板完整保留', () => {
+    expect(infobox('{{Short|x}}\n{{Infobox dam\n| h = {{convert|726.4|ft}}<ref name="a">1999</ref> <!-- 5 -->\n}}\ntext 42')).toBe('{{Infobox dam\n| h = {{convert|726.4|ft}} \n}}')
+    expect(infobox('沒有資訊框 42')).toBe('')
   })
   it('世界遺產編號不是官方名錄上的，不會標成已確認', () => {
     for (const b of books) {
@@ -67,7 +95,7 @@ describe('世界景觀資料', () => {
     for (const s of shelves) expect(books.some((b) => b.categoryIds.includes(s)), s).toBe(true)
   })
   it('座標大致落在標示的洲', () => {
-    const box = { asia: [25, -12, 150, 60], europe: [-25, 34, 60, 72], africa: [-20, -36, 52, 38], americas: [-170, -56, -30, 72], oceania: [110, -50, 180, 10] }
+    const box = { asia: [25, -12, 150, 60], europe: [-25, 34, 60, 81], africa: [-20, -36, 52, 38], americas: [-170, -56, -30, 72], oceania: [110, -50, 180, 10] }
     // 這些島嶼位在換日線以東
     for (const l of all.filter((x) => !['kilauea', 'moai', 'haamonga-a-maui', 'taputapuatea', 'bora-bora'].includes(x.id))) {
       const [a, b, c, d] = box[l.continent!], [x, y] = l.coords!
@@ -92,6 +120,8 @@ describe('景觀地圖', () => {
     const r = parseBook({ id: 'mine', slug: 'mine', title: '我的秘境', type: 'landmark', status: 'published', schemaVersion: 1, createdAt: '2026-01-01', updatedAt: '2026-01-01' })
     if (!r.ok) throw new Error(r.errors.join())
     const [l] = toLandmarks([toSummary(r.book, 'custom')])
+    const half = toLandmarks([toSummary({ ...r.book, metadata: { kind: 'science-facility', specs: [{ label: '口徑', value: '' }, { label: '', value: '10 公尺' }] } }, 'custom')])[0]
+    expect([half.kind, half.specs]).toEqual(['science-facility', [{ label: '', value: '10 公尺' }]])
     expect([l.kind, l.coords, l.pin.note]).toEqual([undefined, undefined, ''])
     expect(cluster([l], { k: 1, x: 0, y: 0, w: 1000, h: 600 })).toEqual([])
     expect(motifFor(toSummary(r.book, 'custom'))).toBe('landmark/landform')

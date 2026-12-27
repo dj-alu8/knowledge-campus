@@ -4,15 +4,16 @@ import { tr } from './i18n.ts'
 
 export const LANDMARK_COLLECTION = 'world-landmarks'
 export const NATURAL_KINDS = ['landform', 'volcano', 'water', 'coast', 'karst', 'ecosystem'] as const
-export const CULTURAL_KINDS = ['ancient', 'palace', 'sacred', 'modern', 'engineering'] as const
+export const CULTURAL_KINDS = ['ancient', 'palace', 'sacred', 'modern', 'engineering', 'mega-engineering', 'science-facility'] as const
 export const LANDMARK_KINDS = [...NATURAL_KINDS, ...CULTURAL_KINDS] as const
 export type LandmarkKind = (typeof LANDMARK_KINDS)[number]
 export const isNatural = (k: LandmarkKind | undefined): boolean => (NATURAL_KINDS as readonly unknown[]).includes(k)
 export const LANDMARK_CONTINENTS = ['asia', 'europe', 'africa', 'americas', 'oceania'] as const
 export type LandmarkContinent = (typeof LANDMARK_CONTINENTS)[number]
 
-/** 類型的名稱與地圖標記顏色；名稱與同名書架一致 */
-export const KIND_INFO: Record<LandmarkKind, { name: string; color: string }> = {
+/** 類型的名稱、標記顏色與圖示（24×24 的線條路徑，沒有時畫成圓點）；名稱與同名書架一致。地圖標記、圖例與清單共用 */
+export interface KindInfo { name: string; color: string; glyph?: string }
+export const KIND_INFO: Record<LandmarkKind, KindInfo> = {
   landform: { name: tr('山岳與地形', 'Mountains and landforms'), color: '#8a5a2b' },
   volcano: { name: tr('火山與地熱', 'Volcanoes and hot springs'), color: '#b3371f' },
   water: { name: tr('瀑布、湖泊與冰川', 'Waterfalls, lakes and glaciers'), color: '#1f6f9c' },
@@ -24,6 +25,10 @@ export const KIND_INFO: Record<LandmarkKind, { name: string; color: string }> = 
   sacred: { name: tr('宗教建築', 'Religious buildings'), color: '#a83a68' },
   modern: { name: tr('近現代地標', 'Modern landmarks'), color: '#3b4fa0' },
   engineering: { name: tr('水利與文化地景', 'Waterworks and cultural landscapes'), color: '#356b52' },
+  // 拱橋
+  'mega-engineering': { name: tr('超級工程', 'Mega-engineering'), color: '#b04a00', glyph: 'M2 18h20M4 18a8 11 0 0 1 16 0M9.5 18V9M14.5 18V9' },
+  // 碟形天線
+  'science-facility': { name: tr('科學設施', 'Science facilities'), color: '#5a35b0', glyph: 'M4 10a7.3 7.3 0 0 0 10 10ZM9 15l3-3M17 13a6 6 0 0 0-6-6M21 13A10 10 0 0 0 11 3' },
 }
 
 /** 語言無關的欄位：作者與授權名稱在兩種語言下都保留原文 */
@@ -42,6 +47,9 @@ export const landmarkPhoto = z.strictObject({
 export type LandmarkPhotoData = z.infer<typeof landmarkPhoto>
 
 const short = z.string().max(400).optional()
+/** 編輯到一半時可以留白；沒有數值的規格不顯示 */
+export const landmarkSpec = z.strictObject({ label: z.string().max(60), value: z.string().max(120) })
+export type LandmarkSpec = z.infer<typeof landmarkSpec>
 export const landmarkMetadata = z.looseObject({
   kind: z.enum(LANDMARK_KINDS).optional(),
   continent: z.enum(LANDMARK_CONTINENTS).optional(),
@@ -52,6 +60,10 @@ export const landmarkMetadata = z.looseObject({
   country: short,
   /** 形成或建造的時間，一句話 */
   formed: short,
+  /** 核心規格，例如長度、高度、口徑；依重要程度排列 */
+  specs: z.array(landmarkSpec).max(8).optional(),
+  /** 一句話看點 */
+  highlight: short,
   /** 聯合國教科文組織世界遺產編號 */
   unescoId: z.number().int().positive().optional(),
   importance: z.number().int().min(1).max(3).optional(),

@@ -152,6 +152,9 @@ html:has(.campus-root) { scrollbar-gutter: auto; overflow: hidden; }
 .map-pin-conflict::after { content: ''; position: absolute; inset: -1px; z-index: -1; rotate: 45deg; border: 2px solid #fffaf0; border-radius: 3px; background: var(--tone); box-shadow: 0 1px 3px rgb(0 0 0 / 0.45); }
 .map-pin-place { --tone: #2f5a72; border-radius: 3px; width: 11px; height: 11px; }
 .map-pin-landmark { width: 15px; height: 15px; }
+.map-pin[data-glyph] { width: 22px; height: 22px; border-radius: 6px; }
+.map-pin[data-glyph] svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.map-pin[data-glyph] .map-pin-label { left: 26px; }
 .map-pin-landmark[data-many] { --tone: #3a4a44; }
 .map-pin[data-many] { width: 24px; height: 24px; }
 .map-pin:hover, .map-pin:focus-visible { z-index: 3; filter: brightness(1.15); }

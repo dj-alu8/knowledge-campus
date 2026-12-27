@@ -1,6 +1,6 @@
 /** 世界景觀地圖：依類型、洲與世界遺產篩選，點標記看摘要，再進入書籍。 */
 import { ArrowRight, Landmark as HeritageIcon, List, Map as MapIcon, Search, X } from 'lucide-react'
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { Fragment, useCallback, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { TopBar } from '@/app/Shell'
 import { useTitle } from '@/app/ui'
@@ -16,6 +16,7 @@ import type { Layer } from '@/history/style'
 import { useBaseMap } from '@/history/useHistory'
 import { CrossLinks } from '@/links/CrossLinks'
 import { LayerSwitcher } from './common'
+import { KindMark } from './KindMark'
 import { LandmarkPhoto } from './LandmarkPhoto'
 import { countKinds, filterLandmarks, toLandmarks, type Landmark } from './landmarks'
 import { CONTINENT_BOX, CONTINENTS } from './layers'
@@ -102,7 +103,7 @@ export default function LandmarksPage() {
         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
           {LANDMARK_KINDS.map((k) => {
             const on = kinds.has(k)
-            return <button key={k} type="button" aria-pressed={on} onClick={() => toggle(k)} className={`inline-flex min-h-8 items-center gap-2 rounded-md border px-2 text-left ${on ? 'border-ink bg-sunken font-semibold' : 'border-transparent hover:bg-sunken'}`}><span aria-hidden className="size-3 shrink-0 rounded-full" style={{ background: KIND_INFO[k].color }} />{KIND_INFO[k].name}<span className="tabular-nums text-ink-3">{counts.get(k)}</span></button>
+            return <button key={k} type="button" aria-pressed={on} onClick={() => toggle(k)} className={`inline-flex min-h-8 items-center gap-1.5 rounded-md border px-2 text-left ${on ? 'border-ink bg-sunken font-semibold' : 'border-transparent hover:bg-sunken'}`}><KindMark pin={KIND_INFO[k]} />{KIND_INFO[k].name}<span className="tabular-nums text-ink-3">{counts.get(k)}</span></button>
           })}
         </div>
         <p className="mt-1.5 text-xs text-ink-3">{tr('座標來自 Wikidata，世界遺產編號與 UNESCO 名錄核對過。', 'Coordinates come from Wikidata; World Heritage numbers are checked against the UNESCO list. ')}<Link className="underline underline-offset-4" to={`/library/${LANDMARK_COLLECTION}`}>{tr('到圖書館看整個館藏', 'Browse the whole collection in the library')}</Link></p>
@@ -118,7 +119,7 @@ function Rows({ items, onPick, columns = false }: { items: Landmark[]; onPick(l:
     <ul className={columns ? 'grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3' : 'mt-3'} data-testid="landmark-list">
       {items.map((l) => (
         <li key={l.id} className="flex items-start gap-3 border-b border-line py-3">
-          <span aria-hidden className="mt-1.5 size-3 shrink-0 rounded-full" style={{ background: l.pin.color }} />
+          <KindMark pin={l.pin} className="mt-0.5" />
           <div className="min-w-0 flex-1"><Link to={`/book/${l.slug}`} className="font-semibold underline-offset-4 hover:underline">{l.title}</Link><p className="text-sm text-ink-2">{l.pin.note}</p></div>
           {l.coords && <button type="button" className="btn btn-ghost btn-icon size-9" aria-label={tr(`在地圖上看${l.title}`, `See ${l.title} on the map`)} onClick={() => onPick(l)}><MapIcon size={16} aria-hidden /></button>}
         </li>
@@ -132,11 +133,13 @@ function Detail({ l }: { l: Landmark }) {
     <div>
       <div className="flex gap-4">
         <div className="w-20 shrink-0"><BookCover book={l.book} /></div>
-        <div className="min-w-0"><h2 className="text-2xl leading-tight">{l.title}</h2>{l.englishTitle !== l.title && <p className="mt-0.5 text-sm text-ink-2">{l.englishTitle}</p>}<p className="mt-1.5 text-sm text-ink-2"><span aria-hidden className="mr-2 inline-block size-3 rounded-full align-[-1px]" style={{ background: l.pin.color }} />{l.pin.note}</p></div>
+        <div className="min-w-0"><h2 className="text-2xl leading-tight">{l.title}</h2>{l.englishTitle !== l.title && <p className="mt-0.5 text-sm text-ink-2">{l.englishTitle}</p>}<p className="mt-1.5 text-sm text-ink-2"><KindMark pin={l.pin} className="mr-1.5 align-middle" />{l.pin.note}</p></div>
       </div>
       {l.photo && <LandmarkPhoto key={l.id} photo={l.photo} title={l.title} caption={l.photoCaption} className="mt-4" />}
       <p className="mt-4">{l.summary}</p>
-      <dl className="mt-4 grid grid-cols-[6rem_minmax(0,1fr)] gap-x-3 gap-y-2 text-sm">
+      {l.highlight && <p className="mt-3 text-sm"><span className="font-semibold">{tr('看點', 'Look for')}</span>{tr('：', ': ')}{l.highlight}</p>}
+      <dl className="mt-4 grid grid-cols-[6rem_minmax(0,1fr)] gap-x-3 gap-y-2 text-sm" data-testid="landmark-facts">
+        {l.specs.map((s, i) => <Fragment key={i}><dt className="text-ink-3">{s.label}</dt><dd className="font-semibold">{s.value}</dd></Fragment>)}
         {l.formed && <><dt className="text-ink-3">{isNatural(l.kind) ? tr('形成', 'Formed') : tr('年代', 'Date')}</dt><dd>{l.formed}</dd></>}
         {l.unescoId && <><dt className="text-ink-3">{tr('世界遺產', 'World Heritage')}</dt><dd><a href={`https://whc.unesco.org/en/list/${l.unescoId}`} target="_blank" rel="noreferrer" className="underline underline-offset-4">{tr(`編號 ${l.unescoId}`, `No. ${l.unescoId}`)}</a></dd></>}
       </dl>

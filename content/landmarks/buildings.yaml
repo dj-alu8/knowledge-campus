@@ -575,8 +575,9 @@
   zh: 巴拿馬運河
   en: Panama Canal
   wiki: Panama Canal
-  k: modern
+  k: mega-engineering
   also:
+    - modern
     - engineering
   cont: americas
   cc:
@@ -594,6 +595,11 @@
   L: "The locks need no pumps: lake water fills them by gravity. Ships can be watched at close range from the Miraflores visitor centre."
   n: 美國支持巴拿馬從哥倫比亞獨立以取得運河區，1999 年 12 月 31 日才把運河交還巴拿馬。每次過閘都會消耗大量淡水，因此乾旱時會限制船隻數量。2016 年啟用較大的新船閘。
   N: The United States backed Panama’s separation from Colombia to gain the canal zone and handed the canal over only on 31 December 1999. Every passage uses much fresh water, so traffic is limited in droughts. Larger locks opened in 2016.
+  sp:
+    - [長度, Length, 82 公里, 82 km]
+    - [船隻抬升高度, Ships are lifted, 約 26 公尺, About 26 m]
+    - [原有船閘的閘室, Original lock chambers, 長 320 公尺、寬 33.53 公尺, "320 m long, 33.53 m wide"]
+    - [可通過的最大船隻, Largest ships, 長 366 公尺、寬 49 公尺, "366 m long, 49 m wide"]
   rel:
     related:
       - opening-of-suez-canal

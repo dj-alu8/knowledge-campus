@@ -75,6 +75,18 @@
       "description": "人與土地長期共同造就的景觀。"
     },
     {
+      "id": "world-landmarks/mega-engineering",
+      "name": "超級工程",
+      "englishName": "Mega-engineering",
+      "description": "跨海大橋、長隧道、大壩與運河：規模與難度都創下紀錄的現代工程。"
+    },
+    {
+      "id": "world-landmarks/science-facility",
+      "name": "科學設施",
+      "englishName": "Science Facilities",
+      "description": "對撞機、望遠鏡、發射場與種子庫：為了研究與保存知識而建的場所。"
+    },
+    {
       "id": "world-landmarks/asia",
       "name": "亞洲",
       "englishName": "Asia",
