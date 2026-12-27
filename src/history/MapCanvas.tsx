@@ -148,10 +148,16 @@ export function MapCanvas<T extends MapItem = HistoryEntity>(props: MapCanvasPro
       redraw()
     })
     ro.observe(el)
+    // 標題字型分段下載，下載完成後寬度會改變
+    let fonts = 0
+    const remeasure = () => { clearTimeout(fonts); fonts = window.setTimeout(() => { widths.clear(); redraw() }, 300) }
+    document.fonts.addEventListener('loadingdone', remeasure)
     return () => {
       ro.disconnect()
+      document.fonts.removeEventListener('loadingdone', remeasure)
       sel.on('.zoom', null)
       clearTimeout(settle)
+      clearTimeout(fonts)
       cancelAnimationFrame(frame.current)
       cancelAnimationFrame(flight.current)
       frame.current = 0
@@ -320,6 +326,23 @@ const Pins = memo(function Pins({ ref, clusters, selectedId, onEntity, onCluster
 
 /* ---------- 繪圖 ---------- */
 type Rect = [number, number, number, number]
+
+/** 量測文字是重畫地圖最慢的一步，寬度又和字級成正比：每段文字只以固定字級量一次，再依字級換算 */
+const widths = new Map<string, number>()
+const MEASURE = 100
+/** 文字寬度的下限（以字級為單位）；面積太小、一定放不下的標籤不必量測 */
+const atLeast = (label: string) => { let n = 0; for (const c of label) n += c >= '\u2e80' ? 0.9 : 0.2; return n }
+function textWidth(ctx: CanvasRenderingContext2D, label: string, font: string): number {
+  const size = parseFloat(font.match(/([\d.]+)px/)![1])
+  // 字級依縮放變動，不能當成鍵的一部分
+  const face = font.replace(/[\d.]+px/, `${MEASURE}px`), key = `${face}|${label}`
+  let w = widths.get(key)
+  if (w === undefined) {
+    ctx.font = face
+    widths.set(key, (w = ctx.measureText(label).width))
+  }
+  return (w * size) / MEASURE
+}
 function paint(ctx: CanvasRenderingContext2D, { style = 'modern', history = NO_HISTORY, ...rest }: Omit<MapCanvasProps<any>, 'ref'>, t: ZoomTransform, { w, h }: { w: number; h: number }, hover: { boundary?: Boundary; country?: Country }, detailed: boolean) {
   const dpr = ctx.canvas.width / w || 1
   const s = { ...rest, ...history }
@@ -421,12 +444,12 @@ function paint(ctx: CanvasRenderingContext2D, { style = 'modern', history = NO_H
   const taken: Rect[] = []
   const text = (label: string, wx: number, wy: number, font: string, sizePx: number, color: string, force = false) => {
     const x = t.applyX(wx), y = t.applyY(wy)
-    ctx.font = font
-    const half = ctx.measureText(label).width / 2 + 3
+    const half = textWidth(ctx, label, font) / 2 + 3
     const r: Rect = [x - half, y - sizePx * 0.62, x + half, y + sizePx * 0.62]
     if (r[2] < 0 || r[0] > w || r[3] < 0 || r[1] > h) return
     if (!force && taken.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])) return
     taken.push(r)
+    ctx.font = font
     ctx.lineJoin = 'round'
     ctx.lineWidth = 3.2
     ctx.strokeStyle = p.halo
@@ -438,10 +461,12 @@ function paint(ctx: CanvasRenderingContext2D, { style = 'modern', history = NO_H
   const sans = "'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif"
   for (const b of [...rows].sort((a, c) => Number(strong(c)) - Number(strong(a)) || c.shape.area - a.shape.area)) {
     const room = b.shape.label.w * k
-    const fs = clamp(Math.sqrt(b.shape.area) * k * 0.13, 11, 26)
-    ctx.font = `700 ${fs}px ${display}`
-    if (!strong(b) && ctx.measureText(b.title).width > room * 1.5) continue
-    text(b.title, b.shape.label.x, b.shape.label.y, `700 ${fs}px ${display}`, fs, p.label, strong(b))
+    // 整數字級可以重用已經畫過的字形
+    const fs = Math.round(clamp(Math.sqrt(b.shape.area) * k * 0.13, 11, 26))
+    const font = `700 ${fs}px ${display}`
+    if (!strong(b) && atLeast(b.title) * fs > room * 1.5) continue
+    if (!strong(b) && textWidth(ctx, b.title, font) > room * 1.5) continue
+    text(b.title, b.shape.label.x, b.shape.label.y, font, fs, p.label, strong(b))
   }
   if (layers.has('civilizations')) for (const c of s.civilizations) {
     if (!c.coords) continue

@@ -1,29 +1,43 @@
 import { tr } from '@/core/i18n'
 import { useEffect, useId, useState } from 'react'
-import { useIsDark } from '@/app/settings'
+import { isDark, useIsDark } from '@/app/settings'
+import { explainLoadError } from '@/pwa/client'
+
+class LoadError extends Error {}
+
+async function loadMermaid(dark: boolean) {
+  const { default: mermaid } = await import('mermaid')
+  // strict：標籤文字會被跳脫，並停用點擊事件
+  mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: dark ? 'dark' : 'neutral', fontFamily: 'inherit' })
+  return mermaid
+}
+/** 每種圖表的程式在第一次繪製時才下載；先各畫一次，離線時才畫得出來 */
+export async function prepareMermaid(codes: string[]) {
+  const mermaid = await loadMermaid(isDark())
+  for (const [kind, code] of new Map(codes.map((c) => [c.trim().split(/\s/, 1)[0], c]))) await mermaid.render(`prepare-${kind.replace(/\W/g, '')}`, code).catch(() => document.getElementById(`dprepare-${kind.replace(/\W/g, '')}`)?.remove())
+}
 
 export function Mermaid({ code }: { code: string }) {
   const id = useId().replace(/[^a-z0-9]/gi, '')
   const dark = useIsDark()
-  const [state, setState] = useState<{ svg?: string; error?: string }>({})
+  const [state, setState] = useState<{ svg?: string; error?: string; missing?: boolean }>({})
   useEffect(() => {
     let alive = true
     void (async () => {
       try {
-        const { default: mermaid } = await import('mermaid')
-        // strict：標籤文字會被跳脫，並停用點擊事件
-        mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: dark ? 'dark' : 'neutral', fontFamily: 'inherit' })
+        const mermaid = await loadMermaid(dark).catch((e: unknown) => { throw new LoadError(explainLoadError(e).message) })
         const { svg } = await mermaid.render(`m${id}`, code)
         if (alive) setState({ svg })
       } catch (e) {
         document.getElementById(`dm${id}`)?.remove()
-        if (alive) setState({ error: e instanceof Error ? e.message : String(e) })
+        if (alive) setState({ error: e instanceof Error ? e.message : String(e), missing: e instanceof LoadError })
       }
     })()
     return () => {
       alive = false
     }
   }, [code, dark, id])
+  if (state.error && state.missing) return <div className="rounded-xl bg-sunken p-4 text-sm text-ink-2">{state.error}</div>
   if (state.error) return <div className="rounded-xl bg-coral-soft p-4 text-sm text-coral-ink"><p className="font-semibold">{tr('圖表語法有誤', 'The diagram has a syntax error')}</p><pre className="mt-2 overflow-auto font-mono text-xs">{state.error}</pre></div>
   if (!state.svg) return <div className="panel p-6 text-center text-sm text-ink-3">{tr('繪製圖表中…', 'Drawing the diagram…')}</div>
   return <div role="img" aria-label={tr('圖表', 'Diagram')} className="panel overflow-x-auto p-4 [&>svg]:mx-auto [&>svg]:max-w-full" dangerouslySetInnerHTML={{ __html: state.svg }} />

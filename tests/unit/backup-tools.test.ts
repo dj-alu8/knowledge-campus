@@ -11,7 +11,7 @@ import { CampusDB } from '@/data/db'
 import { buildRepoFiles, isGenerated, missingTargets } from '@/data/repo-export'
 import type { Backup } from '@/data/repository'
 import { countActions, planRestore } from '@/data/restore-plan'
-import { applyOp } from '../../build/account-store'
+import { applyOp } from '@/core/user-ops'
 import { loadContent } from '../../build/content-loader'
 import { algorithmCollection, makeBook } from './fixtures'
 

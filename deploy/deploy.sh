@@ -5,7 +5,8 @@
 set -euo pipefail
 target=$1 host=$2 key=${3:-$HOME/.ssh/id_ed25519}
 cd "$(dirname "$0")/.."
-npx vite build
+# 自架主機使用沒有 # 的網址；分享預覽以第一個主機名稱作為網站網址
+CAMPUS_ROUTER=history CAMPUS_SITE_URL="https://${host%%,*}/" npx vite build
 npx vite build --config server/vite.config.ts
 ssh=(ssh -i "$key" -o IdentitiesOnly=yes -o BatchMode=yes)
 dir=$("${ssh[@]}" "$target" mktemp -d)

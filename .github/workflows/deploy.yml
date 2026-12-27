@@ -19,7 +19,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # 分享預覽需要完整網址；GitHub Pages 維持 Hash 路由。使用自訂網域時改這裡
       - run: npm run check
+        env:
+          CAMPUS_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
       # GitHub 的 ubuntu 執行環境已內建 Chrome
       - run: npm run e2e
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

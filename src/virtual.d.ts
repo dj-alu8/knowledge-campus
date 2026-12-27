@@ -1,3 +1,5 @@
+/** 建置時決定的路由模式，見 build/site.ts */
+declare const __HISTORY_ROUTER__: boolean
 declare module 'virtual:kc/assets' {
   export const assets: { bookId: string; path: string; url: string }[]
 }

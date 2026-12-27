@@ -1,6 +1,6 @@
 /**
  * 合併兩份個人資料：同一筆以較新的為準，其餘保留。
- * 伺服器（build/account-store.ts）與還原備份的預覽共用，兩邊的結果才會一致。
+ * 操作（src/core/user-ops.ts）與還原備份的預覽共用，兩邊的結果才會一致。
  */
 import type { QuizRecord } from './quiz-record.ts'
 

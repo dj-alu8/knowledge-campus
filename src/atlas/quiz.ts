@@ -3,6 +3,7 @@
  * 「猜國家」與「選標誌」只使用外觀確實不同的標誌：如果另一個選項的國家也使用同樣外觀，就不會出現在選項裡。
  */
 import { tr } from '@/core/i18n'
+import { shuffle, type Rng } from '@/core/random'
 import { QUIZ_MODES, QUIZ_MODE_LABELS, type QUIZ_LEVELS, type QuizMode, type SignCategory } from '@/core/traffic'
 import type { Entry, SignEntry, TrafficIndex } from './engine'
 
@@ -24,15 +25,9 @@ export interface Question {
   links: string[]
 }
 export interface QuizFilter { mode?: QuizMode; level?: QuizLevel; country?: string; region?: string; category?: string }
-type Rng = () => number
 
 export const LEVELS_OF: Record<QuizMode, readonly QuizLevel[]> = {
   'sign-meaning': ['beginner', 'intermediate', 'advanced'], 'sign-country': ['intermediate', 'advanced'], 'country-sign': ['beginner', 'intermediate'], 'signal-meaning': ['beginner', 'intermediate'], 'marking-meaning': ['beginner', 'intermediate'], 'similar-signs': ['intermediate', 'advanced'], scenario: ['beginner', 'intermediate', 'advanced'],
-}
-const shuffle = <T,>(list: readonly T[], rng: Rng): T[] => {
-  const a = [...list]
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] }
-  return a
 }
 /** 可以拿來出圖片題：已查證，而且有真正的圖檔（示意圖不能考） */
 export const quotable = (s: SignEntry): boolean => s.verified && !!s.meta.image && !s.meta.illustration

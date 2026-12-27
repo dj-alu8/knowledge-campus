@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { resolve } from 'node:path'
+import type { TLSSocket } from 'node:tls'
 import type { Connect, Plugin } from 'vite'
 import { LoginLimit, sourceOf } from './login-limit.ts'
 import { LibraryStore } from './library-store.ts'
@@ -17,6 +18,8 @@ function cookieOf(req: IncomingMessage) {
   }
   return undefined
 }
+
+const agentOf = (req: IncomingMessage) => (req.headers['user-agent'] ?? '').slice(0, 512)
 
 function send(res: ServerResponse, status: number, body: unknown, cookie?: string) {
   res.statusCode = status
@@ -58,7 +61,9 @@ export interface AccountOptions {
 /** /api/* 的處理器；開發伺服器、vite preview 與正式環境（server/main.ts）共用 */
 export function accountMiddleware(store: AccountStore, { registration = true, secure = false, proxied = false, limit = new LoginLimit() }: AccountOptions = {}): Connect.NextHandleFunction {
   const library = new LibraryStore(store.dir)
-  const sessionCookie = (token: string) => cookie(token, SESSION_DAYS * 86400, secure)
+  /** 正式環境在 Caddy 後面，連線本身沒有加密，由選項指定；本機直接看連線是不是 HTTPS */
+  const isSecure = (req: IncomingMessage) => secure || !!(req.socket as Partial<TLSSocket>).encrypted
+  const sessionCookie = (token: string, req: IncomingMessage) => cookie(token, SESSION_DAYS * 86400, isSecure(req))
   const sourceIp = (req: IncomingMessage) => (proxied && String(req.headers['x-forwarded-for'] ?? '').split(',').at(-1)!.trim()) || req.socket.remoteAddress || ''
   return (req, res, next) => {
     const [path, search] = (req.url ?? '').split('?')
@@ -73,28 +78,29 @@ export function accountMiddleware(store: AccountStore, { registration = true, se
         }
         case 'POST /api/register': {
           if (!registration) throw new AccountError(403, 'closed', '這個網站不開放註冊')
-          const r = await store.register(await readJson(req, SMALL_BODY))
-          return send(res, 200, { user: r.user }, sessionCookie(r.token))
+          const r = await store.register(await readJson(req, SMALL_BODY), agentOf(req))
+          return send(res, 200, { user: r.user }, sessionCookie(r.token, req))
         }
         case 'POST /api/login': {
           const body = await readJson(req, SMALL_BODY)
           const source = sourceOf(sourceIp(req))
           if (!limit.attempt(source)) throw new AccountError(429, 'too-many', '登入失敗太多次，請 15 分鐘後再試')
-          const r = await store.login(body)
+          const r = await store.login(body, agentOf(req))
           limit.clear(source)
-          return send(res, 200, { user: r.user }, sessionCookie(r.token))
+          return send(res, 200, { user: r.user }, sessionCookie(r.token, req))
         }
         case 'POST /api/logout':
           await readJson(req, SMALL_BODY)
           await store.logout(token)
-          return send(res, 200, { ok: true }, cookie('', 0, secure))
+          return send(res, 200, { ok: true }, cookie('', 0, isSecure(req)))
       }
       const me = await store.whoami(token)
       if (!me) throw new AccountError(401, 'signed-out', '登入已失效，請重新登入')
       const query = new URLSearchParams(search)
+      // 另一個分頁可能已換成別的帳號登入；書庫請求必須指明是誰的，才不會把書存進別人的帳號。離線佇列補傳的個人資料也會指明
+      const user = query.get('user')
+      if (user !== me.username && (user !== null || path.startsWith('/api/me/library'))) throw new AccountError(401, 'signed-out', '登入已失效，請重新登入')
       if (path.startsWith('/api/me/library')) {
-        // 另一個分頁可能已換成別的帳號登入；書庫請求必須指明是誰的，才不會把書存進別人的帳號
-        if (query.get('user') !== me.username) throw new AccountError(401, 'signed-out', '登入已失效，請重新登入')
         switch (route) {
           case 'GET /api/me/library':
             return send(res, 200, await library.changes(me.id, Number(query.get('since')) || 0))
@@ -109,6 +115,10 @@ export function accountMiddleware(store: AccountStore, { registration = true, se
           return send(res, 200, await store.getData(me.id))
         case 'GET /api/me/revision':
           return send(res, 200, { revision: (await store.getData(me.id)).revision, library: await library.revision(me.id) })
+        case 'GET /api/me/sessions':
+          return send(res, 200, { sessions: await store.sessions(me.id, token) })
+        case 'POST /api/me/sessions/revoke':
+          return send(res, 200, await store.revoke(me.id, token, await readJson(req, SMALL_BODY)))
         case 'POST /api/me/ops':
           return send(res, 200, await store.apply(me.id, await readJson(req)))
       }

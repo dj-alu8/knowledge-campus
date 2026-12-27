@@ -1,8 +1,9 @@
 import { isChinese, language, subtitle, tr } from '@/core/i18n'
-import { AArrowDown, AArrowUp, Check, ChevronDown, Heart, List, MoveHorizontal, Pencil, Play, Trophy } from 'lucide-react'
+import { AArrowDown, AArrowUp, Check, ChevronDown, Heart, List, MoveHorizontal, Pencil, Play, Share2, Trophy } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { TopBar } from '@/app/Shell'
+import { shareUrl } from '@/app/route'
 import { updateSettings, useSettings } from '@/app/settings'
 import { Dialog, DialogHeader, DifficultyMark, Empty, Loading, ProgressBar, toast, toastError, useTitle } from '@/app/ui'
 import { BookCover } from '@/covers/BookCover'
@@ -15,6 +16,7 @@ import { Markdown } from '@/markdown/Markdown'
 import { References, RelatedBooks } from './BookFooter'
 import { Evidence, Facts, VetNotice } from './Science'
 import { FamilyCard } from './FamilyCard'
+import { keepBook } from './keep-book'
 import { SidePanel, type PanelTab } from './SidePanel'
 
 const VisualizationPlayer = lazy(() => import('@/viz/VisualizationPlayer'))
@@ -24,13 +26,28 @@ const NEXT_WIDTH = { narrow: 'normal', normal: 'wide', wide: 'narrow' } as const
 /** 只有小標、沒有內文的模板章節視為尚未撰寫 */
 const isBlank = (content: string) => !content.replace(/^#{1,6}\s.*$/gm, '').trim()
 
+/** 手機使用系統的分享選單，其他裝置複製連結。自建的書只存在自己的瀏覽器或帳號，沒有可分享的網址 */
+async function share(book: KnowledgeBook) {
+  const url = shareUrl(book.slug)
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    // 使用者關掉選單也會丟出例外，不需要處理
+    return navigator.share({ title: book.title, url }).catch(() => undefined)
+  }
+  try {
+    await navigator.clipboard.writeText(url)
+    toast(tr('已複製這本書的連結', 'Link to this book copied'))
+  } catch {
+    toast(tr(`瀏覽器不允許存取剪貼簿，請手動複製：${url}`, `The browser blocked clipboard access. Copy it by hand: ${url}`), { tone: 'error' })
+  }
+}
+
 export default function ReaderPage() {
   const { bookKey } = useParams()
   const { book, loading, error } = useBook(bookKey)
   useTitle(book?.title ?? '')
   if (loading) return <Loading label={tr('翻開書本…', 'Opening the book…')} />
   if (!book) return (
-    <><TopBar crumbs={[{ label: tr('圖書館', 'Library'), to: '/library' }, { label: tr('找不到書籍', 'Book not found') }]} /><div className="p-6"><Empty title={error ?? tr('找不到這本書', 'Book not found')}>{tr('它可能已被刪除，或連結有誤。', 'It may have been deleted, or the link is wrong.')}<p className="mt-3"><Link className="underline" to="/library">{tr('回到圖書館', 'Back to the library')}</Link></p></Empty></div></>
+    <><TopBar crumbs={[{ label: tr('圖書館', 'Library'), to: '/library' }, { label: error ? tr('無法開啟', 'Could not open') : tr('找不到書籍', 'Book not found') }]} /><div className="p-6"><Empty title={error ?? tr('找不到這本書', 'Book not found')}>{!error && tr('它可能已被刪除，或連結有誤。', 'It may have been deleted, or the link is wrong.')}<p className="mt-3"><Link className="underline" to="/library">{tr('回到圖書館', 'Back to the library')}</Link></p></Empty></div></>
   )
   return <Reader key={book.id} book={book} />
 }
@@ -62,6 +79,7 @@ function Reader({ book }: { book: KnowledgeBook }) {
   }, [target, jump])
 
   const ids = useMemo(() => book.chapters.map((c) => c.id), [book])
+  useEffect(() => void keepBook(book), [book])
   const setRead = useCallback((id: string, read: boolean) => {
     void user.updateProgress(book.id, (p: Progress) => {
       const set = new Set(p.readChapterIds)
@@ -96,7 +114,8 @@ function Reader({ book }: { book: KnowledgeBook }) {
 
   // 英文介面遇到中文內容、或中文介面遇到自己改寫過的英文內容時說明原因
   const body = book.chapters.map((c) => c.content).join('')
-  const wrongLanguage = body.trim() !== '' && (language === 'en' ? isChinese(body) : bookById.get(book.id)?.origin === 'override' && !isChinese(body))
+  const origin = bookById.get(book.id)?.origin ?? 'custom'
+  const wrongLanguage = body.trim() !== '' && (language === 'en' ? isChinese(body) : origin === 'override' && !isChinese(body))
   const complete = () => void user.updateProgress(book.id, (p) => ({ ...p, readChapterIds: ids, completedAt: new Date().toISOString() })).then(() => toast(tr(`讀完《${book.title}》了，校園裡的樹又長高了一點。`, `You finished “${book.title}”. The trees on campus grew a little taller.`)), toastError)
   const panel = <SidePanel book={book} progress={progress} current={current} tab={tab} onTab={setTab} onJump={jump} />
   const allOpen = ids.every((id) => open.has(id))
@@ -108,6 +127,7 @@ function Reader({ book }: { book: KnowledgeBook }) {
         <button type="button" className="btn btn-ghost btn-icon hidden sm:inline-flex" aria-label={tr('放大文字', 'Larger text')} disabled={settings.fontSize >= 24} onClick={() => updateSettings({ fontSize: settings.fontSize + 1 })}><AArrowUp size={19} /></button>
         <button type="button" className="btn btn-ghost btn-icon hidden md:inline-flex" aria-label={tr('切換閱讀寬度', 'Change reading width')} title={tr('閱讀寬度', 'Reading width')} onClick={() => updateSettings({ readerWidth: NEXT_WIDTH[settings.readerWidth] })}><MoveHorizontal size={18} /></button>
         <button type="button" className="btn btn-ghost btn-icon" aria-label={favorite ? tr('取消收藏', 'Remove from favorites') : tr('收藏', 'Add to favorites')} aria-pressed={favorite} onClick={() => void user.toggleFavorite(book.id).catch(toastError)}><Heart size={18} fill={favorite ? 'currentColor' : 'none'} /></button>
+        {origin !== 'custom' && <button type="button" className="btn btn-ghost btn-icon" aria-label={tr('分享這本書', 'Share this book')} title={tr('分享', 'Share')} onClick={() => void share(book)}><Share2 size={17} /></button>}
         <Link to={`/studio/edit/${book.id}`} className="btn btn-ghost btn-icon hidden sm:inline-flex" aria-label={tr('編輯這本書', 'Edit this book')}><Pencil size={17} /></Link>
         <button type="button" className="btn xl:hidden" onClick={() => setPanelOpen(true)}><List size={17} /><span className="hidden sm:inline">{tr('目錄與筆記', 'Contents and notes')}</span><span className="sr-only sm:hidden">{tr('目錄與筆記', 'Contents and notes')}</span></button>
       </TopBar>

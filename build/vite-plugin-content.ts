@@ -17,7 +17,7 @@ const packed = (b: KnowledgeBook) => !!structuredFamily(b.type)
  * virtual:kc/traffic           交通圖鑑的國家、標誌語意與全球資料
  * virtual:kc/<zh|en>/fulltext  全文搜尋索引，第一次搜尋時才載入
  */
-export function knowledgeContent(): Plugin {
+export function knowledgeContent(): Plugin & { api: { content(): LoadedContent } } {
   let root = process.cwd()
   let content: LoadedContent | null = null
 
@@ -27,6 +27,8 @@ export function knowledgeContent(): Plugin {
 
   return {
     name: 'knowledge-content',
+    /** 供其他建置外掛使用同一份內容 */
+    api: { content: () => content ?? load() },
     configResolved(config) {
       root = config.root
     },

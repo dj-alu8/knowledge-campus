@@ -19,14 +19,22 @@
 | 層 | 位置 | 責任 |
 | --- | --- | --- |
 | 校園 | `src/campus/` | 場景、鏡頭、`buildings.ts` 建築登記處。只認識路由，不碰內容格式 |
-| 應用 | `src/library`、`reader`、`studio`、`study`、`search`、`cats`、`viz`、`history`、`atlas` | 透過 `useStore()` 與 repository 介面存取資料 |
+| 應用 | `src/library`、`reader`、`studio`、`study`、`search`、`cats`、`viz`、`history`、`atlas`、`quiz` | 透過 `useStore()` 與 repository 介面存取資料 |
 | 資料 | `src/core`、`src/data`、`content/`、`build/` | schema、遷移、內建內容、IndexedDB |
 
 `src/data/repository.ts` 是資料層的契約。換成後端時只需提供新的實作，UI 不應直接 import Dexie。
 
 本機帳號：`build/vite-plugin-accounts.ts` 讓 `vite` 與 `vite preview` 提供 `/api/*`，資料由 `build/account-store.ts` 寫入 `.campus-accounts/`（可用 `CAMPUS_ACCOUNTS_DIR` 指定，e2e 用暫存資料夾）。`src/data/index.ts` 在啟動時查詢登入狀態：已登入時個人資料改用 `RemoteUserDataRepository`，否則用 Dexie。靜態網站沒有 API，自動維持訪客模式。登入、登出會重新載入頁面。
 
-書籍同步：登入時每個帳號使用自己的 IndexedDB（`accountDb()`），訪客沿用原本的資料庫，兩者不混用。`src/data/library-sync.ts` 把自建書、覆寫、館藏設定與刪除紀錄同步到 `build/library-store.ts`（`library/<帳號>/`，每筆一個檔案）；單筆格式與上限在 `src/core/library-item.ts`，瀏覽器與伺服器共用。衝突以伺服器版本號判斷，較新的保留原 ID、另一份存成衝突副本，不可改成直接覆蓋。草稿不同步。只有登入時才動態載入同步程式，靜態網站不可多送任何請求。
+書籍同步：登入時每個帳號使用自己的 IndexedDB（`accountDb()`），訪客沿用原本的資料庫，兩者不混用。`src/data/library-sync.ts` 把自建書、覆寫、館藏設定與刪除紀錄同步到 `build/library-store.ts`（`library/<帳號>/`，每筆一個檔案）；單筆格式與上限在 `src/core/library-item.ts`，瀏覽器與伺服器共用。衝突以伺服器版本號判斷，較新的保留原 ID、另一份存成衝突副本，不可改成直接覆蓋。草稿不同步。只有登入時才動態載入同步程式，靜態網站不可多送任何 API 請求。
+
+個人資料的操作：格式與套用方式在 `src/core/user-ops.ts`，伺服器與瀏覽器共用。登入時 `RemoteUserDataRepository` 先把操作寫進帳號資料庫的 `outbox` 再送出，離線時留著補傳；每筆有 `opId`，伺服器據此去除重複。新增操作時要能重複套用，並用 `at` 避免舊操作蓋掉之後的修改。連不上伺服器時，`loadAccount()` 沿用上次登入的帳號。
+
+離線（PWA）：`src/pwa/worker.ts` 是 Service Worker 的規則，`build/vite-plugin-pwa.ts` 在建置時列出所有檔案並產生 `sw.js`，頁面這一側在 `src/pwa/client.ts`。只處理清單裡的檔案與頁面網址（history 模式交給 `index.html`），`api/*` 永遠不可快取。路徑一律相對，快取名稱要帶網站路徑。只在正式建置註冊，開發模式沒有。
+
+登入裝置：session 的裝置資訊由 `src/core/device.ts` 從 User-Agent 推得，只存推得的名稱，不存原文與 IP；登入憑證與雜湊不可傳給瀏覽器。session 新增欄位時一律選填，既有登入必須繼續有效。區域網路 HTTPS 在 `build/local-https.ts`（`--mode https`），連線是 HTTPS 時 cookie 自動加上 `Secure`。
+
+路由模式：`build/site.ts` 讀取 `CAMPUS_ROUTER`（`hash` 預設、`history`）與 `CAMPUS_SITE_URL`。程式一律經過 `src/app/route.ts`，不要直接讀 `location.hash` 或 `pathname`；網站內的檔案與 API 以 `import.meta.env.BASE_URL` 開頭，不可用相對於頁面的路徑。兩種模式都要能用，history 模式由 `history-mode.spec.ts` 測試。分享預覽由 `build/vite-plugin-share.ts` 產生 `book/<slug>.html`，寫入的文字一律跳脫，不列入離線清單。
 
 自架主機：`server/main.ts` 是正式環境的帳號伺服器與管理指令，與本機共用 `accountMiddleware`，差別只在選項（不開放註冊、`Secure` cookie、信任 Caddy 的 `X-Forwarded-For`）；登入次數限制在 `build/login-limit.ts`。`deploy/deploy.sh` 建置並部署。主機 IP、網址與金鑰一律由參數提供，不寫進 repo。
 
@@ -72,17 +80,20 @@
 - **遺傳規則**：`src/cats/genetics.ts` 是唯一來源，模擬器、外觀產生器與示範外掛都由它推得；修改後補 `cat-genetics.test.ts`。
 - **貓咪插圖**：書中的 `cat-figure` 區塊（`src/markdown/CatFigures.tsx`），外觀只能用 `FIGURE_LOOKS` 白名單；新增外觀加在 `src/cats/look.ts`，不要改 `LOOKS`（會改變既有封面）。
 - **世界歷史博物館**：`src/history/`。歷史資料就是書，時間與空間放在 `metadata`（`src/core/history.ts` 定義格式）；內建資料寫在 `content/history/*.yaml`，由 `build/history-content.ts` 產生中英文書籍，格式見 `CONTENT_GUIDE.md`「歷史資料」。時間查詢一律經過 `engine.ts` 的 `HistoryIndex`。
-- **歷史疆界**：`scripts/history/` 離線產生 `public/history/`（流程：`download` → `build-boundaries` → `build-names` → `build-base` → `relief.py`；下載快取在 `.geo-cache/`）。疆界只能是有來源的年份版本，不得內插，也不得用現代國界代替。
+- **歷史疆界**：`scripts/history/` 離線產生 `public/history/`（流程：`download` → `build-boundaries` → `build-names` → `build-base` → `relief.py`；下載快取在 `.geo-cache/`）。疆界只能是有來源的年份版本，不得內插，也不得用現代國界代替。載入策略在 `src/history/boundaries.ts`，解碼在 Worker（`boundary-worker.ts`，不支援時由 `decoder.ts` 在主執行緒執行同一段）；Worker 會用到的程式只能依賴 `shape.ts` 這類不碰頁面環境的模組，檔名以 `-worker.ts` 結尾才會列入離線外殼。
 - **知識地圖圖層**：`src/atlas/layers.ts` 的 `ATLAS_LAYERS`。主題式圖層提供主題、圖例、面板與比較設定，地圖本身（`src/history/MapCanvas.tsx`）共用，歷史專用的內容放在 `history` 屬性。
 - **交通資料**：也是書，欄位在 `metadata`（`src/core/traffic.ts`）；內建資料寫在 `content/traffic/`，由 `build/traffic-content.ts` 產生中英文書籍，格式見 `CONTENT_GUIDE.md`「交通資料」。查詢一律經過 `src/atlas/engine.ts` 的 `TrafficIndex`。沒有官方來源的一律 `pending`，不得猜測；各州或省不同的規則不寫成全國規則。
 - **世界景觀**：也是書（類型 `landmark`），欄位在 `metadata`（`src/core/landmark.ts`）；內建資料寫在 `content/landmarks/`，由 `build/landmark-content.ts` 產生中英文書籍，格式見 `CONTENT_GUIDE.md`「景觀景點」。修改後執行 `node scripts/landmarks/verify.mjs`。照片在 `scripts/landmarks/photo-picks.json` 選，由 `photos.mjs` 下載並記錄授權；只用確認過地點的自由授權照片。地圖在 `src/atlas/LandmarksPage.tsx`；其他圖層要在地圖上放標記時，提供符合 `MapItem`（`src/history/markers.ts`）的資料與 `pin`。
 - **Commons 下載**：腳本共用 `scripts/lib/commons.ts`（重試、檔案資訊、授權判斷）；下載間隔由各腳本決定，不要調快。
 - **標誌圖檔**：只能由 `scripts/traffic/download.mjs` 下載到 `public/traffic/signs/`，並在 `assets.json` 留下作者與授權；自繪的圖一律標示「示意圖」。不要調快下載間隔。
 - **測驗題**：`src/atlas/quiz.ts` 由已查證的資料自動出題；作答紀錄存在使用者資料的 `quiz`。
+- **知識小測驗**：`src/quiz/`。題庫與抽題在 `decks.ts`，新題型加進 `DECKS` 並使用新的代碼前綴；代碼一旦使用就不可更改，錯題集靠它找回題目。配對題以 `groups` 避免同一組出現兩個合理答案。疆界題只用資料集原有的年份版本。
+- **離線可讀的內容**：書籍新增圖片欄位或延後載入的元件時，在 `src/reader/keep-book.ts` 一併保存。
+- **應用程式圖示**：由 `public/favicon.svg` 產生，修改後執行 `node scripts/pwa/icons.mjs`。
 - **Linux 核心書籍**：`linux-*` 固定在 v7.4（`linux-cfs` 為 v6.5），連結與摘錄必須能以 `scripts/linux/verify-source.mjs` 對照原始碼，格式見 `CONTENT_GUIDE.md`「Linux 核心原始碼」。
 - **互動實驗室**：`/laboratory` 自動列出所有動畫外掛，依使用它的書所在的館藏與書架分類（`src/viz/catalog.ts`，以書的第一個 `categoryIds` 為準），不另外維護分類。
 - **封面圖樣**：`src/covers/generate.ts` 的 `MOTIFS`，只能使用傳入的亂數，結果必須固定。
 
 ## 完成前
 
-`npm run check`，再執行 `npm run e2e`。同一專案已有 `vite preview` 在執行時，e2e 的伺服器無法啟動，請先關閉。`tests/e2e` 中檔名含 `mobile` 的測試以手機環境執行。
+`npm run check`，再執行 `npm run e2e`。同一專案已有 `vite preview` 在執行時，e2e 的伺服器無法啟動，請先關閉。`tests/e2e` 中檔名含 `mobile` 的測試以手機環境執行。e2e 預設封鎖 Service Worker（否則 `page.route` 攔不到請求），離線功能在 `pwa.spec.ts` 測試。

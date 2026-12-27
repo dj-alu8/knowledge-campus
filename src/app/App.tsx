@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router'
+import { UpdateToast } from './OfflineStatus'
 import { SearchPalette } from './SearchPalette'
+import { currentRoute } from './route'
 import { Shell } from './Shell'
 import { Feedback, Loading } from './ui'
 
@@ -22,6 +24,7 @@ const TrafficComparePage = lazy(() => import('@/atlas/ComparePage'))
 const TrafficSourcesPage = lazy(() => import('@/atlas/SourcesPage'))
 const LandmarksPage = lazy(() => import('@/atlas/LandmarksPage'))
 const ArenaPage = lazy(() => import('@/atlas/ArenaPage'))
+const QuizPage = lazy(() => import('@/quiz/QuizPage'))
 const StudyPage = lazy(() => import('@/study/StudyPage'))
 const HistoryPage = lazy(() => import('@/study/HistoryPage'))
 const AccountPage = lazy(() => import('@/study/AccountPage'))
@@ -34,7 +37,7 @@ const TagsPage = lazy(() => import('@/studio/TagsPage'))
 const TrashPage = lazy(() => import('@/studio/TrashPage'))
 const DataPage = lazy(() => import('@/studio/DataPage'))
 
-const currentPath = () => window.location.hash.split('?')[0]
+const currentPath = () => currentRoute().split('?')[0]
 
 export function App() {
   /** 搜尋面板開啟時所在的網址；null 表示未開啟 */
@@ -81,6 +84,7 @@ export function App() {
             <Route path="atlas/sources" element={<TrafficSourcesPage />} />
             <Route path="atlas/landmarks" element={<LandmarksPage />} />
             <Route path="arena" element={<ArenaPage />} />
+            <Route path="quiz" element={<QuizPage />} />
             <Route path="study" element={<StudyPage />} />
             <Route path="history" element={<HistoryPage />} />
             <Route path="account" element={<AccountPage />} />
@@ -98,6 +102,7 @@ export function App() {
       </Suspense>
       {searching !== null && <SearchPalette onClose={() => setSearching(null)} />}
       <Feedback />
+      <UpdateToast />
     </>
   )
 }

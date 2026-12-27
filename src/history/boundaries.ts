@@ -1,14 +1,14 @@
 /**
  * 歷史疆界的載入與查詢。
- * 資料依年代切塊，只載入目前年份所在的一塊；同一塊之內移動時間只重新篩選，不重新下載或重算幾何。
+ * 資料依年代切塊，先載入目前年份所在的一塊，再預載前後各一塊；同一塊之內移動時間只重新篩選，不重新下載或重算幾何。
+ * 解析、解碼與投影在 Worker 進行（decoder.ts）。
  * 所有疆界都是資料集原本的版本，不在年份之間做任何內插。
  */
-import { feature } from 'topojson-client'
-import type { GeometryCollection, GeometryObject, Topology } from 'topojson-specification'
 import { toAstronomical } from '@/core/history'
 import { language } from '@/core/i18n'
 import type { HistoryEntity } from './engine'
-import { contains, historyUrl, makeShape, toPolygons, type Shape } from './geo'
+import { decode } from './decoder'
+import { contains, historyUrl, makeShape, shapeAt, toPolygons, type Shape } from './geo'
 
 export interface BoundaryName { index: number; key: string; title: string; from: number; to: number; composite: boolean }
 export interface Boundary {
@@ -26,20 +26,21 @@ export interface Boundary {
   book?: HistoryEntity
   readonly shape: Shape
 }
-interface Row { i: number; a: number; b: number; m?: number[] }
-interface Chunk { from: number; to: number; rows: Boundary[] }
+/** 載入中或已載入的一塊；waiting 是還在等它的查詢數 */
+interface Entry { rows: Promise<Boundary[]>; abort: AbortController; waiting: number; keep: boolean; done: boolean }
 interface IndexFile { chunks: { file: string; from: number; to: number }[]; names: { n: string; z?: string; a?: number; b?: number }[] }
 
 /** 資料集的年份：負數為西元前；少數列以 0 結尾，視為西元前 1 年 */
 export const datasetYear = (y: number): number => (y === 0 ? 0 : toAstronomical(y))
 const bare = (n: string) => n.replace(/^\((.*)\)$/, '$1')
 
-const KEEP = 4
+/** 保留最近用過的幾塊；前後預載之外，還能往回拖幾個年代而不必重新下載 */
+const KEEP = 8
 
 export class BoundaryStore {
   names: BoundaryName[] = []
   private files: { file: string; from: number; to: number }[] = []
-  private chunks = new Map<string, Promise<Chunk>>()
+  private chunks = new Map<string, Entry>()
   private ready: Promise<void> | null = null
 
   init(): Promise<void> {
@@ -62,48 +63,68 @@ export class BoundaryStore {
   /** 資料涵蓋的年份 */
   get extent(): [number, number] { return this.files.length ? [this.files[0].from, this.files.at(-1)!.to] : [0, 0] }
 
-  private chunkFor(year: number): Promise<Chunk> | null {
-    const f = this.files.find((c) => year >= c.from && year <= c.to)
-    if (!f) return null
-    let p = this.chunks.get(f.file)
-    if (p) this.chunks.delete(f.file)
+  private fileAt(year: number): number { return this.files.findIndex((c) => year >= c.from && year <= c.to) }
+
+  /** 取得一塊；keep 表示就算沒有人在等也要載完（預載） */
+  private chunk(n: number, keep: boolean): Entry {
+    const f = this.files[n]
+    let e = this.chunks.get(f.file)
+    if (e) this.chunks.delete(f.file)
     else {
-      p = this.load(f).catch((e) => {
-        this.chunks.delete(f.file)
-        throw e
-      })
+      const abort = new AbortController()
+      const mine: Entry = e = { rows: this.load(f, abort.signal), abort, waiting: 0, keep: false, done: false }
+      mine.rows.then(() => { mine.done = true }, () => { if (this.chunks.get(f.file) === mine) this.chunks.delete(f.file) })
     }
-    this.chunks.set(f.file, p)
-    while (this.chunks.size > KEEP) this.chunks.delete(this.chunks.keys().next().value!)
-    return p
+    e.keep ||= keep
+    this.chunks.set(f.file, e)
+    for (const [file, old] of this.chunks) {
+      if (this.chunks.size <= KEEP) break
+      if (old.done) this.chunks.delete(file)
+    }
+    return e
   }
 
-  private async load(f: { file: string; from: number; to: number }): Promise<Chunk> {
-    const res = await fetch(historyUrl(`boundaries/${f.file}`))
+  private async load(f: { file: string }, signal: AbortSignal): Promise<Boundary[]> {
+    const res = await fetch(historyUrl(`boundaries/${f.file}`), { signal })
     if (!res.ok) throw new Error(`${f.file} ${res.status}`)
-    const topology = (await res.json()) as Topology<{ p: GeometryCollection<Row> }>
-    const rows = topology.objects.p.geometries.map((g, n): Boundary => {
-      const { i, a, b, m } = g.properties as Row
+    const { rows, packed } = await decode(await res.arrayBuffer())
+    return rows.map(({ i, a, b, m }, n): Boundary => {
       const name = this.names[i]
-      // 幾何在第一次畫出來時才解碼
-      let shape: Shape | null = null
-      return {
-        id: `${f.file}#${n}`, key: name.key, title: name.title, from: datasetYear(a), to: datasetYear(b), composite: name.composite, parents: (m ?? []).map((x) => this.names[x].key),
-        get shape() { return (shape ??= makeShape(toPolygons((feature(topology, g as GeometryObject<Row>) as { geometry: unknown }).geometry as never))) },
-      }
+      return { id: `${f.file}#${n}`, key: name.key, title: name.title, from: datasetYear(a), to: datasetYear(b), composite: name.composite, parents: (m ?? []).map((x) => this.names[x].key), shape: shapeAt(packed, n) }
     })
-    return { from: f.from, to: f.to, rows }
   }
 
-  /** 該年份有效的疆界版本；資料未涵蓋時回傳空陣列 */
-  async at(year: number): Promise<Boundary[]> {
+  /**
+   * 該年份有效的疆界版本；資料未涵蓋時回傳空陣列。
+   * signal 中止代表不再需要這一年：如果那一塊還沒載完，也沒有別人在等，就停止下載（快速拖曳時間軸時）。
+   */
+  async at(year: number, signal?: AbortSignal): Promise<Boundary[]> {
     await this.init()
-    const chunk = await this.chunkFor(year)
-    return chunk ? chunk.rows.filter((r) => r.from <= year && r.to >= year) : []
+    signal?.throwIfAborted()
+    const n = this.fileAt(year)
+    if (n < 0) return []
+    const e = this.chunk(n, !signal)
+    e.waiting++
+    // 稍等再判斷，換到同一塊的另一年時不必重新下載
+    const leave = () => setTimeout(() => { if (!--e.waiting && !e.keep && !e.done) this.drop(e) })
+    signal?.addEventListener('abort', leave, { once: true })
+    const rows = await e.rows
+    return rows.filter((r) => r.from <= year && r.to >= year)
   }
-  /** 播放時預先載入下一塊 */
-  prefetch(year: number): void {
-    void this.init().then(() => this.chunkFor(year)).catch(() => undefined)
+  private drop(e: Entry): void {
+    for (const [file, x] of this.chunks) if (x === e) this.chunks.delete(file)
+    e.abort.abort()
+  }
+
+  /** 預先載入前後相鄰的年代，拖曳或播放到交界時不必等待 */
+  prefetchAround(year: number): void {
+    void this.init().then(() => {
+      const n = this.fileAt(year)
+      if (n < 0) return
+      for (const i of [n + 1, n - 1]) if (this.files[i]) this.chunk(i, true)
+      // 目前這一塊最近用過，最後才淘汰
+      this.chunk(n, false)
+    }).catch(() => undefined)
   }
 }
 export const boundaryStore = new BoundaryStore()

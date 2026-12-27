@@ -1,10 +1,9 @@
-import { locale, plural, tr } from '@/core/i18n'
+import { plural, tr } from '@/core/i18n'
 import { Link } from 'react-router'
 import { TopBar } from '@/app/Shell'
-import { Empty, formatDate, ProgressBar, useTitle } from '@/app/ui'
+import { Empty, formatDate, formatDateTime, ProgressBar, useTitle } from '@/app/ui'
 import { useStore } from '@/data/store'
 
-const dateTime = (iso: string) => new Date(iso).toLocaleString(locale, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
 
 /** 讀書紀錄：每本打開過的書、何時開始、最近一次讀到哪一章 */
 export default function HistoryPage() {
@@ -35,7 +34,7 @@ export default function HistoryPage() {
                 <div className="min-w-0">
                   <Link to={`/book/${book.slug}${chapter ? `?chapter=${chapter.id}` : ''}`} className="font-display text-lg font-bold hover:underline">{book.title}</Link>
                   <p className="text-sm text-ink-2">{chapter ? tr(`最近讀到「${chapter.title}」`, `Last read: “${chapter.title}”`) : tr('尚未讀到任何章節', 'No chapter read yet')}</p>
-                  <p className="mt-1 text-sm text-ink-3">{tr('開始於 ', 'Started ')}{formatDate(p.startedAt)}{tr('，最近一次在 ', ', last read ')}<time dateTime={p.updatedAt}>{dateTime(p.updatedAt)}</time>{p.completedAt && tr(`，${formatDate(p.completedAt)} 讀完`, `, finished ${formatDate(p.completedAt)}`)}</p>
+                  <p className="mt-1 text-sm text-ink-3">{tr('開始於 ', 'Started ')}{formatDate(p.startedAt)}{tr('，最近一次在 ', ', last read ')}<time dateTime={p.updatedAt}>{formatDateTime(p.updatedAt)}</time>{p.completedAt && tr(`，${formatDate(p.completedAt)} 讀完`, `, finished ${formatDate(p.completedAt)}`)}</p>
                 </div>
                 <div className="flex items-center gap-3 text-sm text-ink-2 sm:flex-col sm:items-stretch sm:justify-center">
                   <ProgressBar value={progressOf(book.id)} className="flex-1 sm:flex-none" />

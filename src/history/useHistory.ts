@@ -32,12 +32,17 @@ const NONE: Boundary[] = []
 export function useBoundaries(index: HistoryIndex, year: number): { rows: Boundary[]; ready: number | null; error: string | null } {
   const [state, setState] = useState<{ rows: Boundary[]; ready: number | null; error: string | null }>({ rows: NONE, ready: null, error: null })
   useEffect(() => {
-    let alive = true
-    boundaryStore.at(year).then(
-      (rows) => alive && setState((s) => (s.ready !== null && same(s.rows, rows) ? { ...s, ready: year, error: null } : { rows, ready: year, error: null })),
-      (e: unknown) => alive && setState({ rows: NONE, ready: year, error: String(e) }),
+    const leave = new AbortController()
+    boundaryStore.at(year, leave.signal).then(
+      (rows) => {
+        if (leave.signal.aborted) return
+        setState((s) => (s.ready !== null && same(s.rows, rows) ? { ...s, ready: year, error: null } : { rows, ready: year, error: null }))
+        // 使用者開啟省流量模式時不預載
+        if (!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData) boundaryStore.prefetchAround(year)
+      },
+      (e: unknown) => { if (!leave.signal.aborted) setState({ rows: NONE, ready: year, error: String(e) }) },
     )
-    return () => { alive = false }
+    return () => leave.abort()
   }, [year])
   const own = useMemo(() => index.getBoundariesAtYear(year).flatMap((e) => bookBoundary(e) ?? []), [index, year])
   return useMemo(() => (own.length ? { ...state, rows: [...state.rows, ...own] } : state), [state, own])

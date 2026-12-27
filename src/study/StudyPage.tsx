@@ -1,4 +1,5 @@
 import { tr, plural } from '@/core/i18n'
+import { ChevronRight, Dices } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { TopBar } from '@/app/Shell'
@@ -20,6 +21,7 @@ export default function StudyPage() {
   const notes = [...userData.notes].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).filter((n) => bookById.has(n.bookId))
   const marks = userData.bookmarks.filter((b) => bookById.has(b.bookId))
   const last = reading[0]
+  const missed = userData.quiz.filter((q) => q.wrong).length
   const lastId = userData.progress.find((p) => p.bookId === last?.id)?.lastChapterId
   const lastChapter = last?.outline.find((c) => c.id === lastId)
   const preview = open ? bookById.get(open) : undefined
@@ -40,6 +42,7 @@ export default function StudyPage() {
             <span className="min-w-0 flex-1"><span className="text-sm text-moss-ink">{tr('接著讀', 'Up next')}</span><span className="block font-display text-2xl font-bold">{last.title}</span>{lastChapter && <span className="block text-ink-2">{tr('上次停在「', 'You stopped at “')}{lastChapter.title}{tr('」', '”')}</span>}<span className="mt-3 flex items-center gap-3 text-sm text-ink-2"><ProgressBar value={progressOf(last.id)} className="max-w-xs flex-1 bg-surface!" />{Math.round(progressOf(last.id) * 100)}%</span></span>
           </Link>
         ) : <div className="mt-6"><Empty title={done.length ? tr('目前沒有進行中的書', 'Nothing in progress right now') : tr('書桌還是空的', 'The desk is still empty')}><Link className="underline" to="/library">{tr('到圖書館挑一本', 'Pick one from the library')}</Link></Empty></div>}
+        <Link to="/quiz" className="panel mt-4 flex items-center gap-4 p-4 hover:shadow-lift"><Dices size={22} aria-hidden className="shrink-0 text-moss-ink" /><span className="flex-1"><span className="block font-semibold">{tr('知識小測驗', 'Quick Quiz')}</span><span className="text-sm text-ink-2">{missed ? tr(`有 ${missed} 題答錯過，可以再試一次。`, `${plural(missed, 'missed question')} to try again.`) : tr('用標誌、行車方向、世界遺產與歷史疆界複習幾分鐘。', 'A few minutes of recall on road signs, driving sides, World Heritage and historical borders.')}</span></span><ChevronRight size={18} aria-hidden /></Link>
         {shelf(tr('正在閱讀', 'Reading now'), reading)}{shelf(tr('收藏', 'Favorites'), favorites)}{shelf(tr('已讀完', 'Finished'), done)}
         <div className="mt-10 grid gap-10 lg:grid-cols-[1.6fr_1fr]">
           <section><h2 className="text-xl">{tr('筆記', 'Notes')}</h2>

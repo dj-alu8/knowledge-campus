@@ -1,7 +1,7 @@
 import { locale, tr, plural } from '@/core/i18n'
 import { CloudAlert, CloudCheck, CloudOff, RefreshCw } from 'lucide-react'
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import type { SyncIssue, SyncState } from '@/data/library-sync'
 import type { GuestSummary } from '@/data/index'
 import { useStore } from '@/data/store'
@@ -44,15 +44,16 @@ export function SyncStatus() {
 export function SyncNotices() {
   const { scope, guestData } = useStore()
   const s = useSync()
+  const navigate = useNavigate()
   const [seen, setSeen] = useState(0)
   const count = s?.conflicts.length ?? 0
   useEffect(() => {
     if (count > seen) {
       setSeen(count)
       const c = s!.conflicts.at(-1)!
-      toast(tr(`《${c.title}》在兩台裝置上都改過，較舊的版本已存成衝突副本`, `“${c.title}” was edited on two devices. The older version was kept as a conflict copy`), { action: { label: tr('查看', 'View'), run: () => { location.hash = `#/studio/edit/${c.id}` } } })
+      toast(tr(`《${c.title}》在兩台裝置上都改過，較舊的版本已存成衝突副本`, `“${c.title}” was edited on two devices. The older version was kept as a conflict copy`), { action: { label: tr('查看', 'View'), run: () => { void navigate(`/studio/edit/${c.id}`) } } })
     }
-  }, [count, seen, s])
+  }, [count, seen, s, navigate])
   return guestData ? <GuestBooks key={scope} /> : null
 }
 

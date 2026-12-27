@@ -3,6 +3,7 @@ import { FileUp } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { toast, toastError } from '@/app/ui'
+import { stillAt } from '@/app/url'
 import { TYPE_LABELS } from '@/core/labels'
 import type { ImportResolution } from '@/data/repository'
 import { useStore } from '@/data/store'
@@ -14,7 +15,7 @@ import { StudioLayout } from './StudioLayout'
 const RESOLUTION: Record<ImportResolution, string> = { create: tr('新增', 'Add'), overwrite: tr('覆蓋現有版本', 'Overwrite the current version'), copy: tr('另存副本', 'Save as a copy'), skip: tr('略過', 'Skip') }
 
 /** 處理途中使用者可能已前往他頁，完成後不可把人拉回來。以網址判斷：新頁載入期間舊頁仍會掛載。 */
-const stillHere = () => window.location.hash.startsWith('#/studio/import')
+const stillHere = () => stillAt('/studio/import')
 
 export default function ImportPage() {
   const { knowledge, bookById } = useStore()

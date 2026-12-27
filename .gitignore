@@ -7,3 +7,4 @@ playwright-report
 .DS_Store
 .campus-accounts
 .geo-cache
+dist-history

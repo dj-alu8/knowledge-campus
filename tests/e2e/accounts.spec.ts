@@ -53,10 +53,35 @@ test('帳號：讀書紀錄跟著帳號走，換一個瀏覽器登入也看得�
 
   // 登出後回到訪客，訪客的瀏覽器資料與帳號分開
   await phone.goto('/#/account')
-  await phone.getByRole('button', { name: '登出' }).click()
+  await phone.getByRole('button', { name: '登出', exact: true }).click()
   await expect(phone.getByRole('heading', { level: 1, name: '登入' })).toBeVisible()
   await phone.goto('/#/history')
   await expect(phone.getByText('還沒有打開過任何一本書')).toBeVisible()
+  await other.close()
+})
+
+test('帳號：在帳號頁登出另一台裝置', async ({ page, browser }) => {
+  const username = `device${Date.now().toString(36)}`
+  await register(page, username, 'pass1234')
+  const other = await browser.newContext({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' })
+  const phone = await other.newPage()
+  await phone.goto('/#/account')
+  await phone.getByLabel('帳號名稱').fill(username)
+  await phone.getByLabel('密碼', { exact: true }).fill('pass1234')
+  await phone.getByRole('button', { name: '登入', exact: true }).click()
+  await expect(phone.getByRole('heading', { level: 1, name: `你好，${username}` })).toBeVisible()
+
+  await page.reload()
+  const list = page.getByRole('list', { name: '已登入的裝置' })
+  await expect(list.getByRole('listitem')).toHaveCount(2)
+  await expect(list.getByRole('listitem').first()).toContainText('這台裝置')
+  await list.getByRole('button', { name: '登出 iPhone 上的 Safari' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: '登出' }).click()
+  await expect(list.getByRole('listitem')).toHaveCount(1)
+  await phone.reload()
+  await expect(phone.getByRole('heading', { level: 1, name: '登入' })).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('heading', { level: 1, name: `你好，${username}` })).toBeVisible()
   await other.close()
 })
 

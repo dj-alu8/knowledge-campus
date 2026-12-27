@@ -78,8 +78,8 @@ export const BUILDINGS: Building[] = [
     footprint: { x0: 4, y0: 21, x1: 10, y1: 26 }, height: 4, labelShift: 45, model: GardenModel,
   },
   {
-    id: 'arena', name: tr('挑戰競技場', 'Challenge Arena'), englishName: 'Challenge Arena', tagline: tr('用交通標誌考考自己', 'Test yourself on traffic signs'), status: 'open', route: '/arena', color: '#a8452c',
-    description: tr('從標誌、號誌、標線與交通情境出題，只用查證過的資料。沒有體力限制，也不會強迫每天報到；答錯的題目隨時可以重做。', 'Questions on signs, signals, markings and road scenarios, using checked data only. No energy limits and no forced daily check-ins, and you can retry anything you got wrong.'),
+    id: 'arena', name: tr('挑戰競技場', 'Challenge Arena'), englishName: 'Challenge Arena', tagline: tr('用標誌、疆界與世界遺產考考自己', 'Test yourself on signs, borders and heritage'), status: 'open', route: '/arena', color: '#a8452c',
+    description: tr('從標誌、號誌、標線與交通情境出題，另有世界遺產、歷史疆界與行車方向的知識小測驗，只用查證過的資料。沒有體力限制，也不會強迫每天報到；答錯的題目隨時可以重做。', 'Questions on signs, signals, markings and road scenarios, plus a Quick Quiz on World Heritage, historical borders and driving sides, using checked data only. No energy limits and no forced daily check-ins, and you can retry anything you got wrong.'),
     footprint: { x0: 22.3, y0: 20.3, x1: 29.7, y1: 27.7 }, height: 2.9, model: ArenaModel,
   },
   {

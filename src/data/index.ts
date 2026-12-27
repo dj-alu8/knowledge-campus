@@ -5,6 +5,7 @@ import { staticSource } from './builtin'
 import { accountDb, CampusDB } from './db'
 import { DexieKnowledgeRepository } from './knowledge-repo'
 import type { LibrarySync } from './library-sync'
+import type { Outbox } from './remote-user-repo'
 import type { BackupService, KnowledgeRepository, UserDataRepository } from './repository'
 import { DexieUserDataRepository } from './user-repo'
 
@@ -21,6 +22,8 @@ export interface Services {
   scope: string
   /** 已登入時：把書同步到帳號 */
   sync?: LibrarySync
+  /** 已登入時：還沒送達伺服器的個人資料操作 */
+  outbox?: Outbox
   /** 已登入時：這個瀏覽器裡登入前留下的訪客資料，可併入帳號 */
   guestData?: { summary(): Promise<GuestSummary>; adopt(): Promise<void> }
 }
@@ -35,13 +38,13 @@ export async function createServices(): Promise<Services> {
   const { username } = account.user
   const db = new CampusDB(accountDb(username))
   const [{ LibrarySync, remoteLibrary }, { AccountBackupService, RemoteUserDataRepository }] = await Promise.all([import('./library-sync'), import('./remote-user-repo'), db.open()])
-  const user = new RemoteUserDataRepository()
+  const user = new RemoteUserDataRepository(db, username)
   const sync = new LibrarySync(db, remoteLibrary(username), new Set(source.summaries.map((b) => b.slug)))
   user.onLibrary = (revision) => sync.notice(revision)
   sync.start()
   const backup = new AccountBackupService(new DexieBackupService(db), user, sync)
   return {
-    knowledge: new DexieKnowledgeRepository(db, source), user, backup, account, sync, scope: db.name,
+    knowledge: new DexieKnowledgeRepository(db, source), user, backup, account, sync, outbox: user.outbox, scope: db.name,
     guestData: {
       summary: async () => {
         const { customBooks, overrides, userData: u } = await guestBackup.exportBackup()

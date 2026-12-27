@@ -14,6 +14,7 @@ npm run dev
 | 指令 | 用途 |
 | --- | --- |
 | `npm run dev` | 開發伺服器，修改 `content/` 會自動更新 |
+| `npm run dev:https` | 同上，並以 HTTPS 開放給區域網路（見下方說明） |
 | `npm run validate` | 檢查所有書籍與館藏 |
 | `npm run check` | 內容檢查、型別檢查、單元測試與建置 |
 | `npm run e2e` | 以 Chrome 執行驗收測試（先 `npm run build`） |
@@ -29,9 +30,25 @@ npm run dev
 
 ### 在自己的電腦上使用帳號
 
-用 `npm run dev`（或 `npm run build` 後 `npx vite preview`）在自己的電腦執行時，右上角會出現帳號按鈕，可以註冊與登入。登入後，閱讀進度、收藏、書籤、筆記，以及自建與修改的書存在這台電腦專案資料夾下的 `.campus-accounts/`，手機與電腦登入同一個帳號會看到同一份讀書紀錄。要讓手機連線，執行 `npx vite --host`，再用手機開啟畫面上列出的區域網路網址。書籍可以離線編輯，連線後自動同步；兩台裝置都改過同一本書時，較新的保留，另一份存成衝突副本。尚未發布的草稿不會同步。
+用 `npm run dev`（或 `npm run build` 後 `npx vite preview`）在自己的電腦執行時，右上角會出現帳號按鈕，可以註冊與登入。登入後，閱讀進度、收藏、書籤、筆記，以及自建與修改的書存在這台電腦專案資料夾下的 `.campus-accounts/`，手機與電腦登入同一個帳號會看到同一份讀書紀錄。要讓手機連線，執行 `npm run dev:https`，再用手機開啟畫面上列出的區域網路網址。書籍可以離線編輯，連線後自動同步；兩台裝置都改過同一本書時，較新的保留，另一份存成衝突副本。尚未發布的草稿不會同步。
 
-這是簡易的帳號系統：密碼在區域網路上未加密傳送，沒有找回密碼的方式，請只在信任的網路上使用。GitHub Pages 上的公開網站沒有伺服器，不會出現登入功能。
+帳號頁列出目前登入的裝置，可以登出其中一台，或一次登出其他所有裝置。被登出的裝置要重新輸入密碼，但已經存在那個瀏覽器裡的資料不會被遠端刪除。只記錄瀏覽器與系統名稱、登入時間和大約的最近使用時間，不記錄 IP。
+
+#### 在區域網路使用 HTTPS
+
+`npx vite --host` 走 http，同一個網路上的人可能看得到密碼。要讓手機登入，請改用：
+
+```bash
+npm run dev:https        # 或 npm run build 後執行 npm run preview:https
+```
+
+第一次執行時，[vite-plugin-mkcert](https://github.com/liuweiGL/vite-plugin-mkcert) 會從 GitHub 下載 mkcert，並在這台電腦安裝一個本機憑證授權單位（CA），系統可能會要求確認。這台電腦的瀏覽器之後就會信任這個網址。
+
+手機要另外信任同一個 CA：把使用者資料夾下 `.vite-plugin-mkcert/rootCA.pem` 傳到手機並安裝成 CA 憑證（iPhone 還要在「設定 → 一般 → 關於本機 → 憑證信任設定」開啟）。沒有安裝時瀏覽器會顯示警告，連線雖然加密，但無法確認對方是不是你的電腦，離線功能也不能用。**同一個資料夾裡的 `rootCA-key.pem` 不可以傳給任何人**，拿到它的人可以偽造你的裝置會信任的網站。
+
+已經有自己的憑證時，設定 `CAMPUS_HTTPS_CERT` 與 `CAMPUS_HTTPS_KEY` 為檔案路徑，就不會下載或安裝任何東西。
+
+這是簡易的帳號系統，沒有找回密碼的方式；使用 http 時請只在信任的網路上登入。GitHub Pages 上的公開網站沒有伺服器，不會出現登入功能。
 
 ### 架在自己的主機上
 
@@ -42,6 +59,8 @@ bash deploy/deploy.sh root@<主機 IP> <網址主機名稱> <SSH 金鑰路徑>
 ```
 
 網址主機名稱必須已經指向這台主機，可以有多個，以逗號分隔（`example.com,www.example.com`，`www` 會自動轉到沒有 `www` 的網址）；對外要開放 80 與 443 連接埠。之後更新網站也是執行同一個指令，帳號資料不受影響。
+
+部署腳本會以 `CAMPUS_ROUTER=history` 建置，網址是 `/book/binary-search`，沒有 `#`；以前的 `/#/book/…` 連結會自動轉到新網址。`deploy/Caddyfile` 的 `try_files` 負責把頁面網址交給網站，改用其他伺服器時需要相同的規則。
 
 公開的網站不開放註冊，同一個來源 15 分鐘內登入失敗 10 次就會暫停受理。帳號由管理者在主機上建立，密碼至少 10 個字元：
 
@@ -64,6 +83,12 @@ systemctl start campus
 ```
 
 網站更新只會更換內建內容。你對內建書籍的修改以覆寫方式另外保存，不會被更新蓋掉，也隨時可以還原成原始版本。
+
+## 安裝與離線使用
+
+以 https 網址或本機的 `localhost` 開啟正式建置的網站後，可以從瀏覽器選單，或「工作室 → 備份與匯出」安裝到手機與桌面。讀過的書、看過的照片與地圖年代會自動保存，離線時可以直接打開。登入後離線所做的紀錄會在連線後補傳。有新版本時會先在背景下載，再提示更新。
+
+`npm run dev` 不會啟用離線功能；要測試請用 `npm run build` 後執行 `npx vite preview`。
 
 ## 新增內容
 
@@ -91,9 +116,20 @@ systemctl start campus
 
 內容只供學習，實際駕駛請遵守當地最新法規與現場標誌。
 
+## 分享連結與網址模式
+
+建置時會為每本內建書產生 `book/<slug>.html`，裡面有書名、說明與圖片的 Open Graph 標籤，貼到通訊軟體或社群網站時會出現預覽卡片。請用閱讀器右上角的「分享這本書」取得連結：GitHub Pages 上網址列的 `#/book/…` 沒有預覽，因為 `#` 後面的內容不會送到伺服器；分享用的 `book/<slug>` 開啟後會轉到同一本書。預覽以中文顯示，自建的書沒有分享連結。
+
+| 環境變數 | 說明 |
+| --- | --- |
+| `CAMPUS_ROUTER` | `hash`（預設）適用任何靜態主機與子路徑；`history` 使用沒有 `#` 的網址，網站須在網域根目錄，伺服器要有 `try_files` 規則 |
+| `CAMPUS_SITE_URL` | 網站對外的完整網址，用於預覽卡片的圖片與網址。沒有設定時，預覽只有標題與說明 |
+
+`deploy/deploy.sh` 與 GitHub Actions 會自動設定這兩項。
+
 ## 部署到 GitHub Pages
 
-將專案推送到 GitHub 的 `main` 分支，並在 Settings → Pages 將 Source 設為 **GitHub Actions**。`.github/workflows/deploy.yml` 會在檢查全部通過後部署。網站使用相對路徑與 hash 路由，放在任何子路徑都能運作。
+將專案推送到 GitHub 的 `main` 分支，並在 Settings → Pages 將 Source 設為 **GitHub Actions**。`.github/workflows/deploy.yml` 會在檢查全部通過後部署。網站使用相對路徑與 hash 路由，放在任何子路徑都能運作。使用自訂網域時，請修改流程中的 `CAMPUS_SITE_URL`。
 
 ## 文件
 

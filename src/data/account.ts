@@ -1,12 +1,32 @@
 /** 帳號 API，由本機或自架的伺服器提供。公開網站（GitHub Pages）沒有這組 API，此時一律視為訪客。 */
 import { tr } from '@/core/i18n'
 
+/** 頁面路徑可能有好幾層，不能用相對於頁面的網址 */
+const API = `${import.meta.env.BASE_URL}api/`
+
 export interface AccountState {
   /** 目前的伺服器是否提供帳號功能 */
   available: boolean
   /** 是否開放註冊；自架的公開網站由管理者建立帳號 */
   registration: boolean
   user: { username: string } | null
+}
+
+/** 上次在這個瀏覽器登入的帳號。連不上伺服器時據此開啟該帳號留在瀏覽器裡的資料，而不是變回訪客 */
+const LAST_KEY = 'kc-last-account'
+const remember = (username: string | null) => {
+  try {
+    if (username) localStorage.setItem(LAST_KEY, username)
+    else localStorage.removeItem(LAST_KEY)
+  } catch { /* 隱私模式下不會記住 */ }
+}
+const remembered = (): AccountState | null => {
+  try {
+    const username = localStorage.getItem(LAST_KEY)
+    return username ? { available: true, registration: false, user: { username } } : null
+  } catch {
+    return null
+  }
 }
 
 const MESSAGES: Record<string, () => string> = {
@@ -26,36 +46,44 @@ export class ApiError extends Error {
   }
 }
 
-export async function api<T>(path: string, body?: unknown): Promise<T> {
+/** timeout：這麼久沒有回應就視為連不上（毫秒） */
+export async function api<T>(path: string, body?: unknown, timeout?: number): Promise<T> {
+  const offline = () => new ApiError('offline', tr('連不上伺服器，請確認網路連線，以及知識校園的伺服器仍在執行', 'Cannot reach the server. Check your connection and that the Knowledge Campus server is running'))
   let res: Response
+  const signal = timeout ? AbortSignal.timeout(timeout) : undefined
   try {
-    res = await fetch(`api/${path}`, body === undefined
-      ? { credentials: 'same-origin', cache: 'no-store' }
-      : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    res = await fetch(`${API}${path}`, body === undefined
+      ? { credentials: 'same-origin', cache: 'no-store', signal }
+      : { method: 'POST', signal, credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
   } catch {
-    throw new ApiError('offline', tr('連不上伺服器，請確認網路連線，以及知識校園的伺服器仍在執行', 'Cannot reach the server. Check your connection and that the Knowledge Campus server is running'))
+    throw offline()
   }
   const data = (await res.json().catch(() => null)) as { error?: string; message?: string } | null
   if (!res.ok) {
     const code = data?.error ?? 'server'
     throw new ApiError(code, MESSAGES[code]?.() ?? tr(`伺服器發生錯誤（${res.status}）`, `The server returned an error (${res.status})`))
   }
+  // 內容還沒收完就斷線
+  if (data === null) throw offline()
   return data as T
 }
 
-/** 查詢登入狀態；沒有帳號 API（靜態網站）或伺服器沒回應時視為訪客 */
+/** 查詢登入狀態；沒有帳號 API（靜態網站）時視為訪客，連不上伺服器時沿用上次登入的帳號 */
 export async function loadAccount(): Promise<AccountState> {
   const none: AccountState = { available: false, registration: false, user: null }
   try {
     const ctrl = new AbortController()
     const timer = setTimeout(() => ctrl.abort(), 4000)
-    const res = await fetch('api/session', { credentials: 'same-origin', cache: 'no-store', signal: ctrl.signal })
+    const res = await fetch(`${API}session`, { credentials: 'same-origin', cache: 'no-store', signal: ctrl.signal })
     clearTimeout(timer)
+    if (res.status >= 500) return remembered() ?? none
     if (!res.ok || !res.headers.get('content-type')?.includes('application/json')) return none
     const data = (await res.json()) as { accounts?: unknown; registration?: unknown; user?: { username?: unknown } | null }
     if (data.accounts !== true) return none
-    return { available: true, registration: data.registration !== false, user: typeof data.user?.username === 'string' ? { username: data.user.username } : null }
+    const username = typeof data.user?.username === 'string' ? data.user.username : null
+    remember(username)
+    return { available: true, registration: data.registration !== false, user: username ? { username } : null }
   } catch {
-    return none
+    return remembered() ?? none
   }
 }

@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:https": "vite --host --mode https",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview",
+    "preview:https": "vite preview --host --mode https",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
@@ -61,6 +63,7 @@
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vite": "^8.4.4",
+    "vite-plugin-mkcert": "^2.1.0",
     "vitest": "^5.1.2"
   }
 }

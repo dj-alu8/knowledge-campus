@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { toast, toastError } from '@/app/ui'
 import { useBackupReminder } from '@/app/BackupReminder'
+import { OfflineSection } from '@/app/OfflineStatus'
 import { isTraffic } from '@/core/schema'
 import { useStore } from '@/data/store'
 import { RepoExport } from './RepoExport'
@@ -47,6 +48,7 @@ export default function DataPage() {
       <section className="mt-8"><h2 className="text-xl">{tr('完整備份', 'Full backup')}</h2><p className="mt-1 text-ink-2">{tr('包含自建與修改過的書、館藏、草稿、回收桶、筆記、收藏、書籤與閱讀進度。', 'Includes books you wrote or edited, collections, drafts, the trash, notes, favorites, bookmarks and reading progress.')}</p>
         <p className="mt-1 text-sm text-ink-3">{reminder.exportedAt ? tr(`上次在這個瀏覽器備份：${new Date(reminder.exportedAt).toLocaleString(locale)}`, `Last backup from this browser: ${new Date(reminder.exportedAt).toLocaleString(locale)}`) : tr('還沒有在這個瀏覽器備份過', 'No backup made from this browser yet')}{reminder.changes > 0 && tr(`，之後有 ${reminder.changes} 筆修改`, `, ${plural(reminder.changes, 'change')} since`)}</p>
         <div className="mt-3 flex flex-wrap gap-2"><button type="button" className="btn btn-primary" onClick={saveBackup}><Download size={16} />{tr('下載備份', 'Download backup')}</button><Link to="/studio/import" className="btn">{tr('從備份還原', 'Restore from a backup')}</Link></div></section>
+      <OfflineSection />
       <RepoExport />
       <section className="mt-8"><h2 className="text-xl">{tr('匯出書籍', 'Export books')}</h2><p className="mt-1 text-ink-2">{tr('只包含知識內容，適合分享。單本匯出在', 'Contains knowledge content only, good for sharing. To export a single book, use the ')}<Link className="underline" to="/studio">{tr('書籍列表', 'book list')}</Link>{tr('。', '.')}</p>
         <div className="mt-3 flex flex-wrap gap-2">

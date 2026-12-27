@@ -7,6 +7,7 @@ import { useStore } from '@/data/store'
 import { domainHref, domainOf, groupByDomain } from '@/library/domains'
 import { AccountButton } from './AccountButton'
 import { BackupDot } from './BackupReminder'
+import { OfflineNotices } from './OfflineStatus'
 import { SyncNotices } from './SyncStatus'
 import { LanguageButton } from './LanguageButton'
 import { updateSettings, useSettings } from './settings'
@@ -93,6 +94,7 @@ export function Shell({ onSearch }: { onSearch: () => void }) {
         </div>
       </aside>
       <main id="main" tabIndex={-1} className="min-w-0 pb-20 outline-none lg:pb-0">
+        <OfflineNotices />
         <SyncNotices />
         <Suspense fallback={<Loading />}><Outlet context={onSearch} /></Suspense>
       </main>

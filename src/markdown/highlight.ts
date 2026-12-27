@@ -20,7 +20,11 @@ async function create() {
 /** 不支援的語言回傳 null，由呼叫端顯示純文字 */
 export async function highlight(code: string, lang: string): Promise<string | null> {
   const name = ALIAS[lang] ?? lang
-  const h = await (instance ??= create())
+  const h = await (instance ??= create().catch((e) => {
+    // 離線時載入失敗，下次再試
+    instance = null
+    throw e
+  }))
   if (!h.getLoadedLanguages().includes(name)) return null
   return h.codeToHtml(code, { lang: name, themes: { light: 'github-light-high-contrast', dark: 'github-dark' }, defaultColor: false })
 }

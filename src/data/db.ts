@@ -2,6 +2,7 @@ import { tr } from '@/core/i18n'
 import Dexie, { liveQuery, type Table } from 'dexie'
 import type { QuizRecord } from '@/core/quiz-record'
 import type { Collection, KnowledgeBook } from '@/core/schema'
+import type { Op, UserData } from '@/core/user-ops'
 import type { Bookmark, Draft, Favorite, Note, Progress } from './repository'
 
 export interface OverrideRecord { id: string; book: KnowledgeBook; baseUpdatedAt: string }
@@ -26,6 +27,10 @@ export class CampusDB extends Dexie {
   quiz!: Table<QuizRecord, string>
   /** 只有帳號的資料庫會用到 */
   sync!: Table<SyncRecord, string>
+  /** 只有帳號的資料庫會用到：尚未送達伺服器的操作，依序補傳 */
+  outbox!: Table<{ seq?: number; op: Op }, number>
+  /** 只有帳號的資料庫會用到：最近一次從伺服器取得的個人資料，離線時使用 */
+  account!: Table<{ key: 'data'; data: UserData }, string>
 
   constructor(name = GUEST_DB) {
     super(name)
@@ -36,6 +41,7 @@ export class CampusDB extends Dexie {
     })
     this.version(2).stores({ quiz: 'key' })
     this.version(3).stores({ sync: 'key' })
+    this.version(4).stores({ outbox: '++seq', account: 'key' })
   }
 
   get knowledgeTables() {

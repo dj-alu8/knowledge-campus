@@ -87,6 +87,20 @@ export function useStore(): Store {
 export function useBook(idOrSlug: string | undefined): { book: KnowledgeBook | null; loading: boolean; error: string | null } {
   const { knowledge, books } = useStore()
   const [state, setState] = useState<{ key?: string; book: KnowledgeBook | null; error: string | null }>({ book: null, error: null })
+  // 離線時打不開的書，恢復連線後自動再試一次
+  const [turn, setTurn] = useState(0)
+  const failed = state.error !== null
+  useEffect(() => {
+    if (!failed) return
+    // 瀏覽器回報「已連線」時網路往往還沒真正恢復，多試幾次
+    let timers: ReturnType<typeof setTimeout>[] = []
+    const retry = () => { timers = [0, 2000, 5000, 10_000].map((ms) => setTimeout(() => setTurn((n) => n + 1), ms)) }
+    addEventListener('online', retry)
+    return () => {
+      removeEventListener('online', retry)
+      timers.forEach(clearTimeout)
+    }
+  }, [failed])
   useEffect(() => {
     let alive = true
     if (!idOrSlug) return
@@ -97,6 +111,6 @@ export function useBook(idOrSlug: string | undefined): { book: KnowledgeBook | n
     return () => {
       alive = false
     }
-  }, [knowledge, idOrSlug, books])
+  }, [knowledge, idOrSlug, books, turn])
   return { book: state.key === idOrSlug ? state.book : null, error: state.error, loading: state.key !== idOrSlug }
 }

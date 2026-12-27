@@ -234,7 +234,6 @@ function Museum({ onWrite }: { onWrite(url: string): void }) {
   useEffect(() => {
     if (!playing || ready !== year) return
     if (year >= limit) return setPlaying(false)
-    boundaryStore.prefetch(Math.min(THIS_YEAR, year + step * 4))
     // 導覽一定會停在有說明的年份，並多留一點閱讀時間
     const stops = tour?.captions.map((c) => yearOf(c.year)) ?? []
     const next = Math.min(limit, stepYear(year, step, 1), ...stops.filter((y) => y > year))

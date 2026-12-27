@@ -1,6 +1,8 @@
 import { language, tr } from '@/core/i18n'
 import { runBeforeReload, updateSettings } from './settings'
-import { confirmDialog } from './ui'
+import { preloadLanguage } from '@/data/builtin'
+import { explainLoadError } from '@/pwa/client'
+import { confirmDialog, toastError } from './ui'
 
 /** 重新載入頁面前：先存好編輯器的草稿，並確認沒有尚未儲存的文字。回傳 false 表示使用者取消。 */
 export async function readyToReload(title: string, action: string) {
@@ -14,7 +16,13 @@ export async function readyToReload(title: string, action: string) {
 
 async function switchLanguage() {
   if (!(await readyToReload(tr('切換語言會重新載入頁面', 'Switching language reloads the page'), tr('仍要切換', 'Switch anyway')))) return
-  updateSettings({ language: language === 'en' ? 'zh' : 'en' })
+  const to = language === 'en' ? 'zh' : 'en'
+  try {
+    await preloadLanguage(to)
+  } catch (e) {
+    return toastError(explainLoadError(e))
+  }
+  updateSettings({ language: to })
   location.reload()
 }
 

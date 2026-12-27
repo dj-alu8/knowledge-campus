@@ -9,6 +9,7 @@ import { confirmDialog, toast, toastError, useTitle } from '@/app/ui'
 import { api } from '@/data/account'
 import type { GuestSummary } from '@/data/index'
 import { useStore } from '@/data/store'
+import { Devices } from './Devices'
 
 export default function AccountPage() {
   useTitle(tr('帳號', 'Account'))
@@ -69,20 +70,21 @@ function SignIn() {
           <input className="input" name="password" type="password" autoComplete={registering ? 'new-password' : 'current-password'} required minLength={registering ? 4 : 1} value={password} onChange={(e) => setPassword(e.target.value)} /></label>
         {registering && <label className="grid gap-1"><span className="text-sm font-medium">{tr('再輸入一次密碼', 'Confirm password')}</span>
           <input className="input" name="confirm" type="password" autoComplete="new-password" required value={confirm} onChange={(e) => setConfirm(e.target.value)} /></label>}
+        {!isSecureContext && <p role="note" className="rounded-lg bg-brass-soft px-3 py-2 text-sm text-brass-ink">{tr('這個連線沒有加密，同一個網路上的人可能看得到密碼。請改用 https:// 開啟（設定方式見 README 的「在區域網路使用 HTTPS」），或只在信任的網路上登入。', 'This connection is not encrypted, so others on the network may be able to see your password. Open the site over https:// (see “HTTPS on your local network” in the README), or sign in only on networks you trust.')}</p>}
         {error && <p role="alert" className="rounded-lg bg-coral-soft px-3 py-2 text-sm text-coral-ink">{error}</p>}
         <button type="submit" className="btn btn-primary" disabled={busy}>{registering ? tr('建立帳號並登入', 'Create account and sign in') : tr('登入', 'Sign in')}</button>
       </form>
       {account.registration ? (<>
         <p className="mt-4 text-sm text-ink-2">{registering ? tr('已經有帳號了？', 'Already have an account? ') : tr('還沒有帳號？', 'No account yet? ')}
         <button type="button" className="underline underline-offset-4" onClick={() => { setMode(registering ? 'login' : 'register'); setError('') }}>{registering ? tr('改為登入', 'Sign in instead') : tr('建立新帳號', 'Create one')}</button></p>
-        <p className="mt-6 text-sm text-ink-3">{tr('帳號只存在這台電腦，沒有忘記密碼的救援方式。密碼在區域網路上未加密傳送，請只在信任的網路上使用。', 'Accounts exist only on this computer, and there is no password recovery. Passwords travel unencrypted over the local network, so use this only on networks you trust.')}</p>
+        <p className="mt-6 text-sm text-ink-3">{tr('帳號只存在執行伺服器的電腦，沒有忘記密碼的救援方式。', 'Accounts exist only on the computer running the server, and there is no password recovery.')}</p>
       </>) : <p className="mt-4 text-sm text-ink-2">{tr('這個網站不開放註冊。忘記密碼或需要帳號時，請聯絡網站管理者。', 'This site is not open for registration. Contact the site owner if you need an account or forgot your password.')}</p>}
     </>
   )
 }
 
 function SignedIn({ username }: { username: string }) {
-  const { userData, guestData, sync } = useStore()
+  const { userData, guestData, sync, outbox } = useStore()
   const [guest, setGuest] = useState<GuestSummary>()
   useEffect(() => {
     void guestData?.summary().then(setGuest, toastError)
@@ -94,10 +96,11 @@ function SignedIn({ username }: { username: string }) {
     if (!(await readyToReload(tr('登出會重新載入頁面', 'Signing out reloads the page'), tr('仍要登出', 'Sign out anyway')))) return
     // 最後同步一次；仍有沒上傳的內容時先說明，資料會留在這個瀏覽器裡
     await sync?.run()
-    const left = sync?.getState().pending.length ?? 0
+    const left = (sync?.getState().pending.length ?? 0) + (outbox?.getState().pending ?? 0)
     if (left && !(await confirmDialog({ title: tr(`還有 ${left} 筆修改沒有上傳`, `${plural(left, 'change')} not uploaded yet`), body: tr('它們會留在這個瀏覽器，下次在這裡登入同一個帳號時再上傳；其他裝置目前看不到。', 'They stay in this browser and upload the next time you sign in to this account here. Other devices cannot see them yet.'), action: tr('仍要登出', 'Sign out anyway') }))) return
     try {
       await api('logout', {})
+      await outbox?.forget()
       location.reload()
     } catch (e) {
       toastError(e)
@@ -129,13 +132,14 @@ function SignedIn({ username }: { username: string }) {
       </div>
       <section className="panel mt-8 p-5">
         <h2 className="text-xl">{tr('資料存在哪裡', 'Where your data lives')}</h2>
-        <p className="mt-1 text-[0.95rem] text-ink-2">{tr('閱讀進度、收藏、書籤與筆記存在知識校園的伺服器上，屬於這個帳號。自建與修改的書、館藏設定也會同步，並在每個登入過的瀏覽器保留一份，離線時也能編輯。尚未發布的草稿只存在正在編輯的裝置。', 'Reading progress, favorites, bookmarks and notes are kept on the Knowledge Campus server, under this account. Books you write or edit and your collection settings sync too, with a copy in every browser you sign in to, so you can edit offline. Unpublished drafts stay on the device where you are editing.')}</p>
+        <p className="mt-1 text-[0.95rem] text-ink-2">{tr('閱讀進度、收藏、書籤與筆記存在知識校園的伺服器上，屬於這個帳號。自建與修改的書、館藏設定也會同步，並在每個登入過的瀏覽器保留一份，離線時也能編輯。離線期間的閱讀與測驗紀錄會先留在瀏覽器，連線後補傳。尚未發布的草稿只存在正在編輯的裝置。', 'Reading progress, favorites, bookmarks and notes are kept on the Knowledge Campus server, under this account. Books you write or edit and your collection settings sync too, with a copy in every browser you sign in to, so you can edit offline. Reading and quiz records made offline wait in the browser and are sent when you reconnect. Unpublished drafts stay on the device where you are editing.')}</p>
         <div className="mt-3"><SyncStatus /></div>
         {guest && guest.records + guest.books > 0 && <>
           <p className="mt-3 text-[0.95rem] text-ink-2">{tr(`這個瀏覽器還有登入前留下的 ${guest.books} 本自建或修改的書、${guest.progress} 本閱讀進度、${guest.notes} 則筆記等訪客紀錄。`, `This browser also holds guest records from before you signed in: ${plural(guest.books, 'book')} written or edited, progress on ${plural(guest.progress, 'book')}, ${plural(guest.notes, 'note')} and more.`)}</p>
           <button type="button" className="btn mt-3" onClick={() => void mergeGuest()}>{tr('併入這個帳號', 'Add them to this account')}</button>
         </>}
       </section>
+      <Devices username={username} />
     </>
   )
 }
