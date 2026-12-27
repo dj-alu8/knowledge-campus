@@ -1,0 +1,10 @@
+[Unit]
+Description=Back up Knowledge Campus account data every day
+
+[Timer]
+OnCalendar=*-*-* 19:20:00 UTC
+# 主機當時關機的話，開機後補做
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,6 @@
+[Unit]
+Description=Back up Knowledge Campus account data
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/campus-backup

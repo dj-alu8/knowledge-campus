@@ -9,6 +9,6 @@ npx vite build
 npx vite build --config server/vite.config.ts
 ssh=(ssh -i "$key" -o IdentitiesOnly=yes -o BatchMode=yes)
 dir=$("${ssh[@]}" "$target" mktemp -d)
-tar -czf - dist -C dist-server campus.mjs -C ../deploy Caddyfile campus.service install.sh | "${ssh[@]}" "$target" "tar -xzf - -C $dir"
+tar -czf - dist -C dist-server campus.mjs -C ../deploy Caddyfile campus.service campus-backup.service campus-backup.timer campus-backup.sh install.sh | "${ssh[@]}" "$target" "tar -xzf - -C $dir"
 "${ssh[@]}" "$target" "bash $dir/install.sh $host $dir"
 echo "完成：https://${host%%,*}"

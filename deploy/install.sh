@@ -21,7 +21,8 @@ ln -sfn "$release" /srv/campus/next && mv -T /srv/campus/next /srv/campus/curren
 ls -1d /srv/campus/releases/* | head -n -2 | xargs -r rm -rf
 
 install -m 644 "$from/campus.mjs" /srv/campus/campus.mjs
-install -m 644 "$from/campus.service" /etc/systemd/system/campus.service
+install -m 644 "$from"/campus.service "$from"/campus-backup.service "$from"/campus-backup.timer /etc/systemd/system/
+install -m 755 "$from/campus-backup.sh" /usr/local/bin/campus-backup
 cat > /usr/local/bin/campus <<'W'
 #!/bin/sh
 # 以伺服器的身分執行，資料檔案的擁有者才會正確
@@ -38,6 +39,7 @@ CAMPUS_HOST="$host" caddy validate --config /etc/caddy/Caddyfile --adapter caddy
 systemctl daemon-reload
 systemctl enable -q campus caddy
 systemctl restart campus caddy
+systemctl enable -q --now campus-backup.timer
 sleep 2
 systemctl is-active campus caddy
 curl -fsS http://127.0.0.1:4320/api/session; echo

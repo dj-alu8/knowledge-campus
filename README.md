@@ -47,7 +47,17 @@ campus password <名稱>   # 更換密碼，並登出所有裝置
 campus list              # 列出帳號
 ```
 
-帳號資料在主機的 `/var/lib/campus`，請定期備份這個資料夾。
+帳號資料在主機的 `/var/lib/campus`。主機每天自動備份一次到 `/var/backups/campus`，保留最近 14 份；執行 `campus-backup` 可以立即備份。備份和資料在同一台主機上，請偶爾用 `scp` 下載一份到自己的電腦。
+
+還原某一份備份（會取代目前的帳號資料）：
+
+```bash
+systemctl stop campus
+mv /var/lib/campus /var/lib/campus.old
+install -d -o campus -g campus -m 700 /var/lib/campus
+tar -xzpf /var/backups/campus/<檔名> -C /var/lib/campus
+systemctl start campus
+```
 
 網站更新只會更換內建內容。你對內建書籍的修改以覆寫方式另外保存，不會被更新蓋掉，也隨時可以還原成原始版本。
 
