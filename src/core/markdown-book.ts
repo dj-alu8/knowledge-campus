@@ -11,7 +11,7 @@ const MARKED = /^# (.+?)\s*\{#([a-z0-9][a-z0-9-]*)(?:\s+level=([1-6]))?\}\s*$/
 const PLAIN = /^# (.+?)\s*$/
 
 /** 逐行走訪並標示是否位於 code fence 內（Python 註解的 # 不可誤判為標題） */
-function* linesOutsideFences(text: string): Generator<{ line: string; code: boolean }> {
+export function* linesOutsideFences(text: string): Generator<{ line: string; code: boolean }> {
   let fence: string | null = null
   for (const line of text.split('\n')) {
     const m = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line)

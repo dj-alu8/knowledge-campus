@@ -8,6 +8,8 @@ content/books/<id>/
   assets/        選用圖片，內文以 assets/檔名 引用
 ```
 
+在網站上寫的書可以用「內容工作室 → 備份與匯出 → 匯出為 Repo 格式」打包成這個結構，在專案根目錄解壓即可。
+
 從 `content/schema/book-template.md` 複製開始。`npm run validate` 會指出錯誤；完整欄位定義在 `content/schema/book.schema.json`。
 
 ## 誠信規則

@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { parseBook } from '@/core/migrate'
 import { collectionSchema, ID_PATTERN, type KnowledgeBook } from '@/core/schema'
 import type { CampusDB } from './db'
+import { planRestore } from './restore-plan'
 import type { Backup, BackupService } from './repository'
 
 const id = z.string().regex(ID_PATTERN)
@@ -56,7 +57,7 @@ export class DexieBackupService implements BackupService {
 
   async exportBackup(): Promise<Backup> {
     const { db } = this
-    return db.transaction('r', db.tables, async () => ({
+    return db.transaction('r', [...db.knowledgeTables, ...db.userTables], async () => ({
       format: 'knowledge-campus-backup' as const,
       version: 1 as const,
       exportedAt: new Date().toISOString(),
@@ -78,13 +79,15 @@ export class DexieBackupService implements BackupService {
   async restoreBackup(backup: Backup, mode: 'merge' | 'replace') {
     const { db } = this
     const data = parseBackup(backup)
-    await db.transaction('rw', db.tables, async () => {
-      if (mode === 'replace') await Promise.all(db.tables.map((t) => t.clear()))
+    const tables = [...db.knowledgeTables, ...db.userTables]
+    await db.transaction('rw', tables, async () => {
+      const { next } = planRestore(await this.exportBackup(), data, mode)
+      await Promise.all(tables.map((t) => t.clear()))
       await Promise.all([
-        db.books.bulkPut(data.customBooks), db.overrides.bulkPut(data.overrides), db.collections.bulkPut(data.collections),
-        db.deleted.bulkPut(data.deleted), db.drafts.bulkPut(data.drafts),
-        db.favorites.bulkPut(data.userData.favorites), db.progress.bulkPut(data.userData.progress),
-        db.bookmarks.bulkPut(data.userData.bookmarks), db.notes.bulkPut(data.userData.notes), db.quiz.bulkPut(data.userData.quiz),
+        db.books.bulkPut(next.customBooks), db.overrides.bulkPut(next.overrides), db.collections.bulkPut(next.collections),
+        db.deleted.bulkPut(next.deleted), db.drafts.bulkPut(next.drafts),
+        db.favorites.bulkPut(next.userData.favorites), db.progress.bulkPut(next.userData.progress),
+        db.bookmarks.bulkPut(next.userData.bookmarks), db.notes.bulkPut(next.userData.notes), db.quiz.bulkPut(next.userData.quiz),
       ])
     })
   }

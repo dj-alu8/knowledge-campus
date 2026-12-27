@@ -1,6 +1,8 @@
 import { tr } from '@/core/i18n'
 import type { ReactNode } from 'react'
 import { NavLink } from 'react-router'
+import { BackupBanner } from '@/app/BackupReminder'
+import { SyncStatus } from '@/app/SyncStatus'
 import { TopBar, type Crumb } from '@/app/Shell'
 import { useTitle } from '@/app/ui'
 
@@ -19,10 +21,12 @@ export function StudioLayout({ title, intro, actions, children }: { title: strin
         {TABS.map((t) => <NavLink key={t.to} to={t.to} end className={({ isActive }) => `min-h-11 whitespace-nowrap border-b-2 px-3 py-2.5 text-sm ${isActive ? 'border-moss font-semibold text-moss-ink' : 'border-transparent text-ink-2 hover:text-ink'}`}>{t.label}</NavLink>)}
       </nav>
       <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6">
+        <BackupBanner />
         <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl"><h1 className="text-3xl">{title}</h1>{intro && <p className="mt-1 text-ink-2">{intro}</p>}</div>
           {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
         </header>
+        <div className="-mt-3 mb-6 empty:hidden"><SyncStatus /></div>
         {children}
       </div>
     </>

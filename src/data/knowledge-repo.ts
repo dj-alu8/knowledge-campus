@@ -1,5 +1,7 @@
 /** KnowledgeRepository 的 IndexedDB 實作：內建館藏 + Local Override + 自建內容。 */
 import { tr, plural } from '@/core/i18n'
+import { fingerprint } from '@/core/canonical'
+import { itemKey } from '@/core/library-item'
 import { createUserId, slugify, uniqueId } from '@/core/ids'
 import { plainText } from '@/core/markdown-book'
 import { parseBook } from '@/core/migrate'
@@ -7,8 +9,9 @@ import { collectRelated, findPrerequisiteCycle } from '@/core/relationships'
 import { collectionSchema, formatIssues, SCHEMA_VERSION, toSummary, type BookSummary, type Collection, type KnowledgeBook } from '@/core/schema'
 import { SearchEngine, type SearchFilters } from '@/search/engine'
 import type { BuiltinSource } from './builtin'
+import { conflictCopy, sameContent } from './conflict'
 import { watchTables, type CampusDB } from './db'
-import type { CollectionView, ImportItem, ImportReport, KnowledgeBundle, KnowledgeRepository, NewBook } from './repository'
+import type { CollectionView, ImportItem, ImportReport, KnowledgeBundle, KnowledgeRepository, NewBook, UpdateOptions } from './repository'
 
 const now = () => new Date().toISOString()
 
@@ -103,11 +106,18 @@ export class DexieKnowledgeRepository implements KnowledgeRepository {
     return book
   }
 
-  async update(id: string, patch: Partial<KnowledgeBook>): Promise<KnowledgeBook> {
+  async update(id: string, patch: Partial<KnowledgeBook>, { baseUpdatedAt, onConflict }: UpdateOptions = {}): Promise<KnowledgeBook> {
     const current = await this.load(id)
     if (!current) throw new Error(tr('找不到這本書', 'Book not found'))
     const book = validated({ ...current, ...patch, id, createdAt: current.createdAt, updatedAt: now() })
     await this.checkConsistency(book)
+    // 內建內容更新不算衝突，只看使用者資料庫裡的版本
+    const local = !!(await this.db.books.get(id)) || !!(await this.db.overrides.get(id))
+    if (local && baseUpdatedAt && current.updatedAt !== baseUpdatedAt && !sameContent(current, { ...book, status: current.status })) {
+      const copy = conflictCopy(current, (await this.listAll(true)).map((b) => b.slug))
+      await this.db.books.put(copy)
+      onConflict?.(copy)
+    }
     await this.persist(book)
     this.engine = null
     return book
@@ -265,6 +275,16 @@ export class DexieKnowledgeRepository implements KnowledgeRepository {
   }
   listDrafts() {
     return this.db.drafts.toArray()
+  }
+
+  async listLocalItems() {
+    const [books, overrides, collections, deleted] = await Promise.all([this.db.books.toArray(), this.db.overrides.toArray(), this.db.collections.toArray(), this.db.deleted.toArray()])
+    return [
+      ...books.map((b) => ({ key: itemKey('book', b.id), stamp: b.updatedAt, at: b.updatedAt })),
+      ...overrides.map((o) => ({ key: itemKey('override', o.id), stamp: o.book.updatedAt, at: o.book.updatedAt })),
+      ...collections.map((c) => ({ key: itemKey('collection', c.id), stamp: fingerprint(c) })),
+      ...deleted.map((d) => ({ key: itemKey('trash', d.id), stamp: d.deletedAt, at: d.deletedAt })),
+    ]
   }
 
   subscribe(listener: () => void) {

@@ -12,7 +12,7 @@ const SCOPES = { all: tr('全部', 'All'), draft: tr('草稿', 'Drafts'), custom
 type Scope = keyof typeof SCOPES
 
 export default function StudioPage() {
-  const { books, drafts, knowledge } = useStore()
+  const { books, drafts, knowledge, account } = useStore()
   const navigate = useNavigate()
   const [scope, setScope] = useState<Scope>('all')
   const [q, setQ] = useState('')
@@ -35,7 +35,7 @@ export default function StudioPage() {
   }
   const icon = 'btn btn-ghost btn-icon'
   return (
-    <StudioLayout title={tr('內容工作室', 'Content Studio')} intro={tr('在這裡寫書、整理與發布。內容儲存在你的瀏覽器裡，不需要帳號。', 'Write, organize and publish books here. Everything is stored in your browser, with no account needed.')} actions={<Link to="/studio/new" className="btn btn-primary"><Plus size={16} />{tr('新增書籍', 'New book')}</Link>}>
+    <StudioLayout title={tr('內容工作室', 'Content Studio')} intro={account.user ? tr('在這裡寫書、整理與發布。內容會同步到你的帳號，離線時也能編輯。', 'Write, organize and publish books here. Your work syncs to your account, and you can keep editing offline.') : tr('在這裡寫書、整理與發布。內容儲存在你的瀏覽器裡，不需要帳號。', 'Write, organize and publish books here. Everything is stored in your browser, with no account needed.')} actions={<Link to="/studio/new" className="btn btn-primary"><Plus size={16} />{tr('新增書籍', 'New book')}</Link>}>
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <label className="relative min-w-52 flex-1 sm:max-w-xs"><span className="sr-only">{tr('搜尋書籍', 'Search books')}</span><Search size={16} className="absolute left-3 top-3 text-ink-3" aria-hidden /><input className="input pl-9" placeholder={tr('搜尋書籍', 'Search books')} value={q} onChange={(e) => setQ(e.target.value)} /></label>
         {(Object.keys(SCOPES) as Scope[]).map((s) => <button key={s} type="button" className="btn" aria-pressed={scope === s} onClick={() => setScope(s)}>{SCOPES[s]} <span className="tabular-nums text-ink-3">{books.filter((b) => inScope(b, s)).length}</span></button>)}

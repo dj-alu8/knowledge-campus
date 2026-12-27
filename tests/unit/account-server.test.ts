@@ -43,6 +43,22 @@ describe('公開環境的帳號 API', () => {
     expect((await post('login', me, '1.1.1.1, 203.0.113.5')).status).toBe(429)
     expect((await post('login', me, '198.51.100.7')).status).toBe(200)
   })
+  it('書庫 API：需要登入，且必須指明是目前登入的帳號', async () => {
+    await store.create(me)
+    await store.create({ ...me, username: 'other' })
+    await start({ registration: false, proxied: true })
+    const cookie = (await post('login', me)).headers.get('set-cookie')!.split(';')[0]
+    const call = (path: string, body?: unknown, headers: Record<string, string> = { Cookie: cookie }) => fetch(base + path, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', ...headers }, body: body ? JSON.stringify(body) : undefined })
+    const item = { key: 'trash:x', baseRev: 0, value: { deletedAt: '2026-01-01' } }
+    expect((await call('me/library?user=owner', undefined, {})).status).toBe(401)
+    // 另一個分頁改用別的帳號登入後，舊分頁送來的書不可存進新帳號
+    expect((await call('me/library/item?user=other', item)).status).toBe(401)
+    expect((await call('me/library/item', item)).status).toBe(401)
+    expect(await (await call('me/library/item?user=owner', item)).json()).toEqual({ ok: true, rev: 1 })
+    expect(await (await call('me/library?user=owner&since=0')).json()).toEqual({ revision: 1, changes: [{ key: 'trash:x', rev: 1, deleted: false }] })
+    expect(await (await call('me/revision')).json()).toEqual({ revision: 0, library: 1 })
+    expect((await call('me/library/item?user=owner', { ...item, key: 'book:../x' })).status).toBe(400)
+  })
   it('更換密碼後舊密碼與已登入的裝置都失效；登入前的請求不能太大', async () => {
     await store.create(me)
     await start({})

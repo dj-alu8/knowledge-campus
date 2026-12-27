@@ -26,6 +26,8 @@
 
 本機帳號：`build/vite-plugin-accounts.ts` 讓 `vite` 與 `vite preview` 提供 `/api/*`，資料由 `build/account-store.ts` 寫入 `.campus-accounts/`（可用 `CAMPUS_ACCOUNTS_DIR` 指定，e2e 用暫存資料夾）。`src/data/index.ts` 在啟動時查詢登入狀態：已登入時個人資料改用 `RemoteUserDataRepository`，否則用 Dexie。靜態網站沒有 API，自動維持訪客模式。登入、登出會重新載入頁面。
 
+書籍同步：登入時每個帳號使用自己的 IndexedDB（`accountDb()`），訪客沿用原本的資料庫，兩者不混用。`src/data/library-sync.ts` 把自建書、覆寫、館藏設定與刪除紀錄同步到 `build/library-store.ts`（`library/<帳號>/`，每筆一個檔案）；單筆格式與上限在 `src/core/library-item.ts`，瀏覽器與伺服器共用。衝突以伺服器版本號判斷，較新的保留原 ID、另一份存成衝突副本，不可改成直接覆蓋。草稿不同步。只有登入時才動態載入同步程式，靜態網站不可多送任何請求。
+
 自架主機：`server/main.ts` 是正式環境的帳號伺服器與管理指令，與本機共用 `accountMiddleware`，差別只在選項（不開放註冊、`Secure` cookie、信任 Caddy 的 `X-Forwarded-For`）；登入次數限制在 `build/login-limit.ts`。`deploy/deploy.sh` 建置並部署。主機 IP、網址與金鑰一律由參數提供，不寫進 repo。
 
 ## 不可破壞的規則
@@ -55,6 +57,7 @@
 ## 擴充點
 
 - **知識家族**：`src/core/families.ts` 是閱讀層次、預設書架、不翻譯欄位與是否有結構化欄位的唯一來源；`structured: true` 的家族要在 `src/studio/FamilyFields.tsx` 補表單、在 `src/reader/FamilyCard.tsx` 補資料卡，缺少時型別檢查會失敗。不要在頁面裡用 `isHistory`、`isTraffic`、`isLandmark` 判斷共通行為。表單用 `src/studio/metadata.tsx` 的 `metaFields`。
+- **備份與匯出**：還原的差異只由 `src/data/restore-plan.ts` 的 `planRestore` 計算，預覽與寫入共用，不要另外判斷；個人資料的合併規則在 `src/core/merge-user-data.ts`，伺服器共用。未備份提醒的條件在 `src/data/backup-reminder.ts`。匯出成專案目錄在 `src/data/repo-export.ts`。
 - **內建資料產生器**：讀檔、錯誤回報與書籍外殼共用 `build/generator.ts`（`openSource`、`toEntry`）。內容有錯時記錄並略過，不可丟出例外。
 - **網址狀態**：查詢參數一律用 `useUrlState()`（`src/app/url.ts`），不要直接呼叫 `setParams`；新值取決於舊值時傳入函式。博物館與平行歷史是把本機狀態延後寫入網址，另外處理。
 - **地圖頁**：用 `src/history/MapFrame.tsx` 的 `MapFrame`、`MapPanel`、`PanelBelow`，載入、縮放按鈕與面板都在裡面。移動地圖直接呼叫 `fit`，不需要等待或計時。博物館選到什麼由 `src/history/selection.ts` 決定。

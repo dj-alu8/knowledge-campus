@@ -62,6 +62,26 @@ describe('KnowledgeRepository', () => {
     expect((await repo.search('pivot'))[0].snippet?.match).toBe('pivot')
     expect((await repo.search('', { complexities: ['O(n log n)'] })).map((h) => h.book.id)).toEqual(['quick-sort'])
   })
+  it('編輯期間有別的裝置存入新版本時，兩份都保留', async () => {
+    const { id, updatedAt } = await repo.create({ title: '原本', type: 'concept' })
+    await new Promise((r) => setTimeout(r, 3))
+    await repo.update(id, { title: '別的裝置' })
+    const copies: string[] = []
+    const options = { baseUpdatedAt: updatedAt, onConflict: (c: { title: string }) => void copies.push(c.title) }
+    await repo.update(id, { title: '我的版本' }, options)
+    expect(copies).toEqual(['別的裝置（衝突副本）'])
+    expect((await repo.getById(id))!.title).toBe('我的版本')
+    // 內容相同或沒有過時就不留副本
+    const now = (await repo.getById(id))!
+    await repo.update(id, { title: '我的版本' }, options)
+    await repo.update(id, { title: '下一版' }, { ...options, baseUpdatedAt: (await repo.getById(id))!.updatedAt })
+    expect(now.title).toBe('我的版本')
+    expect(copies).toHaveLength(1)
+    // 內建內容更新不算衝突
+    await repo.update('quick-sort', { title: '改' }, { ...options, baseUpdatedAt: '2020-01-01' })
+    expect(copies).toHaveLength(1)
+    expect((await repo.listLocalItems()).map((i) => i.key).filter((k) => !k.startsWith('book:'))).toEqual(['override:quick-sort'])
+  })
   it('匯入衝突處理', async () => {
     const r = await repo.import([
       { book: { ...quick, title: '覆蓋' }, resolution: 'overwrite' },

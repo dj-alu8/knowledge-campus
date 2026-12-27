@@ -4,12 +4,11 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { readyToReload } from '@/app/LanguageButton'
 import { TopBar } from '@/app/Shell'
+import { SyncStatus } from '@/app/SyncStatus'
 import { confirmDialog, toast, toastError, useTitle } from '@/app/ui'
 import { api } from '@/data/account'
-import type { UserData } from '@/data/repository'
+import type { GuestSummary } from '@/data/index'
 import { useStore } from '@/data/store'
-
-const count = (d: UserData) => d.progress.length + d.favorites.length + d.bookmarks.length + d.notes.length
 
 export default function AccountPage() {
   useTitle(tr('帳號', 'Account'))
@@ -62,7 +61,7 @@ function SignIn() {
   return (
     <>
       <h1 className="text-3xl">{registering ? tr('建立帳號', 'Create an account') : tr('登入', 'Sign in')}</h1>
-      <p className="mt-2 text-ink-2">{tr('登入後，閱讀進度、收藏、書籤與筆記會存在知識校園的伺服器上。手機和電腦登入同一個帳號，就會看到同一份讀書紀錄。', 'Once you sign in, your reading progress, favorites, bookmarks and notes are kept on the Knowledge Campus server. Sign in with the same account on your phone and computer to share one reading history.')}</p>
+      <p className="mt-2 text-ink-2">{tr('登入後，閱讀進度、收藏、書籤、筆記，以及自建與修改的書會存在知識校園的伺服器上。手機和電腦登入同一個帳號，就會看到同一份讀書紀錄。', 'Once you sign in, your reading progress, favorites, bookmarks, notes and the books you write or edit are kept on the Knowledge Campus server. Sign in with the same account on your phone and computer to share one reading history.')}</p>
       <form onSubmit={(e) => void submit(e)} className="panel mt-6 grid gap-4 p-5" aria-label={registering ? tr('建立帳號', 'Create an account') : tr('登入', 'Sign in')}>
         <label className="grid gap-1"><span className="text-sm font-medium">{tr('帳號名稱', 'Username')}</span>
           <input className="input" name="username" autoComplete="username" autoCapitalize="none" required minLength={2} maxLength={32} value={username} onChange={(e) => setUsername(e.target.value)} /></label>
@@ -83,16 +82,20 @@ function SignIn() {
 }
 
 function SignedIn({ username }: { username: string }) {
-  const { userData, guest, importToAccount } = useStore()
-  const [guestData, setGuestData] = useState<UserData | null>(null)
+  const { userData, guestData, sync } = useStore()
+  const [guest, setGuest] = useState<GuestSummary>()
   useEffect(() => {
-    void guest.getAll().then(setGuestData)
-  }, [guest])
+    void guestData?.summary().then(setGuest, toastError)
+  }, [guestData])
   const readCount = userData.progress.length
   const finished = userData.progress.filter((p) => p.completedAt).length
 
   const logout = async () => {
     if (!(await readyToReload(tr('登出會重新載入頁面', 'Signing out reloads the page'), tr('仍要登出', 'Sign out anyway')))) return
+    // 最後同步一次；仍有沒上傳的內容時先說明，資料會留在這個瀏覽器裡
+    await sync?.run()
+    const left = sync?.getState().pending.length ?? 0
+    if (left && !(await confirmDialog({ title: tr(`還有 ${left} 筆修改沒有上傳`, `${plural(left, 'change')} not uploaded yet`), body: tr('它們會留在這個瀏覽器，下次在這裡登入同一個帳號時再上傳；其他裝置目前看不到。', 'They stay in this browser and upload the next time you sign in to this account here. Other devices cannot see them yet.'), action: tr('仍要登出', 'Sign out anyway') }))) return
     try {
       await api('logout', {})
       location.reload()
@@ -102,14 +105,14 @@ function SignedIn({ username }: { username: string }) {
   }
 
   const mergeGuest = async () => {
-    if (!guestData || !importToAccount) return
+    if (!guestData) return
     if (!(await confirmDialog({
       title: tr('把這個瀏覽器的訪客紀錄併入帳號？', 'Add this browser’s guest records to the account?'),
-      body: tr('同一本書的進度與同一則筆記以較新的為準，其餘紀錄都會保留。瀏覽器裡的訪客紀錄不會被刪除。', 'For the same book or note, the newer record wins; everything else is kept. The guest records stay in this browser.'),
+      body: tr('包含自建與修改過的書。同一本書、進度或筆記以較新的為準，其餘都會保留。瀏覽器裡的訪客紀錄不會被刪除。', 'This includes books you wrote or edited. For the same book, progress or note, the newer one wins; everything else is kept. The guest records stay in this browser.'),
       action: tr('併入帳號', 'Add to account'),
     }))) return
     try {
-      await importToAccount(guestData, 'merge')
+      await guestData.adopt()
       toast(tr('已併入帳號', 'Added to the account'))
     } catch (e) {
       toastError(e)
@@ -126,9 +129,10 @@ function SignedIn({ username }: { username: string }) {
       </div>
       <section className="panel mt-8 p-5">
         <h2 className="text-xl">{tr('資料存在哪裡', 'Where your data lives')}</h2>
-        <p className="mt-1 text-[0.95rem] text-ink-2">{tr('閱讀進度、收藏、書籤與筆記存在知識校園的伺服器上，屬於這個帳號。自建或修改的書仍存在各自的瀏覽器裡。', 'Reading progress, favorites, bookmarks and notes are kept on the Knowledge Campus server, under this account. Books you write or edit still live in each browser.')}</p>
-        {guestData && count(guestData) > 0 && <>
-          <p className="mt-3 text-[0.95rem] text-ink-2">{tr(`這個瀏覽器還有登入前留下的 ${guestData.progress.length} 本閱讀進度、${guestData.notes.length} 則筆記等訪客紀錄。`, `This browser also holds guest records from before you signed in: progress on ${plural(guestData.progress.length, 'book')}, ${plural(guestData.notes.length, 'note')} and more.`)}</p>
+        <p className="mt-1 text-[0.95rem] text-ink-2">{tr('閱讀進度、收藏、書籤與筆記存在知識校園的伺服器上，屬於這個帳號。自建與修改的書、館藏設定也會同步，並在每個登入過的瀏覽器保留一份，離線時也能編輯。尚未發布的草稿只存在正在編輯的裝置。', 'Reading progress, favorites, bookmarks and notes are kept on the Knowledge Campus server, under this account. Books you write or edit and your collection settings sync too, with a copy in every browser you sign in to, so you can edit offline. Unpublished drafts stay on the device where you are editing.')}</p>
+        <div className="mt-3"><SyncStatus /></div>
+        {guest && guest.records + guest.books > 0 && <>
+          <p className="mt-3 text-[0.95rem] text-ink-2">{tr(`這個瀏覽器還有登入前留下的 ${guest.books} 本自建或修改的書、${guest.progress} 本閱讀進度、${guest.notes} 則筆記等訪客紀錄。`, `This browser also holds guest records from before you signed in: ${plural(guest.books, 'book')} written or edited, progress on ${plural(guest.progress, 'book')}, ${plural(guest.notes, 'note')} and more.`)}</p>
           <button type="button" className="btn mt-3" onClick={() => void mergeGuest()}>{tr('併入這個帳號', 'Add them to this account')}</button>
         </>}
       </section>

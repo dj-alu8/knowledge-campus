@@ -7,6 +7,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 import { z } from 'zod'
+import { mergeUserData } from '../src/core/merge-user-data.ts'
 import { recordAnswer } from '../src/core/quiz-record.ts'
 
 const scrypt = promisify(scryptCb) as (password: string, salt: Buffer, keylen: number) => Promise<Buffer>
@@ -267,20 +268,7 @@ export function applyOp(data: UserData, op: Op): unknown {
         Object.assign(data, structuredClone(op.data))
         return null
       }
-      const merge = <T>(mine: T[], theirs: T[], key: (x: T) => string, stamp: (x: T) => string) => {
-        const map = new Map(mine.map((x) => [key(x), x]))
-        for (const x of theirs) {
-          const cur = map.get(key(x))
-          if (!cur || stamp(x) > stamp(cur)) map.set(key(x), x)
-        }
-        return [...map.values()]
-      }
-      data.favorites = merge(data.favorites, op.data.favorites, (f) => f.bookId, (f) => f.createdAt)
-      data.progress = merge(data.progress, op.data.progress, (p) => p.bookId, (p) => p.updatedAt)
-      // 書籤以「書＋章節」判斷是否重複
-      data.bookmarks = merge(data.bookmarks, op.data.bookmarks, (b) => `${b.bookId}#${b.chapterId}`, (b) => b.createdAt)
-      data.notes = merge(data.notes, op.data.notes, (n) => n.id, (n) => n.updatedAt)
-      data.quiz = merge(data.quiz, op.data.quiz, (q) => q.key, (q) => q.lastAt)
+      Object.assign(data, mergeUserData(data, op.data))
       return null
     }
   }

@@ -2,9 +2,9 @@ import { tr } from '@/core/i18n'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { BookSummary, KnowledgeBook } from '@/core/schema'
 import type { Services } from './index'
-import type { CollectionView, Draft, UserData } from './repository'
+import type { CollectionView, Draft, LocalItem, UserData } from './repository'
 
-interface Snapshot { books: BookSummary[]; collections: CollectionView[]; drafts: Draft[]; userData: UserData }
+interface Snapshot { books: BookSummary[]; collections: CollectionView[]; drafts: Draft[]; userData: UserData; localItems: LocalItem[] }
 interface Store extends Services, Snapshot {
   /** 已發布、會出現在圖書館的書 */
   published: BookSummary[]
@@ -27,11 +27,11 @@ export function StoreProvider({ services, children }: { services: Services; chil
   const refresh = useCallback(async () => {
     const turn = ++latest.current
     try {
-      const [books, collections, drafts, userData] = await Promise.all([
-        services.knowledge.list(), services.knowledge.listCollections(), services.knowledge.listDrafts(), services.user.getAll(),
+      const [books, collections, drafts, userData, localItems] = await Promise.all([
+        services.knowledge.list(), services.knowledge.listCollections(), services.knowledge.listDrafts(), services.user.getAll(), services.knowledge.listLocalItems(),
       ])
       // 重疊的更新只採用最後一次，避免舊快照蓋掉新快照
-      if (turn === latest.current) setSnap({ books, collections, drafts, userData })
+      if (turn === latest.current) setSnap({ books, collections, drafts, userData, localItems })
     } catch (e) {
       // 帳號資料暫時讀不到時保留畫面上的內容；第一次就失敗才顯示錯誤
       if (turn === latest.current) setFailure(e instanceof Error ? e.message : String(e))

@@ -6,6 +6,13 @@ import type { Bookmark, Draft, Favorite, Note, Progress } from './repository'
 
 export interface OverrideRecord { id: string; book: KnowledgeBook; baseUpdatedAt: string }
 
+/** 上次同步時的伺服器版本與內容指紋；hash 為空字串代表當時不存在 */
+export interface SyncRecord { key: string; rev: number; hash: string }
+
+export const GUEST_DB = 'knowledge-campus'
+/** 每個帳號在瀏覽器裡有自己的資料庫，不同帳號與訪客的書不會混在一起 */
+export const accountDb = (username: string) => `${GUEST_DB}@${username.toLowerCase()}`
+
 export class CampusDB extends Dexie {
   books!: Table<KnowledgeBook, string>
   overrides!: Table<OverrideRecord, string>
@@ -17,8 +24,10 @@ export class CampusDB extends Dexie {
   bookmarks!: Table<Bookmark, string>
   notes!: Table<Note, string>
   quiz!: Table<QuizRecord, string>
+  /** 只有帳號的資料庫會用到 */
+  sync!: Table<SyncRecord, string>
 
-  constructor(name = 'knowledge-campus') {
+  constructor(name = GUEST_DB) {
     super(name)
     // 變更資料表結構時新增 this.version(2)…，不可修改既有版本
     this.version(1).stores({
@@ -26,6 +35,7 @@ export class CampusDB extends Dexie {
       favorites: 'bookId', progress: 'bookId', bookmarks: 'id, bookId', notes: 'id, bookId',
     })
     this.version(2).stores({ quiz: 'key' })
+    this.version(3).stores({ sync: 'key' })
   }
 
   get knowledgeTables() {

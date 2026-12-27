@@ -101,8 +101,8 @@ function Editor({ initial, restored, onReload }: { initial: KnowledgeBook; resto
     const unsaved = pending.current
     pending.current = null
     try {
-      const { id: _id, createdAt: _c, updatedAt: _u, ...rest } = book
-      const next = await knowledge.update(book.id, { ...rest, status })
+      const { id: _id, createdAt: _c, updatedAt: baseUpdatedAt, ...rest } = book
+      const next = await knowledge.update(book.id, { ...rest, status }, { baseUpdatedAt, onConflict: (copy) => toast(tr('編輯期間另一台裝置或分頁也改過這本書，那個版本已存成衝突副本', 'This book was also changed on another device or tab while you were editing. That version was kept as a conflict copy'), { action: { label: tr('查看', 'View'), run: () => navigate(`/studio/edit/${copy.id}`) } }) })
       await knowledge.discardDraft(book.id)
       toast(status === 'published' ? tr(`《${next.title}》已發布`, `“${next.title}” published`) : tr('已轉為草稿，圖書館中不再顯示', 'Turned into a draft. It no longer appears in the library'), status === 'published' ? { action: { label: tr('去閱讀', 'Read it'), run: () => navigate(`/book/${next.slug}`) } } : {})
       onReload()

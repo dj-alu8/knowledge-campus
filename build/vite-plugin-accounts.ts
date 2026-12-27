@@ -2,6 +2,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import { resolve } from 'node:path'
 import type { Connect, Plugin } from 'vite'
 import { LoginLimit, sourceOf } from './login-limit.ts'
+import { LibraryStore } from './library-store.ts'
 import { AccountError, AccountStore, SESSION_DAYS } from './account-store.ts'
 
 const COOKIE = 'kc_session'
@@ -56,10 +57,11 @@ export interface AccountOptions {
 
 /** /api/* 的處理器；開發伺服器、vite preview 與正式環境（server/main.ts）共用 */
 export function accountMiddleware(store: AccountStore, { registration = true, secure = false, proxied = false, limit = new LoginLimit() }: AccountOptions = {}): Connect.NextHandleFunction {
+  const library = new LibraryStore(store.dir)
   const sessionCookie = (token: string) => cookie(token, SESSION_DAYS * 86400, secure)
   const sourceIp = (req: IncomingMessage) => (proxied && String(req.headers['x-forwarded-for'] ?? '').split(',').at(-1)!.trim()) || req.socket.remoteAddress || ''
   return (req, res, next) => {
-    const path = (req.url ?? '').split('?')[0]
+    const [path, search] = (req.url ?? '').split('?')
     if (!path.startsWith('/api/')) return next()
     void (async () => {
       const route = `${req.method} ${path}`
@@ -89,11 +91,24 @@ export function accountMiddleware(store: AccountStore, { registration = true, se
       }
       const me = await store.whoami(token)
       if (!me) throw new AccountError(401, 'signed-out', '登入已失效，請重新登入')
+      const query = new URLSearchParams(search)
+      if (path.startsWith('/api/me/library')) {
+        // 另一個分頁可能已換成別的帳號登入；書庫請求必須指明是誰的，才不會把書存進別人的帳號
+        if (query.get('user') !== me.username) throw new AccountError(401, 'signed-out', '登入已失效，請重新登入')
+        switch (route) {
+          case 'GET /api/me/library':
+            return send(res, 200, await library.changes(me.id, Number(query.get('since')) || 0))
+          case 'GET /api/me/library/item':
+            return send(res, 200, await library.get(me.id, query.get('key') ?? ''))
+          case 'POST /api/me/library/item':
+            return send(res, 200, await library.put(me.id, await readJson(req)))
+        }
+      }
       switch (route) {
         case 'GET /api/me/data':
           return send(res, 200, await store.getData(me.id))
         case 'GET /api/me/revision':
-          return send(res, 200, { revision: (await store.getData(me.id)).revision })
+          return send(res, 200, { revision: (await store.getData(me.id)).revision, library: await library.revision(me.id) })
         case 'POST /api/me/ops':
           return send(res, 200, await store.apply(me.id, await readJson(req)))
       }

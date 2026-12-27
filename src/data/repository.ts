@@ -10,6 +10,15 @@ export type CollectionView = Collection & { origin: 'builtin' | 'override' | 'cu
 export interface DeletedBook { id: string; title: string; deletedAt: string; origin: 'builtin' | 'custom' }
 export interface Draft { id: string; book: KnowledgeBook; updatedAt: string }
 
+/** 只存在使用者資料庫裡的一筆內容；stamp 改變代表內容改過 */
+export interface LocalItem { key: string; stamp: string; at?: string }
+
+export interface UpdateOptions {
+  /** 開始編輯時的 updatedAt。期間若有其他裝置或分頁存入不同內容，會先把那一份另存成衝突副本 */
+  baseUpdatedAt?: string
+  onConflict?(copy: KnowledgeBook): void
+}
+
 export type ImportResolution = 'create' | 'overwrite' | 'copy' | 'skip'
 export interface ImportItem { book: KnowledgeBook; resolution: ImportResolution }
 export interface ImportReport { created: number; overwritten: number; skipped: number; ids: string[] }
@@ -27,7 +36,7 @@ export interface KnowledgeRepository {
   /** 接受永久 ID 或 slug */
   getById(idOrSlug: string): Promise<KnowledgeBook | null>
   create(input: NewBook): Promise<KnowledgeBook>
-  update(id: string, patch: Partial<KnowledgeBook>): Promise<KnowledgeBook>
+  update(id: string, patch: Partial<KnowledgeBook>, options?: UpdateOptions): Promise<KnowledgeBook>
   duplicate(id: string): Promise<KnowledgeBook>
   /** 移到回收桶（內建書籍則為隱藏），可用 restore 復原 */
   delete(id: string): Promise<void>
@@ -51,6 +60,8 @@ export interface KnowledgeRepository {
   saveDraft(book: KnowledgeBook): Promise<void>
   discardDraft(id: string): Promise<void>
   listDrafts(): Promise<Draft[]>
+  /** 自建書、覆寫、館藏設定與刪除紀錄，用來判斷哪些還沒備份 */
+  listLocalItems(): Promise<LocalItem[]>
 
   /** 資料變動（含其他分頁）時通知 */
   subscribe(listener: () => void): () => void
@@ -100,6 +111,6 @@ export interface Backup {
 
 export interface BackupService {
   exportBackup(): Promise<Backup>
-  /** merge：以備份覆蓋同 ID 資料並保留其餘；replace：先清空本機資料。單一交易，失敗不會留下半套資料。 */
+  /** merge：同一筆以較新的為準並保留其餘；replace：結果等於備份。內容由 planRestore 決定，與預覽一致。單一交易，失敗不會留下半套資料。 */
   restoreBackup(backup: Backup, mode: 'merge' | 'replace'): Promise<void>
 }

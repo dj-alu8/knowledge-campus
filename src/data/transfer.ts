@@ -93,8 +93,10 @@ function download(name: string, data: string | Uint8Array, type: string) {
 export const downloadJson = (name: string, value: unknown) => download(name, JSON.stringify(value, null, 2), 'application/json')
 export const downloadMarkdown = (book: KnowledgeBook) => download(`${book.slug}.md`, serializeMarkdownBook(book), 'text/markdown')
 
+export const downloadZip = (name: string, files: Record<string, string | Uint8Array>) =>
+  download(name, zipSync(Object.fromEntries(Object.entries(files).map(([path, data]) => [path, typeof data === 'string' ? strToU8(data) : data]))), 'application/zip')
+
 /** 目錄結構與 content/books 相同，解壓後可直接放進專案成為內建館藏 */
 export function downloadMarkdownZip(books: KnowledgeBook[]) {
-  const files = Object.fromEntries(books.map((b) => [`books/${b.id}/book.md`, strToU8(serializeMarkdownBook(b))]))
-  download('knowledge-campus-markdown.zip', zipSync(files), 'application/zip')
+  downloadZip('knowledge-campus-markdown.zip', Object.fromEntries(books.map((b) => [`books/${b.id}/book.md`, serializeMarkdownBook(b)])))
 }

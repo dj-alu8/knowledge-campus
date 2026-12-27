@@ -6,6 +6,8 @@ import type { CollectionView } from '@/data/repository'
 import { useStore } from '@/data/store'
 import { domainHref, domainOf, groupByDomain } from '@/library/domains'
 import { AccountButton } from './AccountButton'
+import { BackupDot } from './BackupReminder'
+import { SyncNotices } from './SyncStatus'
 import { LanguageButton } from './LanguageButton'
 import { updateSettings, useSettings } from './settings'
 import { Loading } from './ui'
@@ -56,7 +58,7 @@ export function Shell({ onSearch }: { onSearch: () => void }) {
         <nav aria-label={tr('主要導覽', 'Main navigation')} className="px-3">
           {NAV.map(({ to, label, icon: Icon }) => (
             <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `flex min-h-10 items-center gap-3 rounded-lg px-3 text-[0.95rem] ${isActive ? 'bg-moss-soft font-semibold text-moss-ink' : 'text-ink-2 hover:bg-sunken hover:text-ink'}`}>
-              <Icon size={18} aria-hidden />{label}
+              <Icon size={18} aria-hidden />{label}{to === '/studio' && <BackupDot />}
             </NavLink>
           ))}
         </nav>
@@ -91,12 +93,13 @@ export function Shell({ onSearch }: { onSearch: () => void }) {
         </div>
       </aside>
       <main id="main" tabIndex={-1} className="min-w-0 pb-20 outline-none lg:pb-0">
+        <SyncNotices />
         <Suspense fallback={<Loading />}><Outlet context={onSearch} /></Suspense>
       </main>
       <nav aria-label={tr('行動版導覽', 'Mobile navigation')} className="no-print fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden">
         {NAV.map(({ to, label, icon: Icon }) => (
           <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `flex flex-col items-center gap-0.5 py-2 text-xs ${isActive ? 'font-semibold text-moss-ink' : 'text-ink-2'}`}>
-            <Icon size={20} aria-hidden />{label}
+            <span className="relative"><Icon size={20} aria-hidden />{to === '/studio' && <span className="absolute -right-2 -top-0.5"><BackupDot /></span>}</span>{label}
           </NavLink>
         ))}
       </nav>
