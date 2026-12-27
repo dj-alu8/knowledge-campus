@@ -1,6 +1,6 @@
 /**
  * GeoJSON 匯入：每個 Feature 轉成一筆歷史資料，再交給 parseBook 驗證。
- * Polygon／MultiPolygon → 歷史疆界，LineString → 歷史路線，Point → 歷史地點（有 kind 時為事件）。
+ * Polygon／MultiPolygon → 歷史疆界，LineString／MultiLineString → 歷史路線（第一段是主線，其餘是支線），Point → 歷史地點（有 kind 時為事件）。
  * 座標必須是 WGS84 經緯度；缺少名稱或年代會列為錯誤，不會自行補上。
  */
 import { historyShelf, HISTORY_COLLECTION, parseHistoryDate } from '../core/history.ts'
@@ -11,7 +11,7 @@ import { HISTORY_TYPES, type HistoryType } from '../core/schema.ts'
 type Obj = Record<string, unknown>
 export type GeoResult = { source: string; raw: Obj } | { source: string; error: string }
 
-const GEOMETRIES = ['Point', 'LineString', 'Polygon', 'MultiPolygon']
+const GEOMETRIES = ['Point', 'LineString', 'MultiLineString', 'Polygon', 'MultiPolygon']
 const isObject = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v)
 export const isGeoJson = (v: unknown): v is Obj => isObject(v) && (v.type === 'FeatureCollection' || v.type === 'Feature' || (GEOMETRIES.includes(String(v.type)) && 'coordinates' in v))
 
@@ -37,8 +37,9 @@ export function parseGeoJson(name: string, json: Obj): GeoResult[] {
     const start = date(pick(p, 'startDate', 'validFrom', 'start', 'from', 'year', 'FromYear')), end = date(pick(p, 'endDate', 'validTo', 'end', 'to', 'ToYear'))
     if (start === undefined || !parseHistoryDate(start)) return { source, error: tr('缺少可辨識的開始年代：properties 需要 startDate 或 validFrom（例如 "221 BCE" 或 -221；沒有西元 0 年）', 'Missing a readable start date: properties needs “startDate” or “validFrom”, such as "221 BCE" or -221. There is no year 0') }
 
+    const line = g.type === 'LineString' || g.type === 'MultiLineString'
     const area = g.type === 'Polygon' || g.type === 'MultiPolygon'
-    const fallback: HistoryType = area ? 'historical-boundary' : g.type === 'LineString' ? 'historical-route' : p.kind ? 'historical-event' : 'historical-place'
+    const fallback: HistoryType = area ? 'historical-boundary' : line ? 'historical-route' : p.kind ? 'historical-event' : 'historical-place'
     const type = (HISTORY_TYPES as readonly unknown[]).includes(p.type) ? (p.type as HistoryType) : fallback
     const englishTitle = text(pick(p, 'englishTitle', 'englishName', 'name_en', 'NAME_EN')) ?? ''
     const id = uniqueId(`u-${slugify(`${englishTitle || title} ${start}`) || slugify(name.replace(/\.[^.]+$/, '')) || 'geojson'}`, used)
@@ -55,11 +56,16 @@ export function parseGeoJson(name: string, json: Obj): GeoResult[] {
           startDate: start, endDate: end, datePrecision: p.datePrecision, dateUncertainty: text(p.dateUncertainty), regionIds: strings(p.regionIds), polityIds: strings(p.polityIds), polityId: text(p.polityId),
           kind: p.kind, confidence: p.confidence, importance: p.importance, disputed: text(p.disputed), placeName: text(p.placeName), source: src, license: text(p.license),
           boundaryType: area ? p.boundaryType : undefined, accuracy: area ? p.accuracy : undefined, routeKind: p.routeKind,
-          ...(area ? { geometry: { type: g.type, coordinates: g.coordinates } } : g.type === 'LineString' ? { path: flat(g.coordinates) } : { coordinates: flat([g.coordinates])[0] }),
+          ...(area ? { geometry: { type: g.type, coordinates: g.coordinates } } : line ? routeOf(g) : { coordinates: flat([g.coordinates])[0] }),
         }),
       },
     }
   })
+}
+const routeOf = (g: Obj): Obj => {
+  if (g.type === 'LineString') return { path: flat(g.coordinates) }
+  const [path = [], ...branches] = (Array.isArray(g.coordinates) ? g.coordinates : []).map(flat)
+  return { path, ...(branches.length ? { branches } : {}) }
 }
 /** 去掉高度，只留經緯度 */
 const flat = (v: unknown): unknown[] => (Array.isArray(v) ? v.map((x) => (Array.isArray(x) ? x.slice(0, 2) : x)) : [])

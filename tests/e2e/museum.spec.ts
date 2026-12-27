@@ -75,6 +75,45 @@ test('博物館：搜尋、圖層與歷史播放', async ({ page }) => {
   await expect(page.getByTestId('tour-caption')).toBeHidden()
 })
 
+test('博物館：路線隨年份出現，可由地圖或清單開啟；新增的轉折點有標記', async ({ page }) => {
+  await page.goto('/#/museum?y=1700')
+  await ready(page)
+  const layers = page.getByRole('button', { name: '圖層', exact: true })
+  await layers.click()
+  await expect(page.getByRole('checkbox', { name: /貿易路線/ })).toBeChecked()
+  const galleon = page.getByRole('button', { name: /^馬尼拉大帆船航線/ })
+  await expect(galleon).toBeVisible()
+  const input = page.getByRole('textbox', { name: '指定年份' })
+  await input.fill('1900')
+  await input.press('Enter')
+  await expect(galleon).toBeHidden()
+  await input.fill('1700')
+  await input.press('Enter')
+  await galleon.click()
+  const panel = page.getByRole('complementary', { name: '歷史面板' })
+  await expect(panel.getByRole('heading', { level: 2, name: '馬尼拉大帆船航線' })).toBeVisible()
+  await expect(year(page)).toHaveText('1700 年')
+
+  // 直接點地圖上的線
+  await page.goto('/#/museum?region=central-asia&y=700')
+  await ready(page)
+  await page.waitForTimeout(1200)
+  const box = (await page.locator('canvas').first().boundingBox())!
+  const tip = page.getByText('絲綢之路', { exact: true })
+  let hit = false
+  for (let y = 0.25; y < 0.75 && !hit; y += 0.01) {
+    await page.mouse.move(box.x + box.width * 0.33, box.y + box.height * y)
+    hit = await tip.isVisible()
+    if (hit) await page.mouse.down().then(() => page.mouse.up())
+  }
+  expect(hit).toBe(true)
+  await expect(panel.getByRole('heading', { level: 2, name: '絲綢之路' })).toBeVisible()
+
+  await page.goto('/#/museum?e=congress-of-vienna')
+  await ready(page)
+  await expect(page.locator('.map-pin[data-selected]')).toHaveAttribute('aria-label', /維也納會議/)
+})
+
 test('博物館：平行歷史與因果圖可以前往書籍', async ({ page }) => {
   await page.goto('/#/museum/compare?regions=japan,china&year=1600')
   await expect(page.getByRole('heading', { level: 1, name: '平行歷史' })).toBeVisible()

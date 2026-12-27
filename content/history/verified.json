@@ -1165,6 +1165,100 @@
   "dates": true,
   "place": true
  },
+ "first-council-of-nicaea": {
+  "q": "Q133331",
+  "enwiki": "First Council of Nicaea",
+  "zhwiki": "尼西亞第一屆大公會議",
+  "dates": true,
+  "place": true
+ },
+ "chanyuan-treaty": {
+  "q": "Q1151686",
+  "enwiki": "Chanyuan Treaty",
+  "zhwiki": "澶渊之盟",
+  "dates": true
+ },
+ "concordat-of-worms": {
+  "q": "Q154439",
+  "enwiki": "Concordat of Worms",
+  "zhwiki": "沃尔姆斯宗教协定",
+  "dates": true
+ },
+ "peace-of-augsburg": {
+  "q": "Q154577",
+  "enwiki": "Peace of Augsburg",
+  "zhwiki": "奧格斯堡和約",
+  "dates": true
+ },
+ "treaty-of-nerchinsk": {
+  "q": "Q696094",
+  "enwiki": "Treaty of Nerchinsk",
+  "zhwiki": "尼布楚條約",
+  "dates": true
+ },
+ "peace-of-utrecht": {
+  "q": "Q154674",
+  "enwiki": "Peace of Utrecht",
+  "zhwiki": "烏得勒支和約",
+  "text": true
+ },
+ "treaty-of-paris-1783": {
+  "q": "Q217450",
+  "enwiki": "Treaty of Paris (1783)",
+  "zhwiki": "巴黎條約 (1783年)",
+  "dates": true
+ },
+ "congress-of-vienna": {
+  "q": "Q46362",
+  "enwiki": "Congress of Vienna",
+  "zhwiki": "维也纳会议",
+  "dates": true,
+  "place": true
+ },
+ "treaty-of-nanking": {
+  "q": "Q238262",
+  "enwiki": "Treaty of Nanking",
+  "zhwiki": "南京条约",
+  "dates": true
+ },
+ "first-geneva-convention": {
+  "q": "Q610272",
+  "enwiki": "First Geneva Convention",
+  "zhwiki": "日內瓦第一公約",
+  "dates": true
+ },
+ "treaty-of-portsmouth": {
+  "q": "Q548067",
+  "enwiki": "Treaty of Portsmouth",
+  "zhwiki": "朴茨茅斯和约",
+  "dates": true
+ },
+ "treaty-of-lausanne": {
+  "q": "Q193258",
+  "enwiki": "Treaty of Lausanne",
+  "zhwiki": "洛桑条约",
+  "dates": true
+ },
+ "bretton-woods-conference": {
+  "q": "Q1194052",
+  "enwiki": "Bretton Woods Conference",
+  "zhwiki": "布雷顿森林会议",
+  "dates": true
+ },
+ "yalta-conference": {
+  "q": "Q161227",
+  "enwiki": "Yalta Conference",
+  "zhwiki": "雅尔塔会议",
+  "dates": true,
+  "place": true
+ },
+ "bandung-conference": {
+  "q": "Q208191",
+  "enwiki": "Bandung Conference",
+  "zhwiki": "萬隆會議",
+  "dates": true,
+  "place": true
+ },
  "khufu": {
   "q": "Q161904",
   "enwiki": "Khufu",
@@ -3078,6 +3172,50 @@
   "q": "Q551888",
   "enwiki": "Wars of Alexander the Great",
   "zhwiki": "亚历山大大帝东征",
+  "text": true
+ },
+ "amber-road": {
+  "q": "Q239574",
+  "enwiki": "Amber Road",
+  "zhwiki": "琥珀之路"
+ },
+ "incense-route": {
+  "q": "Q754999",
+  "enwiki": "Incense trade route",
+  "zhwiki": "香料之路"
+ },
+ "varangians-to-greeks-route": {
+  "q": "Q378346",
+  "enwiki": "Route from the Varangians to the Greeks",
+  "zhwiki": "自瓦良格至希腊之路"
+ },
+ "hanseatic-trade-route": {
+  "q": "Q42908",
+  "enwiki": "Hanseatic League",
+  "zhwiki": "汉萨同盟",
+  "text": true
+ },
+ "tea-horse-road": {
+  "q": "Q1199700",
+  "enwiki": "Tea Horse Road",
+  "zhwiki": "茶马古道"
+ },
+ "manila-galleon-route": {
+  "q": "Q683846",
+  "enwiki": "Manila galleon",
+  "zhwiki": "马尼拉大帆船",
+  "dates": true
+ },
+ "atlantic-triangular-trade": {
+  "q": "Q10701282",
+  "enwiki": "Atlantic slave trade",
+  "zhwiki": "大西洋奴隸貿易",
+  "dates": true
+ },
+ "xuanzang-journey": {
+  "q": "Q42063",
+  "enwiki": "Xuanzang",
+  "zhwiki": "玄奘",
   "text": true
  }
 }

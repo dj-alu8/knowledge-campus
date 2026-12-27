@@ -80,6 +80,7 @@
 - **遺傳規則**：`src/cats/genetics.ts` 是唯一來源，模擬器、外觀產生器與示範外掛都由它推得；修改後補 `cat-genetics.test.ts`。
 - **貓咪插圖**：書中的 `cat-figure` 區塊（`src/markdown/CatFigures.tsx`），外觀只能用 `FIGURE_LOOKS` 白名單；新增外觀加在 `src/cats/look.ts`，不要改 `LOOKS`（會改變既有封面）。
 - **世界歷史博物館**：`src/history/`。歷史資料就是書，時間與空間放在 `metadata`（`src/core/history.ts` 定義格式）；內建資料寫在 `content/history/*.yaml`，由 `build/history-content.ts` 產生中英文書籍，格式見 `CONTENT_GUIDE.md`「歷史資料」。時間查詢一律經過 `engine.ts` 的 `HistoryIndex`。
+- **歷史路線**：主線在 `metadata.path`、支線在 `branches`。線段一律用 `routeLines()`（`src/core/history.ts`）取得，它會在換日線切開；投影、點選與標籤位置在 `src/history/routes.ts`，每條路線只算一次，不要在重畫時重算。改預設圖層時遞增 `MuseumPage.tsx` 偏好設定的 `v`。
 - **歷史疆界**：`scripts/history/` 離線產生 `public/history/`（流程：`download` → `build-boundaries` → `build-names` → `build-base` → `relief.py`；下載快取在 `.geo-cache/`）。疆界只能是有來源的年份版本，不得內插，也不得用現代國界代替。載入策略在 `src/history/boundaries.ts`，解碼在 Worker（`boundary-worker.ts`，不支援時由 `decoder.ts` 在主執行緒執行同一段）；Worker 會用到的程式只能依賴 `shape.ts` 這類不碰頁面環境的模組，檔名以 `-worker.ts` 結尾才會列入離線外殼。
 - **知識地圖圖層**：`src/atlas/layers.ts` 的 `ATLAS_LAYERS`。主題式圖層提供主題、圖例、面板與比較設定，地圖本身（`src/history/MapCanvas.tsx`）共用，歷史專用的內容放在 `history` 屬性。
 - **交通資料**：也是書，欄位在 `metadata`（`src/core/traffic.ts`）；內建資料寫在 `content/traffic/`，由 `build/traffic-content.ts` 產生中英文書籍，格式見 `CONTENT_GUIDE.md`「交通資料」。查詢一律經過 `src/atlas/engine.ts` 的 `TrafficIndex`。沒有官方來源的一律 `pending`，不得猜測；各州或省不同的規則不寫成全國規則。鐵道與海運放在國家檔案的 `rail`、`maritime`，查證狀態逐項以 `isVerified()` 判斷，不沿用整份檔案的狀態；火車與汽車方向是否相反只由 `TrafficIndex.railOpposite()` 比對，不另存。沒有官方來源的主題值以 `pending` 回傳，地圖會畫成淡色。

@@ -40,7 +40,7 @@ export const LAYER_LABELS: Record<Layer, { name: string; hint: string }> = {
   cities: { name: tr('重要城市', 'Historical places'), hint: tr('該年份存在的城市與遺址', 'Cities and sites that existed then') },
   events: { name: tr('歷史事件', 'Events'), hint: tr('政治、文化、科學等事件', 'Politics, culture, science and more') },
   conflicts: { name: tr('戰爭與戰役', 'Wars and battles'), hint: tr('戰爭、戰役與圍城', 'Wars, battles and sieges') },
-  trade: { name: tr('貿易路線', 'Trade routes'), hint: tr('示意路線', 'Schematic routes') },
-  routes: { name: tr('探索與遷徙路線', 'Voyages and migrations'), hint: tr('示意路線', 'Schematic routes') },
+  trade: { name: tr('貿易路線', 'Trade routes'), hint: tr('該年份仍在使用的商路；示意路線，可點選', 'Trade routes in use that year; schematic, click to open') },
+  routes: { name: tr('文化、探索與遷徙路線', 'Journeys and migrations'), hint: tr('求法、航海、遷徙與遠征；示意路線，可點選', 'Pilgrimages, voyages, migrations and campaigns; schematic, click to open') },
 }
-export const DEFAULT_LAYERS: readonly Layer[] = ['terrain', 'polities', 'cities', 'events', 'conflicts']
+export const DEFAULT_LAYERS: readonly Layer[] = ['terrain', 'polities', 'cities', 'events', 'conflicts', 'trade', 'routes']

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { loadContent } from '../../build/content-loader'
-import { formatYear, historyMetadata, parseHistoryDate, parseYearInput, stageAt, stepYear, toAstronomical, toHistorical, toNumber } from '../../src/core/history'
+import { formatYear, historyMetadata, parseHistoryDate, parseYearInput, routeBounds, routeLines, stageAt, stepYear, toAstronomical, toHistorical, toNumber } from '../../src/core/history'
 import { parseBook } from '../../src/core/migrate'
 import { isHistory, type BookSummary, type KnowledgeBook } from '../../src/core/schema'
 import { parseImportText } from '../../src/data/transfer'
@@ -9,6 +9,7 @@ import { BoundaryStore, datasetYear, visibleBoundaries, type Boundary } from '..
 import { flows, HistoryIndex, lanes, type HistoryEntity } from '../../src/history/engine'
 import { contains, project, unproject } from '../../src/history/geo'
 import { cluster } from '../../src/history/markers'
+import { routeNear, routeShape } from '../../src/history/routes'
 
 const { books, history } = loadContent(process.cwd())
 const own = books.filter((b) => isHistory(b.type))
@@ -171,6 +172,47 @@ describe('地圖', () => {
   })
 })
 
+describe('歷史路線', () => {
+  const routes = index.entities.filter((e) => e.type === 'historical-route')
+  const at = (year: number) => new Set(index.getEntitiesAtYear(year, ['historical-route']).map((e) => e.id))
+  it('跨越換日線的線段切成兩段，兩段在 ±180° 的緯度相同', () => {
+    const lines = routeLines({ path: [[170, 10], [-170, 20], [-160, 20]], branches: [[[-175, 0], [175, 0]]] })
+    expect(lines).toEqual([[[170, 10], [180, 15]], [[-180, 15], [-170, 20], [-160, 20]], [[-175, 0], [-180, 0]], [[180, 0], [175, 0]]])
+    expect(routeLines({ path: [[180, 0], [-170, 10]] })).toEqual([[[180, 0], [180, 0]], [[-180, 0], [-170, 10]]])
+    expect(routeBounds({})).toBeNull()
+    expect(routeBounds({ path: [[10, 0], [20, 30]], branches: [[[20, 30], [-5, 40]]] })).toEqual([-5, 0, 20, 40])
+    // 跨越換日線時只看最寬的一段
+    expect(routeBounds({ path: [[120, 10], [170, 10], [-170, 10]] })).toEqual([120, 10, 180, 10])
+  })
+  it('有支線就必須有主線，支線至少兩點', () => {
+    expect(historyMetadata.safeParse({ branches: [[[0, 0], [1, 1]]] }).success).toBe(false)
+    expect(historyMetadata.safeParse({ path: [[0, 0], [1, 1]], branches: [[[0, 0]]] }).success).toBe(false)
+    expect(historyMetadata.safeParse({ path: [[0, 0], [1, 1]], branches: [[[0, 0], [1, 1]]], routeKind: 'culture' }).success).toBe(true)
+  })
+  it('內建路線都有起訖年代與類型，沒有線段橫跨整張地圖', () => {
+    expect(routes.length).toBeGreaterThanOrEqual(18)
+    for (const e of routes) {
+      expect(e.meta.startDate && e.meta.endDate && e.meta.routeKind, e.id).toBeTruthy()
+      for (const l of routeLines(e.meta)) l.forEach((p, i) => i && expect(Math.abs(p[0] - l[i - 1][0]), e.id).toBeLessThan(100))
+    }
+  })
+  it('依年份出現與消失', () => {
+    expect(at(1564).has('manila-galleon-route')).toBe(false)
+    expect(at(1565).has('manila-galleon-route')).toBe(true)
+    expect(at(1815).has('manila-galleon-route')).toBe(true)
+    expect(at(1816).has('manila-galleon-route')).toBe(false)
+    expect(at(640).has('xuanzang-journey')).toBe(true)
+  })
+  it('點選時找到最近的路線，太遠則沒有', () => {
+    const x = (lon: number, lat: number) => project(lon, lat)
+    const [amber, silk] = [index.byId.get('amber-road')!, index.byId.get('silk-road')!]
+    expect(routeNear([silk, amber], ...x(16.9, 48.1), 5)).toBe(amber)
+    expect(routeNear([silk, amber], ...x(108.9, 34.2), 5)).toBe(silk)
+    expect(routeNear([silk, amber], ...x(-60, -30), 5)).toBeUndefined()
+    expect(routeShape(amber.meta)).toBe(routeShape(amber.meta))
+  })
+})
+
 describe('歷史疆界', () => {
   const store = new BoundaryStore()
   beforeAll(() => {
@@ -224,6 +266,16 @@ describe('歷史資料匯入', () => {
     const user = new HistoryIndex(r.candidates.map((c) => c.book!) as unknown as BookSummary[], [], 2026)
     expect(user.getBoundariesAtYear(-210)).toHaveLength(1)
     expect(user.getBoundariesAtYear(-100)).toHaveLength(0)
+  })
+  it('MultiLineString 的第一段是主線，其餘是支線；只有一段時沒有支線', () => {
+    const r = parseImportText('m.geojson', JSON.stringify({ type: 'FeatureCollection', features: [
+      feature({ name: '兩段', startDate: 700 }, { type: 'MultiLineString', coordinates: [[[0, 0, 9], [1, 1]], [[1, 1], [2, 0]]] }),
+      feature({ name: '一段', startDate: 700 }, { type: 'MultiLineString', coordinates: [[[0, 0], [1, 1]]] }),
+      feature({ name: '空的', startDate: 700 }, { type: 'MultiLineString', coordinates: [] }),
+    ] }))
+    expect(r.candidates.map((c) => c.errors.length > 0)).toEqual([false, false, true])
+    expect(r.candidates[0].book).toMatchObject({ type: 'historical-route', metadata: { path: [[0, 0], [1, 1]], branches: [[[1, 1], [2, 0]]] } })
+    expect(r.candidates[1].book!.metadata).not.toHaveProperty('branches')
   })
   it('缺年代、名稱、超出範圍或不支援的幾何會說明原因，不影響其他筆', () => {
     const r = parseImportText('b.geojson', JSON.stringify({ type: 'FeatureCollection', features: [

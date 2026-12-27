@@ -13,9 +13,10 @@ import type { HistoryEntity } from './engine'
 import { isConflict } from '@/core/history'
 import { countryAt, project, unproject, WORLD_BBOX, WORLD_H, WORLD_W, type BaseMap, type Bbox, type Country } from './geo'
 import { cluster, type MapItem, type Marker } from './markers'
+import { routeLayer, routeNear, routeShape } from './routes'
 import { polityColor, PALETTES, type Layer, type MapStyle } from './style'
 
-export interface Pick { lonlat: [number, number]; country?: Country; boundaries: Boundary[] }
+export interface Pick { lonlat: [number, number]; country?: Country; boundaries: Boundary[]; route?: HistoryEntity }
 /**
  * fit 與 world 設定「目標」：地圖尺寸還沒量好時會等到可以移動才執行；移動後面板才打開、遮住目標時，會重新對準。
  * 使用者自己拖曳、縮放或點擊地圖後，目標就失效。因此呼叫端不需要等待或計時。
@@ -57,6 +58,7 @@ export interface MapCanvasProps<T extends MapItem = HistoryEntity> {
   describe?(p: Pick): string
   label: string
 }
+interface Hover { boundary?: Boundary; country?: Country; route?: HistoryEntity }
 const NO_MARKERS: never[] = []
 const NO_HISTORY: HistoryScene = { year: 0, boundaries: [], civilizations: [], routes: [], highlight: new Set(), outlines: [] }
 const nothing = () => undefined
@@ -79,7 +81,7 @@ export function MapCanvas<T extends MapItem = HistoryEntity>(props: MapCanvasPro
   const behavior = useRef<ZoomBehavior<HTMLDivElement, unknown> | null>(null)
   const frame = useRef(0)
   const flight = useRef(0)
-  const hover = useRef<{ boundary?: Boundary; country?: Country }>({})
+  const hover = useRef<Hover>({})
   const scene = useRef(props)
   const goal = useRef<(() => void) | null>(null)
   /** 縮放停下後的視野，標記聚合與可視範圍裁切由此計算 */
@@ -227,7 +229,8 @@ export function MapCanvas<T extends MapItem = HistoryEntity>(props: MapCanvasPro
     const rows = layers.has('polities') ? boundariesAt(visibleBoundaries(boundaries, detailed(t.current.k)), x, y) : []
     const { fills } = scene.current
     const near = fills && base.countries.find((c) => fills.get(c.id)?.dot && isDot(c, t.current.k) && Math.hypot(c.at[0] - x, c.at[1] - y) * t.current.k < 9)
-    return { lonlat: unproject(x, y), country: near || countryAt(base, x, y), boundaries: rows }
+    const route = routeNear((props.history ?? NO_HISTORY).routes.filter((e) => routeShown(e, layers, selectedId)), x, y, 7 / t.current.k)
+    return { lonlat: unproject(x, y), country: near || countryAt(base, x, y), boundaries: rows, route }
   }
 
   const onMove = (e: React.PointerEvent) => {
@@ -238,11 +241,11 @@ export function MapCanvas<T extends MapItem = HistoryEntity>(props: MapCanvasPro
     }
     const p = pickAt(e.clientX, e.clientY)
     const b = p.boundaries[0]
-    if (hover.current.boundary?.id !== b?.id || hover.current.country?.id !== p.country?.id) {
-      hover.current = { boundary: b, country: p.country }
+    if (hover.current.boundary?.id !== b?.id || hover.current.country?.id !== p.country?.id || hover.current.route?.id !== p.route?.id) {
+      hover.current = { boundary: b, country: p.country, route: p.route }
       redraw()
     }
-    const text = props.describe ? props.describe(p) : [b?.title, p.country && tr(`今 ${p.country.name}`, `today ${p.country.name}`)].filter(Boolean).join(' · ')
+    const text = props.describe ? props.describe(p) : p.route ? p.route.title : [b?.title, p.country && tr(`今 ${p.country.name}`, `today ${p.country.name}`)].filter(Boolean).join(' · ')
     el.hidden = !text
     el.textContent = text
     const r = box.current!.getBoundingClientRect()
@@ -325,6 +328,16 @@ const Pins = memo(function Pins({ ref, clusters, selectedId, onEntity, onCluster
 })
 
 /* ---------- 繪圖 ---------- */
+const routeShown = (e: HistoryEntity, layers: ReadonlySet<Layer>, selectedId?: string) => !!e.meta.path && (layers.has(routeLayer(e)) || e.id === selectedId)
+const routePaths = new WeakMap<object, Path2D>()
+function routePath(e: HistoryEntity): Path2D {
+  let path = routePaths.get(e.meta)
+  if (!path) {
+    routePaths.set(e.meta, (path = new Path2D()))
+    for (const line of routeShape(e.meta).lines) line.forEach(([x, y], i) => (i ? path!.lineTo(x, y) : path!.moveTo(x, y)))
+  }
+  return path
+}
 type Rect = [number, number, number, number]
 
 /** 量測文字是重畫地圖最慢的一步，寬度又和字級成正比：每段文字只以固定字級量一次，再依字級換算 */
@@ -343,7 +356,7 @@ function textWidth(ctx: CanvasRenderingContext2D, label: string, font: string): 
   }
   return (w * size) / MEASURE
 }
-function paint(ctx: CanvasRenderingContext2D, { style = 'modern', history = NO_HISTORY, ...rest }: Omit<MapCanvasProps<any>, 'ref'>, t: ZoomTransform, { w, h }: { w: number; h: number }, hover: { boundary?: Boundary; country?: Country }, detailed: boolean) {
+function paint(ctx: CanvasRenderingContext2D, { style = 'modern', history = NO_HISTORY, ...rest }: Omit<MapCanvasProps<any>, 'ref'>, t: ZoomTransform, { w, h }: { w: number; h: number }, hover: Hover, detailed: boolean) {
   const dpr = ctx.canvas.width / w || 1
   const s = { ...rest, ...history }
   const p = PALETTES[style]
@@ -413,7 +426,7 @@ function paint(ctx: CanvasRenderingContext2D, { style = 'modern', history = NO_H
     ctx.fill(dot)
     stroke(dot, s.countries.has(c.id) ? p.accent : '#ffffff', 1.5)
   }
-  const target = hover.boundary ?? hover.country
+  const target = hover.route ? undefined : (hover.boundary ?? hover.country)
   if (target) {
     ctx.fillStyle = p.label
     ctx.globalAlpha = 0.1
@@ -422,16 +435,10 @@ function paint(ctx: CanvasRenderingContext2D, { style = 'modern', history = NO_H
     stroke(target.shape.path, p.label, 1.6)
   }
 
-  const show = (e: HistoryEntity) => (e.meta.routeKind === 'trade' ? layers.has('trade') : layers.has('routes'))
-  for (const e of s.routes) {
-    if (!e.meta.path || (!show(e) && e.id !== s.selectedId)) continue
-    const path = new Path2D()
-    e.meta.path.forEach((q, i) => {
-      const [x, y] = project(q[0], q[1])
-      if (i) path.lineTo(x, y)
-      else path.moveTo(x, y)
-    })
-    const on = e.id === s.selectedId
+  const routes = s.routes.filter((e) => routeShown(e, layers, s.selectedId) && seen(routeShape(e.meta).box))
+  for (const e of routes) {
+    const path = routePath(e)
+    const on = e.id === s.selectedId || e.id === hover.route?.id
     stroke(path, p.halo, on ? 6 : 4)
     stroke(path, on ? p.accent : p.route, on ? 2.6 : 1.7, e.meta.routeKind === 'trade' ? [] : [6, 4])
   }
@@ -442,12 +449,13 @@ function paint(ctx: CanvasRenderingContext2D, { style = 'modern', history = NO_H
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   const taken: Rect[] = []
-  const text = (label: string, wx: number, wy: number, font: string, sizePx: number, color: string, force = false) => {
+  /** 畫不下（超出畫面或與其他標籤重疊）時回傳 false */
+  const text = (label: string, wx: number, wy: number, font: string, sizePx: number, color: string, force = false): boolean => {
     const x = t.applyX(wx), y = t.applyY(wy)
     const half = textWidth(ctx, label, font) / 2 + 3
     const r: Rect = [x - half, y - sizePx * 0.62, x + half, y + sizePx * 0.62]
-    if (r[2] < 0 || r[0] > w || r[3] < 0 || r[1] > h) return
-    if (!force && taken.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])) return
+    if (r[2] < 0 || r[0] > w || r[3] < 0 || r[1] > h) return false
+    if (!force && taken.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])) return false
     taken.push(r)
     ctx.font = font
     ctx.lineJoin = 'round'
@@ -456,9 +464,13 @@ function paint(ctx: CanvasRenderingContext2D, { style = 'modern', history = NO_H
     ctx.strokeText(label, x, y)
     ctx.fillStyle = color
     ctx.fillText(label, x, y)
+    return true
   }
   const display = "'LXGW WenKai TC', 'Noto Serif TC', serif"
   const sans = "'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif"
+  for (const e of [...routes].sort((a, b) => Number(b.id === s.selectedId) - Number(a.id === s.selectedId) || a.importance - b.importance)) {
+    routeShape(e.meta).anchors.some(([x, y]) => text(e.title, x, y, `600 12px ${sans}`, 13, e.id === s.selectedId ? p.accent : p.route))
+  }
   for (const b of [...rows].sort((a, c) => Number(strong(c)) - Number(strong(a)) || c.shape.area - a.shape.area)) {
     const room = b.shape.label.w * k
     // 整數字級可以重用已經畫過的字形

@@ -133,15 +133,16 @@ lastReviewed: 2026-12-20
 | `v` `dis` `u` | 不同觀點、爭議、年代的不確定之處 |
 | `pol` `civ` `who` | 相關政權、文明、人物 |
 | `geo` | 疆界資料集（Cliopatria）中的名稱，必須存在於 `public/history/boundaries/index.json` |
-| `path` `rk` | 路線的座標與類型 |
+| `path` `br` `rk` | 路線的主線、支線與類型（`trade` `culture` `exploration` `migration` `campaign`）。`path` 等同 GeoJSON 的 LineString，加上 `br` 等同 MultiLineString。跨越換日線時直接寫下一個點的經度，例如 `[170, 10], [-170, 12]` |
 | `rel` | 關聯。需要說明時寫成 `{ to, n, N, p, P, src }`：說明、觀點與來源 |
 
 - **年代**：寫 `221 BCE` 或 `1945-08-15`。沒有西元 0 年。不確定時降低 `p` 並用 `u` 說明，不要假裝精確。
 - **因果**：只有通行研究明確支持時才用 `causes`、`contributes-to`。時間先後不等於因果。
 - **疆界**：不得用現代國界代替，也不得自行推估形狀。沒有資料就不寫 `geo`。
+- **座標**：條約與會議取簽署的建築，找不到確切位置時取城市，並在 `pl` 寫明。路線只連接主要停靠點，不要假裝是實際航跡；海路要繞過陸地。
 - **核對**：新增後執行 `node scripts/history/verify.mjs`（需要網路，只送出條目名稱），結果寫入 `verified.json`。比對不上的條目會顯示「待確認」；確認自己沒寫錯後保持原狀即可，不要為了通過而改年代。
 
-在網站上新增：工作室 → 新增書籍 → 選擇歷史類型，或在博物館的地區面板按「在這個位置新增事件」。GeoJSON 匯入時，每個 Feature 的 `properties` 需要 `name`（或 `title`）與 `startDate`（或 `validFrom`），多邊形成為歷史疆界、線成為路線、點成為地點（有 `kind` 時為事件）。
+在網站上新增：工作室 → 新增書籍 → 選擇歷史類型，或在博物館的地區面板按「在這個位置新增事件」。GeoJSON 匯入時，每個 Feature 的 `properties` 需要 `name`（或 `title`）與 `startDate`（或 `validFrom`），多邊形成為歷史疆界、線成為路線（MultiLineString 的第一段是主線，其餘是支線）、點成為地點（有 `kind` 時為事件）。
 
 ## 交通資料
 

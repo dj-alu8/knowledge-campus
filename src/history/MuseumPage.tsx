@@ -6,7 +6,7 @@ import { TopBar } from '@/app/Shell'
 import { LayerSwitcher } from '@/atlas/common'
 import { useTitle } from '@/app/ui'
 import { stillAt, wantsLocate } from '@/app/url'
-import { formatYear, parseHistoryDate, parseYearInput, shortYear, stepYear, yearToText, type Tour } from '@/core/history'
+import { formatYear, parseHistoryDate, parseYearInput, routeBounds, shortYear, stepYear, yearToText, type Tour } from '@/core/history'
 import { language, tr } from '@/core/i18n'
 import { boundaryStore, type Boundary } from './boundaries'
 import { MapSearch, TimeControls, type Hit } from './Controls'
@@ -15,17 +15,20 @@ import { boxToBbox, contains, project } from './geo'
 import type { HistoryScene, MapHandle, Outline, Pick } from './MapCanvas'
 import { MapButton, MapFrame, MapPanel, PanelBelow } from './MapFrame'
 import { EntityPanel, EntityRow, regionName, RegionPanel } from './panels'
+import { routeLayer } from './routes'
 import * as choose from './selection'
 import { DEFAULT_LAYERS, LAYER_LABELS, LAYERS, PALETTES, type Layer, type MapStyle } from './style'
 import { clampDomain, DEFAULT_DOMAIN, FULL, THIS_YEAR, Timeline, zoomDomain, type Domain } from './Timeline'
 import { tours, useBaseMap, useBoundaries, useHistoryIndex } from './useHistory'
 
 const PREFS = 'kc-museum'
+/** 第一版的預設圖層不含路線；從未改過圖層的人改用新的預設 */
+const FIRST_DEFAULT = 'terrain,polities,cities,events,conflicts'
 const readPrefs = (): { layers: Layer[]; style: MapStyle } => {
   try {
-    const p = JSON.parse(localStorage.getItem(PREFS) ?? '{}') as { layers?: unknown; style?: unknown }
+    const p = JSON.parse(localStorage.getItem(PREFS) ?? '{}') as { layers?: unknown; style?: unknown; v?: unknown }
     return {
-      layers: Array.isArray(p.layers) ? LAYERS.filter((l) => (p.layers as unknown[]).includes(l)) : [...DEFAULT_LAYERS],
+      layers: Array.isArray(p.layers) && (p.v === 2 || p.layers.join() !== FIRST_DEFAULT) ? LAYERS.filter((l) => (p.layers as unknown[]).includes(l)) : [...DEFAULT_LAYERS],
       style: p.style === 'modern' ? 'modern' : 'parchment',
     }
   } catch {
@@ -97,7 +100,7 @@ function Museum({ onWrite }: { onWrite(url: string): void }) {
     setYearRaw((y) => Math.max(next[0], Math.min(next[1], y)))
   }, [])
 
-  useEffect(() => localStorage.setItem(PREFS, JSON.stringify(prefs)), [prefs])
+  useEffect(() => localStorage.setItem(PREFS, JSON.stringify({ ...prefs, v: 2 })), [prefs])
   useEffect(() => {
     const onFull = () => setFull(!!document.fullscreenElement)
     document.addEventListener('fullscreenchange', onFull)
@@ -123,10 +126,8 @@ function Museum({ onWrite }: { onWrite(url: string): void }) {
 
   /* ---------- 導覽 ---------- */
   const locate = useCallback((e: HistoryEntity) => {
-    if (e.meta.path) {
-      const xs = e.meta.path.map((p) => p[0]), ys = e.meta.path.map((p) => p[1])
-      return map.current?.fit([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)])
-    }
+    const route = routeBounds(e.meta)
+    if (route) return map.current?.fit(route)
     if (e.coords) {
       const r = e.importance === 1 && e.type !== 'historical-event' ? 16 : 9
       return map.current?.fit([e.coords[0] - r, e.coords[1] - r * 0.7, e.coords[0] + r, e.coords[1] + r * 0.7])
@@ -162,8 +163,9 @@ function Museum({ onWrite }: { onWrite(url: string): void }) {
 
   const pick = useCallback((p: Pick) => {
     setMenu(null)
+    if (p.route) return show(p.route.id)
     setSelection(choose.choosePoint(index, p))
-  }, [index])
+  }, [index, show])
 
   // 移動時間後，重新查詢選取位置當時屬於誰
   const pointRows = useMemo<Boundary[]>(() => (place?.lonlat ? rows.filter((b) => inside(b, place.lonlat!)).sort((a, b) => a.shape.area - b.shape.area) : []), [rows, place])
@@ -273,6 +275,7 @@ function Museum({ onWrite }: { onWrite(url: string): void }) {
   }, [index, w0, w1, layers, entityId])
   const civilizations = useMemo(() => index.getEntitiesAtYear(year, ['civilization']), [index, year])
   const routes = useMemo(() => index.entities.filter((e) => e.type === 'historical-route' && ((e.startYear <= w1 && e.endYear >= w0) || e.id === entityId)), [index, w0, w1, entityId])
+  const shownRoutes = routes.filter((e) => layers.has(routeLayer(e)))
   const highlight = useMemo(() => new Set(focusKeys), [focusKeys])
   const countries = useMemo(() => new Set(place?.country ? [place.country.id] : place?.region && place.region.countries.length <= 4 ? place.region.countries : []), [place])
   const timelinePeriods = useMemo(() => (regionId ? index.getHistoryByRegion(regionId).timeline.filter((p) => !index.outgoingOf(p.id).some((x) => x.type === 'part-of')) : []), [index, regionId])
@@ -344,6 +347,14 @@ function Museum({ onWrite }: { onWrite(url: string): void }) {
                     </label>
                   ))}
                 </fieldset>
+                {(layers.has('trade') || layers.has('routes')) && (
+                  <section className="mt-3 border-t border-line pt-3" aria-labelledby="museum-routes">
+                    <h2 id="museum-routes" className="text-sm font-semibold">{mode === 'range' ? tr('這段期間的路線', 'Routes in this period') : tr(`${formatYear(year)}前後的路線`, `Routes around ${formatYear(year)}`)}</h2>
+                    {shownRoutes.length
+                      ? <ul className="mt-1">{shownRoutes.map((e) => <li key={e.id}><button type="button" className="w-full rounded-md px-2 py-1 text-left text-sm hover:bg-sunken" onClick={() => { setMenu(null); open(e.id) }}>{e.title}<span className="ml-1.5 text-xs text-ink-3">{shortYear(e.startYear)}–{shortYear(e.endYear)}</span></button></li>)}</ul>
+                      : <p className="mt-1 text-xs text-ink-3">{tr('沒有已收錄的路線。', 'No routes recorded.')}</p>}
+                  </section>
+                )}
                 <fieldset className="mt-3 border-t border-line pt-3">
                   <legend className="sr-only">{tr('配色', 'Colours')}</legend>
                   <div className="flex gap-2">{(Object.keys(PALETTES) as MapStyle[]).map((s) => <button key={s} type="button" className="btn min-h-9 flex-1" aria-pressed={prefs.style === s} onClick={() => setPrefs((p) => ({ ...p, style: s }))}>{s === 'parchment' ? tr('古典地圖', 'Parchment') : tr('現代地圖', 'Modern')}</button>)}</div>

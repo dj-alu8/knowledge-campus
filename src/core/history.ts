@@ -96,8 +96,8 @@ export const CONFIDENCE = ['high', 'medium', 'low'] as const
 export const CONFIDENCE_LABELS: Record<(typeof CONFIDENCE)[number], string> = {
   high: tr('可信度高', 'High confidence'), medium: tr('部分細節仍有爭議', 'Some details are debated'), low: tr('史料有限，年代或內容不確定', 'Limited sources; dates or details uncertain'),
 }
-export const ROUTE_KINDS = ['trade', 'exploration', 'migration', 'campaign'] as const
-export const ROUTE_KIND_LABELS: Record<(typeof ROUTE_KINDS)[number], string> = { trade: tr('貿易', 'Trade'), exploration: tr('探索', 'Exploration'), migration: tr('遷徙', 'Migration'), campaign: tr('遠征', 'Campaign') }
+export const ROUTE_KINDS = ['trade', 'culture', 'exploration', 'migration', 'campaign'] as const
+export const ROUTE_KIND_LABELS: Record<(typeof ROUTE_KINDS)[number], string> = { trade: tr('貿易', 'Trade'), culture: tr('宗教與文化', 'Religion and culture'), exploration: tr('探索', 'Exploration'), migration: tr('遷徙', 'Migration'), campaign: tr('遠征', 'Campaign') }
 
 export const BOUNDARY_TYPES = ['territory', 'influence', 'claimed', 'cultural'] as const
 export const BOUNDARY_TYPE_LABELS: Record<(typeof BOUNDARY_TYPES)[number], string> = { territory: tr('實際控制', 'Controlled territory'), influence: tr('勢力範圍', 'Sphere of influence'), claimed: tr('宣稱領土', 'Claimed territory'), cultural: tr('文化分布', 'Cultural area') }
@@ -110,6 +110,7 @@ const refId = z.string().regex(/^[a-z0-9][a-z0-9-]{0,95}$/)
 const regionId = z.string().regex(/^(country-[A-Z]{3}|[a-z0-9][a-z0-9-]{0,95})$/)
 export const historyDateSchema = z.union([z.string().max(40), z.number().int()]).refine((v) => parseHistoryDate(v) !== null, tr('年代格式不正確。可用「221 BCE」「前221」「1945」「1945-08-15」；沒有西元 0 年', 'Invalid date. Use “221 BCE”, “1945” or “1945-08-15”. There is no year 0'))
 const position = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)])
+const routeLine = z.array(position).min(2).max(500)
 const ring = z.array(z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]).rest(z.number())).min(4).max(20_000)
 export const geometrySchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('Polygon'), coordinates: z.array(ring).min(1).max(500) }),
@@ -141,8 +142,10 @@ export const historyMetadata = z.looseObject({
   disputed: note,
   /** 地點在各時期的沿革，依時間排序；沒有 endDate 表示至今 */
   stages: z.array(z.object({ startDate: historyDateSchema, endDate: historyDateSchema.optional(), text: z.string().max(1000) })).max(60).optional(),
-  /** 歷史路線 */
-  path: z.array(position).min(2).max(500).optional(),
+  /** 歷史路線的主線（GeoJSON 的 LineString）；可以跨越換日線 */
+  path: routeLine.optional(),
+  /** 支線；與主線合起來等同 GeoJSON 的 MultiLineString */
+  branches: z.array(routeLine).max(30).optional(),
   routeKind: z.enum(ROUTE_KINDS).optional(),
   /** 歷史疆界；startDate、endDate 即 validFrom、validTo */
   polityId: refId.optional(),
@@ -154,9 +157,40 @@ export const historyMetadata = z.looseObject({
 }).superRefine((m, ctx) => {
   const a = parseHistoryDate(m.startDate), b = parseHistoryDate(m.endDate)
   if (a && b && toNumber(b, true) < toNumber(a)) ctx.addIssue({ code: 'custom', path: ['endDate'], message: tr('結束年代早於開始年代', 'The end date is before the start date') })
+  if (m.branches?.length && !m.path) ctx.addIssue({ code: 'custom', path: ['branches'], message: tr('有支線時也要有主線', 'Branches need a main line') })
   if (b && !a) ctx.addIssue({ code: 'custom', path: ['startDate'], message: tr('有結束年代時也要填開始年代', 'A start date is needed when there is an end date') })
 })
 export type HistoryMetadata = z.infer<typeof historyMetadata>
+
+/** 路線的所有線段：主線加支線。相鄰兩點的經度差超過 180° 視為跨越換日線，在 ±180° 切成兩段 */
+export function routeLines(m: Pick<HistoryMetadata, 'path' | 'branches'>): [number, number][][] {
+  return [...(m.path ? [m.path] : []), ...(m.branches ?? [])].flatMap((line) => {
+    const out: [number, number][][] = [[]]
+    line.forEach((p, i) => {
+      const last = line[i - 1]
+      if (last && Math.abs(p[0] - last[0]) > 180) {
+        const side = last[0] > 0 ? 180 : -180
+        const span = p[0] + 2 * side - last[0]
+        const lat = last[1] + (span ? ((side - last[0]) / span) * (p[1] - last[1]) : 0)
+        out.at(-1)!.push([side, lat])
+        out.push([[-side, lat]])
+      }
+      out.at(-1)!.push(p)
+    })
+    return out
+  })
+}
+/** 定位時要看的經緯度範圍 [西, 南, 東, 北]；沒有路線時為 null。跨越換日線的路線會占滿整張地圖，因此只取最寬的一段 */
+export function routeBounds(m: Pick<HistoryMetadata, 'path' | 'branches'>): [number, number, number, number] | null {
+  const lines = routeLines(m)
+  if (!lines.length) return null
+  const box = (list: [number, number][]): [number, number, number, number] => {
+    const xs = list.map((p) => p[0]), ys = list.map((p) => p[1])
+    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
+  }
+  const all = box(lines.flat())
+  return all[2] - all[0] < 300 ? all : lines.map(box).reduce((a, b) => (b[2] - b[0] > a[2] - a[0] ? b : a))
+}
 
 export type Stage = NonNullable<HistoryMetadata['stages']>[number]
 /** 該年份所處的沿革階段；相鄰兩段共用同一年時取較晚的一段 */

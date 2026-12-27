@@ -7,7 +7,7 @@ import {
   ACCURACIES, ACCURACY_LABELS, BOUNDARY_TYPES, BOUNDARY_TYPE_LABELS, CONFIDENCE, CONFIDENCE_LABELS, DATE_PRECISIONS, EVENT_KIND_LABELS, EVENT_KINDS, formatDate, geometrySchema, parseHistoryDate,
   PRECISION_LABELS, ROUTE_KIND_LABELS, ROUTE_KINDS, type HistoryMetadata,
 } from '@/core/history'
-import { language, tr } from '@/core/i18n'
+import { language, plural, tr } from '@/core/i18n'
 import type { BookSummary, KnowledgeType } from '@/core/schema'
 import { useStore } from '@/data/store'
 import { isGeoJson, parseGeoJson } from '@/history/geojson'
@@ -58,6 +58,7 @@ export function HistoryFields({ book, patch }: FamilyFieldsProps) {
         <div className="flex flex-wrap items-center gap-3">
           <button type="button" className="btn" onClick={() => setMap('path')}><MapPin size={16} aria-hidden />{tr('在地圖上畫路線', 'Draw the route on the map')}</button>
           <span className="text-sm text-ink-2">{meta.path ? tr(`已有 ${meta.path.length} 個站點`, `${meta.path.length} points`) : tr('尚未畫出路線', 'No route yet')}</span>
+          {!!meta.branches?.length && <span className="flex items-center gap-1 text-sm text-ink-2">{tr(`另有 ${meta.branches.length} 條支線`, `plus ${plural(meta.branches.length, 'branch', 'branches')}`)}<button type="button" className="btn btn-ghost" onClick={() => set({ branches: undefined })}>{tr('移除支線', 'Remove branches')}</button></span>}
         </div>
       ) : boundary ? (
         <div className="flex flex-wrap items-center gap-3">

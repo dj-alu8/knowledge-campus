@@ -2,7 +2,7 @@
 import { Undo2 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Dialog, DialogHeader } from '@/app/ui'
-import { formatYear, parseHistoryDate, type HistoryMetadata } from '@/core/history'
+import { formatYear, parseHistoryDate, routeBounds, type HistoryMetadata } from '@/core/history'
 import { plural, tr } from '@/core/i18n'
 import type { BookSummary, HistoryType } from '@/core/schema'
 import { bookBoundary } from './boundaries'
@@ -41,13 +41,13 @@ export default function MapPicker({ mode, title, meta, readOnly, onDone, onClose
     if (!base || placed.current) return
     placed.current = true
     if (own) map.current?.fit(boxToBbox(own.shape.box))
-    else if (mode === 'path' && path.length > 1) map.current?.fit([Math.min(...path.map((p) => p[0])), Math.min(...path.map((p) => p[1])), Math.max(...path.map((p) => p[0])), Math.max(...path.map((p) => p[1]))])
+    else if (mode === 'path' && path.length > 1) map.current?.fit(routeBounds({ path, branches: meta.branches })!)
     else if (point) map.current?.fit([point[0] - 9, point[1] - 6, point[0] + 9, point[1] + 6])
     else {
       const region = index.regionById.get(meta.regionIds?.[0] ?? '')
       if (region) map.current?.fit(region.bbox)
     }
-  }, [base, own, mode, path, point, index, meta.regionIds])
+  }, [base, own, mode, path, point, index, meta.regionIds, meta.branches])
 
   const pick = (p: Pick) => {
     if (readOnly) return
@@ -60,7 +60,7 @@ export default function MapPicker({ mode, title, meta, readOnly, onDone, onClose
     if (mode === 'path') return path.map((coordinates, i) => ({ ...draft('historical-place', String(i + 1), { startDate: start, coordinates }), id: `draft-${i}` }))
     return point ? [draft('historical-place', name, { startDate: start, coordinates: point })] : []
   }, [mode, path, point, name, start])
-  const routes = useMemo(() => (mode === 'path' && path.length > 1 ? [draft('historical-route', name, { startDate: start, path, routeKind: meta.routeKind })] : []), [mode, path, name, start, meta.routeKind])
+  const routes = useMemo(() => (mode === 'path' && path.length > 1 ? [draft('historical-route', name, { startDate: start, path, branches: meta.branches, routeKind: meta.routeKind })] : []), [mode, path, name, start, meta.routeKind, meta.branches])
   const ready = mode === 'path' ? path.length > 1 : !!point
 
   const heading = readOnly ? tr('檢查疆界', 'Check the boundary') : mode === 'path' ? tr('依序點選路線經過的地方', 'Click the places along the route, in order') : tr('點選地點', 'Pick a place')

@@ -15,10 +15,11 @@ const TYPE_OF_FILE: Record<string, KnowledgeType> = {
   events: 'historical-event', people: 'historical-person', polities: 'historical-polity', periods: 'historical-period', places: 'historical-place', routes: 'historical-route',
 }
 /** 內建歷史資料整理的日期；內容更新時一併修改 */
-const REVIEWED = '2026-12-22'
+const REVIEWED = '2026-12-28'
 
 const ids = z.array(z.string()).default([])
 const date = z.union([z.string(), z.number()])
+const lineSchema = z.array(z.tuple([z.number(), z.number()]))
 const relation = z.union([z.string(), z.strictObject({ to: z.string(), n: z.string().optional(), N: z.string().optional(), p: z.string().optional(), P: z.string().optional(), src: z.string().optional() })])
 
 /** 小寫鍵為中文，對應的大寫鍵為英文 */
@@ -32,7 +33,7 @@ const entrySchema = z.strictObject({
   k: z.string().optional(), i: z.number().default(2), c: z.string().default('high'),
   s: z.string(), S: z.string(), b: z.string().optional(), B: z.string().optional(), h: z.string().optional(), H: z.string().optional(),
   r: z.string().optional(), R: z.string().optional(), v: z.string().optional(), V: z.string().optional(), dis: z.string().optional(), DIS: z.string().optional(),
-  o: z.string().optional(), aka: ids, AKA: ids, path: z.array(z.tuple([z.number(), z.number()])).optional(), rk: z.string().optional(),
+  o: z.string().optional(), aka: ids, AKA: ids, path: lineSchema.optional(), br: z.array(lineSchema).default([]), rk: z.string().optional(),
   rel: z.record(z.string(), z.array(relation)).default({}),
   refs: z.array(z.record(z.string(), z.unknown())).default([]),
 })
@@ -162,7 +163,7 @@ function build(e: Entry, v: Verified | undefined, byId: Map<string, Entry>, regi
     regionIds: e.in, importance: e.i, confidence: e.c,
     ...(e.u ? { dateUncertainty: e.u } : {}), ...(e.pol.length ? { polityIds: e.pol } : {}), ...(e.civ.length ? { civilizationIds: e.civ } : {}),
     ...(e.at ? { coordinates: e.at } : {}), ...(e.pl ? { placeName: e.pl } : {}), ...(e.geo.length ? { geometryRefs: e.geo } : {}), ...(e.k ? { kind: e.k } : {}),
-    ...(stages ? { stages: stageMeta(stages, 2) } : {}), ...(e.dis ? { disputed: e.dis } : {}), ...(e.path ? { path: e.path } : {}), ...(e.rk ? { routeKind: e.rk } : {}), ...(e.o ? { originalName: e.o } : {}), ...(e.aka.length ? { aliases: e.aka } : {}),
+    ...(stages ? { stages: stageMeta(stages, 2) } : {}), ...(e.dis ? { disputed: e.dis } : {}), ...(e.path ? { path: e.path } : {}), ...(e.br.length ? { branches: e.br } : {}), ...(e.rk ? { routeKind: e.rk } : {}), ...(e.o ? { originalName: e.o } : {}), ...(e.aka.length ? { aliases: e.aka } : {}),
   }
   const metadataEn = { ...(stages ? { stages: stageMeta(stages, 3) } : {}), ...(e.U ? { dateUncertainty: e.U } : {}), ...(e.PL ? { placeName: e.PL } : {}), ...(e.DIS ? { disputed: e.DIS } : {}), ...(e.aka.length ? { aliases: e.AKA } : {}) }
 

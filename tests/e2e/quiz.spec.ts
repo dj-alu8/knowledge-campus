@@ -37,7 +37,7 @@ test('小測驗：靠左靠右快問快答，紀錄正確率與錯題集，錯�
   // 錯題都是靠右的國家
   await page.getByRole('group', { name: '選項' }).getByRole('button', { name: '靠右' }).click()
   await expect(page.getByText(/^答對了。/)).toBeVisible()
-  await page.getByRole('button', { name: '結束' }).click()
+  await page.getByRole('button', { name: '結束', exact: true }).click()
   await expect(page.getByTestId('wrong-list').getByRole('listitem')).toHaveCount(11 - right)
   // 競技場的交通正確率不受影響
   await page.goto('/#/arena')
@@ -61,7 +61,7 @@ for (const [id, name] of [['heritage', '世界遺產配對'], ['boundary', '歷�
     await expect(page.getByText(/^配對成功/)).toBeVisible()
   }
   await expect(page.getByRole('button', { name: /^下一組|^看結果/ })).toBeVisible()
-  await page.getByRole('button', { name: '結束' }).click()
+  await page.getByRole('button', { name: '結束', exact: true }).click()
   await expect(page.getByTestId('accuracy')).toContainText('答過 4 次，正確率 75%')
   await expect(page.getByTestId('wrong-list').getByRole('listitem')).toHaveCount(1)
 })
@@ -71,7 +71,7 @@ test('小測驗：標誌辨識與競技場共用紀錄；內部代碼不出現�
   await deck(page, '交通標誌辨識').click()
   await page.getByRole('group', { name: '選項' }).getByRole('button').first().click()
   await expect(page.getByText(/^答對了。|^答錯了/)).toBeVisible()
-  await page.getByRole('button', { name: '結束' }).click()
+  await page.getByRole('button', { name: '結束', exact: true }).click()
   await expect(page.getByTestId('accuracy')).toContainText('答過 1 次')
   await expect(page.locator('main')).not.toContainText(/sign-meaning|driving-side|heritage-match/)
   await page.goto('/#/arena')
