@@ -5,6 +5,7 @@ import { Link } from 'react-router'
 import { TopBar } from '@/app/Shell'
 import { useTitle } from '@/app/ui'
 import { useLocate, useUrlState } from '@/app/url'
+import { UrlInput } from '@/app/UrlInput'
 import { plural, tr } from '@/core/i18n'
 import { isNatural, KIND_INFO, LANDMARK_COLLECTION, LANDMARK_CONTINENTS, LANDMARK_KINDS } from '@/core/landmark'
 import { BookCover } from '@/covers/BookCover'
@@ -75,7 +76,7 @@ export default function LandmarksPage() {
       <h1 className="sr-only">{tr('世界景觀地圖', 'World Landmarks Map')}</h1>
       <div className="flex flex-wrap items-center gap-2 border-b border-line bg-surface px-3 py-2 sm:px-4">
         <LayerSwitcher current="landmarks" />
-        <label className="relative min-w-0 flex-1 basis-52 sm:max-w-xs"><Search size={16} aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-3" /><input type="search" className="input min-h-9 py-1 pl-9" value={q} maxLength={80} onChange={(e) => set({ q: e.target.value })} aria-label={tr('搜尋景點或國家', 'Search landmarks or countries')} placeholder={tr('搜尋景點或國家', 'Search landmarks or countries')} /></label>
+        <label className="relative min-w-0 flex-1 basis-52 sm:max-w-xs"><Search size={16} aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-3" /><UrlInput type="search" className="input min-h-9 py-1 pl-9" value={q} maxLength={80} onValue={(v) => set({ q: v })} aria-label={tr('搜尋景點或國家', 'Search landmarks or countries')} placeholder={tr('搜尋景點或國家', 'Search landmarks or countries')} /></label>
         <select className="input min-h-9 w-auto py-1 text-sm" aria-label={tr('洲', 'Continent')} value={continent} onChange={(e) => goContinent(e.target.value)}>
           <option value="">{tr('全世界', 'Whole world')}</option>{LANDMARK_CONTINENTS.map((k) => <option key={k} value={k}>{CONTINENTS[k]}</option>)}
         </select>

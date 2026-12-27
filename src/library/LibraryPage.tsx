@@ -2,6 +2,7 @@ import { locale, subtitle, tr, plural } from '@/core/i18n'
 import { LayoutGrid, Library, Plus, Search, SlidersHorizontal, Table2, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useUrlState } from '@/app/url'
+import { UrlInput } from '@/app/UrlInput'
 import { Link, useParams } from 'react-router'
 import { TopBar, type Crumb } from '@/app/Shell'
 import { updateSettings, useSettings, type Settings } from '@/app/settings'
@@ -113,7 +114,7 @@ export default function LibraryPage() {
         <div className="mt-6 flex flex-wrap items-center gap-2">
           <label className="relative min-w-48 flex-1 sm:max-w-xs">
             <span className="sr-only">{tr('在此館藏中篩選', 'Filter this collection')}</span><Search size={16} className="absolute left-3 top-3 text-ink-3" aria-hidden />
-            <input className="input pl-9" placeholder={tr('篩選名稱、標籤或想法', 'Filter by title, tag or idea')} value={get('q')} onChange={(e) => set('q', e.target.value)} />
+            <UrlInput className="input pl-9" placeholder={tr('篩選名稱、標籤或想法', 'Filter by title, tag or idea')} value={get('q')} onValue={(v) => set('q', v)} />
           </label>
           <button type="button" className="btn" aria-expanded={showFilters} onClick={() => setShowFilters(!showFilters)}><SlidersHorizontal size={16} />{tr('篩選', 'Filters')}{active > 0 && tr(`（${active}）`, ` (${active})`)}</button>
           {active > 0 && <button type="button" className="btn btn-ghost" onClick={() => patch((now) => Object.fromEntries([...now.keys()].filter((k) => k !== 'domain').map((k) => [k, undefined])))}><X size={16} />{tr('清除', 'Clear')}</button>}
