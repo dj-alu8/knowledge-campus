@@ -211,534 +211,714 @@
   V: Traditional histories blame Huizong for his devotion to the arts and his reliance on men such as Cai Jing. The *History of Song* is kinder to Qinzong. It says the disaster had already taken shape when he came to the throne, though ruler and ministers could not work together and thought only of peace. Wyatt studies the many anecdotes in Song miscellanies that foretell the fall of the dynasty. Most centre on Huizong, and most were written after the event, so they are less omens than attempts to explain a catastrophe.
 
 - id: founding-of-mongol-empire
+  src: [yuanshi-1, pederson-2014, togan-2026]
   b: 十二世紀的蒙古高原有許多互相爭戰的部族。鐵木真幼年喪父，靠結盟與戰功逐步壯大。
   B: In the twelfth century many rival tribes fought on the Mongolian plateau. Temüjin lost his father as a child and built up his following through alliances and victories.
   h: |-
-    - 他先後擊敗塔塔兒、克烈與乃蠻等部。
-    - 1206 年在斡難河源召開忽里台大會，被推舉為成吉思汗。
-    - 他把各部人眾重編為千戶，由功臣統領，打破原有的部族界線。
+    - **統一各部**：他先後擊敗塔塔兒、克烈與乃蠻等部，其中克烈的王汗原是他的盟友。
+    - **1206 年大會**：《元史》記載，他在斡難河源大會諸王群臣，豎起九斿白旗即位，眾人共上尊號「成吉思皇帝」。
+    - **立即再戰**：即位後他隨即出兵，繼續征討乃蠻的餘部。
+    - **千戶制度**：他把各部人眾重編為千戶，由功臣統領，並擴充親衛軍，打破原有的部族界線。
   H: |-
-    - He defeated the Tatars, the Kereit, the Naiman and other tribes in turn.
-    - In 1206 a kurultai at the source of the Onon River proclaimed him Chinggis Khan.
-    - He regrouped the tribes into units of a thousand under trusted followers, cutting across older tribal lines.
-  r: 統一的草原軍事組織成為日後遠征西夏、金朝與中亞的基礎。
-  R: A unified steppe military organization became the basis for later campaigns against Western Xia, the Jin and Central Asia.
+    - **Uniting the tribes**: he defeated the Tatars, the Kereit, the Naiman and others in turn. The Kereit ruler Ong Khan had once been his ally.
+    - **The assembly of 1206**: the *History of Yuan* says he gathered princes and followers at the source of the Onon, raised a white standard with nine tails and took the throne, and that all present gave him the title Chinggis.
+    - **War at once**: straight after his accession he set out again against the remnants of the Naiman.
+    - **Units of a thousand**: he regrouped the tribes into thousands under trusted followers and enlarged his personal guard, cutting across older tribal lines.
+  r: 統一的草原軍事組織成為日後遠征西夏、金朝與中亞的基礎。他的後代在此後數百年間仍是草原上公認的統治家族。
+  R: A unified steppe military organization became the basis for later campaigns against Western Xia, the Jin and Central Asia. For centuries afterwards his descendants were the recognized ruling family of the steppe.
+  v: 蒙古為何在此時崛起，學者從不同方向解釋。Pederson 等人依樹木年輪指出，1211 至 1225 年蒙古中部異常溫暖濕潤，草場豐茂可能有利於擴張；這段時期在 1206 年之後，不能用來解釋統一本身。Togan 著重社會組織的改變，認為成員身分由氏族轉為征服軍的一員，並提醒不要假定他一稱成吉思汗就是獨裁的君主。《元史》由明初的漢人史官編成，距當時已有一百六十多年。
+  V: Scholars explain the rise of the Mongols in different ways. From tree rings Pederson and colleagues show that central Mongolia was unusually warm and wet in 1211–1225, when rich pasture may have helped expansion. That came after 1206 and cannot explain unification itself. Togan stresses a change in social organization, from membership of a clan to membership of an army of conquest, and warns against assuming that he was an autocrat from the moment he took the title. The *History of Yuan* was compiled by Chinese historians of the early Ming, more than 160 years later.
 
 - id: siege-of-baghdad
+  src: [yuanshi-149, gilli-elewy-2011, brack-2024, hassan-2017]
   b: 蒙古大汗蒙哥派弟弟旭烈兀西征。旭烈兀先攻破伊朗境內的尼查里派（阿薩辛）城堡，再要求哈里發歸順。
-  B: The great khan Möngke sent his brother Hülegü west. He first took the castles of the Nizari Ismailis in Iran, then demanded the caliph’s submission.
+  B: The great khan Möngke sent his brother Hülegü west. He first took the castles of the Nizari Ismailis in Iran, then demanded the caliph's submission.
   h: |-
-    - 哈里發穆斯台綏木拒絕歸順，蒙古軍 1258 年一月底包圍巴格達。
-    - 城牆很快被攻破，哈里發在二月投降。
-    - 城市遭到劫掠與屠殺，哈里發被處死。
+    - **圍城**：哈里發穆斯台綏木拒絕歸順，蒙古軍 1258 年一月底包圍巴格達。
+    - **漢人將領的記載**：《元史》的郭侃傳說，兩城之間有大河，郭侃預先搭起浮橋阻止守軍逃走，哈里發登船後發現去路被擋，只好投降。這篇傳記多誇大郭侃的功勞，不能照單全收。
+    - **投降與屠殺**：城牆很快被攻破，哈里發在二月投降。城市遭到劫掠，許多居民被殺。
+    - **哈里發之死**：穆斯台綏木被處死，延續五百年的巴格達阿拔斯哈里發至此斷絕。
   H: |-
-    - Caliph al-Musta‘sim refused to submit, and Mongol forces surrounded Baghdad at the end of January 1258.
-    - The walls were soon breached and the caliph surrendered in February.
-    - The city was sacked, many inhabitants were killed, and the caliph was executed.
+    - **The siege**: Caliph al-Musta‘sim refused to submit, and Mongol forces surrounded Baghdad at the end of January 1258.
+    - **A Chinese general's story**: the biography of Guo Kan in the *History of Yuan* says that he built a floating bridge across the river between the two halves of the city, and that the caliph took to a boat, found his way blocked and surrendered. The biography inflates Guo's deeds and cannot be taken at face value.
+    - **Surrender and massacre**: the walls were soon breached and the caliph surrendered in February. The city was sacked and many inhabitants were killed.
+    - **Death of the caliph**: al-Musta‘sim was executed, ending five centuries of Abbasid caliphs in Baghdad.
+  r: 旭烈兀在伊朗與伊拉克建立伊兒汗國。馬木留克王朝後來在開羅另立阿拔斯家族的哈里發，但沒有實權。Hassan 蒐集各地的詩文與史書，指出從西班牙、葉門到印度，穆斯林文人都為失去哈里發而哀悼，有人甚至視為末日將近的徵兆。
+  R: Hülegü founded the Ilkhanate in Iran and Iraq. The Mamluks later set up a line of Abbasid caliphs in Cairo without real power. Gathering poems and chronicles, Hassan shows that Muslim writers from Spain and Yemen to India mourned the loss of the caliphate, and that some took it as a sign that the end of time was near.
+  v: 傷亡數字從九萬到上百萬不等，都出自後來的記載，無法核實。阿拉伯與波斯史書立場各異，Gilli-Elewy 翻譯了一部佚名的伊拉克地方編年史，提供兩者之外的當地視角。2021 年有學者主張圍城後巴格達爆發鼠疫，把黑死病的源頭推前一個世紀；Brack、Biran 與 Amitai 重讀原文後認為，關鍵的波斯文段落遭到誤解，沒有證據支持這個說法。
+  V: Death tolls range from 90,000 to a million. All come from later accounts and cannot be checked. Arabic and Persian histories differ in outlook, and Gilli-Elewy has translated an anonymous Iraqi chronicle that adds a local view belonging to neither side. In 2021 two scholars argued that plague broke out in Baghdad after the siege, which would move the origins of the Black Death back a century. Rereading the texts, Brack, Biran and Amitai conclude that the key Persian passage had been misunderstood and that there is no evidence for the claim.
 
 - id: mongol-invasions-of-japan
-  b: 高麗臣服蒙古後，忽必烈多次遣使要求日本通好歸附，鎌倉幕府沒有回應。
-  B: After Goryeo submitted to the Mongols, Kublai Khan sent several missions calling on Japan to enter into relations. The Kamakura shogunate did not reply.
+  src: [yuanshi-208, hachiman-gudokun, conlan-2011, kunitake-2025, testa-2020]
+  b: 高麗臣服蒙古後，忽必烈多次遣使要求日本通好，鎌倉幕府始終沒有回覆。《元史》列出多次使節，有的在對馬被拒，有的到了大宰府就折返。
+  B: After Goryeo submitted to the Mongols, Kublai Khan sent several missions calling on Japan to enter into relations. The Kamakura shogunate never replied. The *History of Yuan* lists the envoys, some turned away at Tsushima and others getting no further than Dazaifu.
   h: |-
-    - 1274 年（文永之役），元與高麗聯軍攻占對馬、壹岐後在博多灣登陸，隨後撤退，船隊途中遭遇風暴。
-    - 幕府在博多灣沿岸修築石壘防禦。
-    - 1281 年（弘安之役），元軍分兩路再次進攻，受阻於石壘與日軍夜襲，之後艦隊遭颱風重創。
+    - **1274 年（文永之役）**：元與高麗聯軍攻占對馬、壹岐後在博多灣登陸。《元史》記載九百艘船載一萬五千名士兵出征，十月入境得勝，但軍隊不整、箭矢用盡，只在四境擄掠後返回，沒有提到風暴。
+    - **日本方面的敘述**：《八幡愚童訓》描寫毒箭與密集的陣形使日軍後退，又說夜半有三十名白衣人從筥崎宮出現射箭，海面如同起火，敵軍驚慌逃走。
+    - **防禦**：幕府在博多灣沿岸修築石壘。
+    - **1281 年（弘安之役）**：元軍以約十萬人分兩路再攻，受阻於石壘與日軍夜襲。《元史》說八月一日大風毀船，將領挑選堅固的船先走，把十餘萬士兵丟在島上，多數被殺或被俘。
   H: |-
-    - In 1274 (the Bun’ei campaign) Yuan and Goryeo forces took Tsushima and Iki and landed at Hakata Bay, then withdrew. Their fleet met a storm.
-    - The shogunate built a stone wall along Hakata Bay.
-    - In 1281 (the Kōan campaign) two Yuan fleets attacked again. They were held off by the wall and by Japanese raids, and then a typhoon wrecked the fleet.
-  r: 幕府無法以新領地獎賞參戰武士，御家人的不滿加深，成為鎌倉幕府衰落的因素之一。「神風」的說法也由此流傳。
-  R: The shogunate had no new land to reward its warriors. Their discontent was one factor in its decline. The idea of the “divine wind” also dates from these events.
+    - **1274 (the Bun'ei campaign)**: Yuan and Goryeo forces took Tsushima and Iki and landed at Hakata Bay. The *History of Yuan* records nine hundred ships and 15,000 soldiers. They won on landing in the tenth month, but were disordered and out of arrows, and went home after plundering the coast. It does not mention a storm.
+    - **A Japanese account**: the *Hachiman Gudōkun* describes poisoned arrows and massed ranks driving the Japanese back. It then tells of thirty figures in white who came out of the Hakozaki shrine at midnight shooting arrows, while the sea seemed to burn and the enemy fled in panic.
+    - **Defences**: the shogunate built a stone wall along Hakata Bay.
+    - **1281 (the Kōan campaign)**: about 100,000 troops attacked in two fleets and were held off by the wall and by night raids. The *History of Yuan* says a gale wrecked the ships on the first day of the eighth month. The commanders took the soundest vessels and left more than 100,000 men on an island, where most were killed or captured.
+  r: 幕府無法以新領地獎賞參戰武士，御家人的不滿加深，成為鎌倉幕府衰落的因素之一。
+  R: The shogunate had no new land to reward its warriors. Their discontent was one factor in its decline.
+  v: 「神風」救了日本的說法，出自神社與寺院強調神明庇佑的敘述，二十世紀又被用於戰爭宣傳。Conlan 認為，把勝利歸功於神風是後來形成的神話。長崎縣鷹島的水下考古則證實確有艦隊沉沒，至今找到三艘船，出土鐵盔、箭袋、石彈與中國、高麗的陶瓷。常見的《蒙古襲來繪詞》也要小心使用，Testa 指出畫中部分蒙古人是江戶時代修補時加上的，形象較為誇張。
+  V: The idea that a divine wind, or *kamikaze*, saved Japan comes from accounts by shrines and temples that stressed the protection of the gods, and it was used again in wartime propaganda in the twentieth century. Conlan calls the claim that it caused the Mongol defeat a later myth. Underwater archaeology off Takashima in Nagasaki does confirm that a fleet was lost. Three ships have been found so far, with iron helmets, quivers, stone balls and Chinese and Korean ceramics. The well-known *Illustrated Account of the Mongol Invasions* also needs care. Testa shows that some of its Mongols, with exaggerated features, were added during restoration in the Edo period.
 
 - id: black-death
+  src: [boccaccio-decameron, strasbourg-1349, wheelis-2002, spyrou-2022, izdebski-2022]
   b: 十四世紀中葉以前，歐亞之間的陸路與海路貿易相當活絡，歐洲人口也處於高點。
-  B: By the mid-fourteenth century trade by land and sea linked Asia and Europe closely, and Europe’s population was high.
+  B: By the mid-fourteenth century trade by land and sea linked Asia and Europe closely, and Europe's population was high.
   h: |-
-    - 1346 年前後，疫情出現在黑海與裏海一帶。
-    - 1347 年經商船傳到君士坦丁堡、西西里等地中海港口。
-    - 1348 年擴及法國、英格蘭與伊比利亞，之後兩三年傳到北歐與東歐。
-    - 部分地區把疫情歸咎於猶太人，引發屠殺。
+    - **黑海**：1346 年前後，疫情出現在黑海與裏海一帶。義大利人德穆西記載，圍攻卡法的蒙古軍染疫後，把屍體以投石機拋入城中。
+    - **地中海**：1347 年經商船傳到君士坦丁堡、西西里等港口。
+    - **佛羅倫斯**：1348 年疫情抵達。薄伽丘描述，病人的鼠蹊或腋下出現如蘋果或雞蛋大小的腫塊；他說城內死了十萬人以上，這個數字應是誇大。
+    - **擴散**：同年傳到法國、英格蘭與伊比利亞，之後兩三年擴及北歐與東歐。
+    - **迫害猶太人**：謠言指控猶太人在井中下毒。1349 年 2 月 14 日，史特拉斯堡約兩千名猶太人在墓地被焚，編年史寫明欠他們的債務也一筆勾銷。
   H: |-
-    - Around 1346 the disease appeared near the Black Sea and the Caspian.
-    - In 1347 merchant ships carried it to Constantinople, Sicily and other Mediterranean ports.
-    - By 1348 it had reached France, England and Iberia, and northern and eastern Europe within the next few years.
-    - In some places Jews were blamed and massacred.
+    - **The Black Sea**: around 1346 the disease appeared near the Black Sea and the Caspian. The Italian Gabriele de' Mussi wrote that Mongol troops besieging Caffa, struck by plague, hurled corpses into the city with catapults.
+    - **The Mediterranean**: in 1347 merchant ships carried it to Constantinople, Sicily and other ports.
+    - **Florence**: it arrived in 1348. Boccaccio describes swellings the size of an apple or an egg in the groin or armpit. He says more than 100,000 died in the city, probably an exaggeration.
+    - **Spread**: it reached France, England and Iberia the same year, and northern and eastern Europe within the next few years.
+    - **Persecution of Jews**: rumours accused Jews of poisoning wells. On 14 February 1349 about two thousand Jews were burnt in their cemetery in Strasbourg, and the chronicle adds that everything owed to them was cancelled.
+  r: 勞動力短缺使工資上升，西歐農奴制動搖，統治者則試圖以法令壓低工資。鼠疫此後三百多年間仍反覆爆發，港口城市逐漸發展出隔離檢疫的制度。
+  R: Labour shortages raised wages and weakened serfdom in western Europe, while rulers tried to hold wages down by law. Plague kept returning for more than three centuries, and port cities gradually developed quarantine.
+  v: 源頭曾長期爭論。Spyrou 等人從吉爾吉斯伊塞克湖附近的墓地取得古代 DNA，墓碑寫明死於 1338 至 1339 年的「瘟疫」，證實病原是鼠疫桿菌，並支持疫情起自天山一帶。死亡率也比常見的「歐洲死了一半人」複雜，Izdebski 等人分析 261 處花粉資料，發現有些地區受創極重，有些地區幾乎沒有影響。卡法的投屍事件，Wheelis 認為可信，但不是鼠疫傳入歐洲的關鍵。
+  V: The origin was long disputed. Spyrou and colleagues recovered ancient DNA from cemeteries near Lake Issyk-Kul in Kyrgyzstan, where tombstones of 1338–1339 give “pestilence” as the cause of death. It confirmed the bacterium *Yersinia pestis* and supports a source in the Tian Shan region. Mortality is also less simple than the common statement that half of Europe died. Using pollen from 261 sites, Izdebski and colleagues found devastating losses in some regions and little or no effect in others. Wheelis judges the story of corpses thrown into Caffa plausible, but not decisive in bringing plague to Europe.
 
 - id: creation-of-hangul
-  b: 朝鮮的官員與學者以漢文書寫，一般民眾難以學會。世宗在位期間重視實用學問，並設立集賢殿。
-  B: Officials and scholars in Joseon wrote in Classical Chinese, which most people could not learn. King Sejong valued practical scholarship and supported the Hall of Worthies.
+  src: [hunminjeongeum, sejong-sillok-25, sejong-sillok-26, ryu-2026]
+  b: 朝鮮的官員與學者以漢文書寫，一般民眾難以學會。胥吏另用借漢字記錄韓語的「吏讀」，但仍須先識漢字。世宗在位期間重視實用學問，並設立集賢殿。
+  B: Officials and scholars in Joseon wrote in Classical Chinese, which most people could not learn. Clerks used *idu*, which borrowed Chinese characters to write Korean, but it still required knowing the characters. King Sejong valued practical scholarship and supported the Hall of Worthies.
   h: |-
-    - 1443 年底至 1444 年初，新文字大致完成。
-    - 1444 年，崔萬理等官員上疏反對，認為此舉背離中華文化。
-    - 1446 年頒布《訓民正音》，並以《解例》說明字形原理：子音依發音器官的形狀設計。
+    - **創制**：《世宗實錄》在 1443 年底記載，國王親自創制二十八字。
+    - **反對**：1444 年二月，集賢殿副提學崔萬理等上疏，認為朝鮮一向遵行中華制度，只有蒙古、西夏、女真、日本等才另有文字，另造新字是捨中國而同於夷狄。世宗不接受。
+    - **頒布**：1446 年頒布《訓民正音》。世宗在序中說，國語與中國不同，百姓想說的話往往無法表達，他為此憐憫，所以新制二十八字，讓人人容易學習。
+    - **字形原理**：同時編成的《解例》說明，子音依發音器官的形狀設計，母音以天、地、人為本。
   H: |-
-    - The new script was essentially complete by the turn of 1443–1444.
-    - In 1444 officials including Ch’oe Malli objected that it departed from Chinese civilization.
-    - In 1446 Hunminjeongeum was promulgated. Its commentary explains the design: consonants follow the shapes of the speech organs.
-  r: 諺文起初多用於婦女、平民與佛經翻譯，到十九世紀末才成為官方文書的主要文字之一。
-  R: At first Hangul was used mostly by women, by commoners and for translating Buddhist texts. It became a main script of official documents only in the late nineteenth century.
+    - **Creation**: the *Veritable Records of Sejong* state at the end of 1443 that the king himself had made twenty-eight letters.
+    - **Opposition**: early in 1444 Ch'oe Malli and others of the Hall of Worthies submitted a memorial. Korea had always followed Chinese institutions, they argued, and only peoples such as the Mongols, Tanguts, Jurchens and Japanese had scripts of their own, so to make one was to abandon China and join the barbarians. Sejong rejected this.
+    - **Promulgation**: *Hunminjeongeum* was issued in 1446. In its preface Sejong says that the language of the country differs from that of China, that many of his people cannot express what they wish to say, and that out of pity he has made twenty-eight letters that all may learn easily.
+    - **Design**: the commentary written with it explains that the consonants follow the shapes of the speech organs and the vowels are based on heaven, earth and man.
+  r: 諺文起初多用於婦女、平民、書信與佛經翻譯，官方文書仍用漢文，到十九世紀末才成為官方文字之一。日本統治後期，學校的朝鮮語教育被取消。今日南北韓都以它為正式文字。
+  R: At first Hangul was used mostly by women and commoners, for letters and for translating Buddhist texts, while official documents stayed in Chinese. It became an official script only in the late nineteenth century. Late in the period of Japanese rule Korean was removed from schools. Today it is the official script of both Koreas.
+  v: 文字究竟由世宗獨自完成，還是集賢殿學者共同參與，仍有討論。《實錄》寫明是國王「親制」，而反對最力的正是集賢殿的官員；學者參與較確定的部分是編寫《解例》。Ryu 回顧相關紀錄，也指出它從頒布到成為全民使用的「韓字」經過漫長曲折的過程，不是一頒布就取代漢字。
+  V: Whether Sejong made the script alone or with scholars of the Hall of Worthies is still discussed. The *Veritable Records* say the king made it himself, and its strongest critics came from that very institution. Scholars are more securely credited with writing the commentary. Reviewing the records, Ryu also stresses the long and troubled road from its promulgation to its acceptance as Hangeul. It did not replace Chinese characters at once.
 
 - id: fall-of-constantinople
+  src: [barbaro-1453, nikolic-2016, szill-2019, harris-2022]
   h: |-
-    - 1452 年，穆罕默德二世在博斯普魯斯海峽西岸修築如梅利堡壘，控制航道。
-    - 1453 年四月初開始圍城，並使用大型火砲轟擊城牆。
-    - 守軍以鐵鍊封鎖金角灣，鄂圖曼人把船隻由陸路拖過山丘進入灣內。
-    - 五月二十九日清晨總攻，城牆失守，皇帝君士坦丁十一世戰死。
+    - **封鎖海峽**：1452 年，穆罕默德二世在博斯普魯斯海峽西岸修築如梅利堡壘，控制航道。
+    - **砲擊**：1453 年四月初開始圍城。當時在城內的威尼斯醫師巴爾巴羅記載，最大的火砲集中轟擊聖羅曼努斯門一帶，守軍不斷修補缺口。
+    - **船隻翻山**：守軍以鐵鍊封鎖金角灣，鄂圖曼人把船隻由陸路拖過山丘進入灣內，巴爾巴羅說有七十二艘。
+    - **總攻**：五月二十九日天亮前三小時開始，部隊分三波進攻，最後由禁衛軍突破。
+    - **皇帝的下落**：一般認為君士坦丁十一世戰死。巴爾巴羅只說沒有人知道他的消息，有人看見遺體，也有人說他自縊。
   H: |-
-    - In 1452 Mehmed II built the fortress of Rumeli Hisarı on the west bank of the Bosporus to control the strait.
-    - The siege began in early April 1453, with large cannon battering the walls.
-    - The defenders closed the Golden Horn with a chain, so the Ottomans dragged ships overland into the harbour.
-    - The final assault came at dawn on 29 May. The walls were lost and Emperor Constantine XI died in the fighting.
+    - **Closing the strait**: in 1452 Mehmed II built the fortress of Rumeli Hisarı on the west bank of the Bosporus to control shipping.
+    - **Bombardment**: the siege began in early April 1453. The Venetian physician Nicolò Barbaro, who was in the city, says the largest cannon were concentrated on the area of the San Romano gate, where the defenders kept repairing the breaches.
+    - **Ships over the hill**: the defenders closed the Golden Horn with a boom, so the Ottomans dragged ships overland into the harbour. Barbaro counts seventy-two.
+    - **The assault**: it began three hours before dawn on 29 May in three waves, and the Janissaries finally broke through.
+    - **The emperor**: Constantine XI is generally thought to have died fighting. Barbaro says only that nobody had news of him. Some claimed to have seen his body, others that he had hanged himself.
+  v: 不同作者對這件事的理解差異很大。Nikolić 比較四位拜占庭史家，發現他們的描述反映各自的政治立場。其中克里托布洛斯把著作獻給穆罕默德二世，常被視為諂媚；Szill 認為，他其實是在尋找一種不同於「末日降臨」的方式來理解這場變局。陷落後難民西遷，Harris 指出許多人靠先前使節建立的關係在義大利甚至英格蘭找到庇護。巴爾巴羅的日記則反映威尼斯人的觀點，對熱那亞人與希臘人多有批評。
+  V: Authors understood the event in very different ways. Comparing four Byzantine historians, Nikolić finds that their accounts reflect their own political views. One of them, Kritoboulos, dedicated his work to Mehmed II and is often dismissed as a flatterer. Szill argues that he was looking for a way to make sense of the change other than as the end of the world. Refugees went west after the fall, and Harris shows that many found shelter in Italy and even England through contacts made by earlier envoys. Barbaro's diary gives a Venetian view and is often critical of the Genoese and the Greeks.
 
 - id: columbus-landfall
+  src: [columbus-journal, valdes-1994, nunn-qian-2010, restall-2003]
   b: 葡萄牙人正沿非洲海岸尋找前往亞洲的航路。哥倫布主張向西航行可到達亞洲，但低估了地球的大小。
   B: The Portuguese were seeking a route to Asia along the African coast. Columbus argued that Asia could be reached by sailing west, but he underestimated the size of the Earth.
   h: |-
-    - 1492 年八月三日，三艘船從帕洛斯出發，途中停靠加那利群島。
-    - 十月十二日到達巴哈馬的一座島，哥倫布命名為聖薩爾瓦多；確切是哪一座島仍有討論。
-    - 船隊接著到達古巴與伊斯帕尼奧拉島，聖瑪利亞號在該島擱淺。
-    - 1493 年三月返回西班牙，之後又三度西航。
+    - **啟航**：1492 年八月三日，三艘船從帕洛斯出發，途中停靠加那利群島。
+    - **登陸**：航海日誌記載，十月十二日凌晨兩點看見陸地，天亮後在當地人稱為瓜納哈尼的島上岸，豎起王室旗幟，宣布為國王與女王所有。
+    - **接觸**：他用紅帽、玻璃珠換取好感，隨後寫下當地人應是很好的僕人，也容易成為基督徒。
+    - **繼續航行**：船隊到達古巴與伊斯帕尼奧拉島，聖瑪利亞號在該島擱淺。
+    - **返航**：1493 年三月返回西班牙，之後又三度西航。
   H: |-
-    - Three ships left Palos on 3 August 1492 and stopped at the Canary Islands.
-    - On 12 October they reached an island in the Bahamas that Columbus named San Salvador. Exactly which island is still debated.
-    - They went on to Cuba and Hispaniola, where the Santa María ran aground.
-    - Columbus was back in Spain in March 1493 and made three more voyages west.
+    - **Departure**: three ships left Palos on 3 August 1492 and stopped at the Canary Islands.
+    - **Landfall**: the journal says land was sighted at two in the morning on 12 October. At daybreak they landed on an island its people called Guanahani, raised the royal banner and claimed it for the king and queen.
+    - **First contact**: he won goodwill with red caps and glass beads, and then wrote that the people would make good servants and could easily become Christians.
+    - **Onward**: they reached Cuba and Hispaniola, where the *Santa María* ran aground.
+    - **Return**: he was back in Spain in March 1493 and made three more voyages west.
+  v: 瓜納哈尼是今日哪一座島仍無定論。較常見的說法是聖薩爾瓦多島，Valdés 依古地理資料支持薩馬納礁，並指出島嶼環境五百年來已有改變，不能直接拿今日地貌對照日誌。哥倫布的形象也有變化，Restall 認為他在世時只被看成眾多南歐航海者之一，「獨自發現新世界的偉人」是後來才塑造的。原始日誌已經遺失，現存內容來自拉斯·卡薩斯的摘錄。Nunn 與 Qian 則綜合研究哥倫布大交換，指出疾病、作物與知識的流動長期改變了兩個世界。
+  V: Which island was Guanahani is still not settled. San Salvador is the most popular candidate. Using palaeogeographic evidence, Valdés supports Samana Cay and points out that the islands have changed over five hundred years, so today's landscape cannot simply be matched with the journal. Columbus's image has changed too. Restall argues that in his lifetime he was seen as one participant among many southern European navigators, and that the great man who alone discovered a new world was a later creation. The original journal is lost, and what we have comes from extracts made by Las Casas. Nunn and Qian survey the Columbian Exchange and show how the movement of diseases, crops and knowledge changed both worlds in the long run.
 
 - id: ninety-five-theses
-  b: 教廷為籌措聖伯多祿大殿的經費推銷贖罪券。威登堡大學的神學教授路德認為這誤導信徒對悔改的理解。
-  B: The papacy promoted indulgences to help pay for St Peter’s Basilica. Luther, a professor of theology at Wittenberg, thought this misled believers about repentance.
+  src: [luther-theses, luther-worms, dixon-2017]
+  b: 教廷為籌措聖伯多祿大殿的經費推銷贖罪券。維滕貝格大學的神學教授路德認為這誤導信徒對悔改的理解。
+  B: The papacy promoted indulgences to help pay for St Peter's Basilica. Luther, a professor of theology at Wittenberg, thought this misled believers about repentance.
   h: |-
-    - 1517 年十月三十一日，路德把論題寄給美因茲大主教。
-    - 論題被譯成德文並大量印刷，短時間內傳遍各地。
-    - 1521 年一月路德被處以絕罰，同年在沃姆斯會議拒絕撤回主張。
-    - 他在瓦爾特堡避難期間把《新約》譯成德文。
+    - **寄出論題**：1517 年十月三十一日，路德把論題寄給美因茲大主教。
+    - **內容**：第一條說，信徒的一生都應當悔改。第二十七條批評「錢幣一落入箱中，靈魂便飛出煉獄」的說法；第三十六條主張，真心悔改的基督徒不需要贖罪券也能得到赦免；第八十六條借他人之口質問，教宗如此富有，為何不用自己的錢蓋聖伯多祿大殿。
+    - **傳播**：論題以拉丁文寫成，供學術辯論之用，後來譯成德文並大量印刷，短時間內傳遍各地。
+    - **沃姆斯會議**：1521 年一月路德被處以絕罰，同年在會議上拒絕撤回主張，說違背良心既不安全也不正當。
+    - **翻譯聖經**：他在瓦爾特堡避難期間把《新約》譯成德文。
   H: |-
-    - On 31 October 1517 Luther sent the theses to the Archbishop of Mainz.
-    - They were translated into German, printed in quantity and spread quickly.
-    - He was excommunicated in January 1521 and refused to recant at the Diet of Worms that year.
-    - While in hiding at the Wartburg he translated the New Testament into German.
+    - **Sending the theses**: on 31 October 1517 Luther sent them to the Archbishop of Mainz.
+    - **What they say**: the first says that the whole life of believers should be repentance. The 27th attacks the claim that a soul flies out of purgatory as soon as the coin drops into the box. The 36th holds that every truly repentant Christian has full remission without letters of pardon. The 86th, voicing what others ask, wonders why so rich a pope does not build St Peter's with his own money.
+    - **Spread**: they were written in Latin for academic debate, then translated into German, printed in quantity and carried quickly across the country.
+    - **Diet of Worms**: he was excommunicated in January 1521 and refused to recant at the Diet that year, saying that it was neither safe nor right to act against conscience.
+    - **The Bible in German**: while in hiding at the Wartburg he translated the New Testament.
   r: 西歐基督教分裂為天主教與多個新教教派，宗教立場也與各地政治衝突結合。
   R: Western Christianity split into the Catholic Church and several Protestant churches, and religious positions became bound up with political conflicts.
+  v: 路德是否親手把論綱釘在教堂門上，學者看法不一，他自己沒有這樣記述，這個說法出現在他去世前後。Dixon 認為更值得問的是，為什麼這一幕後來會被當成宗教改革的開端。張貼論題在當時很平常，批評贖罪券的人也不只他一個；是後來兩百年的路德宗紀念與史書，逐漸把它塑造成決定性的時刻。
+  V: Scholars disagree about whether Luther nailed the theses to the church door himself. He never said so, and the story appears around the time of his death. For Dixon the better question is why this scene came to be seen as the start of the Reformation. Posting theses was routine, and Luther was not the only critic of indulgences. Over the next two centuries Lutheran commemoration and history writing gradually made it the decisive moment.
 
 - id: fall-of-tenochtitlan
-  b: 1519 年科爾特斯登陸墨西哥灣沿岸，與長期對抗阿茲特克的特拉斯卡拉人結盟。
-  B: Cortés landed on the Gulf coast in 1519 and allied with the Tlaxcalans, long-time enemies of the Aztecs.
+  src: [diaz-memoirs-2, aztec-account, restall-2003, restall-2012, rinke-2023]
+  b: 1519 年科爾特斯登陸墨西哥灣沿岸。特拉斯卡拉人長期與阿茲特克（墨西加）對抗，先與西班牙人交戰，後來結盟。Rinke 指出，沿途的喬盧拉屠殺也符合特拉斯卡拉人的利益。
+  B: Cortés landed on the Gulf coast in 1519. The Tlaxcalans, long-time enemies of the Aztecs, or Mexica, first fought the Spaniards and then allied with them. Rinke notes that the massacre at Cholula on the way inland also served Tlaxcalan interests.
   h: |-
-    - 1519 年十一月，西班牙人進入特諾奇提特蘭，不久扣押蒙特蘇馬二世。
-    - 1520 年城內爆發起義，蒙特蘇馬身亡，西班牙人在六月底的「悲痛之夜」損失慘重地突圍。
-    - 同年天花在城中流行，繼任的統治者奎特拉瓦克也病逝。
-    - 1521 年聯軍圍城並切斷飲水與糧食，八月十三日夸烏特莫克被俘，城市陷落。
+    - **進城**：1519 年十一月，西班牙人進入特諾奇提特蘭，不久扣押蒙特蘇馬二世。
+    - **神廟屠殺**：1520 年，西班牙人在慶典中攻擊跳舞的群眾。原住民的記載說，舞者與歌者完全沒有武器，毫無預警就被殺害。
+    - **悲痛之夜**：城內隨即起義，蒙特蘇馬身亡，西班牙人在六月底損失慘重地突圍。
+    - **天花**：同年疫病在城中流行，繼任的統治者奎特拉瓦克也病逝。
+    - **圍城**：1521 年聯軍切斷飲水與糧食。參戰的迪亞斯說圍城持續九十三天，日夜幾乎沒有停戰；八月十三日夸烏特莫克被俘，城市陷落。
   H: |-
-    - The Spanish entered Tenochtitlan in November 1519 and soon seized Moctezuma II.
-    - In 1520 the city rose, Moctezuma died, and the Spanish fought their way out with heavy losses on the “Sad Night” at the end of June.
-    - Smallpox struck the city that year and killed the new ruler, Cuitláhuac.
-    - In 1521 the allies besieged the city and cut off water and food. Cuauhtémoc was captured on 13 August and the city fell.
-  r: 西班牙在廢墟上建立墨西哥城，作為新西班牙的首府。疫病與強迫勞動使原住民人口在十六世紀急遽減少。
-  R: Spain built Mexico City on the ruins as the capital of New Spain. Epidemics and forced labour caused a catastrophic fall in the Indigenous population in the sixteenth century.
+    - **Entry**: the Spanish entered Tenochtitlan in November 1519 and soon seized Moctezuma II.
+    - **Massacre at the temple**: in 1520 the Spanish attacked dancers at a festival. The Indigenous account says that the singers and dancers were completely unarmed and were killed without warning.
+    - **The Sad Night**: the city rose, Moctezuma died, and the Spanish fought their way out with heavy losses at the end of June.
+    - **Smallpox**: it struck the city that year and killed the new ruler, Cuitláhuac.
+    - **The siege**: in 1521 the allies cut off water and food. Bernal Díaz, who fought there, says that it lasted ninety-three days with hardly a pause by day or night. Cuauhtémoc was captured on 13 August and the city fell.
+  r: 西班牙在廢墟上建立墨西哥城，作為新西班牙的首府。疫病與強迫勞動使原住民人口在十六世紀急遽減少。特拉斯卡拉等盟友則因參戰取得部分特權。
+  R: Spain built Mexico City on the ruins as the capital of New Spain. Epidemics and forced labour caused a catastrophic fall in the Indigenous population in the sixteenth century. Allies such as Tlaxcala gained some privileges for their part.
+  v: 「少數西班牙人征服龐大帝國」是常見的誤解。Restall 指出，西班牙人的原住民盟友遠多於他們自己，隊伍中還有自由與被奴役的非洲人；對許多原住民而言，這更像一場有外來者加入的內戰。近二十年的研究大量使用納瓦特爾語等原住民文獻，也質疑阿茲特克人把科爾特斯當成神的故事。蒙特蘇馬的歡迎詞與他如何死亡，西班牙與原住民的記載並不一致。
+  V: It is a common misunderstanding that a handful of Spaniards conquered a great empire. Restall shows that they were far outnumbered by their own Indigenous allies and that Africans, free and enslaved, marched with them. To many Indigenous people it looked more like a civil war that outsiders had joined. Recent research draws heavily on sources in Nahuatl and other Indigenous languages and also questions the story that the Aztecs took Cortés for a god. Spanish and Indigenous accounts disagree about Moctezuma's speech of welcome and about how he died.
 
 - id: imjin-war
-  b: 豐臣秀吉統一日本後，要求朝鮮借道攻明，遭到拒絕。朝鮮長期承平，陸上防務準備不足。
-  B: Having unified Japan, Toyotomi Hideyoshi demanded passage through Joseon to attack Ming China and was refused. After a long peace, Joseon’s land defences were poorly prepared.
+  src: [jingbirok-1, mingshi-320, swope-2011, lee-2016, hasegawa-2025]
+  b: 豐臣秀吉統一日本後，要求借道朝鮮進攻明朝，遭到拒絕。領議政柳成龍在《懲毖錄》回顧，漢城的城垛有三萬多處，守城的人卻只有七千，而且多是臨時湊成，軍政早已鬆弛。
+  B: Having unified Japan, Toyotomi Hideyoshi demanded passage through Korea to attack Ming China and was refused. In his *Jingbirok* the chief state councillor Yu Sŏngnyong recalled that the walls of the capital had over thirty thousand battlements but only seven thousand defenders, most of them hastily gathered, and that military administration had long been slack.
   h: |-
-    - 1592 年日軍登陸釜山，不到一個月攻入漢城，繼續北上占領平壤。
-    - 李舜臣率水軍在閑山島等海戰獲勝，切斷日軍補給；各地義兵也起而抵抗。
-    - 1593 年明軍與朝鮮軍收復平壤，戰事轉入談判。
-    - 1597 年日軍再度進攻，李舜臣在鳴梁海峽以寡擊眾。1598 年秀吉去世，日軍撤退，李舜臣在露梁海戰中陣亡。
+    - **登陸**：1592 年四月十三日（農曆）日軍攻陷釜山，不到一個月進入漢城，繼續北上占領平壤。
+    - **海戰**：《懲毖錄》記載，李舜臣認為見乃梁水淺狹窄，於是佯裝敗退，把日軍誘到寬闊的海面後一齊掉頭攻擊。他也使用形如龜背的龜船。柳成龍認為，日軍因此無法由海路北上，國家才得以保全。
+    - **義兵**：各地士人與僧侶也組織義兵，在陸上抵抗。
+    - **明軍參戰**：1593 年明軍與朝鮮軍收復平壤，戰事轉入談判。
+    - **再度入侵**：1597 年日軍再攻，李舜臣在鳴梁海峽以寡擊眾。
+    - **結束**：1598 年秀吉去世，日軍撤退，李舜臣在露梁海戰中陣亡。
   H: |-
-    - Japanese forces landed at Busan in 1592, entered Hanseong within a month, and went on to take Pyongyang.
-    - Yi Sun-sin’s navy won at Hansando and elsewhere and cut Japanese supply lines, and volunteer “righteous armies” resisted on land.
-    - Ming and Joseon troops recovered Pyongyang in 1593, and negotiations followed.
-    - Japan attacked again in 1597. Yi won against heavy odds at Myeongnyang. After Hideyoshi died in 1598 the Japanese withdrew, and Yi was killed at Noryang.
+    - **Landing**: the Japanese took Busan on the 13th day of the fourth month of 1592, entered the capital within a month and went on to take Pyongyang.
+    - **War at sea**: the *Jingbirok* says Yi Sun-sin judged the Kyŏnnaeryang strait too shallow and narrow, pretended to retreat, drew the Japanese into open water and then turned on them together. He also used turtle ships with a covered, rounded deck. Yu believed that this kept the Japanese from moving north by sea and saved the country.
+    - **Righteous armies**: volunteers led by local scholars and monks resisted on land.
+    - **The Ming intervene**: Ming and Joseon troops recovered Pyongyang in 1593, and negotiations followed.
+    - **Second invasion**: Japan attacked again in 1597, and Yi won against heavy odds at Myeongnyang.
+    - **The end**: Hideyoshi died in 1598 and the Japanese withdrew. Yi was killed at Noryang.
+  v: 三國各有自己的敘事。《明史》的評語相當悲觀，說七年間喪師數十萬、耗餉數百萬，明朝與朝鮮始終沒有勝算，直到秀吉死去才結束。Swope 視之為十六世紀全世界規模最大的戰爭，參戰者超過三十萬。Lee 認為，秀吉出兵與他鞏固國內新秩序有關，朝鮮國王戰後特別推崇明朝，則是為了彌補自己威望的損失。明軍也不只是救援者，Hasegawa 研究 1593 年的爭論，指出駐軍的費用使朝鮮與明朝、甚至明朝官員之間都發生衝突。
+  V: Each of the three countries tells its own story. The *History of Ming* is bleak. It says that in seven years the dynasty lost hundreds of thousands of men and spent millions, with no prospect of victory until Hideyoshi died. Swope calls it the largest conflict of the sixteenth century anywhere, with over 300,000 combatants. Lee links the invasion to Hideyoshi's effort to build a new order at home, and the Korean king's marked loyalty to the Ming afterwards to his need to repair his own authority. Nor were Ming troops simply rescuers. Hasegawa studies the debate of 1593 and shows that the cost of keeping them divided Korea and the Ming, and Ming officials among themselves.
 
 - id: battle-of-sekigahara
-  b: 豐臣秀吉死後，繼承人秀賴年幼，由五大老與五奉行共同輔政。大老德川家康勢力擴張，引起石田三成等人反對。
-  B: When Toyotomi Hideyoshi died his heir Hideyori was a child, and a council governed for him. The growing power of one councillor, Tokugawa Ieyasu, was opposed by Ishida Mitsunari and others.
+  src: [tani-gobugyo, owada-2026, swope-sekigahara]
+  b: 豐臣秀吉死後，繼承人秀賴年幼，由五大老與五奉行共同輔政。大老德川家康與伊達政宗等人私下結親，1599 年初遭其他大老與奉行指責違反秀吉遺命；同年石田三成失勢，家康在大坂掌握政務。
+  B: When Toyotomi Hideyoshi died his heir Hideyori was a child, and five elders and five commissioners governed for him. Early in 1599 the others accused the elder Tokugawa Ieyasu of breaking Hideyoshi's orders by arranging private marriages with daimyo such as Date Masamune. Ishida Mitsunari fell from power that year, and Ieyasu took charge of affairs in Osaka.
   h: |-
-    - 1600 年家康出兵會津討伐上杉氏，三成趁機在西部舉兵。
-    - 兩軍於十月二十一日（慶長五年九月十五日）在美濃國關原會戰。
-    - 原屬西軍的小早川秀秋在戰鬥中倒戈，西軍當日潰敗。
-    - 三成被捕後在京都處死，家康重新分配各大名的領地。
+    - **出兵會津**：1600 年家康討伐上杉氏，三成趁機在西部舉兵。
+    - **會戰**：兩軍於十月二十一日（慶長五年九月十五日）在美濃國關原交戰。德川秀忠率領的主力被上田城牽制，沒有趕到。
+    - **勸誘秀秋**：黒田長政與浅野幸長在半個多月前就寫信給小早川秀秋，請他顧念撫養過他的秀吉正室寧寧，加入家康一方。
+    - **不戰與倒戈**：駐在南宮山的毛利軍依密約沒有參戰，小早川秀秋則倒戈攻擊西軍，西軍當日潰敗。
+    - **戰後**：三成被捕後在京都處死，家康重新分配各大名的領地。
   H: |-
-    - In 1600 Ieyasu marched against the Uesugi in Aizu, and Mitsunari raised an army in the west.
-    - The two sides met at Sekigahara in Mino on 21 October (the 15th day of the 9th month, Keichō 5).
-    - Kobayakawa Hideaki, on the western side, changed sides during the battle, and the western army collapsed that day.
-    - Mitsunari was captured and executed in Kyoto, and Ieyasu redistributed the daimyo domains.
+    - **March on Aizu**: in 1600 Ieyasu set out against the Uesugi, and Mitsunari raised an army in the west.
+    - **The battle**: the two sides met at Sekigahara in Mino on 21 October (the 15th day of the 9th month, Keichō 5). The main Tokugawa force under Hidetada was held up at Ueda Castle and did not arrive.
+    - **Winning over Hideaki**: more than two weeks earlier Kuroda Nagamasa and Asano Yoshinaga had written to Kobayakawa Hideaki, asking him to think of Hideyoshi's widow Nene, who had brought him up, and to join Ieyasu.
+    - **Inaction and defection**: the Mōri troops on Mount Nangū stayed out of the fight under a secret agreement, and Hideaki turned on the western army, which collapsed that day.
+    - **Aftermath**: Mitsunari was captured and executed in Kyoto, and Ieyasu redistributed the daimyo domains.
   r: 家康於 1603 年受封征夷大將軍，開啟江戶幕府。豐臣氏到 1615 年大坂夏之陣才滅亡。
   R: Ieyasu was appointed shogun in 1603, beginning the Edo shogunate. The Toyotomi were finally destroyed in the summer siege of Osaka in 1615.
+  v: 許多著名情節來自江戶時代的軍記，近年研究改以當時的書信重新檢視。家康向遲遲不動的秀秋開槍催促的「問鐵砲」，小和田哲男原本認為是後人創作，現在則說仍有討論餘地；三成是否被家康引誘離開大垣城，也受到質疑。谷徹也指出，東西兩軍都宣稱「為了秀賴公」，許多大名依眼前的利害選邊，豐臣政權的瓦解不應看成必然。因此把它說成德川對豐臣的決戰，是由結果倒推的看法。
+  V: Many famous details come from war tales of the Edo period, and recent research returns to letters of the time. The story that Ieyasu fired on the hesitating Hideaki to force his hand was long regarded by Owada Tetsuo as a later invention, though he now leaves the question open. Whether Mitsunari was lured out of Ōgaki Castle is also doubted. Tani Tetsuya shows that both armies claimed to act “for Lord Hideyori”, that many daimyo chose sides by immediate interest, and that the collapse of the Toyotomi regime should not be treated as inevitable. To call it a showdown between Tokugawa and Toyotomi is to read the outcome backwards.
 
 - id: thirty-years-war
+  src: [westphalia-munster, wilson-2011, milton-2019, lederer-2012, sander-faes-2025, koo-2019]
   b: 神聖羅馬帝國內天主教與新教諸侯關係緊張。1618 年波希米亞新教貴族把皇帝的代表擲出布拉格城堡窗外。
-  B: Tension ran high between Catholic and Protestant princes in the Holy Roman Empire. In 1618 Protestant nobles in Bohemia threw the emperor’s officials out of a window of Prague Castle.
+  B: Tension ran high between Catholic and Protestant princes in the Holy Roman Empire. In 1618 Protestant nobles in Bohemia threw the emperor's officials out of a window of Prague Castle.
   h: |-
-    - 1620 年皇帝一方在白山戰役擊敗波希米亞起義者。
-    - 丹麥於 1625 年介入，1629 年戰敗退出。
-    - 瑞典國王古斯塔夫·阿道夫 1630 年登陸德意志，1632 年在呂岑陣亡。
-    - 1635 年天主教的法國公開參戰對抗哈布斯堡，戰爭已不只是宗教衝突。
-    - 1648 年在奧斯納布呂克與明斯特簽訂和約。
+    - **波希米亞**：1620 年皇帝一方在白山戰役擊敗起義者。
+    - **丹麥**：1625 年介入，1629 年戰敗退出。
+    - **瑞典**：國王古斯塔夫·阿道夫 1630 年登陸德意志；1631 年馬德堡遭皇帝一方的軍隊攻破焚毀；1632 年國王在呂岑陣亡。
+    - **法國**：1635 年天主教的法國公開參戰對抗哈布斯堡，戰爭進一步國際化。
+    - **和約**：1648 年在奧斯納布呂克與明斯特簽約，會議有一百九十四個代表團出席。明斯特條約宣布對戰爭中的一切行為永久遺忘與赦免，並允許帝國各邦與外國結盟，但不得針對皇帝與帝國。
   H: |-
-    - The imperial side defeated the Bohemian rebels at White Mountain in 1620.
-    - Denmark intervened in 1625 and withdrew in defeat in 1629.
-    - King Gustavus Adolphus of Sweden landed in Germany in 1630 and was killed at Lützen in 1632.
-    - In 1635 Catholic France openly joined the war against the Habsburgs. By then it was more than a religious conflict.
-    - Peace treaties were signed at Osnabrück and Münster in 1648.
+    - **Bohemia**: the imperial side defeated the rebels at White Mountain in 1620.
+    - **Denmark**: it intervened in 1625 and withdrew in defeat in 1629.
+    - **Sweden**: King Gustavus Adolphus landed in Germany in 1630. Magdeburg was stormed and burnt by the emperor's side in 1631, and the king was killed at Lützen in 1632.
+    - **France**: in 1635 Catholic France openly joined the war against the Habsburgs, which made it still more international.
+    - **Peace**: treaties were signed at Osnabrück and Münster in 1648, at a congress attended by 194 delegations. The Treaty of Münster declared a perpetual oblivion and amnesty for all that had been done, and allowed the states of the Empire to make alliances with foreigners, provided these were not against the emperor and the Empire.
+  r: 德意志地區人口大減，常見的估計在兩成上下或更高，各地差別很大，多數人死於疫病與饑荒而非戰場。荷蘭與瑞士的獨立地位獲得承認，法國與瑞典取得領土，帝國內的宗教平衡以 1624 年的狀況為準。
+  R: The population of the German lands fell sharply, by about a fifth or more in common estimates, with great differences between regions. Most died of disease and hunger rather than in battle. The independence of the Dutch Republic and Switzerland was recognized, France and Sweden gained territory, and the religious balance within the Empire was fixed as it had stood in 1624.
+  v: 這場戰爭常被簡化為宗教戰爭，但天主教的法國與新教的瑞典合作，顯示王朝與國家利益同樣重要。Lederer 研究當時的人如何描繪恐懼，指出長期危機喚起了原已存在的末日想像。Sander-Faes 則追溯「德意志民族創傷」的說法，認為它是十九世紀史家為民族主義建構的，二戰後失去影響力，冷戰結束後又在通俗著作中重新流行。把和約當成現代主權國家體系的起點，也已受到許多學者質疑。
+  V: The war is often reduced to a war of religion, but Catholic France worked with Protestant Sweden, and dynastic and state interests mattered as much. Lederer studies how people of the time portrayed fear and shows that the long crisis brought out existing apocalyptic fears. Sander-Faes traces the idea of a German national trauma. It was constructed by nineteenth-century historians for nationalist ends, lost influence after 1945 and returned in popular books after the Cold War. Many scholars also question the view that the peace created the modern system of sovereign states.
 
 - id: siege-of-fort-zeelandia
-  b: 鄭成功在南京戰敗後需要新的根據地。荷蘭東印度公司以大員的熱蘭遮城控制台灣西南部的貿易與漢人移墾。
-  B: After his defeat at Nanjing, Zheng Chenggong (Koxinga) needed a new base. From Fort Zeelandia at Tayouan the Dutch East India Company controlled trade and Chinese settlement in south-western Taiwan.
+  src: [campbell-formosa, qingshigao-224, hang-2015, andrade-1997]
+  b: 鄭成功在南京戰敗後需要新的根據地。荷蘭東印度公司以大員的熱蘭遮城控制台灣西南部的貿易與漢人移墾，並在 1630 年代以武力迫使麻豆等原住民村社歸順。
+  B: After his defeat at Nanjing, Zheng Chenggong (Koxinga) needed a new base. From Fort Zeelandia at Tayouan the Dutch East India Company controlled trade and Chinese settlement in south-western Taiwan. In the 1630s it had forced Mattau and other Indigenous towns to submit.
   h: |-
-    - 1661 年四月底，鄭軍船隊由鹿耳門水道進入台江內海。
-    - 普羅民遮城很快投降，熱蘭遮城則據守不出，由長官揆一指揮。
-    - 巴達維亞派來的援軍未能解圍。
-    - 1662 年初鄭軍攻下城外的烏特勒支碉堡，荷方在二月一日簽約撤離。
+    - **登陸**：1661 年四月底，鄭軍船隊由鹿耳門水道進入台江內海。《清史稿》說，荷蘭人認為水淺無法通行而沒有防備，當天水位卻突然升高丈餘。
+    - **普羅民遮城投降**：這座城很快失守，熱蘭遮城則據守不出，由長官揆一指揮。
+    - **亨布魯克牧師**：荷蘭文獻記載，鄭成功派被俘的牧師入城勸降，他反而鼓勵守軍堅持，之後回到鄭營。後來荷蘭男性俘虜多被處死，他也在其中。
+    - **援軍失敗**：巴達維亞派來的援軍未能解圍。
+    - **烏特勒支碉堡**：1662 年 1 月 25 日，鄭軍自東、南兩面砲轟城外的碉堡，發射約二千五百發，攻下可俯瞰城堡的高地。荷方在二月一日簽約撤離。
   H: |-
-    - At the end of April 1661 Zheng’s fleet entered the Taijiang lagoon through the Luermen channel.
-    - Fort Provintia soon surrendered. Fort Zeelandia, under Governor Frederick Coyett, held out.
-    - A relief fleet from Batavia failed to break the siege.
-    - Early in 1662 Zheng’s forces took the Utrecht redoubt outside the fort, and the Dutch signed terms to leave on 1 February.
+    - **Landing**: at the end of April 1661 Zheng's fleet entered the Taijiang lagoon through the Luermen channel. The *Draft History of Qing* says the Dutch had left it unguarded as too shallow, but the water suddenly rose by more than ten feet.
+    - **Fort Provintia**: it soon surrendered. Fort Zeelandia, under Governor Frederick Coyett, held out.
+    - **The Reverend Hambroek**: Dutch records say that Koxinga sent the captive minister into the fort to urge surrender. He encouraged the defenders to hold on and then went back. Most of the male Dutch prisoners were later put to death, and he was among them.
+    - **Failed relief**: a fleet from Batavia could not break the siege.
+    - **The Utrecht redoubt**: on 25 January 1662 Zheng's guns opened fire on it from the east and south. After some 2,500 shots they took the high ground overlooking the castle, and the Dutch signed terms to leave on 1 February.
   r: 荷蘭在台灣三十八年的統治結束，鄭氏在台灣建立第一個漢人政權；原住民各社的處境也隨之改變。
   R: Thirty-eight years of Dutch rule in Taiwan ended, and the Zheng family set up the first Han Chinese government on the island. Conditions for Indigenous communities changed with it.
+  v: 這場戰役常被說成「驅逐荷蘭、收復台灣」。Hang 把鄭氏放在海上貿易的脈絡中，指出這個家族的年收入與荷蘭東印度公司相當，有時還更高，後來在台灣形成自主的領土國家；攻台既是尋找抗清基地，也是兩個貿易強權的競爭。Andrade 則提醒，荷蘭人的統治是逐步征服原住民村社而來。現存史料多出自荷蘭人與漢人，原住民如何看待政權更替，紀錄很少。
+  V: The campaign is often described as driving out the Dutch and recovering Taiwan. Hang sets the Zheng family in the context of maritime trade. Its yearly income matched and at times exceeded that of the Dutch company, and it went on to build an autonomous territorial state on Taiwan, so the attack was both a search for a base against the Qing and a contest between two trading powers. Andrade reminds us that Dutch rule had itself grown by the conquest of Indigenous towns. The surviving sources are mostly Dutch and Chinese and say little about how Indigenous people saw the change of rulers.
 
 - id: battle-of-penghu
-  b: 三藩之亂平定後，清廷把注意力轉向台灣。鄭經 1681 年去世，鄭氏內部發生繼位之爭。
-  B: With the Revolt of the Three Feudatories suppressed, the Qing court turned to Taiwan. Zheng Jing died in 1681, and a succession struggle followed.
+  src: [qingshigao-260, shi-lang-memorial, hang-2015]
+  b: 三藩之亂平定後，清廷把注意力轉向台灣。鄭經 1681 年去世，鄭氏內部發生繼位之爭。福建總督姚啟聖一面籌備糧餉，一面招撫、離間鄭氏部眾。
+  B: With the Revolt of the Three Feudatories suppressed, the Qing court turned to Taiwan. Zheng Jing died in 1681, and a succession struggle followed. The Fujian governor-general Yao Qisheng gathered supplies while enticing Zheng followers to defect and sowing distrust among them.
   h: |-
-    - 康熙帝任用原為鄭氏部將的施琅為福建水師提督。
-    - 1683 年七月，施琅率艦隊進攻澎湖，擊敗劉國軒指揮的鄭軍主力。
-    - 鄭克塽決定投降，清軍隨後進入台灣。
+    - **施琅**：康熙帝任用原為鄭氏部將的施琅為福建水師提督，他的父親與弟弟都被鄭成功所殺。
+    - **進攻**：1683 年七月（農曆六月），施琅自銅山出發，乘南風進泊八罩。劉國軒在澎湖沿岸築起短牆與砲位，長二十餘里。
+    - **首戰**：《清史稿》記載，施琅乘樓船衝入敵陣，流矢傷到眼睛，仍繼續督戰。
+    - **決戰**：清軍以百船分列東西牽制，施琅親自率五十六艘船分八隊、另有八十艘在後，從早晨打到傍晚，焚毀敵船百餘艘。劉國軒逃回台灣。
+    - **投降**：鄭克塽遣使求降，施琅八月率軍入鹿耳門。
   H: |-
-    - The Kangxi Emperor appointed Shi Lang, once a Zheng officer, to command the Fujian navy.
-    - In July 1683 Shi Lang attacked Penghu and defeated the main Zheng force under Liu Guoxuan.
-    - Zheng Keshuang decided to surrender, and Qing troops entered Taiwan.
-  r: 清廷曾討論是否放棄台灣，最後在 1684 年設台灣府，隸屬福建省。
-  R: The court debated whether to abandon Taiwan. In 1684 it set up Taiwan Prefecture under Fujian Province.
+    - **Shi Lang**: the Kangxi Emperor gave command of the Fujian navy to this former Zheng officer, whose father and brother had been killed by Zheng Chenggong.
+    - **The advance**: in July 1683 he sailed from Tongshan with the south wind and anchored at Bazhao. Liu Guoxuan had lined the shores of Penghu with low walls and guns for some twenty *li*.
+    - **First clash**: the *Draft History of Qing* says Shi Lang drove his ship into the enemy line, was wounded in the eye by a stray arrow and went on directing the fight.
+    - **The decisive battle**: a hundred ships were sent east and west as a diversion. Shi Lang led fifty-six in eight squadrons with eighty more behind. They fought from morning to evening and burnt more than a hundred enemy vessels. Liu Guoxuan escaped to Taiwan.
+    - **Surrender**: Zheng Keshuang sent envoys to submit, and Shi Lang entered Luermen in the eighth month.
+  r: 朝中有人主張遷走居民、放棄台灣。施琅上疏反對，理由是台灣物產豐富、為東南四省屏障，若放棄，荷蘭人必定再來，只守澎湖也守不住。1684 年清廷設台灣府，隸屬福建省，此後統治台灣兩百多年。
+  R: Some at court wanted to move the inhabitants out and abandon Taiwan. Shi Lang argued against this in a memorial. The island was fertile and shielded four coastal provinces, the Dutch would surely return if it were given up, and Penghu could not be held alone. In 1684 the Qing set up Taiwan Prefecture under Fujian Province and went on to rule for more than two centuries.
+  v: 施琅的評價因立場而異，有人稱他統一台灣，有人稱他背叛鄭氏。他的奏疏是了解棄留爭論的主要史料，但也是為自己的戰功與主張辯護，不能當作全部的事實；疏中把原住民稱為「土番」，也反映當時官員的眼光。Hang 指出，鄭氏曾在台灣建立以海上貿易為基礎的自主政權，澎湖之戰的結果因此也結束了一種不同於大陸王朝的發展方向。
+  V: Opinions of Shi Lang depend on the viewpoint. Some credit him with unifying Taiwan with China, others call him a traitor to the Zheng. His memorials are a main source for the debate over keeping the island, but they also defend his own achievement and policy and are not the whole story. The word he uses for Indigenous people, “native savages”, reflects how officials of the time saw them. Hang shows that the Zheng had built an autonomous state on Taiwan based on maritime trade, so the battle also closed off a path of development different from that of the mainland dynasties.
 
 - id: french-revolution
+  src: [rights-of-man-1789, robespierre-1794, gill-2023, mcphee-2001, carvalho-2026]
   h: |-
-    - 1789 年五月召開三級會議，第三等級隨後自稱國民議會。七月十四日巴黎民眾攻占巴士底獄，八月通過《人權宣言》。
-    - 1792 年九月廢除王政，建立共和；1793 年一月處死路易十六。
-    - 1793 年至 1794 年為恐怖統治時期，由羅伯斯比爾等人主導的公共安全委員會掌權。
-    - 1794 年七月羅伯斯比爾倒台，之後由督政府執政。
-    - 1799 年十一月拿破崙發動霧月政變，掌握政權。
+    - **1789 年**：五月召開三級會議，第三等級隨後自稱國民議會。七月十四日巴黎民眾攻占巴士底獄。
+    - **《人權宣言》**：八月二十六日通過。第一條說人生而自由，權利平等；第三條說一切主權在於國民；第十三、十四條要求依能力公平分擔稅賦，並由公民同意；第十七條則保障財產權。
+    - **共和**：1792 年九月廢除王政，1793 年一月處死路易十六。
+    - **恐怖統治**：1793 年至 1794 年由公共安全委員會掌權。羅伯斯比爾在演說中主張，革命時期的政府要以美德結合恐怖，並稱恐怖只是迅速、嚴厲而不屈的正義。
+    - **收場**：1794 年七月羅伯斯比爾倒台，之後由督政府執政。1799 年十一月拿破崙發動霧月政變，掌握政權。
   H: |-
-    - The Estates-General met in May 1789, and the Third Estate then declared itself the National Assembly. Parisians stormed the Bastille on 14 July, and the Declaration of the Rights of Man was adopted in August.
-    - The monarchy was abolished in September 1792 and a republic founded. Louis XVI was executed in January 1793.
-    - The Terror of 1793–1794 was directed by the Committee of Public Safety, with Robespierre prominent.
-    - Robespierre fell in July 1794, and the Directory later took over.
-    - Napoleon seized power in the coup of Brumaire in November 1799.
+    - **1789**: the Estates-General met in May, and the Third Estate then declared itself the National Assembly. Parisians stormed the Bastille on 14 July.
+    - **The Declaration of the Rights of Man**: it was adopted on 26 August. Article 1 says that men are born free and equal in rights, and article 3 that all sovereignty resides in the nation. Articles 13 and 14 call for taxes shared according to means and agreed to by citizens. Article 17 protects property.
+    - **The republic**: the monarchy was abolished in September 1792, and Louis XVI was executed in January 1793.
+    - **The Terror**: the Committee of Public Safety held power in 1793–1794. In a speech Robespierre argued that a government in revolution needs virtue combined with terror, and called terror only justice that is prompt, severe and inflexible.
+    - **The end**: Robespierre fell in July 1794, and the Directory later took over. Napoleon seized power in the coup of Brumaire in November 1799.
+  v: 革命的起因，有的解釋著重階級衝突，有的著重政治文化或財政失敗。爭論最多的是恐怖統治。McPhee 認為它的主要目的是應付內戰與外敵入侵，但有些法令遠超出國防需要，顯示雅各賓派想改造整個社會。Gill 強調街頭的民眾集會與暴動如何與菁英政治互相影響，推動了部分恐怖手段。Carvalho 回顧兩百多年來的著作後指出，把「恐怖」看成一套制度和一個時代的說法，是羅伯斯比爾倒台後才由他的對手與後世作者建立的，近十年的研究正試圖擺脫這個框架。
+  V: Explanations of the Revolution's origins stress class conflict, political culture or the failure of royal finances. The Terror is debated most. McPhee holds that its main purpose was to meet the dangers of civil war and invasion, but that some decrees went well beyond defence and reveal a Jacobin vision of a remade society. Gill stresses how popular meetings and riots in the streets interacted with the politics of the elite and drove some kinds of terror. Reviewing two centuries of writing, Carvalho argues that the idea of “the Terror” as both a system and an era was built after Robespierre's fall by his opponents and later authors, and that work of the last decade is trying to move beyond it.
 
 - id: first-opium-war
-  b: 英國商人向中國輸入鴉片以平衡茶葉貿易，造成白銀外流與成癮問題。1839 年林則徐到廣州查禁並銷毀鴉片。
-  B: British merchants sold opium in China to offset purchases of tea, which drained silver and spread addiction. In 1839 Lin Zexu was sent to Guangzhou and destroyed the opium stocks.
+  src: [lin-zexu-letter, nanking-1842-en, chen-2017, reist-2011]
+  b: 英國商人向中國輸入鴉片以平衡茶葉貿易，造成白銀外流與成癮問題。西方商人也不滿清廷把貿易限制在廣州的制度。
+  B: British merchants sold opium in China to offset purchases of tea, which drained silver and spread addiction. Western traders also resented the system that confined trade to Canton (Guangzhou).
   h: |-
-    - 1839 年底雙方在珠江口交火。
-    - 1840 年英國遠征軍封鎖廣州，並北上占領定海。
-    - 1841 年英軍占領香港島，之後攻打廈門、寧波等地。
-    - 1842 年英軍攻陷鎮江、逼近南京，清廷簽訂《南京條約》。
+    - **禁煙**：1839 年林則徐到廣州，收繳並銷毀鴉片兩萬多箱。
+    - **致英王書**：他擬了一封給英國國王的照會，質問英國既然嚴禁國人吸食，為何容許商人把毒物賣到中國，並宣布此後帶鴉片來華的外國人也將處死。
+    - **開戰**：1839 年底雙方在珠江口交火。1840 年英國遠征軍封鎖廣州，並北上占領定海。
+    - **擴大**：1841 年英軍占領香港島，之後攻打廈門、寧波等地。
+    - **結束**：1842 年英軍攻陷鎮江、逼近南京，清廷簽訂《南京條約》。
   H: |-
-    - Fighting broke out at the mouth of the Pearl River in late 1839.
-    - In 1840 a British expedition blockaded Guangzhou and sailed north to occupy Dinghai.
-    - In 1841 the British occupied Hong Kong Island and attacked Xiamen, Ningbo and other places.
-    - In 1842 they took Zhenjiang and approached Nanjing, and the Qing signed the Treaty of Nanking.
-  r: 廣州、廈門、福州、寧波、上海開放通商，次年的補充條約又給予領事裁判權與最惠國待遇。
-  R: Guangzhou, Xiamen, Fuzhou, Ningbo and Shanghai were opened to trade. A supplementary treaty the next year added extraterritoriality and most-favoured-nation status.
+    - **Suppression**: in 1839 Lin Zexu came to Guangzhou and seized and destroyed more than twenty thousand chests of opium.
+    - **A letter to the British ruler**: he drafted a message asking why Britain, which strictly forbade opium to its own people, let its merchants sell the poison in China. It announced that foreigners who brought opium would from now on face death too.
+    - **War**: fighting broke out at the mouth of the Pearl River in late 1839. In 1840 a British expedition blockaded Guangzhou and sailed north to occupy Dinghai.
+    - **It widens**: in 1841 the British occupied Hong Kong Island and attacked Xiamen, Ningbo and other places.
+    - **The end**: in 1842 they took Zhenjiang and approached Nanjing, and the Qing signed the Treaty of Nanking.
+  r: "廣州、廈門、福州、寧波、上海開放通商，次年的補充條約又給予領事裁判權與最惠國待遇。"
+  R: "Guangzhou, Xiamen, Fuzhou, Ningbo and Shanghai were opened to trade. A supplementary treaty the next year added extraterritoriality and most-favoured-nation status."
+  v: 戰爭的主因仍有爭論。Reist 認為鴉片是表面的導火線，1759 年起限制貿易的廣州制度與貿易失衡也是重要因素。Chen 則主張，關鍵是廣州一群主戰的英國商人，他們掌握了中國虛弱的情報，回倫敦遊說出兵；另一派商人反對開戰，而「鴉片戰爭」這個名稱正是出自英國國內的反戰運動。
+  V: The main cause is still debated. For Reist opium was the apparent trigger, while the Canton System, which had restricted trade since 1759, and the resulting imbalance were major factors. Chen argues that the key was a group of British merchants in Canton known as the Warlike Party, who learnt of China's weakness and lobbied in London for intervention. Other merchants opposed war, and the name “Opium War” itself came from the anti-war movement in Britain.
 
 - id: taiping-rebellion
-  b: 十九世紀中葉的廣西人口壓力大、族群衝突頻繁。洪秀全自稱上帝次子，創立拜上帝會。
-  B: Mid-nineteenth-century Guangxi suffered population pressure and communal conflict. Hong Xiuquan claimed to be the second son of God and founded the God Worshipping Society.
+  src: [taiping-land-system, meyer-fong-2018, wang-2024]
+  b: "十九世紀中葉的廣西人口壓力大、族群衝突頻繁。洪秀全自稱上帝次子，創立拜上帝會。"
+  B: "Mid-nineteenth-century Guangxi suffered population pressure and communal conflict. Hong Xiuquan claimed to be the second son of God and founded the God Worshipping Society."
   h: |-
-    - 1851 年初洪秀全在金田宣布建立太平天國。
-    - 1853 年攻占南京，改名天京作為首都。
-    - 1856 年內部發生「天京事變」，領導階層互相殘殺，元氣大傷。
-    - 曾國藩的湘軍、李鴻章的淮軍與外國人領導的常勝軍逐步反攻，1864 年攻陷天京。
+    - **起事**：1851 年初洪秀全在金田宣布建立太平天國。
+    - **建都**：1853 年攻占南京，改名天京作為首都。
+    - **土地理想**：《天朝田畝制度》規定不分男女按人口分田，要做到「有田同耕，有飯同食」；每二十五家設國庫與禮拜堂，收成除口糧外都歸國庫。這套辦法大致沒有真正實行。
+    - **內訌**：1856 年發生「天京事變」，領導階層互相殘殺，元氣大傷。
+    - **覆滅**：曾國藩的湘軍、李鴻章的淮軍與外國人領導的常勝軍逐步反攻，1864 年攻陷天京。
   H: |-
-    - Early in 1851 Hong proclaimed the Taiping Heavenly Kingdom at Jintian.
-    - In 1853 the Taipings took Nanjing and made it their capital, Tianjing.
-    - In 1856 leaders turned on one another in the Tianjing incident, which badly weakened the movement.
-    - Zeng Guofan’s Xiang Army, Li Hongzhang’s Huai Army and the foreign-led Ever Victorious Army pushed back, and Tianjing fell in 1864.
-  r: 清廷依賴漢人地方督撫與私人募練的軍隊，權力重心由中央移向地方。
-  R: The court had come to depend on Han Chinese provincial leaders and the armies they raised, and power shifted from the centre to the provinces.
+    - **The rising**: early in 1851 Hong proclaimed the Taiping Heavenly Kingdom at Jintian.
+    - **A capital**: in 1853 the Taipings took Nanjing and made it their capital, Tianjing.
+    - **An ideal of land**: their *Land System of the Heavenly Dynasty* gave land by head to men and women alike, so that all would till and eat together. Every twenty-five families were to have a treasury and a chapel, and everything beyond their food went to the treasury. It was for the most part never carried out.
+    - **Infighting**: in 1856 leaders turned on one another in the Tianjing incident, which badly weakened the movement.
+    - **Defeat**: Zeng Guofan's Xiang Army, Li Hongzhang's Huai Army and the foreign-led Ever Victorious Army pushed back, and Tianjing fell in 1864.
+  r: "清廷依賴漢人地方督撫與私人募練的軍隊，權力重心由中央移向地方。"
+  R: "The court had come to depend on Han Chinese provincial leaders and the armies they raised, and power shifted from the centre to the provinces."
+  v: 名稱本身就反映立場，「之亂」是清廷的角度，二十世紀的中國史學多稱「革命」或「運動」，近年英語研究常稱「太平天國內戰」。Meyer-Fong 研究清方編纂的情報彙編《賊情彙纂》，指出清廷其實把太平天國看成一個有王朝規模的政權。它的宗教性質也有不同理解，Wang 指出，同時代的馬克思、韋伯與康有為都把它看成基督教在中國的革命，並從中國是否需要近代化來評價它。死亡人數是後人推估，沒有可靠的統計。
+  V: "The name itself reflects a viewpoint. “Rebellion” is how the Qing saw it, twentieth-century Chinese historians often wrote of a revolution or movement, and recent work in English often says “Taiping Civil War”. Studying an intelligence compendium made for the Qing side, Meyer-Fong shows that the court in fact understood the Taiping as a political entity on the model of a dynasty. Its religion has also been read in different ways. Wang notes that Marx, Weber and Kang Youwei all saw it as a Christian revolution in China and judged it by the needs of modernization. The death toll is a later estimate, since no reliable count exists."
 
 - id: perry-expedition
-  b: 江戶幕府長期限制對外往來。美國希望取得捕鯨船與前往中國航線的補給港。
-  B: The Edo shogunate had long restricted foreign contact. The United States wanted ports to supply whalers and ships bound for China.
+  src: [kanagawa-1854, kitahara-1986, pass-2025]
+  b: "江戶幕府長期限制對外往來。美國希望取得捕鯨船與前往中國航線的補給港。"
+  B: "The Edo shogunate had long restricted foreign contact. The United States wanted ports to supply whalers and ships bound for China."
   h: |-
-    - 1853 年七月，培理率四艘軍艦駛入江戶灣，遞交總統國書。
-    - 幕府打破慣例，向諸大名徵詢意見。
-    - 1854 年二月培理率更大的艦隊返回，三月簽訂《神奈川條約》，開放下田與箱館。
+    - **來航**：1853 年七月，培理率四艘軍艦駛入江戶灣，遞交總統國書。
+    - **展示力量**：Kitahara 比對美日雙方紀錄，指出培理與日方面對面交涉時，處處精心安排以顯示實力。
+    - **徵詢意見**：幕府打破慣例，向諸大名徵詢意見。
+    - **簽約**：1854 年二月培理率更大的艦隊返回，三月簽訂《神奈川條約》。條約開放下田與箱館，讓美國船取得木柴、飲水、糧食與煤，並規定救助遇難船員；還不是通商條約。
   H: |-
-    - In July 1853 Perry entered Edo Bay with four warships and delivered a letter from the president.
-    - The shogunate broke with custom and asked the daimyo for their views.
-    - Perry returned with a larger squadron in February 1854. The Convention of Kanagawa, signed in March, opened Shimoda and Hakodate.
-  r: 1858 年日本又與多國簽訂通商條約。開國造成的政治對立削弱幕府，推動了尊王攘夷與倒幕運動。
-  R: In 1858 Japan signed commercial treaties with several powers. The political conflict over opening the country weakened the shogunate and fed the movements to restore the emperor.
+    - **Arrival**: in July 1853 Perry entered Edo Bay with four warships and delivered a letter from the president.
+    - **A show of power**: comparing American and Japanese records, Kitahara shows how carefully Perry staged his meetings with the Japanese to display strength.
+    - **Consultation**: the shogunate broke with custom and asked the daimyo for their views.
+    - **The treaty**: Perry returned with a larger squadron in February 1854, and the Convention of Kanagawa was signed in March. It opened Shimoda and Hakodate so that American ships could obtain wood, water, provisions and coal, and provided for the care of shipwrecked sailors. It was not yet a commercial treaty.
+  r: "1858 年日本又與多國簽訂通商條約。開國造成的政治對立削弱幕府，推動了尊王攘夷與倒幕運動。"
+  R: "In 1858 Japan signed commercial treaties with several powers. The political conflict over opening the country weakened the shogunate and fed the movements to restore the emperor."
+  v: 「培理打開日本」的英雄形象，主要來自他主導編寫的遠征記。Pass 指出，這部書出版時評價並不好，同時代的人批評他誇大「打開」日本的功勞，而且書中提供的新知識比預期少，因為西方早有不少關於日本的著作。日本在鎖國時期仍與荷蘭、中國、朝鮮、琉球往來，並非完全封閉。
+  V: The heroic picture of Perry opening Japan comes largely from the official narrative of the expedition written under his direction. Pass shows that it was poorly received at the time. Contemporaries accused him of overhyping his claim to have opened the country, and it offered less new information than expected, because the West already had a large literature on Japan. Nor had Japan been completely closed, since it dealt with the Dutch, China, Korea and Ryukyu.
 
 - id: meiji-restoration
-  b: 開國後物價上漲、政局動盪。薩摩與長州兩藩在 1866 年結盟，成為倒幕的核心。
-  B: Prices rose and politics became unstable after Japan was opened. The Satsuma and Chōshū domains allied in 1866 and led the drive against the shogunate.
+  src: [charter-oath-1868, wilson-1983, wright-2001]
+  b: "開國後物價上漲、政局動盪。薩摩與長州兩藩在 1866 年結盟，成為倒幕的核心。"
+  B: "Prices rose and politics became unstable after Japan was opened. The Satsuma and Chōshū domains allied in 1866 and led the drive against the shogunate."
   h: |-
-    - 1867 年十一月，將軍德川慶喜把政權交還天皇（大政奉還）。
-    - 1868 年一月三日發布《王政復古大號令》，隨後爆發戊辰戰爭，1869 年舊幕府勢力在箱館投降。
-    - 1868 年四月頒布《五條誓文》；江戶改名東京。
-    - 1871 年廢藩置縣，1873 年實施徵兵令與地租改正。
+    - **大政奉還**：1867 年十一月，將軍德川慶喜把政權交還天皇。
+    - **王政復古與內戰**：1868 年一月三日發布《王政復古大號令》，隨後爆發戊辰戰爭，1869 年舊幕府勢力在箱館投降。
+    - **《五條誓文》**：1868 年四月頒布，內容包括廣開會議、重要政務由公論決定，破除舊習，以及「求知識於世界」以振興皇國的基礎。同年江戶改名東京。
+    - **改革**：1871 年廢藩置縣，1873 年實施徵兵令與地租改正。
   H: |-
-    - In November 1867 Shogun Tokugawa Yoshinobu returned political power to the emperor.
-    - An edict on 3 January 1868 proclaimed the restoration of imperial rule. The Boshin War followed, and the last shogunate forces surrendered at Hakodate in 1869.
-    - The Charter Oath was issued in April 1868, and Edo was renamed Tokyo.
-    - Domains were replaced by prefectures in 1871. Conscription and land tax reform followed in 1873.
-  r: 日本快速建立中央集權國家與近代工業、軍隊，1889 年頒布憲法，並逐漸走向對外擴張。
-  R: Japan quickly built a centralized state with modern industry and armed forces. It adopted a constitution in 1889 and increasingly turned to expansion abroad.
+    - **Return of power**: in November 1867 Shogun Tokugawa Yoshinobu returned political power to the emperor.
+    - **Restoration and civil war**: an edict on 3 January 1868 proclaimed the restoration of imperial rule. The Boshin War followed, and the last shogunate forces surrendered at Hakodate in 1869.
+    - **The Charter Oath**: issued in April 1868, it promised that assemblies would be widely established and matters decided by public discussion, that evil customs would be abandoned, and that knowledge would be sought throughout the world to strengthen the foundations of imperial rule. Edo was renamed Tokyo the same year.
+    - **Reforms**: domains were replaced by prefectures in 1871. Conscription and land tax reform followed in 1873.
+  r: "日本快速建立中央集權國家與近代工業、軍隊，1889 年頒布憲法，並逐漸走向對外擴張。"
+  R: "Japan quickly built a centralized state with modern industry and armed forces. It adopted a constitution in 1889 and increasingly turned to expansion abroad."
+  v: 過去的敘述常以薩摩、長州的英雄志士為主角。Wilson 指出，幕末至少有四群人各有不同的經驗與動機，不能併成一條故事線。Wright 研究在會津參戰的女性，提醒明治時代並非在全民擁戴中開始，而是始於一場慘烈的內戰。《五條誓文》的「公論」後來被自由民權運動用來要求開設國會，但起草時主要指諸侯與官員的會議。
+  V: Older accounts centre on heroic activists from Satsuma and Chōshū. Wilson identifies at least four groups with different experiences and motives in the last years of the shogunate, which cannot be merged into one story. Studying the women who fought for Aizu, Wright points out that modern Japan began not with universal acclaim but with a bitter civil war. The “public discussion” of the Charter Oath was later invoked by the movement for a national parliament, though when it was drafted it referred mainly to councils of lords and officials.
 
 - id: first-sino-japanese-war
-  b: 1894 年朝鮮爆發東學農民起義，朝鮮政府向清朝求援，日本也同時出兵。
-  B: The Donghak peasant uprising broke out in Korea in 1894. The Korean government asked the Qing for help, and Japan sent troops as well.
+  src: [shimonoseki-1895, paine-2002, fung-1996, orbach-2026, frohlich-2014]
+  b: "1894 年朝鮮爆發東學農民起義，朝鮮政府向清朝求援，日本也同時出兵。"
+  B: "The Donghak peasant uprising broke out in Korea in 1894. The Korean government asked the Qing for help, and Japan sent troops as well."
   h: |-
-    - 1894 年七月，日軍占領朝鮮王宮，並在豐島海面攻擊清軍船隻。
-    - 九月日軍攻下平壤，並在黃海海戰擊敗北洋艦隊。
-    - 十一月攻占旅順，並殺害大量居民。
-    - 1895 年初攻下威海衛，北洋艦隊覆滅。
+    - **開戰**：1894 年七月，日軍占領朝鮮王宮，並在豐島海面攻擊清軍船隻。
+    - **平壤與黃海**：九月日軍攻下平壤，並在黃海海戰擊敗北洋艦隊。
+    - **旅順屠殺**：十一月日軍占領旅順，二十一日至二十四日間大規模殺害居民。Orbach 認為此事違背陸軍政策，也破壞日本爭取西方承認為「文明國」的努力，起因包括含糊的命令與雙方的報復循環。
+    - **終局**：1895 年初攻下威海衛，北洋艦隊覆滅。清廷求和，四月簽訂《馬關條約》，第一條即承認朝鮮獨立、停止朝貢。
   H: |-
-    - In July 1894 Japanese troops occupied the Korean royal palace and attacked Qing ships off Pungdo.
-    - In September they took Pyongyang and defeated the Beiyang Fleet in the Battle of the Yellow Sea.
-    - They captured Port Arthur in November and killed many of its inhabitants.
-    - Weihaiwei fell early in 1895 and the Beiyang Fleet was destroyed.
-  r: 東亞以中國為中心的朝貢秩序瓦解，台灣進入日本統治時期，中國國內的改革與革命主張升高。
-  R: The China-centred tributary order in East Asia collapsed, Taiwan came under Japanese rule, and calls for reform and revolution grew in China.
+    - **Outbreak**: in July 1894 Japanese troops occupied the Korean royal palace and attacked Qing ships off Pungdo.
+    - **Pyongyang and the Yellow Sea**: in September they took Pyongyang and defeated the Beiyang Fleet in the Battle of the Yellow Sea.
+    - **The Port Arthur massacre**: they captured the town in November and killed its people on a large scale between the 21st and the 24th. Orbach argues that this ran against army policy and undermined Japan's effort to be recognized as a civilized state. He points to ambiguous orders and a spiral of reprisals.
+    - **The end**: Weihaiwei fell early in 1895 and the Beiyang Fleet was destroyed. The Qing sued for peace and signed the Treaty of Shimonoseki in April. Its first article recognized the independence of Korea and ended Korean tribute.
+  r: "東亞以中國為中心的朝貢秩序瓦解，台灣進入日本統治時期，中國國內的改革與革命主張升高。"
+  R: "The China-centred tributary order in East Asia collapsed, Taiwan came under Japanese rule, and calls for reform and revolution grew in China."
+  v: Paine 依各國記者的報導指出，戰爭改變了外界對中日兩國實力的看法，結果是列強在中國爭奪利權、日本躋身強國；她認為東亞至今的許多政治分界也源於此。當時不少觀察者把它看成兩國近代化成效的檢驗，Fung 則以清朝陸軍的表現檢驗自強運動的成效。Fröhlich 比較兩國的戰爭圖像，發現都採用了西方的表現方式，而日本在宣傳上也更成功。
+  V: From the reports of foreign journalists Paine shows how the war changed perceptions of the power of the two countries. The results were a scramble for concessions in China and Japan's rise as a great power, and she traces many of East Asia's lasting political fault lines to it. Observers at the time treated it as a test of how well each country had modernized, and Fung uses the record of the Chinese army to test the Self-Strengthening Movement. Comparing war pictures from both sides, Fröhlich finds that each borrowed Western imagery and that Japan won the picture war too.
 
 - id: treaty-of-shimonoseki
-  b: 甲午戰爭中清軍海陸皆敗，李鴻章赴日本馬關與伊藤博文、陸奧宗光談判。
-  B: Defeated on land and sea, the Qing sent Li Hongzhang to negotiate with Itō Hirobumi and Mutsu Munemitsu at Shimonoseki.
+  src: [shimonoseki-1895, shimonoseki-zh, tang-jingsong-1895, taiwan-tongshi-36, davidson-1903, paine-2002]
+  b: "甲午戰爭中清軍海陸皆敗，李鴻章赴日本馬關與伊藤博文、陸奧宗光談判。"
+  B: "Defeated on land and sea, the Qing sent Li Hongzhang to negotiate with Itō Hirobumi and Mutsu Munemitsu at Shimonoseki."
   h: |-
-    - 談判期間李鴻章遭日本人槍擊受傷，日方因此同意部分地區停戰；台灣與澎湖不在停戰範圍內。
-    - 四月十七日簽約，清朝須支付賠款兩億兩白銀，並增開通商口岸。
-    - 俄、德、法三國隨即要求日本歸還遼東半島，日本以增加賠款為條件同意。
-    - 六月初雙方代表在基隆外海辦理台灣交接。
+    - **談判**：李鴻章遭日本人槍擊受傷，日方因此同意部分地區停戰；台灣與澎湖不在停戰範圍內。
+    - **條款**：四月十七日簽約。清朝承認朝鮮獨立，割讓遼東半島、台灣與澎湖，賠款兩億兩白銀，並增開通商口岸。居民有兩年時間可變賣產業離開，期滿未離開者，日本可視為日本臣民。
+    - **三國干涉**：俄、德、法三國隨即要求日本歸還遼東半島，日本以增加賠款為條件同意。
+    - **台灣民主國**：五月台灣官紳推巡撫唐景崧為總統，以藍地黃虎為國旗。他的宣言說台灣「無天可籲，無主可依」，因此自立為民主之國，但仍奉清朝正朔。
+    - **抵抗**：六月初雙方代表在基隆外海辦理交接，唐景崧在日軍逼近時逃走。《臺灣通史》記載吳湯興、徐驤、姜紹祖等人率義軍沿途抵抗，在彰化八卦山等地犧牲慘重。
   H: |-
-    - Li was shot and wounded by a Japanese man during the talks, after which Japan agreed to a partial armistice. Taiwan and Penghu were left out of it.
-    - The treaty was signed on 17 April. The Qing had to pay 200 million taels of silver and open more ports.
-    - Russia, Germany and France then demanded that Japan return the Liaodong Peninsula. Japan agreed in exchange for a larger indemnity.
-    - Early in June representatives completed the transfer of Taiwan aboard ship off Keelung.
+    - **The talks**: Li was shot and wounded by a Japanese man, after which Japan agreed to a partial armistice. Taiwan and Penghu were left out of it.
+    - **The terms**: the treaty was signed on 17 April. The Qing recognized Korean independence, ceded the Liaodong Peninsula, Taiwan and Penghu, paid 200 million taels of silver and opened more ports. Inhabitants had two years to sell their property and leave. Those who stayed could be deemed Japanese subjects at Japan's option.
+    - **The Triple Intervention**: Russia, Germany and France demanded that Japan return Liaodong. Japan agreed in exchange for a larger indemnity.
+    - **The Republic of Formosa**: in May officials and gentry in Taiwan made the governor Tang Jingsong president, with a yellow tiger on blue as the flag. His proclamation said that the people had no heaven to appeal to and no lord to rely on, and so would stand as a democratic state, while still honouring the Qing calendar.
+    - **Resistance**: early in June representatives completed the transfer aboard ship off Keelung. Tang fled as Japanese troops approached. The *General History of Taiwan* tells how Wu Tangxing, Xu Xiang, Jiang Shaozu and others led volunteers who fought all the way south and lost heavily at Baguashan in Changhua.
+  r: 條約使台灣開始五十年的日本統治，巨額賠款則加重清朝財政負擔，也助長了列強在中國爭奪利權。
+  R: The treaty began fifty years of Japanese rule in Taiwan. The huge indemnity strained Qing finances, and the outcome encouraged the powers to compete for concessions in China.
+  v: 條約有中、日、英三種文本，議定專條規定解釋有爭議時以英文本為準。連橫的《臺灣通史》成書於日本統治時期，依據訪談與地方記憶，讚揚義軍、譴責棄職的官員，記述帶有明顯的感情。美國記者 Davidson 隨日軍採訪，留下另一個角度的紀錄。唐景崧宣言稱「臺民公議」自立，實際上由少數官紳主導，外國也沒有承認。
+  V: The treaty exists in Chinese, Japanese and English, and a separate protocol makes the English text decisive in disputes. Lian Heng's *General History of Taiwan* was written under Japanese rule from interviews and local memory. It praises the volunteers, condemns the officials who fled and is openly emotional. The American journalist Davidson accompanied the Japanese army and recorded another side. Tang's proclamation speaks of a decision by the people of Taiwan, but a small group of officials and gentry led it and no foreign state recognized the republic.
 
 - id: russo-japanese-war
-  b: 俄國在義和團事件後占領滿洲，並向朝鮮擴張，與日本的利益衝突。1902 年日本與英國結盟。
-  B: Russia occupied Manchuria after the Boxer Uprising and pushed into Korea, clashing with Japanese interests. Japan allied with Britain in 1902.
+  src: [portsmouth-1905, vanderoye-2011, krebs-2012, kowner-2017]
+  b: "俄國在義和團事件後占領滿洲，並向朝鮮擴張，與日本的利益衝突。1902 年日本與英國結盟。"
+  B: "Russia occupied Manchuria after the Boxer Uprising and pushed into Korea, clashing with Japanese interests. Japan allied with Britain in 1902."
   h: |-
-    - 1904 年二月日本海軍突襲旅順，隨後宣戰。
-    - 日軍長期圍攻旅順，1905 年一月俄軍投降。
-    - 1905 年三月的奉天會戰雙方投入數十萬兵力。
-    - 五月，遠道而來的波羅的海艦隊在對馬海峽幾乎全滅。美國總統羅斯福調停，九月簽訂《樸茨茅斯條約》。
+    - **開戰**：1904 年二月日本海軍突襲旅順，隨後宣戰。
+    - **旅順**：日軍長期圍攻，1905 年一月俄軍投降。
+    - **奉天**：1905 年三月的會戰，雙方投入數十萬兵力。
+    - **對馬海峽**：五月，遠道而來的波羅的海艦隊幾乎全滅。
+    - **和約**：美國總統羅斯福調停，九月五日簽訂《樸茨茅斯條約》。俄國承認日本在韓國的優越利益，轉讓旅順、大連的租借權與長春以南的鐵路，並割讓北緯五十度以南的庫頁島；雙方同意從滿洲撤兵。
   H: |-
-    - The Japanese navy attacked Port Arthur in February 1904, and war was then declared.
-    - After a long siege Port Arthur surrendered in January 1905.
-    - Hundreds of thousands of soldiers fought at Mukden in March 1905.
-    - In May the Baltic Fleet, after a voyage halfway round the world, was almost destroyed at Tsushima. President Roosevelt mediated, and the Treaty of Portsmouth was signed in September.
-  r: 戰場主要在中國境內，當地居民受害嚴重。日本於 1910 年併吞韓國；俄國國內則爆發 1905 年革命。
-  R: Most of the fighting took place on Chinese soil, at great cost to local people. Japan annexed Korea in 1910, and revolution broke out in Russia in 1905.
+    - **Outbreak**: the Japanese navy attacked Port Arthur in February 1904, and war was then declared.
+    - **Port Arthur**: it surrendered in January 1905 after a long siege.
+    - **Mukden**: hundreds of thousands of soldiers fought there in March 1905.
+    - **Tsushima**: in May the Baltic Fleet, after a voyage halfway round the world, was almost destroyed.
+    - **Peace**: President Roosevelt mediated, and the Treaty of Portsmouth was signed on 5 September. Russia acknowledged Japan's paramount interests in Korea, transferred the lease of Port Arthur and Dalian and the railway south of Changchun, and ceded Sakhalin south of the 50th parallel. Both sides agreed to withdraw from Manchuria.
+  r: "戰場主要在中國境內，當地居民受害嚴重。日本於 1910 年併吞韓國；俄國國內則爆發 1905 年革命。"
+  R: "Most of the fighting took place on Chinese soil, at great cost to local people. Japan annexed Korea in 1910, and revolution broke out in Russia in 1905."
+  v: 日本並非在陸上徹底擊敗俄國。van der Oye 指出，決定勝負的是海戰勝利加上俄國國內的革命動盪。這是近代歐洲強權首次大敗於非歐洲國家，影響遠及各地。Krebs 整理百年紀念前後的研究，討論它是否可稱為「第零次世界大戰」；Kowner 則認為它本質上是殖民衝突，重要性卻長期被低估。條約規定的權益多屬中國領土，但中國沒有參與談判，條文只說須經中國政府同意。
+  V: Japan did not crush Russia on land. Van der Oye explains its success by naval victories together with revolutionary unrest in Russia. It was the first significant defeat of a leading European power by a non-European one in modern times, and its effects were felt worldwide. Krebs surveys the studies published around the centenary, which ask whether it deserves the name “World War Zero”. Kowner calls it essentially a colonial conflict whose importance was long underrated. Many of the rights transferred by the treaty lay on Chinese soil, but China took no part in the talks. The text says only that its consent must be obtained.
 
 - id: xinhai-revolution
-  b: 清廷推行新政與預備立憲，但進度與皇族內閣令人失望。1911 年鐵路國有政策引發四川保路運動。
-  B: The Qing began reforms and promised a constitution, but slow progress and a cabinet dominated by the imperial clan disappointed many. In 1911 plans to nationalize railways set off protests in Sichuan.
+  src: [abdication-1912, provisional-constitution-1912, zarrow-2011, polit-2022]
+  b: "清廷推行新政與預備立憲，但進度與皇族內閣令人失望。1911 年鐵路國有政策引發四川保路運動。"
+  B: "The Qing began reforms and promised a constitution, but slow progress and a cabinet dominated by the imperial clan disappointed many. In 1911 plans to nationalize railways set off protests in Sichuan."
   h: |-
-    - 十月十日革命黨人與新軍在武昌起事，占領武漢三鎮。
-    - 一個多月內多數省份宣布脫離清廷。
-    - 1912 年一月一日中華民國成立，孫文在南京就任臨時大總統。
-    - 袁世凱促成清帝在二月十二日退位，隨後接任臨時大總統。
+    - **武昌起義**：十月十日革命黨人與新軍在武昌起事，占領武漢三鎮。
+    - **各省響應**：一個多月內多數省份宣布脫離清廷。
+    - **民國成立**：1912 年一月一日中華民國成立，孫文在南京就任臨時大總統。
+    - **清帝退位**：袁世凱促成清帝在二月十二日退位。詔書說「人心所嚮，天命可知」，把統治權「公諸全國」，定為共和立憲國體，並由袁世凱組織臨時政府。
+    - **政權轉移**：袁世凱隨後接任臨時大總統，三月公布《臨時約法》。
   H: |-
-    - On 10 October revolutionaries and New Army soldiers rose in Wuchang and took the Wuhan cities.
-    - Within weeks most provinces had declared independence from the court.
-    - The Republic of China was founded on 1 January 1912, with Sun Yat-sen as provisional president in Nanjing.
-    - Yuan Shikai arranged the emperor’s abdication on 12 February and then took over the presidency.
+    - **The Wuchang Uprising**: on 10 October revolutionaries and New Army soldiers rose in Wuchang and took the Wuhan cities.
+    - **The provinces follow**: within weeks most had declared independence from the court.
+    - **The republic**: it was founded on 1 January 1912, with Sun Yat-sen as provisional president in Nanjing.
+    - **Abdication**: Yuan Shikai arranged the emperor's abdication on 12 February. The edict says that the will of Heaven can be seen in the wishes of the people. It hands sovereignty to the whole country as a constitutional republic and charges Yuan with forming a provisional government.
+    - **Transfer of power**: Yuan then took over the presidency, and a Provisional Constitution was issued in March.
+  r: 皇帝制度結束，但軍權仍掌握在袁世凱與各地軍人手中。袁世凱 1915 年一度稱帝，他死後中國進入軍閥割據。
+  R: Imperial rule ended, but military power stayed with Yuan and regional commanders. Yuan briefly made himself emperor in 1915, and after his death China fell under rival warlords.
+  v: 如何評價這場革命，說法很多。Polit 整理西方研究，有人稱它是「未完成」的資產階級革命，有人認為不過是一次改朝換代，1970 年代以後則更強調革命黨力量薄弱而分散，以及清末新政的重要性。Zarrow 比較當時兩份報紙，上海《申報》寫成奮鬥與勝利的故事，天津《大公報》則近於悲劇，但兩者都很快把「亂」改寫為「革命」，並以武昌起義作為開端。
+  V: Judgements differ widely. Polit surveys Western scholarship. Some have called it an unfinished bourgeois revolution, some little more than a change of dynasty, and since the 1970s many have stressed how weak and divided the revolutionaries were and how much the late Qing reforms mattered. Zarrow compares two newspapers of the time. The Shanghai *Shenbao* told a story of struggle and triumph, while the Tianjin *Dagongbao* was almost tragic. Both soon turned “chaos” into “revolution” and began the story at Wuchang.
 
 - id: sarajevo-assassination
-  b: 奧匈帝國 1908 年併吞波士尼亞與赫塞哥維納，引起塞爾維亞民族主義者強烈不滿。
-  B: Austria-Hungary had annexed Bosnia and Herzegovina in 1908, which angered Serbian nationalists.
+  src: [jevtic-1924, ultimatum-1914, stevenson-1991, williamson-1990, mombauer-2015]
+  b: "奧匈帝國 1908 年併吞波士尼亞與赫塞哥維納，引起塞爾維亞民族主義者強烈不滿。"
+  B: "Austria-Hungary had annexed Bosnia and Herzegovina in 1908, which angered Serbian nationalists."
   h: |-
-    - 皇儲法蘭茲·斐迪南夫婦訪問塞拉耶佛當天，先遭炸彈攻擊但未受傷。
-    - 之後座車轉錯彎停下，加夫里洛·普林西普近距離開槍，兩人身亡。
-    - 奧匈在七月二十三日向塞爾維亞發出最後通牒，二十八日宣戰。
-    - 各國依同盟與動員計畫相繼參戰，八月初已擴大為歐洲戰爭。
+    - **炸彈**：皇儲法蘭茲·斐迪南夫婦訪問塞拉耶佛當天，先遭炸彈攻擊，皇儲沒有受傷，隨行軍官受傷。
+    - **槍擊**：皇儲之後決定改變行程，座車轉錯彎停下，加夫里洛·普林西普近距離開槍，兩人身亡。
+    - **最後通牒**：奧匈在七月二十三日向塞爾維亞提出要求，指控塞國軍官提供武器並協助刺客越過邊界，並要求奧匈人員參與在塞國的調查。
+    - **宣戰**：塞爾維亞接受大部分條件，但拒絕讓奧匈官員參與司法調查。奧匈二十八日宣戰，次日砲擊貝爾格勒。
+    - **擴大**：各國依同盟與動員計畫相繼參戰，八月初已成為歐洲戰爭。
   H: |-
-    - During their visit to Sarajevo, Archduke Franz Ferdinand and his wife Sophie first survived a bomb attack.
-    - Their car later took a wrong turn and stopped, and Gavrilo Princip shot them both at close range.
-    - Austria-Hungary sent Serbia an ultimatum on 23 July and declared war on 28 July.
-    - Alliances and mobilization plans drew in the other powers, and by early August it was a European war.
+    - **The bomb**: during their visit to Sarajevo, Archduke Franz Ferdinand and his wife Sophie first survived a bomb attack that wounded officers in their party.
+    - **The shots**: the archduke then changed his plans. His car took a wrong turn and stopped, and Gavrilo Princip shot them both at close range.
+    - **The ultimatum**: on 23 July Austria-Hungary accused Serbian officers of supplying weapons and helping the assassins across the border, and demanded that its own officials take part in an inquiry in Serbia.
+    - **War**: Serbia accepted most of the demands but refused to let Austro-Hungarian officials join the judicial inquiry. Austria-Hungary declared war on 28 July and bombarded Belgrade the next day.
+    - **Escalation**: alliances and mobilization plans drew in the other powers, and by early August it was a European war.
+  r: 戰爭持續四年多，造成一千多萬人死亡，並使奧匈、德意志、俄羅斯與鄂圖曼四個帝國瓦解。
+  R: The war lasted more than four years, killed over ten million people and brought down the Austro-Hungarian, German, Russian and Ottoman empires.
+  v: 刺殺是導火線，戰爭責任則爭論了一百多年。Williamson 強調，1914 年夏天作出關鍵開戰決定的是奧匈而不是德國，而死去的皇儲原本是宮廷內主張和平的力量。Mombauer 回顧這場論戰，指出 2014 年百年紀念時責任問題再度引發激烈討論。同謀者葉夫蒂奇十年後在報上發表回憶，文字帶有自我英雄化的色彩，部分細節與其他記載不合，例如他說車子只是在急轉彎處減速，不能單獨採信。
+  V: The assassination was the trigger, but responsibility for the war has been argued over for more than a century. Williamson stresses that Austria-Hungary, not Germany, made the crucial decisions for war that summer, and that the dead archduke had been a force for peace at court. Mombauer reviews the debate and notes how fiercely it revived at the centenary in 2014. A fellow conspirator, Borijove Jevtic, published his memories in a newspaper ten years later. They have a heroic tone and some details differ from other accounts. He says, for example, that the car merely slowed for a sharp bend. They cannot be relied on alone.
 
 - id: russian-revolution
-  b: 第一次世界大戰造成俄國巨大傷亡與糧食短缺，民眾對沙皇尼古拉二世失去信心。
-  B: The First World War brought Russia huge losses and food shortages, and people lost confidence in Tsar Nicholas II.
+  src: [april-theses-1917, reed-1919, wade-2016, hasegawa-2016]
+  b: "第一次世界大戰造成俄國巨大傷亡與糧食短缺，民眾對沙皇尼古拉二世失去信心。"
+  B: "The First World War brought Russia huge losses and food shortages, and people lost confidence in Tsar Nicholas II."
   h: |-
-    - 1917 年三月（俄曆二月），彼得格勒的罷工與兵變迫使沙皇退位，臨時政府成立，並與蘇維埃並存。
-    - 臨時政府繼續參戰，聲望下滑。列寧四月返國，主張「一切權力歸蘇維埃」。
-    - 十一月七日（俄曆十月二十五日），布爾什維克奪取政權。
-    - 1918 年三月蘇俄簽訂《布列斯特—立陶夫斯克條約》退出大戰，內戰持續到 1920 年代初。
+    - **二月革命**：1917 年三月（俄曆二月），彼得格勒的罷工與兵變迫使沙皇退位，臨時政府成立，並與蘇維埃並存。
+    - **《四月提綱》**：臨時政府繼續參戰，聲望下滑。列寧四月返國後，主張不支持臨時政府、把全部政權交給蘇維埃、沒收地主土地，並承認自己的黨在多數蘇維埃中仍是少數。
+    - **十月革命**：十一月七日（俄曆十月二十五日），布爾什維克奪取政權，宣布提出民主和約、廢除地主土地所有權並由工人監督生產。
+    - **冬宮**：美國記者里德目睹有人在宮內搶拿物品，隨即有人高喊這是人民的財產，把東西追回。
+    - **內戰**：1918 年三月蘇俄簽訂《布列斯特—立陶夫斯克條約》退出大戰，內戰持續到 1920 年代初。
   H: |-
-    - In March 1917 (February in the Russian calendar) strikes and mutiny in Petrograd forced the tsar to abdicate. A Provisional Government shared the stage with the soviets.
-    - The new government stayed in the war and lost support. Lenin returned in April, calling for “all power to the soviets”.
-    - On 7 November (25 October) the Bolsheviks seized power.
-    - Soviet Russia left the war with the Treaty of Brest-Litovsk in March 1918. Civil war lasted into the early 1920s.
-  r: 蘇聯於 1922 年成立，共產主義運動擴及各國，成為二十世紀國際政治的主軸之一。
-  R: The Soviet Union was founded in 1922. Communist movements spread worldwide and became a central strand of twentieth-century politics.
+    - **The February Revolution**: in March 1917 (February in the Russian calendar) strikes and mutiny in Petrograd forced the tsar to abdicate. A Provisional Government shared the stage with the soviets.
+    - **The April Theses**: the new government stayed in the war and lost support. Lenin returned in April and called for no support for it, the transfer of all state power to the soviets and the confiscation of landed estates. He admitted that his party was still a minority in most soviets.
+    - **The October Revolution**: on 7 November (25 October) the Bolsheviks seized power and announced a democratic peace, the end of landlords' property in land and workers' control of production.
+    - **The Winter Palace**: the American journalist John Reed saw looting begin inside, until voices cried that this was the property of the people and the goods were taken back.
+    - **Civil war**: Soviet Russia left the war with the Treaty of Brest-Litovsk in March 1918. Civil war lasted into the early 1920s.
+  r: "蘇聯於 1922 年成立，共產主義運動擴及各國，成為二十世紀國際政治的主軸之一。"
+  R: "The Soviet Union was founded in 1922. Communist movements spread worldwide and became a central strand of twentieth-century politics."
+  v: 研究重點隨時代改變。Wade 回顧一百年的英語著作，指出先是政治史，1960 至 1980 年代轉向社會史，蘇聯解體後則擴及文化、地方與各民族。Hasegawa 研究彼得格勒的犯罪與私刑，認為三月到十月間暴力犯罪大增、秩序崩潰，城市貧民以私刑宣洩不滿，這是布爾什維克奪權的重要背景。里德同情革命，《震撼世界的十天》是生動的目擊記錄，但不是中立的敘述。
+  V: The focus of research has changed over time. Reviewing a century of writing in English, Wade traces a move from political history to social history between the 1960s and the 1980s, and then to culture, regions and nationalities after the Soviet collapse. Studying crime and mob justice in Petrograd, Hasegawa argues that violent crime soared between March and October, order broke down, and the urban poor vented their frustration in lynchings, an important background to the Bolshevik seizure of power. Reed sympathized with the revolution. His *Ten Days That Shook the World* is a vivid eyewitness record, not a neutral one.
 
 - id: treaty-of-versailles
+  src: [versailles-1919-4, versailles-1919-5, versailles-1919-8, keynes-1919, neiberg-2019]
   b: 1918 年十一月停戰後，戰勝國在巴黎召開和會，美、英、法三國領袖主導談判，德國未能參與討論。
   B: After the armistice of November 1918 the victors met in Paris. The leaders of the United States, Britain and France dominated the talks, and Germany was not allowed to take part.
   h: |-
-    - 德國歸還亞爾薩斯—洛林，並失去波蘭走廊等地與所有海外殖民地。
-    - 陸軍限制為十萬人，萊茵蘭非軍事化。
-    - 第 231 條要求德國承擔戰爭責任，作為賠款依據。
-    - 山東權益轉交日本，引發中國的五四運動，中國代表拒絕簽字。
+    - **領土**：德國歸還亞爾薩斯—洛林，並失去波蘭走廊等地與所有海外殖民地。
+    - **軍備**：第五部規定陸軍不得超過十萬人，只能用來維持國內秩序與管制邊界。萊茵蘭非軍事化。
+    - **賠款**：第 231 條要求德國承認，它與盟國應為戰爭造成的一切損失負責；第 232 條同時承認德國的資源不足以全額賠償。第 233 條把賠款金額留給賠償委員會決定。
+    - **山東**：第 156 條把德國在山東的權利、膠州灣租借地、鐵路、礦場與海底電纜轉交日本，引發五四運動，中國代表拒絕簽字。
   H: |-
-    - Germany returned Alsace-Lorraine and lost the Polish Corridor, other areas and all its colonies.
-    - Its army was limited to 100,000 men and the Rhineland was demilitarized.
-    - Article 231 made Germany accept responsibility for the war as the basis for reparations.
-    - German rights in Shandong went to Japan, which set off the May Fourth Movement. China’s delegates refused to sign.
-  r: 條約在德國引起普遍不滿，後來被納粹用於宣傳。它是否直接導致第二次世界大戰，史學界看法不一。
-  R: The treaty was widely resented in Germany, and the Nazis later exploited this. Historians disagree on how directly it led to the Second World War.
+    - **Territory**: Germany returned Alsace-Lorraine and lost the Polish Corridor, other areas and all its colonies.
+    - **Arms**: part V limited the army to 100,000 men, to be used only for order at home and control of the frontiers. The Rhineland was demilitarized.
+    - **Reparations**: article 231 made Germany accept that it and its allies were responsible for all the loss and damage of the war. Article 232 admitted that German resources could not cover full payment, and article 233 left the sum to a Reparation Commission.
+    - **Shandong**: article 156 passed German rights there, including Jiaozhou (Kiaochow), railways, mines and undersea cables, to Japan. This set off the May Fourth Movement, and China's delegates refused to sign.
+  r: 條約在德國引起普遍不滿，後來被納粹用於宣傳。
+  R: The treaty was widely resented in Germany, and the Nazis later exploited this.
+  v: 批評很早就出現。以英國財政部代表身分參加和會的凱因斯憤而辭職，1919 年出書稱它是「迦太基式的和平」，既不公正也行不通。Neiberg 指出，當時許多人其實把它看成不理想的折衷，而它的影響遍及全世界，不只歐洲。它是否直接導致第二次世界大戰，史學界看法不一。第 231 條常稱「戰爭罪責條款」，但條文本身談的是賠償責任，沒有使用「罪責」一詞。
+  V: Criticism came early. John Maynard Keynes, who had represented the British Treasury in Paris and resigned, published a book in 1919 calling it a “Carthaginian peace” that was neither right nor workable. Neiberg notes that many people at the time saw it as an unsatisfactory compromise, and that it affected the whole world, not only Europe. Historians disagree on how directly it led to the Second World War. Article 231 is often called the war guilt clause, but its text deals with responsibility for damage and does not use the word guilt.
 
 - id: marco-polo-bridge-incident
+  src: [lushan-1937, crowley-1963, tsang-2015]
   b: 日本 1931 年占領滿洲、次年扶植滿洲國，其後持續向華北施壓。日軍依《辛丑條約》在平津一帶駐軍。
   B: Japan had occupied Manchuria in 1931 and set up Manchukuo the next year, then kept pressing into north China. Japanese troops were stationed around Beiping and Tianjin under the Boxer Protocol.
   h: |-
-    - 七月七日夜間，日軍在盧溝橋附近演習，以一名士兵失蹤為由要求進入宛平城搜查，遭到拒絕。
-    - 雙方開火；誰先開槍至今仍有爭論。
-    - 當地雖一度達成停火協議，兩國仍持續增兵，七月底日軍占領北平與天津。
-    - 八月十三日戰事擴大到上海。
+    - **衝突**：七月七日夜間，日軍在盧溝橋附近演習，以一名士兵失蹤為由要求進入宛平城搜查，遭到拒絕，雙方隨後開火。
+    - **廬山談話**：七月十七日蔣中正在廬山發表聲明，說中國的態度是「應戰，而不是求戰」，並提出四點立場，包括不得侵害主權與領土完整、不得任意改變冀察的行政組織、不得要求撤換地方官員，以及第二十九軍駐地不受約束。
+    - **擴大**：當地雖一度達成停火協議，兩國仍持續增兵，七月底日軍占領北平與天津。
+    - **上海**：八月十三日戰事擴大到上海，成為全面戰爭。
   H: |-
-    - On the night of 7 July Japanese troops exercising near the bridge demanded to search the town of Wanping for a missing soldier and were refused.
-    - Shooting followed. Who fired first is still disputed.
-    - Local ceasefires were agreed, but both sides sent reinforcements, and Japan took Beiping and Tianjin by the end of July.
-    - Fighting spread to Shanghai on 13 August.
+    - **The clash**: on the night of 7 July Japanese troops exercising near the bridge demanded to search the town of Wanping for a missing soldier and were refused. Shooting followed.
+    - **The Lushan statement**: on 17 July Chiang Kai-shek said at Lushan that China would accept war but did not seek it. He set four conditions. Sovereignty and territory must not be harmed, the administration of Hebei and Chahar must not be unlawfully changed, local officials must not be removed on demand, and the 29th Army must not be restricted in its positions.
+    - **It widens**: local ceasefires were agreed, but both sides sent reinforcements, and Japan took Beiping and Tianjin by the end of July.
+    - **Shanghai**: fighting spread there on 13 August and became full-scale war.
+  v: 誰先開槍至今仍有爭論。蔣中正當時認為事件「並不是偶然的」；Crowley 在 1963 年則重新檢討這是否像 1931 年的瀋陽事變那樣出於日軍預謀。Tsang 把重點放在事件之後，認為日本挑釁在先，但在上海大規模開戰是蔣中正的選擇，當時他期待蘇聯會支援。
+  V: Who fired first is still disputed. Chiang said at the time that the incident was no accident. In 1963 Crowley re-examined the view that it was a plot by the Japanese army like the Mukden Incident of 1931. Tsang looks at what followed. In his view Japan provoked China first, but fighting on a large scale at Shanghai was Chiang's choice, made in the expectation of Soviet support.
 
 - id: invasion-of-poland
-  b: 德國先後併吞奧地利與捷克斯洛伐克的領土，並要求波蘭讓出但澤。1939 年八月德蘇簽訂互不侵犯條約，附帶瓜分東歐的祕密議定書。
-  B: Germany had annexed Austria and dismembered Czechoslovakia, and now demanded Danzig from Poland. In August 1939 it signed a non-aggression pact with the Soviet Union, with a secret protocol dividing eastern Europe.
+  src: [secret-protocol-1939, nolan-2011, vedeneeva-2014, karski-2014]
+  b: 德國先後併吞奧地利與捷克斯洛伐克的領土，並要求波蘭讓出但澤。Nolan 指出，希特勒在 1939 年四月已下令準備代號「白色方案」的進攻，早於八月的《德蘇互不侵犯條約》。
+  B: Germany had annexed Austria and dismembered Czechoslovakia, and now demanded Danzig from Poland. Nolan notes that Hitler ordered preparations for the attack, code-named Case White, in April 1939, before the German–Soviet pact of August.
   h: |-
-    - 九月一日德軍從三面進攻波蘭，九月三日英國與法國對德宣戰。
-    - 九月十七日蘇聯紅軍從東部進入波蘭。
-    - 華沙在九月底投降，最後的大規模抵抗於十月六日結束。
-    - 波蘭被德蘇兩國瓜分，波蘭政府流亡海外。
+    - **祕密議定書**：八月二十三日德蘇簽約，附帶的議定書以納雷夫河、維斯瓦河與桑河一線劃分兩國在波蘭的勢力範圍，並說是否保留獨立的波蘭留待日後決定。雙方約定嚴格保密。
+    - **延後**：英國與波蘭正式結盟、義大利又表示無法參戰，希特勒一度延後進攻。波蘭則較晚才完成動員。
+    - **進攻**：九月一日德軍從三面進攻，九月三日英國與法國對德宣戰。
+    - **東面**：九月十七日蘇聯紅軍從東部進入波蘭。
+    - **結束**：華沙在九月底投降，最後的大規模抵抗於十月六日結束。波蘭被兩國瓜分，政府流亡海外。
   H: |-
-    - German forces attacked from three sides on 1 September. Britain and France declared war on 3 September.
-    - The Red Army entered eastern Poland on 17 September.
-    - Warsaw surrendered at the end of September, and the last large-scale resistance ended on 6 October.
-    - Germany and the Soviet Union divided the country, and the Polish government went into exile.
+    - **The secret protocol**: the pact of 23 August carried a protocol that divided Poland into spheres of influence along the Narew, Vistula and San rivers. Whether an independent Poland should survive was left for later. Both sides agreed to keep it strictly secret.
+    - **A delay**: Hitler put off the attack when Britain signed an alliance with Poland and Italy said it could not join. Poland mobilized late.
+    - **The attack**: German forces attacked from three sides on 1 September. Britain and France declared war on 3 September.
+    - **From the east**: the Red Army entered eastern Poland on 17 September.
+    - **The end**: Warsaw surrendered at the end of September, and the last large-scale resistance ended on 6 October. The two powers divided the country, and the Polish government went into exile.
+  v: 德蘇條約的評價至今仍有爭議。Vedeneeva 分析俄國史學的討論，批評「蘇聯被迫簽約」這種重新流行的說法，認為條約實際上是希特勒與史達林劃分東歐的勢力範圍。Karski 從波蘭與列強的關係著眼，認為波蘭在大戰期間終究被西方盟國放棄。
+  V: The German–Soviet pact remains contested. Vedeneeva, studying the debate among Russian historians, criticizes the revived claim that the Soviet Union was forced into it. For this author it divided Eastern Europe into spheres of influence between Hitler and Stalin. Karski, writing on Poland and the great powers, argues that the Western Allies in the end abandoned it during the war.
 
 - id: surrender-of-japan
-  b: 1945 年夏天，日本海空軍力已近耗盡，盟軍在七月二十六日發表《波茨坦公告》要求無條件投降。
-  B: By the summer of 1945 Japan’s navy and air force were nearly exhausted. On 26 July the Allies issued the Potsdam Declaration demanding unconditional surrender.
+  src: [potsdam-1945, rescript-1945, hasegawa-2023, pyle-2015]
+  b: 1945 年夏天，日本海空軍力已近耗盡。
+  B: By the summer of 1945 Japan's navy and air force were nearly exhausted.
   h: |-
-    - 八月六日與九日，美國分別在廣島與長崎投下原子彈；八月九日蘇聯進攻滿洲。
-    - 八月十五日，天皇透過廣播宣布接受公告。
-    - 九月二日，日本代表在東京灣的密蘇里號戰艦上簽署降書。
+    - **《波茨坦公告》**：七月二十六日發表。第十三條要求日本武裝部隊無條件投降，否則將面臨「迅速而徹底的毀滅」；第十條說不打算奴役日本民族，但會懲處戰犯。
+    - **原子彈與蘇聯參戰**：八月六日與九日，美國分別在廣島與長崎投下原子彈；八月九日蘇聯進攻滿洲。
+    - **廣播**：八月十五日天皇宣布接受公告。詔書稱開戰是為了日本自衛與東亞安定，提到敵人使用「最殘酷的新炸彈」，並說要忍受不能忍受的事，全文沒有出現「投降」。
+    - **簽字**：九月二日，日本代表在東京灣的密蘇里號戰艦上簽署降書。
   H: |-
-    - The United States dropped atomic bombs on Hiroshima and Nagasaki on 6 and 9 August. The Soviet Union attacked in Manchuria on 9 August.
-    - On 15 August the emperor announced by radio that Japan accepted the declaration.
-    - On 2 September Japanese representatives signed the surrender aboard the USS Missouri in Tokyo Bay.
+    - **The Potsdam Declaration**: it was issued on 26 July. Article 13 demanded the unconditional surrender of Japan's armed forces, the alternative being “prompt and utter destruction”. Article 10 said that the Japanese would not be enslaved but that war criminals would be punished.
+    - **The bombs and the Soviet attack**: the United States dropped atomic bombs on Hiroshima and Nagasaki on 6 and 9 August. The Soviet Union attacked in Manchuria on 9 August.
+    - **The broadcast**: on 15 August the emperor announced that Japan accepted the declaration. His rescript claimed that the war had been for self-defence and the stability of East Asia, spoke of a most cruel new bomb and said that the unbearable must be borne. It never used the word surrender.
+    - **The signing**: on 2 September Japanese representatives signed the surrender aboard the USS Missouri in Tokyo Bay.
   r: 日本由盟軍占領至 1952 年；朝鮮半島由美蘇分區占領；中華民國政府接管台灣。
   R: The Allies occupied Japan until 1952. The Korean Peninsula was divided into American and Soviet zones, and the government of the Republic of China took control of Taiwan.
+  v: 促成投降的究竟是原子彈還是蘇聯參戰，爭論已久。長谷川毅是強調蘇聯參戰作用的代表學者。Pyle 回顧廣島決策的研究，認為史家的判斷往往隨時代與立場而變。詔書把戰爭說成自衛，沒有提到對中國的侵略，因此也常受批評。
+  V: Whether the atomic bombs or the Soviet attack did more to bring about the surrender has long been debated. Tsuyoshi Hasegawa is the best-known scholar to stress the Soviet entry. Reviewing work on the Hiroshima decision, Pyle shows how historians' judgements shift with their time and outlook. The rescript is also often criticized for presenting the war as self-defence and leaving out the invasion of China.
 
 - id: february-28-incident
+  src: [stolojan-2017, president-228-2026]
   b: 戰後行政長官公署接管台灣，貪腐、物價飛漲、專賣制度與省籍差別待遇累積民怨。
   B: After the war the Provincial Administration took over Taiwan. Corruption, soaring prices, state monopolies and discrimination against local people built up resentment.
   h: |-
-    - 1947 年二月二十七日晚間，查緝員在台北打傷販賣私菸的婦人林江邁，並開槍打死一名民眾。
-    - 二十八日民眾前往長官公署抗議，衛兵開槍造成傷亡，抗爭擴及全島。
-    - 各地組成處理委員會，提出政治改革要求。
-    - 三月八日起增援部隊由基隆等地登陸，展開鎮壓與清鄉，許多地方菁英遭逮捕或殺害。
+    - **緝菸**：1947 年二月二十七日晚間，查緝員在台北打傷販賣私菸的婦人林江邁，並開槍打死一名民眾。
+    - **擴大**：二十八日民眾前往長官公署抗議，衛兵開槍造成傷亡，抗爭擴及全島。
+    - **處理委員會**：各地組成委員會，成員多為地方菁英，提出政治改革要求。行政長官陳儀一面協商，一面向南京請求援軍。
+    - **鎮壓**：三月八日起增援部隊由基隆等地登陸，展開鎮壓與清鄉，許多地方菁英遭逮捕或殺害。
   H: |-
-    - On the evening of 27 February 1947 agents in Taipei injured Lin Chiang-mai, a woman selling untaxed cigarettes, and shot a bystander dead.
-    - On 28 February protesters went to the governor’s office, where guards opened fire. Protest spread across the island.
-    - Settlement committees formed in many places and called for political reform.
-    - From 8 March reinforcements landed at Keelung and elsewhere. A crackdown followed, and many local leaders were arrested or killed.
-  r: 事件長期成為禁忌。1995 年總統李登輝代表政府道歉，二月二十八日後來定為和平紀念日。
-  R: The incident was long a forbidden subject. President Lee Teng-hui apologized on behalf of the government in 1995, and 28 February became Peace Memorial Day.
+    - **The cigarette raid**: on the evening of 27 February 1947 agents in Taipei injured Lin Chiang-mai, a woman selling untaxed cigarettes, and shot a bystander dead.
+    - **It spreads**: on 28 February protesters went to the governor's office, where guards opened fire. Protest spread across the island.
+    - **Settlement committees**: they formed in many places, mostly from the local elite, and called for political reform. While he talked with them, Governor Chen Yi asked Nanjing for reinforcements.
+    - **The crackdown**: from 8 March troops landed at Keelung and elsewhere, and many local leaders were arrested or killed.
+  r: 事件長期成為禁忌。1987 年二月起，民間展開平反運動；1992 年行政院公布研究報告；1995 年總統李登輝代表政府道歉，同年立法補償受難者家屬。二月二十八日後來定為和平紀念日。Stolojan 指出，這套作法後來成為處理白色恐怖案件的範本。
+  R: The incident was long a forbidden subject. A movement to clear the victims' names began in February 1987, and the cabinet published a research report in 1992. President Lee Teng-hui apologized on behalf of the government in 1995, and a law that year provided compensation. 28 February later became Peace Memorial Day. Stolojan notes that these measures became the model for handling White Terror cases.
+  v: 死亡人數沒有定論。Stolojan 引述 1992 年行政院報告中的人口學推估，約為一萬八千到兩萬八千人，其他研究則有更低或更高的數字。事件的責任歸屬與轉型正義至今仍是政治議題，歷任總統的談話反映的是政府立場，不等同研究結論。
+  V: There is no agreed death toll. Stolojan cites the demographic estimate in the 1992 government report, about 18,000 to 28,000, while other studies give lower or higher figures. Responsibility and transitional justice remain political questions. Presidents' speeches on the anniversary express the government's position and are not research findings.
 
 - id: founding-of-prc
+  src: [renmin-1949-10-02, coble-2023, gold-2000]
   b: 對日戰爭結束後，國共談判破裂，1946 年起全面內戰。
   B: After the war with Japan, talks between the Nationalists and Communists failed, and full civil war resumed in 1946.
   h: |-
-    - 1948 年秋至 1949 年初，共軍在遼瀋、淮海與平津三大戰役取得決定性勝利。
-    - 1949 年四月渡過長江，占領南京。
-    - 九月召開中國人民政治協商會議，通過《共同綱領》。
-    - 十月一日毛澤東在天安門宣布中央人民政府成立。
+    - **三大戰役**：1948 年秋至 1949 年初，共軍在遼瀋、淮海與平津戰役取得決定性勝利。
+    - **渡江**：1949 年四月渡過長江，占領南京。
+    - **政治協商會議**：九月召開中國人民政治協商會議，通過《共同綱領》。
+    - **開國典禮**：十月一日下午三時，典禮在天安門前舉行。據次日《人民日報》，到場者約三十萬人，毛澤東按電鈕升起新國旗並宣讀中央人民政府公告，朱德檢閱部隊，閱兵歷時三小時。
   H: |-
-    - From autumn 1948 to early 1949 Communist forces won the decisive Liaoshen, Huaihai and Pingjin campaigns.
-    - They crossed the Yangtze in April 1949 and took Nanjing.
-    - A Political Consultative Conference met in September and adopted the Common Program.
-    - On 1 October Mao Zedong proclaimed the Central People’s Government at Tiananmen.
+    - **Three campaigns**: from autumn 1948 to early 1949 Communist forces won the decisive Liaoshen, Huaihai and Pingjin campaigns.
+    - **Across the Yangtze**: they crossed in April 1949 and took Nanjing.
+    - **The conference**: a Political Consultative Conference met in September and adopted the Common Program.
+    - **The ceremony**: it began at Tiananmen at 3 p.m. on 1 October. According to the next day's *People's Daily* some 300,000 people came. Mao Zedong raised the new flag by pressing a switch and read the proclamation of the Central People's Government, and Zhu De reviewed the troops in a parade lasting three hours.
+  v: 國民政府為何在大陸失敗，解釋很多。Coble 強調惡性通貨膨脹，並把它歸因於蔣中正的治理方式、派系對立與他對財政的漠視。Gold 指出國民黨社會基礎薄弱、內部分裂，而共產黨的組織與動員較強。《人民日報》是黨報，適合用來了解典禮的過程與官方說法，不能當作中立的紀錄。
+  V: Many explanations are given for the Nationalist defeat on the mainland. Coble stresses hyperinflation and blames Chiang Kai-shek's style of rule, factional rivalry and his lack of interest in finance. Gold points to the party's thin social base and divisions, against the better organization and motivation of the Communists. The *People's Daily* is a party newspaper. It shows how the ceremony went and what the official message was, but it is not a neutral record.
 
 - id: roc-retreat-to-taiwan
+  src: [martial-law-1949, coble-2023, gold-2000]
   b: 國共內戰的局勢在 1948 年底急轉直下，國民政府開始把黃金、故宮文物與部分機構移往台灣。
   B: The civil war turned sharply against the Nationalists in late 1948, and the government began moving gold, palace museum collections and some agencies to Taiwan.
   h: |-
-    - 1949 年五月台灣實施戒嚴。
-    - 政府先後由南京遷往廣州、重慶與成都。
-    - 十月共軍進攻金門，在古寧頭戰敗。
-    - 十二月七日行政院決議遷都台北；蔣中正隨後抵台，1950 年三月復行視事。
+    - **戒嚴**：1949 年五月二十日零時起全省戒嚴。佈告封鎖基隆、高雄、馬公以外的港口，禁止集會、罷工、罷課與請願，要求隨身攜帶身分證，並把造謠惑眾、鼓動學潮等十種行為列為死刑。
+    - **輾轉遷移**：政府先後由南京遷往廣州、重慶與成都。
+    - **古寧頭**：十月共軍進攻金門，在古寧頭戰敗。
+    - **遷台**：十二月七日行政院決議遷都台北；蔣中正隨後抵台，1950 年三月復行視事。
   H: |-
-    - Martial law was declared in Taiwan in May 1949.
-    - The government moved from Nanjing to Guangzhou, Chongqing and Chengdu in turn.
-    - In October Communist forces attacked Kinmen and were defeated at Guningtou.
-    - On 7 December the cabinet decided to move the capital to Taipei. Chiang Kai-shek arrived soon after and resumed the presidency in March 1950.
+    - **Martial law**: it took effect across Taiwan at midnight on 20 May 1949. The order closed every port except Keelung, Kaohsiung and Magong, banned assemblies, strikes and petitions and required people to carry identity cards. Ten kinds of act, including spreading rumours and stirring up student unrest, carried the death penalty.
+    - **On the move**: the government went from Nanjing to Guangzhou, Chongqing and Chengdu in turn.
+    - **Guningtou**: in October Communist forces attacked Kinmen and were defeated there.
+    - **To Taipei**: on 7 December the cabinet decided to move the capital. Chiang Kai-shek arrived soon after and resumed the presidency in March 1950.
   r: 台灣海峽兩岸自此由不同政府治理。台灣的戒嚴持續到 1987 年。
   R: The two sides of the Taiwan Strait have been governed separately since then. Martial law in Taiwan lasted until 1987.
+  v: 來台人數沒有精確統計，因為軍人與未登記者難以計算，常見的說法是一百多萬人。國民黨如何在大陸失敗後於台灣重新站穩，是研究的重點之一。Coble 從通貨膨脹與統治方式解釋大陸的崩潰，Gold 則把大陸時期的派系與薄弱基礎，和它日後在台灣的國家能力放在一起討論。
+  V: There is no exact count of those who came, since soldiers and unregistered arrivals are hard to number. A figure of well over a million is usual. How the Nationalists recovered in Taiwan after failing on the mainland is a major question. Coble explains the collapse by inflation and the way Chiang governed. Gold sets the party's factions and thin social base on the mainland beside its later capacity as a state in Taiwan.
 
 - id: korean-war
+  src: [unsc-82, unsc-83, korea-armistice-1953, tertitskiy-2025, hao-zhai-1990, toroptseva-2026]
   b: 1945 年後美蘇以北緯三十八度線分區占領朝鮮半島，1948 年南北各自成立政府，並都主張代表全國。
   B: After 1945 the United States and the Soviet Union occupied Korea on either side of the 38th parallel. In 1948 separate governments were set up, each claiming to represent the whole country.
   h: |-
-    - 1950 年六月二十五日北韓軍南下，三天後攻占首爾，並把南韓與聯合國軍逼至釜山一帶。
-    - 九月聯合國軍在仁川登陸，之後越過三十八度線北上。
-    - 十月中國派出志願軍參戰，1951 年初再度攻占首爾。
-    - 戰線自 1951 年中起僵持在三十八度線附近，1953 年七月二十七日簽訂停戰協定。
+    - **開戰**：1950 年六月二十五日北韓軍南下，三天後攻占首爾，並把南韓與聯合國軍逼至釜山一帶。
+    - **聯合國**：安理會當天通過第 82 號決議，認定北韓武裝進攻，要求撤回三十八度線；兩天後的第 83 號決議建議會員國援助南韓。蘇聯當時缺席，沒有行使否決權。
+    - **仁川**：九月聯合國軍在仁川登陸，之後越過三十八度線北上。
+    - **中國參戰**：十月中國派出志願軍，1951 年初再度攻占首爾。
+    - **停戰**：戰線自 1951 年中起僵持。經過兩年多、158 次會議，1953 年七月二十七日簽訂停戰協定，雙方各後退兩公里，形成非軍事區。
   H: |-
-    - North Korean forces moved south on 25 June 1950, took Seoul in three days and drove South Korean and UN troops back to the Busan area.
-    - UN forces landed at Incheon in September and then advanced north across the 38th parallel.
-    - China sent its “volunteers” in October and retook Seoul early in 1951.
-    - From mid-1951 the front stalled near the 38th parallel. An armistice was signed on 27 July 1953.
+    - **Outbreak**: North Korean forces moved south on 25 June 1950, took Seoul in three days and drove South Korean and UN troops back to the Busan area.
+    - **The United Nations**: that day Security Council Resolution 82 found that the North had made an armed attack and called on it to withdraw to the 38th parallel. Resolution 83, two days later, recommended helping the South. The Soviet Union was absent and cast no veto.
+    - **Incheon**: UN forces landed there in September and then advanced north across the 38th parallel.
+    - **China enters**: it sent its “volunteers” in October and retook Seoul early in 1951.
+    - **Armistice**: the front stalled from mid-1951. After more than two years and 158 meetings an armistice was signed on 27 July 1953. Each side drew back two kilometres, forming the Demilitarized Zone.
   r: 南北韓至今仍以非軍事區相隔。戰爭也使美國加強在東亞的駐軍，並派第七艦隊巡防台灣海峽。
   R: The two Koreas are still divided by the Demilitarized Zone. The war also deepened the American military presence in East Asia, and the Seventh Fleet was sent to patrol the Taiwan Strait.
+  v: 誰推動了戰爭，曾有很大爭論。Tertitskiy 認為金日成扮演關鍵角色，說服史達林同意，而毛澤東起初有所遲疑。中國為何參戰，Hao 與 Zhai 強調對美國威脅的恐懼與敵意。停戰協定只是軍事文件，沒有任何國家以國家身分簽署，原定三個月內召開的政治會議也沒有帶來和約。Toroptseva 則討論這份臨時協定為何能維持七十多年。
+  V: Who brought about the war was once hotly disputed. Tertitskiy gives Kim Il-sung the key part. He won Stalin's consent, while Mao was at first reluctant. For China's entry, Hao and Zhai stress fear of an American threat and hostility towards the United States. The armistice is a purely military document that no nation signed as such, and the political conference it recommended within three months led to no peace treaty. Toroptseva examines why this temporary arrangement has lasted for over seventy years.
 
 - id: fall-of-berlin-wall
+  src: [major-2009, sarotte-2017]
   b: 1961 年東德築牆阻止人民外流。1989 年匈牙利開放邊界，東德各城市也出現大規模示威。
   B: East Germany built the wall in 1961 to stop people leaving. In 1989 Hungary opened its border, and mass demonstrations spread through East German cities.
   h: |-
-    - 十月，執政多年的昂納克下台。
-    - 十一月九日傍晚，發言人夏波夫斯基在記者會上誤稱新的旅行規定立即生效。
-    - 大批民眾湧向檢查哨，守衛在缺乏明確命令的情況下開放通行。
-    - 1990 年十月三日，兩德正式統一。
+    - **壓力升高**：想出國的人擠滿警察的簽證部門，也有人進入西德使館避難。Major 指出，政權試圖放寬旅行限制，又不想失去控制。
+    - **領導更替**：十月，執政多年的昂納克下台。
+    - **記者會**：十一月九日傍晚，發言人夏波夫斯基誤稱新的旅行規定立即生效。
+    - **開放**：大批民眾湧向檢查哨，守衛在缺乏明確命令的情況下放行。
+    - **統一**：1990 年十月三日，兩德正式統一。
   H: |-
-    - Erich Honecker, the long-time leader, was removed in October.
-    - On the evening of 9 November the spokesman Günter Schabowski mistakenly told a press conference that new travel rules took effect at once.
-    - Crowds went to the checkpoints, and guards without clear orders let them through.
-    - Germany was formally reunified on 3 October 1990.
+    - **Mounting pressure**: people who wanted to leave crowded police visa offices, and some occupied West German embassies. Major shows the regime trying to ease travel without losing control.
+    - **A change at the top**: Erich Honecker, the long-time leader, was removed in October.
+    - **The press conference**: on the evening of 9 November the spokesman Günter Schabowski mistakenly said that new travel rules took effect at once.
+    - **The opening**: crowds went to the checkpoints, and guards without clear orders let them through.
+    - **Unification**: Germany was formally reunified on 3 October 1990.
+  r: 圍牆倒塌後，東歐各國的共產政權相繼結束，冷戰的歐洲分界瓦解。
+  R: Communist governments across eastern Europe came to an end around the same time, and the Cold War division of Europe collapsed.
+  v: 圍牆倒塌常被說成民主運動的勝利，但 Major 認為，隨後大批人民西去，反而削弱了想在東德推動改革的公民運動。Sarotte 著眼於此後的國際安排，指出德國統一與北約的走向把俄國留在新歐洲的邊緣，影響延續至今。
+  V: The fall is often told as a victory for the democracy movement. Major argues that the exodus that followed in fact harmed the citizens' movement, which had hoped to reform East Germany. Sarotte looks at the international settlement. Unification and the course of NATO left Russia on the edge of the new Europe, with effects that are still felt.
 
 - id: dissolution-of-soviet-union
+  src: [kramer-2022, miller-2016, brown-1997, kalashnikov-2012]
   b: 戈巴契夫自 1985 年起推動改革與開放，經濟卻持續惡化，各加盟共和國的民族運動升高。
   B: From 1985 Gorbachev pursued perestroika and glasnost, but the economy kept worsening and national movements grew in the republics.
   h: |-
-    - 1990 年起，立陶宛等共和國陸續宣布獨立或主權。
-    - 1991 年八月，強硬派發動政變失敗，葉爾欽的聲望上升。
-    - 十二月八日，俄羅斯、烏克蘭與白俄羅斯領袖簽署協議，宣告蘇聯不復存在並成立獨立國協。
-    - 十二月二十五日戈巴契夫辭職，次日最高蘇維埃通過決議確認解體。
+    - **各國離心**：1990 年起，立陶宛等共和國陸續宣布獨立或主權。
+    - **八月政變**：1991 年八月，強硬派為阻止新的聯盟條約發動政變，結果失敗，葉爾欽的聲望上升。
+    - **三國協議**：十二月八日，俄羅斯、烏克蘭與白俄羅斯領袖簽署協議，宣告蘇聯不復存在並成立獨立國協。
+    - **終結**：十二月二十五日戈巴契夫辭職，把權力移交葉爾欽，次日最高蘇維埃通過決議確認解體。
   H: |-
-    - From 1990 Lithuania and other republics declared independence or sovereignty.
-    - A coup by hardliners failed in August 1991, and Boris Yeltsin’s standing rose.
-    - On 8 December the leaders of Russia, Ukraine and Belarus signed an accord declaring that the Soviet Union had ceased to exist and founding the Commonwealth of Independent States.
-    - Gorbachev resigned on 25 December, and the Supreme Soviet confirmed the dissolution the next day.
+    - **The republics pull away**: from 1990 Lithuania and others declared independence or sovereignty.
+    - **The August coup**: in 1991 hardliners tried to stop a new Union Treaty. They failed, and Boris Yeltsin's standing rose.
+    - **The accord**: on 8 December the leaders of Russia, Ukraine and Belarus declared that the Soviet Union had ceased to exist and founded the Commonwealth of Independent States.
+    - **The end**: Gorbachev resigned on 25 December and transferred his powers to Yeltsin. The Supreme Soviet confirmed the dissolution the next day.
+  r: 俄羅斯繼承蘇聯在聯合國安理會的席位。十五個新國家的邊界、核武與經濟轉型，成為 1990 年代的重要問題。
+  R: Russia took over the Soviet seat on the UN Security Council. The borders, nuclear weapons and economic transition of fifteen new states became major issues of the 1990s.
+  v: 解體的原因至今沒有共識。Kalashnikov 整理各家說法，指出學者各自強調經濟、民族、意識形態或戈巴契夫個人等不同因素。Kramer 認為改革與開放在無意間導致了解體；Miller 主張問題主要在政治，既得利益集團阻擋了經濟改革；Brown 則重視民族問題與八月政變的作用。
+  V: There is no consensus on the causes. Kalashnikov sorts the literature by the factors each scholar stresses, such as the economy, nationalism, ideology or Gorbachev himself. Kramer holds that perestroika and glasnost led to the collapse without intending it. Miller argues that the problem was political, because powerful interest groups blocked economic reform. Brown emphasizes the national question and the August coup.
 
 - id: taiwan-presidential-election-1996
-  b: 1987 年解除戒嚴後，國會於 1991 年與 1992 年全面改選，修憲確立總統改由公民直接選舉。
-  B: Martial law ended in 1987, the national legislature was fully re-elected in 1991 and 1992, and constitutional amendments provided for the direct election of the president.
+  src: [additional-articles-1994, lee-inaugural-1996, voloshina-2023]
+  b: 1987 年解除戒嚴後，國會於 1991 年與 1992 年全面改選。1994 年公布的憲法增修條文規定，自 1996 年第九任起，總統與副總統由人民直接選舉，兩人聯名登記，得票最多的一組當選。
+  B: Martial law ended in 1987, and the national legislature was fully re-elected in 1991 and 1992. Constitutional amendments of 1994 provided that from the ninth term, in 1996, the president and vice president would be directly elected on a joint ticket, with the most votes winning.
   h: |-
-    - 1995 年李登輝訪問美國康乃爾大學後，中國在台灣附近海域試射飛彈並舉行演習。
-    - 1996 年三月選前再度試射，美國派出航空母艦戰鬥群到附近海域。
-    - 三月二十三日投票，李登輝與連戰以約 54% 的得票率當選。
+    - **康乃爾之行**：1995 年李登輝訪問美國康乃爾大學後，中國在台灣附近海域試射飛彈並舉行演習。
+    - **選前危機**：1996 年三月選前再度試射，美國派出航空母艦戰鬥群到附近海域。
+    - **投票**：三月二十三日，李登輝與連戰以約 54% 的得票率當選。
+    - **就職**：五月二十日李登輝在演說中強調主權在民，批評中共以軍事演習影響選情，也表示願意訪問中國大陸，從事「和平之旅」。
   H: |-
-    - After Lee Teng-hui visited Cornell University in 1995, China test-fired missiles and held exercises near Taiwan.
-    - It fired missiles again in March 1996 just before the vote, and the United States sent aircraft carrier groups to the area.
-    - On 23 March Lee Teng-hui and Lien Chan won with about 54% of the vote.
+    - **The Cornell visit**: after Lee Teng-hui visited Cornell University in 1995, China test-fired missiles and held exercises near Taiwan.
+    - **Crisis before the vote**: it fired missiles again in March 1996, and the United States sent aircraft carrier groups to the area.
+    - **The vote**: on 23 March Lee Teng-hui and Lien Chan won with about 54%.
+    - **The inauguration**: on 20 May Lee's speech stressed that sovereignty lies with the people and criticized China for using exercises to influence the vote. He also offered to visit the mainland on a “journey of peace”.
   r: 2000 年的選舉帶來首次政黨輪替，直接選舉成為台灣政治的常態。
   R: The 2000 election brought the first transfer of power between parties, and direct presidential elections became a normal part of politics in Taiwan.
+  v: 就職演說是勝選者的政治宣示，適合用來了解當時政府的立場。Voloshina 認為，1996 年的危機之後，台海形成了一種結構性僵局的新現狀，至今仍影響各方關係。
+  V: The inaugural address is a political statement by the winner and shows the government's position at the time. Voloshina argues that after the crisis of 1996 a new status quo of structural deadlock formed in the Strait and still shapes relations among all sides.
 
 - id: amber-road
   b: 琥珀是古代樹脂的化石，波羅的海沿岸產量豐富。地中海世界把它視為珍貴的飾品材料，青銅時代的邁錫尼墓葬與圖坦卡門的胸飾都有波羅的海琥珀。
@@ -829,26 +1009,66 @@
   r: 腓力五世保住西班牙王位，但放棄法國的繼承權。英國取得直布羅陀、梅諾卡與向西屬美洲販運奴隸的專營權，海上地位大增。
   R: Philip V kept the Spanish throne but renounced any claim to France. Britain gained Gibraltar, Menorca and the contract to supply enslaved people to Spanish America, strengthening its position at sea.
 - id: treaty-of-paris-1783
-  b: 英軍 1781 年在約克鎮投降後，英國決定議和。
-  B: After its army surrendered at Yorktown in 1781, Britain chose to negotiate.
-  h: 美方由亞當斯、富蘭克林與傑伊簽署，英方由哈特利簽署。
-  H: John Adams, Benjamin Franklin and John Jay signed for the United States, and David Hartley for Britain.
-  r: 美國領土擴大到密西西比河。原住民並未參與談判，他們的土地卻被劃入美國。
-  R: The United States now reached the Mississippi. Indigenous nations had no part in the talks, though their lands were placed within the new borders.
+  src: [paris-1783, calloway-2016, sleeper-smith-2018]
+  b: 英軍 1781 年在約克鎮投降後，英國決定議和。1782 年十一月雙方先簽訂臨時條款，等英法也達成和約後才簽署正式條約。
+  B: After its army surrendered at Yorktown in 1781, Britain chose to negotiate. Provisional articles were signed in November 1782, but the definitive treaty had to wait until Britain and France had also agreed on terms.
+  h: |-
+    - **簽署**：1783 年九月三日簽約，美方是亞當斯、富蘭克林與傑伊，英方是哈特利。
+    - **承認獨立**：第一條逐一列出十三州，承認它們是自由、獨立的主權國家。
+    - **疆界**：第二條劃定從新斯科細亞、五大湖到密西西比河的界線，南界為北緯三十一度。
+    - **漁權與債務**：美國人可在紐芬蘭漁場捕魚；雙方債權人都能收回戰前的債務；國會將建議各州歸還沒收的效忠派財產。
+    - **撤軍**：第七條要求英軍撤離時不得帶走「黑人或其他財產」，把逃到英軍一方的奴隸視為物品。
+  H: |-
+    - **Signing**: John Adams, Benjamin Franklin and John Jay signed for the United States and David Hartley for Britain on 3 September 1783.
+    - **Independence**: article 1 names the thirteen states one by one and recognizes them as free, sovereign and independent.
+    - **Borders**: article 2 draws a line from Nova Scotia through the Great Lakes to the Mississippi, with the 31st parallel in the south.
+    - **Fishing and debts**: Americans could fish off Newfoundland, creditors on both sides could recover their debts, and Congress would recommend that the states return property confiscated from Loyalists.
+    - **Withdrawal**: article 7 bars British forces from carrying away “any Negroes or other property” as they left, treating people who had escaped slavery to the British side as goods.
+  r: "美國領土擴大到密西西比河。原住民並未參與談判，他們的土地卻被劃入美國。"
+  R: "The United States now reached the Mississippi. Indigenous nations had no part in the talks, though their lands were placed within the new borders."
+  v: 條約全文沒有提到原住民，但劃入美國的俄亥俄河流域，其實是許多部族的家園。Sleeper-Smith 描述當地的農業聚落，原住民女性耕種大片玉米田與果園，並有廣大的貿易網，並不是等待開墾的荒野。Calloway 指出，美國後來沿用殖民時期與原住民訂約的形式，卻主要用來取得土地與迫使遷移；不過條約也是主權者之間的契約，部族至今仍據以主張權利。
+  V: The text never mentions Indigenous nations, yet the Ohio valley it placed within the United States was home to many of them. Sleeper-Smith describes farming villages where women worked large cornfields and orchards and which belonged to a wide trading network, not a wilderness awaiting settlers. Calloway shows that the United States took over colonial forms of treaty making but used them mainly for dispossession and removal. Treaties were also contracts between sovereigns, however, and tribes still invoke them to assert their rights.
+
 - id: congress-of-vienna
-  b: 二十多年的革命與拿破崙戰爭改變了歐洲的疆界與王室。1814 年拿破崙退位後，各國齊聚維也納。
-  B: More than twenty years of revolution and Napoleonic war had changed borders and dynasties. After Napoleon’s abdication in 1814 the states of Europe gathered in Vienna.
-  h: 會議由奧地利的梅特涅主持。拿破崙重返法國期間談判仍繼續進行，最後議定書在滑鐵盧戰役前九天簽署。
-  H: Metternich of Austria presided. Talks went on even after Napoleon returned to France, and the Final Act was signed nine days before Waterloo.
-  r: 會議建立三十九邦組成的德意志邦聯，並譴責奴隸貿易。列強以協商維持均勢的作法影響了十九世紀的外交，但民族與自由主義的訴求遭到壓抑。
-  R: It created a German Confederation of 39 states and condemned the slave trade. The habit of keeping a balance by consultation shaped 19th-century diplomacy, though national and liberal demands were suppressed.
+  src: [vienna-act-1815, schroeder-1994, kwan-2017, orgill-2018]
+  b: "二十多年的革命與拿破崙戰爭改變了歐洲的疆界與王室。1814 年拿破崙退位後，各國齊聚維也納。"
+  B: "More than twenty years of revolution and Napoleonic war had changed borders and dynasties. After Napoleon’s abdication in 1814 the states of Europe gathered in Vienna."
+  h: |-
+    - **漫長的談判**：會議原本只打算短暫確認巴黎和約並補上細節，結果拖了九個月，也從未正式開過全體大會，由奧地利的梅特涅等大國代表協商決定。
+    - **社交**：各國君主與使節雲集。1814 年十一月二十九日，貝多芬在宮廷舞廳親自指揮音樂會，約六千人到場。
+    - **波蘭與薩克森**：領土分配一度使列強瀕臨決裂。
+    - **最後議定書**：拿破崙重返法國期間談判仍繼續進行，1815 年六月九日簽署，早於滑鐵盧戰役九天。附件包括德意志邦聯章程、瑞士事務聲明、國際河流航行規則，以及列強關於廢除奴隸貿易的宣言。
+  H: |-
+    - **Long talks**: it was meant to be a short meeting to confirm the peace of Paris and fill in details. It lasted nine months and never formally convened as a whole, while Metternich of Austria and other representatives of the great powers settled matters among themselves.
+    - **Society**: monarchs and envoys crowded the city. On 29 November 1814 Beethoven himself conducted a concert in the Redouten Hall before some six thousand people.
+    - **Poland and Saxony**: the division of territory brought the powers close to a break.
+    - **The Final Act**: talks went on even after Napoleon returned to France, and it was signed on 9 June 1815, nine days before Waterloo. Its annexes include the constitution of the German Confederation, a declaration on Switzerland, rules for navigation on international rivers and a declaration by the powers on the abolition of the slave trade.
+  r: "會議建立三十九邦組成的德意志邦聯，並譴責奴隸貿易。列強以協商維持均勢的作法影響了十九世紀的外交，但民族與自由主義的訴求遭到壓抑。"
+  R: "It created a German Confederation of 39 states and condemned the slave trade. The habit of keeping a balance by consultation shaped 19th-century diplomacy, though national and liberal demands were suppressed."
+  v: 當時的人批評會議「只跳舞不前進」，或認為列強立場相差太遠、險些再度開戰。Schroeder 引述這些看法，並把會議放在十八世紀到十九世紀國際政治轉變的脈絡中討論。Kwan 的回顧文章則把外交、政治文化與社交場合放在一起討論。Orgill 則提醒，會議須與兩次巴黎和約合看，才是完整的和平安排。廢除奴隸貿易的宣言沒有訂出期限，跨大西洋的奴隸貿易此後仍持續數十年。
+  V: Contemporaries complained that the congress danced instead of working, or that the powers were so far apart that they could easily have gone back to war. Schroeder sets these criticisms within a wider change in international politics between the eighteenth and nineteenth centuries. Kwan's review considers diplomacy together with political culture and sociability. Orgill points out that the congress framed the peace together with the two treaties of Paris. The declaration on the slave trade set no deadline, and the Atlantic trade went on for decades.
+
 - id: treaty-of-nanking
-  b: 林則徐在廣東銷毀鴉片後，英國出兵。1842 年英艦駛入長江，兵臨南京城下。
-  B: Britain went to war after Lin Zexu destroyed opium in Guangdong. In 1842 British warships sailed up the Yangtze to Nanjing.
-  h: 耆英、伊里布、牛鑑與英國代表璞鼎查在英艦上簽約。清朝賠款兩千一百萬銀元，開放廣州、廈門、福州、寧波與上海。
-  H: Keying, Yilibu and Niu Jian signed with Sir Henry Pottinger aboard ship. The Qing agreed to pay 21 million silver dollars and open Canton, Amoy, Foochow, Ningpo and Shanghai.
-  r: 廣州一口通商的制度結束。中國史學常以這場戰爭與條約作為近代史的起點。
-  R: The Canton System came to an end. Chinese historiography often treats the war and this treaty as the start of modern history.
+  src: [nanking-1842-en, li-tian-2025, chen-2017]
+  b: "林則徐在廣東銷毀鴉片後，英國出兵。1842 年英艦駛入長江，兵臨南京城下。"
+  B: "Britain went to war after Lin Zexu destroyed opium in Guangdong. In 1842 British warships sailed up the Yangtze to Nanjing."
+  h: |-
+    - **簽署**：1842 年八月二十九日，耆英、伊里布、牛鑑與英國代表璞鼎查在英艦上簽約。
+    - **通商**：第二條開放廣州、廈門、福州、寧波與上海，英國可派駐領事。第五條廢除只能與公行交易的規定。
+    - **香港**：第三條以英船需要修理與存放物料的港口為由，把香港島永久割讓。
+    - **賠款**：共兩千一百萬銀元，包括被銷毀鴉片的價款六百萬、商欠三百萬與軍費一千二百萬。
+    - **平等往來**：條約規定雙方官員文書往來的用語，雙方下級官員以平等地位相待，不再使用朝貢式的格式。
+  H: |-
+    - **Signing**: Keying, Yilibu and Niu Jian signed with Sir Henry Pottinger aboard a British ship on 29 August 1842.
+    - **Trade**: article 2 opened Canton, Amoy, Foochow, Ningpo and Shanghai, with British consuls. Article 5 ended the rule that foreigners could deal only with the Hong merchants.
+    - **Hong Kong**: article 3 ceded the island in perpetuity, on the ground that British ships needed a port for repairs and stores.
+    - **Indemnity**: 21 million silver dollars, made up of six million for the destroyed opium, three million for merchants' debts and twelve million for the cost of the war.
+    - **Equal dealings**: it laid down the terms officials were to use in writing to each other and put subordinates on a footing of equality, in place of the language of tribute.
+  r: "廣州一口通商的制度結束。中國史學常以這場戰爭與條約作為近代史的起點。"
+  R: "The Canton System came to an end. Chinese historiography often treats the war and this treaty as the start of modern history."
+  v: 中英兩種文本並不完全相同。Li 與 Tian 逐條比對後發現，中文本以敬語抬高皇帝、省略或淡化刺眼的字句，並加入皇帝「恩准」一類的說明，以維護清廷體面；英文本則強調精確與索賠的正當性。條約只處理被銷毀鴉片的賠償，沒有寫明鴉片貿易是否合法，這個問題留到第二次鴉片戰爭期間才改變。領事裁判權與最惠國待遇則出自次年的補充條約。
+  V: The Chinese and English texts are not the same. Comparing them, Li and Tian find that the Chinese version raises the emperor with honorifics, leaves out or softens harsh wording and adds phrases about imperial approval to preserve Qing dignity. The English version stresses precision and the justice of its claims. The treaty covered payment for the destroyed opium but did not say whether the trade was legal, a question that changed only during the Second Opium War. Extraterritoriality and most-favoured-nation status came from supplementary agreements the next year.
+
 - id: first-geneva-convention
   b: 瑞士商人杜南目睹 1859 年索爾費里諾戰役的傷兵無人照料，呼籲各國設立中立的救護組織。
   B: The Swiss businessman Henry Dunant saw wounded men left untended at Solferino in 1859 and called for neutral relief societies.
@@ -870,10 +1090,26 @@
   r: 各國貨幣釘住美元、美元釘住黃金的制度運作到 1970 年代初；國際貨幣基金與世界銀行則延續至今。
   R: Currencies pegged to the dollar, and the dollar to gold, lasted until the early 1970s; the IMF and the World Bank continue today.
 - id: yalta-conference
+  src: [yalta-1945, butler-2020, shevchenko-2023, karski-2014]
   b: 1945 年初，蘇軍距柏林約六十五公里，西方盟軍也抵達德國西界，戰後安排刻不容緩。
-  B: In early 1945 Soviet forces were about 65 km from Berlin and the Western Allies were on Germany’s western border, so postwar arrangements were urgent.
-  r: 三國同意分區占領德國，蘇聯承諾參加對日作戰並加入聯合國。會議對東歐與中國權益的安排，至今仍有爭議。
-  R: The three powers agreed to occupy Germany in zones, and the Soviet Union promised to join the war against Japan and to join the United Nations. What it settled for Eastern Europe and for China remains controversial.
+  B: In early 1945 Soviet forces were about 65 km from Berlin and the Western Allies were on Germany's western border, so postwar arrangements were urgent.
+  h: |-
+    - **德國**：三國同意分區占領，並從英美占領區中劃出一區給法國。
+    - **波蘭**：東界大致沿寇松線，波蘭應在北方與西方取得補償。現有的臨時政府須擴大改組，並儘快舉行自由、不受約束的選舉。
+    - **聯合國**：三國決定召開會議成立聯合國，蘇聯承諾加入。
+    - **遠東密約**：蘇聯同意在德國投降後兩、三個月內對日作戰，條件是維持外蒙古現狀、大連國際化、恢復旅順的租借、共同經營中東與南滿鐵路，並取得庫頁島南部與千島群島。
+    - **未徵詢中國**：協定寫明涉及外蒙古、港口與鐵路的部分須經蔣中正同意，表示簽訂時並未先徵得中國同意。
+  H: |-
+    - **Germany**: the three powers agreed to occupy it in zones, with a French zone to be formed out of the British and American ones.
+    - **Poland**: its eastern border was to follow the Curzon Line roughly, with gains in the north and west. The existing provisional government was to be reorganized on a broader basis and hold free and unfettered elections as soon as possible.
+    - **The United Nations**: they called a conference to found it, and the Soviet Union promised to join.
+    - **The Far East agreement**: the Soviet Union would enter the war against Japan two or three months after Germany's surrender. In return Outer Mongolia would keep its status, Dalian would be internationalized, the lease of Port Arthur restored and the Manchurian railways run jointly, and southern Sakhalin and the Kurils would go to the Soviet Union.
+    - **China not consulted**: the text says that the terms on Mongolia, the ports and the railways would require Chiang Kai-shek's concurrence, which shows that it had not been obtained beforehand.
+  r: 蘇聯在八月對日宣戰，中國則在同月與蘇聯簽約，接受了大部分安排。會議對東歐與中國權益的決定，至今仍有爭議。
+  R: The Soviet Union declared war on Japan in August, and that month China signed a treaty with it accepting most of the arrangements. What the conference settled for Eastern Europe and for China remains controversial.
+  v: 評價隨立場而異。Karski 從波蘭的角度認為西方盟國放棄了波蘭。Butler 則肯定羅斯福，認為他趕在戰爭結束前促成了聯合國。俄國學者 Shevchenko 主張，英美史學把這場會議「妖魔化」。這些看法分別反映波蘭、美國與俄國的不同記憶。
+  V: Judgements differ with the point of view. Writing from the Polish side, Karski holds that the Western Allies abandoned Poland. Butler defends Roosevelt, who secured the United Nations before the war ended. The Russian scholar Shevchenko argues that British and American writing has demonized the conference. Such views reflect different Polish, American and Russian memories.
+
 - id: bandung-conference
   b: 二次大戰後許多亞非國家獨立，不願在美蘇之間選邊。印尼、緬甸、印度、錫蘭與巴基斯坦發起這次會議。
   B: Many Asian and African states became independent after the Second World War and did not want to choose between the superpowers. Indonesia, Burma, India, Ceylon and Pakistan organised the meeting.
@@ -1274,7 +1510,7 @@
 
 - id: martin-luther
   src: [luther-theses, luther-worms]
-  b: 十六世紀初，教會販售贖罪券，部分收入用來興建羅馬的聖彼得大教堂。路德是奧斯定會修士，在威登堡大學教授神學，他從聖經研究中認為人因信心而非善功稱義。
+  b: 十六世紀初，教會販售贖罪券，部分收入用來興建羅馬的聖彼得大教堂。路德是奧斯定會修士，在維滕貝格大學教授神學，他從聖經研究中認為人因信心而非善功稱義。
   B: In the early sixteenth century the church sold indulgences, partly to pay for St Peter's in Rome. Luther was an Augustinian friar who taught theology at Wittenberg. From his study of the Bible he came to hold that people are justified by faith and not by works.
   h: |-
     - **《九十五條論綱》**：1517 年提出。第 27 條批評「錢幣一落進錢箱，靈魂就飛出煉獄」的說法；第 43 條說幫助窮人勝過購買贖罪券；第 86 條質問，富有的教宗為何不用自己的錢蓋聖彼得大教堂。
@@ -1288,7 +1524,7 @@
     - **Peasants' War**: In 1525 he opposed the peasants' armed rising and backed the princes who crushed it.
   r: 西方教會分裂為天主教與多個新教教派，影響各國政治、教育與戰爭。他的德文聖經對書面德語的形成影響很大。
   R: Western Christianity split into the Catholic church and several Protestant ones, with effects on politics, schooling and war. His German Bible did much to shape written German.
-  v: 論綱的前言說，這些命題是要在威登堡進行學術辯論，語氣仍承認教宗的地位；他是否真的把論綱釘在教堂門上，史家有不同看法。沃木斯演說的英譯本以「我站在這裡，不能再說別的，願神幫助我」作結，常見的名句有多個版本。他晚年敵視猶太人的著作，後來也遭到反猶主義者利用。
+  v: 論綱的前言說，這些命題是要在維滕貝格進行學術辯論，語氣仍承認教宗的地位；他是否真的把論綱釘在教堂門上，史家有不同看法。沃木斯演說的英譯本以「我站在這裡，不能再說別的，願神幫助我」作結，常見的名句有多個版本。他晚年敵視猶太人的著作，後來也遭到反猶主義者利用。
   V: The preface says the theses were meant for academic debate at Wittenberg, and they still accept the pope's office. Historians disagree on whether he nailed them to the church door. The English version of the Worms speech ends “I stand here and can say no more. God help me”, and the famous line exists in several forms. His late writings against Jews were later exploited by antisemites.
 
 - id: oda-nobunaga
