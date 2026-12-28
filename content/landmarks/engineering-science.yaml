@@ -325,6 +325,8 @@
     - [容量, Capacity, 450 萬份種子樣本, 4.5 million seed samples]
     - [已存放（2026 年 10 月）, Stored (October 2026), 超過 140 萬份, More than 1.4 million samples]
     - [位置, Position, 深入山體 130 公尺、海拔 130 公尺, "130 m inside the mountain, 130 m above sea level"]
+  rel:
+    related: [map-projections]
 - id: fast-telescope
   zh: 五百公尺口徑球面電波望遠鏡（中國天眼）
   en: Five-hundred-meter Aperture Spherical Telescope (FAST)

@@ -1,5 +1,7 @@
 {
   "description": "The language and tools that support every field.",
   "domain": "Mathematics",
-  "shelves": {}
+  "shelves": {
+    "mathematics/geometry": "Shapes, surfaces and space, and their use in things such as maps"
+  }
 }

@@ -19,6 +19,12 @@
       "name": "機率與統計",
       "englishName": "Probability & Statistics",
       "description": ""
+    },
+    {
+      "id": "mathematics/geometry",
+      "name": "幾何",
+      "englishName": "Geometry",
+      "description": "形狀、曲面與空間的性質，以及它們在地圖等地方的應用。"
     }
   ]
 }
