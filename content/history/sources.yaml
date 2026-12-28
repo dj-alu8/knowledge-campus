@@ -1,0 +1,64 @@
+# 歷史條目引用的文獻登記。details.yaml 以 src 列出 id，建置時加進書末參考資料（排在百科條目之前）。
+# 只登記實際打開讀過的文獻：read: text 讀過引用的段落，read: abstract 只讀過論文或專書的摘要（介面會標示）。
+# title 用原文題名；year 是該版本或譯本的出版年，不是古代成書年代，查不到就不寫。
+
+# —— 史料 ——
+- { id: hammurabi-laws, title: The Code of Hammurabi, authors: [L. W. King (translator)], source: "Avalon Project, Yale Law School", url: "https://avalon.law.yale.edu/ancient/hamcode.asp", read: text }
+- { id: breasted-records-3, title: "Ancient Records of Egypt, vol. III: The Nineteenth Dynasty", authors: [James Henry Breasted], source: Internet Archive, url: "https://archive.org/details/ancientrecordse03breagoog", read: text }
+- { id: cyrus-cylinder, title: "Cyrus Cylinder: Translation", source: Livius.org, url: "https://www.livius.org/sources/content/cyrus-cylinder/cyrus-cylinder-translation/", read: text }
+- { id: shiji-47, title: "史記．卷四十七．孔子世家", authors: [司馬遷], source: 維基文庫, url: "https://zh.wikisource.org/wiki/史記/卷047", read: text }
+- { id: shiji-6, title: "史記．卷六．秦始皇本紀", authors: [司馬遷], source: 維基文庫, url: "https://zh.wikisource.org/wiki/史記/卷006", read: text }
+- { id: mahaparinibbana, title: "Maha-parinibbana Sutta: Last Days of the Buddha (DN 16)", authors: [Sister Vajira (translator), Francis Story (translator)], source: Access to Insight, url: "https://www.accesstoinsight.org/tipitaka/dn/dn.16.1-6.vaji.html", read: text }
+- { id: plato-apology, title: Apology, authors: [Plato, Benjamin Jowett (translator)], source: Project Gutenberg, url: "https://www.gutenberg.org/ebooks/1656", read: text }
+- { id: arrian-anabasis, title: The Anabasis of Alexander, authors: [Arrian, E. J. Chinnock (translator)], source: Project Gutenberg, url: "https://www.gutenberg.org/ebooks/46976", read: text }
+- { id: ashoka-edicts, title: The Edicts of King Asoka, authors: [Ven. S. Dhammika (translator)], source: Access to Insight, url: "https://www.accesstoinsight.org/lib/authors/dhammika/wheel386.html", read: text }
+- { id: suetonius-julius, title: "The Lives of the Twelve Caesars: The Deified Julius", authors: [Suetonius], source: "LacusCurtius, University of Chicago", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Julius*.html", read: text }
+- { id: suetonius-augustus, title: "The Lives of the Twelve Caesars: The Deified Augustus", authors: [Suetonius], source: "LacusCurtius, University of Chicago", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Augustus*.html", read: text }
+- { id: plutarch-antony, title: "The Parallel Lives: The Life of Antony", authors: [Plutarch], source: "LacusCurtius, University of Chicago", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Antony*.html", read: text }
+- { id: res-gestae, title: Res Gestae Divi Augusti, authors: [Augustus], year: 1924, source: "LacusCurtius, University of Chicago", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/home.html", read: text }
+- { id: lactantius-persecutors, title: Of the Manner in Which the Persecutors Died, authors: [Lactantius, William Fletcher (translator)], year: 1886, source: New Advent, url: "https://www.newadvent.org/fathers/0705.htm", read: text }
+- { id: eusebius-constantine, title: "The Conversion of Constantine (from the Life of Constantine)", authors: [Eusebius], source: "Internet Medieval Sourcebook, Fordham University", url: "https://sourcebooks.fordham.edu/source/conv-const.asp", read: text }
+- { id: edict-of-milan, title: "Galerius and Constantine: Edicts of Toleration 311/313", source: "Internet Medieval Sourcebook, Fordham University", url: "https://sourcebooks.fordham.edu/source/edict-milan.asp", read: text }
+- { id: sebeos-history, title: "Sebeos' History, chapter 30", source: attalus.org, url: "http://www.attalus.org/armenian/seb9.htm", read: text }
+- { id: einhard-charlemagne, title: The Life of Charlemagne, authors: [Einhard, Samuel Epes Turner (translator)], source: "Internet Medieval Sourcebook, Fordham University", url: "https://sourcebooks.fordham.edu/basis/einhard.asp", read: text }
+- { id: yuanshi-1, title: "元史．卷一．太祖本紀", authors: [宋濂等], source: 維基文庫, url: "https://zh.wikisource.org/wiki/元史/卷001", read: text }
+- { id: yuanshi-7, title: "元史．卷七．世祖本紀四", authors: [宋濂等], source: 維基文庫, url: "https://zh.wikisource.org/wiki/元史/卷007", read: text }
+- { id: yuanshi-208, title: "元史．卷二百八．外夷一（日本）", authors: [宋濂等], source: 維基文庫, url: "https://zh.wikisource.org/wiki/元史/卷208", read: text }
+- { id: marco-polo-yule, title: "The Travels of Marco Polo, volume 1", authors: [Marco Polo, Henry Yule (translator)], source: Project Gutenberg, url: "https://www.gutenberg.org/ebooks/10636", read: text }
+- { id: mingshi-304, title: "明史．卷三百四．宦官一（鄭和）", authors: [張廷玉等], source: 維基文庫, url: "https://zh.wikisource.org/wiki/明史/卷304", read: text }
+- { id: tianfei-stele, title: 天妃之神靈應記, authors: [鄭和等], year: 1431, source: 維基文庫, url: "https://zh.wikisource.org/wiki/天妃之神靈應記", read: text }
+- { id: hunminjeongeum, title: 訓民正音, authors: [朝鮮世宗], source: 維基文庫, url: "https://zh.wikisource.org/wiki/訓民正音", read: text }
+- { id: sejong-sillok-25, title: "朝鮮王朝實錄．世宗實錄．二十五年", source: 維基文庫, url: "https://zh.wikisource.org/wiki/朝鮮王朝實錄/世宗實錄/二十五年", read: text }
+- { id: sejong-sillok-26, title: "朝鮮王朝實錄．世宗實錄．二十六年", source: 維基文庫, url: "https://zh.wikisource.org/wiki/朝鮮王朝實錄/世宗實錄/二十六年", read: text }
+- { id: columbus-journal, title: "Christopher Columbus: Extracts from Journal", source: "Internet Medieval Sourcebook, Fordham University", url: "https://sourcebooks.fordham.edu/source/columbus1.asp", read: text }
+- { id: luther-theses, title: Disputation of Doctor Martin Luther on the Power and Efficacy of Indulgences, authors: [Martin Luther], source: Project Gutenberg, url: "https://www.gutenberg.org/ebooks/274", read: text }
+- { id: luther-worms, title: Before the Diet of Worms, authors: [Martin Luther], source: "The World's Famous Orations, vol. 7 (Wikisource)", url: "https://en.wikisource.org/wiki/The_World's_Famous_Orations/Volume_7/Before_the_Diet_of_Worms", read: text }
+- { id: shincho-koki, title: 信長公記（我自刊我書）, authors: [太田牛一], year: 1881, source: ウィキソース, url: "https://ja.wikisource.org/wiki/信長公記/我自刊我書", read: text }
+- { id: sword-collection-edict, title: "The Edicts of Toyotomi Hideyoshi: Excerpts from Collection of Swords, 1588", authors: [David J. Lu (editor)], year: 1997, source: "Asia for Educators, Columbia University", url: "http://afe.easia.columbia.edu/ps/japan/tokugawa_edicts_swords.pdf", read: text }
+- { id: buke-shohatto-1615, title: 武家諸法度（元和令）, year: 1615, source: ウィキソース, url: "https://ja.wikisource.org/wiki/武家諸法度_(元和令)", read: text }
+- { id: qingshigao-224, title: "清史稿．卷二百二十四．鄭成功傳", authors: [趙爾巽等], source: 維基文庫, url: "https://zh.wikisource.org/wiki/清史稿/卷224", read: text }
+- { id: campbell-formosa, title: "Formosa under the Dutch: Described from Contemporary Records", authors: [William Campbell], source: Internet Archive, url: "https://archive.org/details/cu31924023514403", read: text }
+- { id: code-civil-1804, title: Code civil des Français, year: 1804, source: Wikisource, url: "https://fr.wikisource.org/wiki/Code_civil_des_Français_1804/Texte_entier", read: text }
+- { id: minbao-foreword, title: 民報發刊詞, authors: [孫中山], year: 1905, source: 維基文庫, url: "https://zh.wikisource.org/wiki/民報發刊詞", read: text }
+- { id: sun-inauguration, title: 臨時大總統宣言書, authors: [孫文], year: 1912, source: 維基文庫, url: "https://zh.wikisource.org/wiki/臨時政府公報_(民國元年1月29日)/臨時大總統宣言書", read: text }
+- { id: provisional-constitution-1912, title: 中華民國臨時約法, year: 1912, source: 維基文庫, url: "https://zh.wikisource.org/wiki/中華民國臨時約法", read: text }
+- { id: sun-testament, title: 總理遺囑, authors: [孫文, 汪精衛（筆記）], year: 1925, source: 維基文庫, url: "https://zh.wikisource.org/wiki/總理遺囑", read: text }
+
+# —— 學術研究 ——
+- { id: barmash-2020, title: "The Laws of Hammurabi: At the Confluence of Royal and Scribal Traditions", authors: [Pamela Barmash], year: 2020, source: Oxford University Press, url: "https://doi.org/10.1093/oso/9780197525401.001.0001", read: abstract }
+- { id: berman-2017, title: Diverging Accounts within the Kadesh Inscriptions of Ramesses II, authors: [Joshua A. Berman], year: 2017, source: Oxford University Press, url: "https://doi.org/10.1093/acprof:oso/9780190658809.003.0002", read: abstract }
+- { id: kuhrt-1983, title: The Cyrus Cylinder and Achaemenid Imperial Policy, authors: [Amélie Kuhrt], year: 1983, source: Journal for the Study of the Old Testament, url: "https://doi.org/10.1177/030908928300802507", read: abstract }
+- { id: ruegg-1999, title: "A New Publication on the Date and Historiography of the Buddha's Decease (nirvāṇa): A Review Article", authors: [David Seyfort Ruegg], year: 1999, source: Bulletin of the School of Oriental and African Studies, url: "https://doi.org/10.1017/s0041977x00017572", read: abstract }
+- { id: coningham-2013, title: "The Earliest Buddhist Shrine: Excavating the Birthplace of the Buddha, Lumbini (Nepal)", authors: [R. A. E. Coningham, K. P. Acharya, K. M. Strickland, et al.], year: 2013, source: Antiquity, url: "https://doi.org/10.1017/s0003598x00049899", read: abstract }
+- { id: thapar-asoka, title: Aśoka and the Decline of the Mauryas, authors: [Romila Thapar], year: 2012, source: Oxford University Press, url: "https://doi.org/10.1093/acprof:oso/9780198077244.001.0001", read: abstract }
+- { id: shi-2014, title: "Incorporating All for One: The First Emperor's Tomb Mound", authors: [Jie Shi], year: 2014, source: Early China, url: "https://doi.org/10.1017/eac.2014.14", read: abstract }
+- { id: drake-2000, title: "Constantine and the Bishops: The Politics of Intolerance", authors: [H. A. Drake], year: 2000, source: Johns Hopkins University Press, url: "https://openlibrary.org/works/OL29108W", read: abstract }
+- { id: judd-2011, title: "Review of Fred M. Donner, Muhammad and the Believers: At the Origins of Islam", authors: [Steven C. Judd], year: 2011, source: Journal of the American Academy of Religion, url: "https://doi.org/10.1093/jaarel/lfr024", read: abstract }
+- { id: mckitterick-2008, title: "Charlemagne: The Formation of a European Identity", authors: [Rosamond McKitterick], year: 2008, source: Cambridge University Press, url: "https://doi.org/10.1017/cbo9780511803314", read: abstract }
+- { id: pederson-2014, title: "Pluvials, Droughts, the Mongol Empire, and Modern Mongolia", authors: [Neil Pederson, Amy E. Hessl, Nachin Baatarbileg, Kevin J. Anchukaitis, Nicola Di Cosmo], year: 2014, source: Proceedings of the National Academy of Sciences, url: "https://doi.org/10.1073/pnas.1318677111", read: abstract }
+- { id: dolyk-2026, title: "Admiral Zheng He's “Treasure Ships” (1405–1433): Problems of Dimensional Interpretation and Scholarly Assessments", authors: [O. Dolyk, S. Kozlovskyi], year: 2026, source: Problems of World History 33, url: "https://doi.org/10.46869/2707-6776-2026-33-1", read: abstract }
+- { id: vaporis-2020, title: Weapons Control in Japanese Society, authors: [Constantine Nomikos Vaporis], year: 2020, source: Voices of Early Modern Japan (Routledge), url: "https://doi.org/10.4324/9781003005292-17", read: abstract }
+- { id: lamers-2000, title: "Japonius Tyrannus: The Japanese Warlord Oda Nobunaga Reconsidered", authors: [Jeroen P. Lamers], year: 2000, source: Brill, url: "https://doi.org/10.1163/9789004289253", read: abstract }
+- { id: buck-2012, title: "Review of Tonio Andrade, Lost Colony: The Untold Story of China's First Great Victory over the West", authors: [David D. Buck], year: 2012, source: Journal of International and Global Studies 3(2), url: "https://doi.org/10.62608/2158-0669.1091", read: abstract }
+- { id: han-2025, title: "Samurai, Pagan, or Ming Loyalist? The Reconstruction of Zheng Chenggong's Literary Images in the Netherlands, Japan, and China, 1710–1910", authors: [Ben Han], year: 2025, source: Lecture Notes in Education Psychology and Public Media 82, url: "https://doi.org/10.54254/2753-7048/2025.mu20501", read: abstract }
+- { id: popkin-2026, title: "The First Emancipation: The Forgotten History of Abolition in Revolutionary France", authors: [Jeremy D. Popkin], year: 2026, source: Princeton University Press, url: "https://doi.org/10.2307/jj.35079608", read: abstract }

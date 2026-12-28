@@ -39,8 +39,16 @@ const entrySchema = z.strictObject({
 })
 type Entry = z.infer<typeof entrySchema> & { type: KnowledgeType }
 
-/** details.yaml：重要條目的歷史背景（b）、詳細歷程（h）與影響（r），以 id 併入上面的條目 */
-const detailSchema = z.strictObject({ id: z.string(), b: z.string().optional(), B: z.string().optional(), h: z.string().optional(), H: z.string().optional(), r: z.string().optional(), R: z.string().optional() })
+/** details.yaml：重要條目的歷史背景（b）、詳細歷程（h）、影響（r）與不同觀點（v），以 id 併入上面的條目；src 是 sources.yaml 的文獻 */
+const detailSchema = z.strictObject({
+  id: z.string(), b: z.string().optional(), B: z.string().optional(), h: z.string().optional(), H: z.string().optional(), r: z.string().optional(), R: z.string().optional(), v: z.string().optional(), V: z.string().optional(),
+  src: z.array(z.string()).min(1).optional(),
+})
+
+/** sources.yaml：實際讀過的史料與研究。read 是 abstract 時只讀過摘要，會標示在參考資料上 */
+const sourceSchema = z.strictObject({ id: z.string(), title: z.string(), authors: z.array(z.string()).optional(), year: z.number().int().optional(), source: z.string(), url: z.url(), read: z.enum(['text', 'abstract']) })
+type Source = z.infer<typeof sourceSchema>
+const citation = ({ title, authors, year, source, url, read }: Source): KnowledgeBook['references'][number] => ({ title, ...(authors ? { authors: authors.join(', ') } : {}), ...(year ? { year } : {}), source: read === 'abstract' ? `${source}（摘要 abstract）` : source, url, verified: true })
 
 /** stages.yaml：地點各時期的沿革 [開始, 結束或 null, 中文, 英文] */
 const stagesSchema = z.record(z.string(), z.array(z.tuple([date, date.nullable(), z.string().min(1), z.string().min(1)])).min(1))
@@ -77,17 +85,26 @@ export function loadHistory(root: string): HistoryContent {
 
   const regions = list('regions', regionSchema as z.ZodType<Region>)
   const tours = list('tours', tourSchema as z.ZodType<Tour>)
-  const known = new Set(['regions', 'tours', 'details', 'stages', ...Object.keys(TYPE_OF_FILE)])
+  const known = new Set(['regions', 'tours', 'details', 'sources', 'stages', ...Object.keys(TYPE_OF_FILE)])
   for (const f of source.files()) if (!known.has(f.slice(0, -5))) fail(f, `不認得的檔名；可用：${[...known].join('、')}`)
 
   const all: Entry[] = Object.keys(TYPE_OF_FILE).flatMap((name) => list(name, entrySchema as unknown as z.ZodType<z.infer<typeof entrySchema>>).map((e) => ({ ...e, type: (e.t as KnowledgeType) ?? TYPE_OF_FILE[name] })))
   const byId = new Map(all.map((e) => [e.id, e]))
-  for (const { id, ...detail } of list('details', detailSchema)) {
+  const sources = new Map(list('sources', sourceSchema).map((x) => [x.id, x]))
+  const cited = new Set<string>()
+  for (const { id, src = [], ...detail } of list('details', detailSchema)) {
     const target = byId.get(id)
     const taken = target && Object.keys(detail).filter((k) => target[k as keyof typeof detail])
     if (!target || taken!.length) fail(`details.yaml#${id}`, target ? `欄位已經寫在原本的條目：${taken!.join('、')}` : '找不到這個條目')
     else Object.assign(target, detail)
+    for (const key of src) {
+      cited.add(key)
+      const found = sources.get(key)
+      if (!found) fail(`details.yaml#${id}`, `sources.yaml 沒有這份文獻：${key}`)
+      else target?.refs.push(citation(found))
+    }
   }
+  for (const key of sources.keys()) if (!cited.has(key)) fail(`sources.yaml#${key}`, '沒有任何條目引用這份文獻')
   const stages = source.check(stagesSchema, source.read('stages.yaml') ?? {}, 'stages.yaml') ?? {}
   for (const [id, rows] of Object.entries(stages)) {
     const where = `stages.yaml#${id}`

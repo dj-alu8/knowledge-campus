@@ -1,6 +1,8 @@
 # 重要條目的加深內容，以 id 併入 events.yaml、periods.yaml 等條目。
-# b/B 歷史背景、h/H 詳細歷程、r/R 影響；小寫為中文，大寫為英文，必須成對。
-# 這裡的內文由編者依通行敘述整理，尚未逐句對照原始文獻；書末參考資料的「已查證」只涵蓋條目與年代。
+# b/B 歷史背景、h/H 詳細歷程、r/R 影響、v/V 不同觀點；小寫為中文，大寫為英文，必須成對。
+# src 列出 sources.yaml 的文獻，並在內文寫明哪個說法出自哪一份。
+# 有 src 的條目：引述文獻之處已對照原文；其餘連接各段的通行史實沒有逐句註明出處。
+# 沒有 src 的條目：由編者依通行敘述整理，尚未對照原始文獻；書末參考資料的「已查證」只涵蓋條目與年代。
 
 - id: code-of-hammurabi
   b: 漢摩拉比統治巴比倫四十多年，後期統一了美索不達米亞南部與中部。被征服的城邦各有慣例，國王需要展示自己是維護正義的統治者。
@@ -819,3 +821,538 @@
   B: Many Asian and African states became independent after the Second World War and did not want to choose between the superpowers. Indonesia, Burma, India, Ceylon and Pakistan organised the meeting.
   r: 會議通過促進和平與合作的十項原則，為 1961 年成立的不結盟運動鋪路。
   R: It adopted ten principles of peace and cooperation and helped prepare the way for the Non-Aligned Movement founded in 1961.
+
+# —— 人物。內文依 src 所列文獻整理，文中寫明說法出自哪一份文獻 ——
+
+- id: hammurabi
+  src: [hammurabi-laws, barmash-2020]
+  b: 漢摩拉比即位時，巴比倫只是兩河流域幾個互相競爭的王國之一。他在位後期先後擊敗埃蘭、拉爾薩、埃什努那與馬里，把南部與中部的城市納入同一個政權。
+  B: When Hammurabi came to the throne, Babylon was one of several rival kingdoms in Mesopotamia. Late in his reign he defeated Elam, Larsa, Eshnunna and Mari in turn and brought the cities of the south and centre under one rule.
+  h: |-
+    - **自稱由神選立**：法典序言說，神明點名要他「使強者不得傷害弱者」。序言接著逐一列出他修復的神廟與照顧的城市，等於一份統治範圍的清單。
+    - **條文依身分輕重不同**：第 196 條規定，毀人一眼者毀其一眼；但第 198、199 條規定，傷害地位較低的自由人賠償銀錢，傷害奴隸則賠償其身價的一半。「以眼還眼」只適用於地位相當的人。
+    - **專業責任**：第 230 條規定，房屋倒塌壓死屋主的兒子時，處死的是建造者的兒子。
+    - **寫給後人看**：結語請受委屈的人到石碑前聽讀條文，並要求後世君王不得更改。
+  H: |-
+    - **Chosen by the gods**: The prologue says the gods named him so that “the strong should not harm the weak”. It then lists the temples he restored and the cities he cared for, which amounts to a catalogue of his realm.
+    - **Penalties depend on status**: Law 196 takes an eye for an eye, but laws 198 and 199 set a payment for injuring a lower-ranking free person and half the value of an injured slave. “An eye for an eye” applied only between equals.
+    - **Professional liability**: Under law 230, if a house collapses and kills the owner's son, the builder's son is put to death.
+    - **Written for posterity**: The epilogue invites the wronged to come before the stele and hear its words, and tells later kings not to alter them.
+  r: 法典成為書吏長期傳抄的範本。巴瑪許（Pamela Barmash）的研究認為，這種以固定案例推演條文的書吏傳統也影響了聖經律法與西臺法律。
+  R: Scribes went on copying the laws for centuries. Pamela Barmash argues that the scribal tradition of working through a set of standard cases also influenced biblical and Hittite law.
+  v: 現代人常稱它為「法典」，但它的外框是王室銘文，目的之一是證明國王盡到了神明交付的責任。它描述的是理想的正義，不能直接當成法庭實際判決的紀錄。
+  V: It is usually called a law code, yet its frame is that of a royal inscription, meant in part to show that the king had met the duty the gods gave him. It presents an ideal of justice and cannot simply be read as a record of court practice.
+
+- id: ramesses-ii
+  src: [breasted-records-3, berman-2017]
+  b: 埃及新王國與安納托利亞的西臺爭奪敘利亞的城市。拉美西斯二世繼承父親塞提一世的北方戰事，即位初期就率軍前往奧龍特斯河畔的卡迭石。
+  B: New Kingdom Egypt and the Hittites of Anatolia competed for the cities of Syria. Ramesses II inherited the northern wars of his father Seti I and early in his reign marched to Kadesh on the Orontes.
+  h: |-
+    - **卡迭石之戰**：埃及銘文描寫國王遭 2,500 輛敵方戰車包圍，獨自一人殺出重圍。這是國王自己的宣傳，戰後埃及並沒有取得卡迭石。
+    - **和約**：銘文把和約繫於在位第 21 年。條文刻在銀板上送到埃及，雙方約定永不互相侵犯、遭攻擊時互相援助。
+    - **遣返條款**：和約規定互相遣返逃亡者，並特別註明被遣返的人不得受到傷害，家人與財產也不受侵犯。
+    - **建設**：他在位六十多年，興建阿布辛貝神廟，並把戰功刻在多座神廟的牆上。
+  H: |-
+    - **Battle of Kadesh**: Egyptian inscriptions have the king surrounded by 2,500 enemy chariots and fighting his way out alone. This is the king's own account, and Egypt did not gain Kadesh from the battle.
+    - **The treaty**: The inscription dates it to year 21 of the reign. The text came to Egypt on a silver tablet. The two sides agreed never to invade each other and to help each other if attacked.
+    - **Extradition**: Fugitives were to be sent back, with an explicit rule that they, their families and their property must not be harmed.
+    - **Building**: During a reign of over sixty years he built the temples at Abu Simbel and had his victories carved on the walls of many others.
+  r: 和約在他在位期間一直維持。布雷斯特德（J. H. Breasted）指出，繼任者麥倫普塔赫與西臺的往來也顯示雙方確實遵守約定。
+  R: The peace held for the rest of the reign. J. H. Breasted noted that relations under his successor Merneptah show that both sides kept it.
+  v: 他下令在同一批神廟並列刻上三種彼此矛盾的戰役記述。伯曼（Joshua Berman）認為，古人記述往事的目的與現代史學不同，不能只用「哪一份才是真的」來讀。埃及版銘文說西臺國王派人來「求和」，也是埃及單方面的說法。
+  V: He had three conflicting accounts of the battle carved side by side in the same temples. Joshua Berman argues that ancient writers recounted the past for purposes unlike those of modern history, so asking which version is true is not enough. The Egyptian text also says the Hittite king sent to “crave peace”, which is one side's wording.
+
+- id: cyrus-the-great
+  src: [cyrus-cylinder, kuhrt-1983]
+  b: 居魯士原是波斯南部安善的國王，先後擊敗米底與呂底亞，控制伊朗高原到愛琴海岸。當時巴比倫國王那波尼德斯與馬爾杜克神的祭司關係不佳。
+  B: Cyrus began as king of Anshan in southern Persia. He defeated Media and then Lydia, and controlled lands from the Iranian plateau to the Aegean. In Babylon, King Nabonidus was at odds with the priests of the god Marduk.
+  h: |-
+    - **進入巴比倫**：西元前 539 年 10 月，波斯軍隊取得巴比倫。居魯士圓筒說，馬爾杜克讓他「不經戰鬥」入城，並把那波尼德斯交到他手上。
+    - **以當地國王自居**：他在圓筒中使用「巴比倫王、蘇美與阿卡德王」等傳統頭銜，並宣稱每天敬拜馬爾杜克。
+    - **送回神像**：圓筒說他免除居民的勞役，把集中在巴比倫的神像送回原來的聖所，也讓那裡的居民返回家園。點名的地方有亞述、蘇薩、阿卡德與埃什努那等。
+    - **去世**：約西元前 530 年去世，由兒子岡比西斯繼承。
+  H: |-
+    - **Entry into Babylon**: Persian forces took Babylon in October 539 BCE. The Cyrus Cylinder says Marduk let him enter “without fighting or battle” and delivered Nabonidus into his hands.
+    - **A king in local dress**: On the cylinder he takes the traditional titles king of Babylon and king of Sumer and Akkad, and says he worshipped Marduk daily.
+    - **Returning the gods**: The cylinder says he freed the people from forced labour, sent back the divine images gathered in Babylon and returned the inhabitants of those places to their homes. It names Assur, Susa, Agade and Eshnunna among others.
+    - **Death**: He died around 530 BCE and was succeeded by his son Cambyses.
+  r: 他建立的帝國保留各地的神廟與地方傳統，後來的波斯國王沿用這種做法，統治從埃及到中亞的廣大地區。
+  R: His empire left local temples and customs in place. Later Persian kings kept to this approach while ruling lands from Egypt to Central Asia.
+  v: 圓筒常被稱為「最早的人權宣言」。庫爾特（Amélie Kuhrt）的研究反對這種看法：它屬於兩河流域傳統的奠基銘文，用語多為套語，關注的是巴比倫與馬爾杜克，不能證明居魯士特別寬容。現存文字也沒有提到猶太人或耶路撒冷；猶太人返鄉的記載來自《聖經》。
+  V: The cylinder is often called the first declaration of human rights. Amélie Kuhrt rejects this. It is a traditional Mesopotamian foundation text full of stock phrases, concerned with Babylon and Marduk, and does not prove unusual tolerance. The surviving text does not mention Jews or Jerusalem either. That return is known from the Bible.
+
+- id: confucius
+  src: [shiji-47]
+  b: 春秋末年，周天子失去實權，魯國的政事也由季孫、叔孫、孟孫三家大夫掌握。《史記．孔子世家》說孔子的祖先是宋國人，他幼年喪父，「貧且賤」，年輕時替季氏管過倉庫與牲畜。
+  B: In the late Spring and Autumn period the Zhou king had lost real power, and Lu itself was run by three ministerial families. The Records of the Grand Historian (Shiji) says Confucius's ancestors came from Song, that he lost his father early, and that he was “poor and of low standing”. As a young man he kept stores and livestock for the Ji family.
+  h: |-
+    - **出仕魯國**：五十歲以後任中都宰，再升司空、大司寇。《史記》記載他在夾谷之會為魯定公應對齊國，又主張拆毀三家大夫的城邑，但沒有完全成功。
+    - **離開魯國**：季桓子接受齊國送來的女樂後怠於政事，孔子於是離開。
+    - **周遊列國**：他到過衛、陳、蔡等國，在匡地被誤認為陽虎而遭拘禁，在陳、蔡之間曾經斷糧，始終沒有得到重用。鄭國有人形容他像「喪家之狗」，他聽了笑著說「然哉」。
+    - **晚年**：回到魯國後不再求官，專心整理典籍與教學。《史記》說弟子約三千人，精通六藝的有七十二人。
+    - **去世**：魯哀公十六年（西元前 479 年）去世，年七十三。
+  H: |-
+    - **Office in Lu**: After fifty he governed Zhongdu and rose to minister of works and then minister of justice. The Shiji has him handling the state of Qi for Duke Ding at the Jiagu meeting, and urging that the ministers' walled towns be pulled down, which only partly succeeded.
+    - **Leaving Lu**: He left after Ji Huanzi accepted a troupe of women musicians from Qi and neglected government.
+    - **Years of travel**: He went to Wei, Chen, Cai and other states. At Kuang he was mistaken for Yang Hu and held, and between Chen and Cai he ran out of food. No ruler gave him real power. When someone in Zheng said he looked like “a stray dog”, he laughed and agreed.
+    - **Later years**: Back in Lu he stopped seeking office and gave himself to texts and teaching. The Shiji speaks of some three thousand students, seventy-two of them versed in the six arts.
+    - **Death**: He died in the sixteenth year of Duke Ai (479 BCE), aged seventy-three.
+  r: 漢代以後儒學成為官方學說，長期影響東亞的政治、教育與家庭倫理。司馬遷評論說，許多君王生前榮耀、死後就被遺忘，孔子以平民身分卻傳承十多代，仍為學者所宗。
+  R: From the Han onward Confucian learning became official doctrine, shaping politics, education and family ethics across East Asia. Sima Qian remarked that many rulers were honoured in life and forgotten after death, while Confucius, a commoner, was still revered by scholars more than ten generations later.
+  v: 孔子沒有留下確定由他親筆寫成的著作。《論語》由弟子與後學編成，《史記》則寫在他去世約四百年後，其中防風氏巨骨等故事帶有傳說色彩。《史記》說他刪訂《詩》、撰作《春秋》，後世對此看法不一。
+  V: No surviving work is securely from his own hand. Followers compiled the Analects, and the Shiji was written about four centuries after his death and includes legendary stories, such as the giant's bones. Its claims that he edited the Book of Songs and wrote the Spring and Autumn Annals have long been debated.
+
+- id: siddhartha-gautama
+  src: [mahaparinibbana, ruegg-1999, coningham-2013]
+  b: 西元前一千年紀中葉，恆河流域出現城市與較大的王國，許多修行者離家尋求擺脫輪迴的方法。依佛教傳統，悉達多出身釋迦族，成年後離家修行。
+  B: In the middle of the first millennium BCE, cities and larger kingdoms grew up along the Ganges, and many seekers left home to look for release from rebirth. Buddhist tradition says Siddhartha came from the Shakya clan and left home as an adult.
+  h: |-
+    - **覺悟與說法**：傳統記載他在菩提伽耶覺悟，之後在恆河流域各地教導弟子，建立僧團。
+    - **最後的旅程**：巴利文《大般涅槃經》敘述他生命的最後幾個月。他對阿難說自己已八十歲，身體像一輛靠修補才能走動的舊車。
+    - **以自己為依靠**：他要弟子「以自己為島嶼、以自己為依靠」，以法為依靠，不向外尋求其他依靠。
+    - **最後一餐**：經中說他吃了鐵匠純陀供養的食物後患了重病，途中休息後繼續前行，在拘尸那羅去世。
+  H: |-
+    - **Awakening and teaching**: Tradition places his awakening at Bodh Gaya. He then taught across the Ganges plain and founded a monastic community.
+    - **The last journey**: The Pali Maha-parinibbana Sutta follows his final months. He tells Ananda that he is in his eightieth year and that his body keeps going like an old cart held together by repairs.
+    - **Your own refuge**: He tells the monks to be islands and refuges to themselves, with the Dhamma as refuge, seeking no other.
+    - **The last meal**: The text says he fell gravely ill after a meal offered by the smith Cunda, rested on the way, went on, and died at Kusinara.
+  r: 僧團把教法帶到南亞各地。阿育王之後佛教再傳往斯里蘭卡、中亞、東亞與東南亞，各地發展出不同的傳統。
+  R: The community carried his teaching across South Asia. After Ashoka it spread to Sri Lanka, Central, East and Southeast Asia, where distinct traditions developed.
+  v: 他的生卒年至今沒有定論；魯格（D. Seyfort Ruegg）說明，這個年代長期被當成印度古代史的定點，牽動許多國王與宗教人物的年代。考古方面，康寧漢（Robin Coningham）等人 2013 年發表藍毗尼的發掘，在阿育王時期的磚造建築之下找到更早的木造結構。這顯示當地很早就是聖地，但不能直接證明他的出生年代。
+  V: His dates are still unsettled. D. Seyfort Ruegg explains that they long served as a fixed point for early Indian history, on which the dates of many kings and religious figures depend. In 2013 Robin Coningham and colleagues reported timber structures beneath the Ashokan brick buildings at Lumbini. They show an early shrine there but do not by themselves prove when he was born.
+
+- id: socrates
+  src: [plato-apology]
+  b: 雅典在伯羅奔尼撒戰爭中敗給斯巴達，西元前 404 年由「三十人」寡頭政權掌權，隔年民主恢復。蘇格拉底長年在公共場所與人對話，受他影響的年輕人之中有幾位政治上受爭議的人物。
+  B: Athens lost the Peloponnesian War to Sparta. The oligarchy of the Thirty took power in 404 BCE and democracy was restored the next year. Socrates had spent decades questioning people in public, and some of the young men around him became politically controversial.
+  h: |-
+    - **神諭**：在柏拉圖的《申辯篇》中，蘇格拉底說友人凱勒豐到德爾菲詢問，神諭回答沒有人比他更有智慧。他走訪政治家、詩人與工匠想要反駁，最後認為自己只是知道自己無知。
+    - **拒絕服從**：他說三十人政權曾命令他與另外四人去捉拿薩拉米斯的萊昂處死，他沒有照辦，直接回家。
+    - **審判**：西元前 399 年，梅勒圖斯等人控告他敗壞青年、不信城邦的神而引進新的神。
+    - **判決**：《申辯篇》說，只要再有三十票改投，他就會獲判無罪。他拒絕以停止哲學討論換取自由，並說「未經檢視的人生不值得活」。
+  H: |-
+    - **The oracle**: In Plato's Apology, Socrates says his friend Chaerephon asked at Delphi and was told that no one was wiser. He questioned politicians, poets and craftsmen to refute this, and concluded that he differed only in knowing that he did not know.
+    - **Refusing an order**: He says the Thirty ordered him and four others to bring in Leon of Salamis for execution. He went home instead.
+    - **The trial**: In 399 BCE Meletus and others charged him with corrupting the young and with introducing new gods in place of those of the city.
+    - **The verdict**: According to the Apology, thirty votes the other way would have acquitted him. He would not give up philosophy to go free, saying that “the unexamined life is not worth living”.
+  r: 柏拉圖與色諾芬等人以對話形式寫下他的言行。以提問檢驗信念的方法，成為西方哲學與教育的重要傳統。
+  R: Plato, Xenophon and others wrote dialogues about him. Testing beliefs by questioning became a lasting tradition in Western philosophy and education.
+  v: 蘇格拉底沒有留下著作，我們認識的他來自別人的描寫。《申辯篇》是柏拉圖的作品，不是法庭紀錄；英譯者喬威特（Benjamin Jowett）認為它忠於蘇格拉底的性格，但無法證明逐字屬實。審判有多少出於宗教、多少出於政治，學者也有不同看法。
+  V: Socrates left no writings, so we know him through others. The Apology is Plato's composition and not a court record. Its translator Benjamin Jowett thought it true to the man's character but not provably his words. Scholars also differ on how far the trial was religious and how far political.
+
+- id: alexander-the-great
+  src: [arrian-anabasis]
+  b: 父親腓力二世把馬其頓建設成希臘世界最強的軍事力量，並計畫進攻波斯。腓力在西元前 336 年遇刺，二十歲的亞歷山大繼位，先鎮壓希臘各地的反抗，再渡海東征。
+  B: His father Philip II made Macedon the strongest military power in the Greek world and planned to attack Persia. Philip was murdered in 336 BCE. Alexander succeeded at twenty, put down resistance in Greece and then crossed into Asia.
+  h: |-
+    - **擊敗波斯**：西元前 334 年起，他在格拉尼庫斯河、伊蘇斯與高加米拉三次擊敗波斯軍隊，並取得埃及與巴比倫。
+    - **印度河以東**：軍隊在希發西斯河拒絕再前進。阿里安說，亞歷山大宣布回師時許多士兵喜極而泣；他下令築起十二座高大的祭壇，作為感恩與紀念。
+    - **蘇薩的婚禮**：他與約八十名親近將領依波斯儀式迎娶波斯與米底貴族女子。阿里安記載，不少馬其頓人對這種做法與國王的米底服飾感到不滿。
+    - **死於巴比倫**：西元前 323 年發高燒去世。阿里安引用「王室日誌」說，士兵湧入探望時他已不能說話，只能以頭與眼神致意。他活了三十二年又八個月。
+  H: |-
+    - **Defeat of Persia**: From 334 BCE he beat Persian armies at the Granicus, Issus and Gaugamela, and took Egypt and Babylon.
+    - **Beyond the Indus**: The army would go no farther than the Hyphasis. Arrian says many soldiers wept for joy when Alexander announced the return. He had twelve great altars built as thanks and memorial.
+    - **The weddings at Susa**: He and about eighty of his Companions married Persian and Median noblewomen in the Persian manner. Arrian reports that many Macedonians disliked this, and the king's Median dress as well.
+    - **Death in Babylon**: He died of a fever in 323 BCE. Citing the Royal Diary, Arrian says he could no longer speak when his soldiers filed past, and greeted them with his head and eyes. He had lived thirty-two years and eight months.
+  r: 帝國很快被部將瓜分，形成托勒密、塞琉古等王國。希臘語成為東地中海到中亞的通用語言之一，各地文化相互影響的時期稱為希臘化時代。
+  R: His generals soon divided the empire into the Ptolemaic, Seleucid and other kingdoms. Greek became a common language from the eastern Mediterranean to Central Asia, in what is called the Hellenistic age.
+  v: 目前最完整的記述來自阿里安，他活在亞歷山大死後四百多年，主要依據參與遠征的托勒密與阿里斯托布魯斯，兩人都有理由替國王與自己說好話。阿里安推崇亞歷山大，但也記下士兵的不滿；從被征服者的角度看，東征同時帶來屠殺與城市的毀滅。
+  V: The fullest account is by Arrian, who lived more than four centuries later. He relied mainly on Ptolemy and Aristobulus, who took part in the campaign and had reason to flatter the king and themselves. Arrian admired Alexander but recorded his soldiers' discontent. For the conquered, the campaign also meant massacre and ruined cities.
+
+- id: ashoka
+  src: [ashoka-edicts, thapar-asoka]
+  b: 阿育王是孔雀王朝第三位君主，祖父旃陀羅笈多建立的王朝已控制北印度大部分地區。東部沿海的羯陵伽當時仍然獨立。
+  B: Ashoka was the third ruler of the Maurya dynasty founded by his grandfather Chandragupta, which already held most of northern India. Kalinga on the east coast was still independent.
+  h: |-
+    - **羯陵伽戰爭**：第十三號摩崖詔令說，他在加冕八年後征服羯陵伽，十五萬人被遷徙，十萬人被殺，另有許多人死亡，他因此「深感悔恨」。
+    - **以法征服**：同一份詔令說，最好的征服是「以法（Dhamma）征服」，並點名安條克、托勒密等希臘君主，藉此可以對照年代。
+    - **具體措施**：詔令提到為人與牲畜提供醫療、種植藥草、沿路挖井種樹，並設置法官員協助囚犯與老人。
+    - **尊重各宗教**：第十二號詔令要求不要只稱讚自己的宗教、貶低別人的宗教，認為這樣反而傷害自己的宗教。
+  H: |-
+    - **The Kalinga war**: Rock Edict 13 says he conquered Kalinga eight years after his coronation, that 150,000 people were deported, 100,000 killed and many more died, and that he felt “deep remorse”.
+    - **Conquest by Dhamma**: The same edict calls conquest by Dhamma the best conquest. It names Greek kings such as Antiochos and Ptolemy, which lets historians fix its date.
+    - **Practical measures**: The edicts mention medical care for people and animals, planting medicinal herbs, digging wells and planting trees along roads, and officers of Dhamma who helped prisoners and the old.
+    - **Respect for all religions**: Rock Edict 12 asks people not to praise their own religion and disparage others, since this harms one's own.
+  r: 詔令刻在南亞各地的岩石與石柱上，是研究古印度最重要的同時代文字資料之一。佛教在他的支持下擴展到更廣的地區。
+  R: The edicts, cut on rocks and pillars across South Asia, are among the most important contemporary texts for ancient India. Buddhism spread more widely with his support.
+  v: 悔恨的說法出自國王自己的公告。同一份詔令也警告森林部族，他雖然悔恨，仍有力量懲罰他們。塔帕爾（Romila Thapar）的研究把「法」放在維持社會秩序的政策脈絡中討論，而不只是個人的宗教信仰。
+  V: The remorse is known from the king's own proclamation. The same edict warns the forest peoples that despite his remorse he still has power to punish them. Romila Thapar's study treats Dhamma as a policy for social order and not only as personal faith.
+
+- id: qin-shi-huang
+  src: [shiji-6, shi-2014]
+  b: 秦國經過商鞅變法，已是戰國七雄中最強的國家。嬴政生於趙國邯鄲，十三歲即位，國政先由呂不韋等大臣掌握；二十二歲平定嫪毐之亂後親政。
+  B: After the reforms of Shang Yang, Qin was the strongest of the Warring States. Ying Zheng was born in Handan in Zhao and became king at thirteen, with Lü Buwei and other ministers in charge. He took control himself after crushing Lao Ai's revolt at about twenty-two.
+  h: |-
+    - **統一六國**：西元前 230 年至 221 年間先後滅韓、趙、魏、楚、燕、齊，改稱「皇帝」。
+    - **統一制度**：《史記》記載分天下為三十六郡，統一度量衡，「車同軌，書同文字」，並收繳兵器鑄成十二個金人。
+    - **焚書**：西元前 213 年，淳于越主張分封子弟，李斯反駁並建議焚毀民間所藏的《詩》、《書》與諸子著作，醫藥、卜筮、種樹之書除外。
+    - **阬殺**：隔年，為他求仙藥的盧生等人批評他後逃走。他下令審問在咸陽的「諸生」，處死四百六十多人。
+    - **去世與陵墓**：西元前 210 年死於巡行途中的沙丘。《史記》說動用七十多萬人修建陵墓，墓中以水銀象徵江河大海。
+  H: |-
+    - **Unification**: Between 230 and 221 BCE Qin destroyed Han, Zhao, Wei, Chu, Yan and Qi, and he took the new title of emperor (huangdi).
+    - **Common standards**: The Shiji says he divided the realm into thirty-six commanderies, unified weights and measures, axle widths and script, and melted confiscated weapons into twelve metal figures.
+    - **Burning of books**: In 213 BCE Chunyu Yue argued for enfeoffing the emperor's sons. Li Si objected and proposed burning privately held copies of the Songs, the Documents and the philosophers, sparing books on medicine, divination and planting.
+    - **Executions**: The next year Lu Sheng and others who had been seeking elixirs for him criticised him and fled. He had the scholars (zhusheng) in Xianyang interrogated and more than 460 put to death.
+    - **Death and tomb**: He died at Shaqiu on a tour in 210 BCE. The Shiji says over 700,000 people laboured on his tomb, where mercury stood for the rivers and seas.
+  r: 秦朝在他死後三年多就滅亡，但皇帝稱號、郡縣與統一文字被後來的王朝沿用兩千多年。
+  R: The Qin fell little more than three years after his death, but the imperial title, the commandery system and the unified script were used by later dynasties for over two thousand years.
+  v: 「焚書坑儒」常被說成單純迫害儒者。《史記》的原文是「諸生」，事件起於方士逃走，不過扶蘇也勸諫說諸生「皆誦法孔子」。《史記》由取代秦朝的漢代史官寫成，對秦始皇的評價難免受時代影響。陵墓至今沒有打開；2001 至 2003 年的遙測在封土內部發現階梯狀的牆體，但墓室內部仍不清楚。
+  V: “Burning books and burying Confucians” is often described as simple persecution of Confucians. The Shiji says zhusheng, scholars in general, and the affair began when the elixir-seekers fled, though Prince Fusu did protest that they “all recite and follow Confucius”. The Shiji was written under the Han, which replaced the Qin, and that shaped its judgement. The tomb is unopened. Remote sensing in 2001–2003 found a stepped wall inside the mound, but the chamber itself remains little known.
+
+- id: julius-caesar
+  src: [suetonius-julius]
+  b: 羅馬共和末年，少數貴族以軍權與金錢競爭官職。凱撒與龐培、克拉蘇結盟，西元前 59 年任執政官，之後取得高盧的統治權。
+  B: In the late Roman Republic a few nobles competed for office with armies and money. Caesar allied with Pompey and Crassus, was consul in 59 BCE and then received command in Gaul.
+  h: |-
+    - **征服高盧**：蘇埃托尼烏斯說，他在九年間把高盧變成行省，每年徵收四千萬塞斯特斯，並曾渡過萊茵河與進入不列顛。
+    - **渡過盧比孔河**：元老院要求他交出軍權。西元前 49 年他率軍渡河進入義大利，蘇埃托尼烏斯記下「骰子已經擲下」這句話。
+    - **改革曆法**：他把一年定為 365 日，每四年加一日；為了校正誤差，改曆那一年長達十五個月。
+    - **遇刺**：他接受終身獨裁官與許多榮銜。西元前 44 年 3 月 15 日，六十多人參與的密謀在元老院會議上刺殺他，身中二十三刀。
+  H: |-
+    - **Conquest of Gaul**: Suetonius says that in nine years he made Gaul a province paying 40 million sesterces a year, and that he also crossed the Rhine and entered Britain.
+    - **Crossing the Rubicon**: The senate told him to give up his army. In 49 BCE he led it into Italy, and Suetonius records the words “the die is cast”.
+    - **Calendar reform**: He fixed the year at 365 days with one more every fourth year. To correct the old errors, the year of the change had fifteen months.
+    - **Assassination**: He accepted the dictatorship for life and many other honours. On 15 March 44 BCE a conspiracy of more than sixty men killed him at a meeting of the senate with twenty-three wounds.
+  r: 刺殺沒有恢復共和，反而引發新的內戰，最後由養子屋大維建立元首制。儒略曆在歐洲使用到 1582 年以後才逐漸被格里曆取代，「凱撒」也成為皇帝的稱號。
+  R: The murder did not restore the Republic. It led to new civil wars, and his adopted heir Octavian founded the Principate. The Julian calendar was used in Europe until the Gregorian calendar began to replace it in 1582, and “Caesar” became a title for emperors.
+  v: 蘇埃托尼烏斯寫作時距凱撒之死已一百多年，書中混合檔案、傳聞與預兆。他一面稱讚凱撒的才能與寬大，一面說他在高盧任意挑起戰爭、掠奪神廟，並認為他濫用權力、「死得應當」。凱撒自己的《高盧戰記》則是替自己辯護的作品。
+  V: Suetonius wrote more than a century after Caesar's death and mixed documents, gossip and omens. He praises Caesar's ability and mercy, but says he picked unjust quarrels in Gaul and plundered temples, and that he abused his power and “was justly slain”. Caesar's own Gallic War is a work of self-justification.
+
+- id: cleopatra
+  src: [plutarch-antony]
+  b: 托勒密王朝是亞歷山大部將建立的馬其頓王室，統治埃及近三百年。到克麗奧佩脫拉時，埃及仍然富裕，但王位繼承已受羅馬左右。
+  B: The Ptolemies, a Macedonian house founded by one of Alexander's generals, had ruled Egypt for nearly three centuries. By Cleopatra's day the country was still rich, but Rome had a say in who held the throne.
+  h: |-
+    - **與凱撒結盟**：她與弟弟爭奪王位，在凱撒支持下復位。
+    - **語言能力**：普魯塔克說她能與衣索比亞人、希伯來人、阿拉伯人、敘利亞人、米底人與帕提亞人等直接交談，而先前的托勒密國王連埃及語都不願學。
+    - **與安東尼結盟**：安東尼在亞歷山卓的儀式中把東方土地分給兩人的孩子，稱他們為「萬王之王」；她則穿著伊西斯女神的衣飾，稱為「新伊西斯」。普魯塔克說，羅馬人認為這是對羅馬的敵意。
+    - **敗亡**：西元前 31 年兩人在亞克興海戰敗給屋大維，隔年先後自殺，埃及成為羅馬領土。
+  H: |-
+    - **Alliance with Caesar**: She fought her brother for the throne and regained it with Caesar's support.
+    - **Languages**: Plutarch says she could speak directly with Ethiopians, Hebrews, Arabians, Syrians, Medes, Parthians and others, while earlier Ptolemies had not troubled to learn Egyptian.
+    - **Alliance with Antony**: At a ceremony in Alexandria Antony assigned eastern lands to their children and called them Kings of Kings. She wore the robe of Isis and was addressed as the New Isis. Plutarch says Romans took this as hatred of Rome.
+    - **Defeat**: Octavian beat them at Actium in 31 BCE. Both killed themselves the following year and Egypt became Roman.
+  r: 她的死結束了托勒密王朝，也結束了亞歷山大之後的各大希臘化王國。埃及的穀物與財富成為羅馬帝國的重要資源。
+  R: Her death ended the Ptolemaic dynasty and the last of the great Hellenistic kingdoms. Egypt's grain and wealth became a mainstay of the Roman empire.
+  v: 普魯塔克的《安東尼傳》寫於她死後一百多年，她在書中主要是使安東尼墮落的人。但他也寫道，她的美貌本身並非無與倫比，真正動人的是談吐與性格。關於毒蛇的故事，他列出幾種說法後直言「真相沒有人知道」，她身上也沒有找到中毒的痕跡。
+  V: Plutarch wrote his Life of Antony more than a century after her death, and casts her mainly as Antony's undoing. Yet he says her beauty was not in itself incomparable and that her conversation and character were what charmed people. On the asp he lists several versions and states that “the truth of the matter no one knows”. No sign of poison was found on her body.
+
+- id: augustus
+  src: [res-gestae, suetonius-augustus]
+  b: 凱撒遇刺後，十八歲的屋大維得知自己是凱撒的養子與繼承人。他先與安東尼、雷必達組成三頭同盟，消滅刺殺凱撒的一派，最後在內戰中擊敗安東尼。
+  B: After Caesar's murder the eighteen-year-old Octavian learned that he was Caesar's adopted heir. He joined Antony and Lepidus in the Triumvirate, destroyed the assassins' party, and finally defeated Antony in civil war.
+  h: |-
+    - **自述的開端**：《奧古斯都功業錄》開頭說，他十九歲時以自己的錢募集軍隊，使國家脫離「派系的專制」。
+    - **元首制**：西元前 27 年他宣布把國家交還元老院與人民，獲得「奧古斯都」稱號。他自稱此後威望居首，但權力不比同僚更多。
+    - **建設羅馬**：《功業錄》說他在一年內修復八十二座神廟。蘇埃托尼烏斯引述他的話：接手的是磚造的城市，留下的是大理石的城市。
+    - **軍事挫敗**：西元 9 年，瓦魯斯率領的三個軍團在日耳曼全軍覆沒。
+    - **去世**：西元 14 年去世，由繼子提比略繼承。
+  H: |-
+    - **His own opening**: The Res Gestae begins with him raising an army at nineteen at his own expense and freeing the state from “the tyranny of a faction”.
+    - **The Principate**: In 27 BCE he declared that he was handing the state back to the senate and people, and received the name Augustus. He claimed that he then stood first in rank but had no more power than his colleagues.
+    - **Building Rome**: The Res Gestae says he restored eighty-two temples in one year. Suetonius quotes his boast that he found the city brick and left it marble.
+    - **Military disaster**: In 9 CE three legions under Varus were wiped out in Germany.
+    - **Death**: He died in 14 CE and was succeeded by his stepson Tiberius.
+  r: 他保留共和的官職與儀式，實權卻集中在一人手中。這套制度延續約三個世紀，帝國核心地區也進入較長的穩定時期。
+  R: He kept republican offices and ceremonies while real power lay with one man. The arrangement lasted about three centuries, and the core of the empire enjoyed a long spell of stability.
+  v: 《功業錄》是他為自己寫的公開銘文，在安卡拉等地留下抄本。它略去政敵的名字，也不提早年的公敵名單與處決。把共和「交還」的說法與實際權力之間的落差，是理解他統治的關鍵。
+  V: The Res Gestae is a public inscription he wrote about himself, and a copy survives at Ankara. It leaves out his opponents' names and the proscriptions of his early career. The gap between “returning” the Republic and the power he actually held is central to understanding his rule.
+
+- id: constantine-the-great
+  src: [lactantius-persecutors, eusebius-constantine, edict-of-milan, drake-2000]
+  b: 三世紀末，戴克里先把帝國分給四位統治者共治，並從 303 年起迫害基督徒。共治制度很快陷入內戰；306 年，君士坦丁在父親死後被軍隊擁立。
+  B: In the late third century Diocletian shared the empire among four rulers, and from 303 he persecuted Christians. The arrangement soon broke down in civil war. In 306 the army proclaimed Constantine after his father's death.
+  h: |-
+    - **米爾維安橋之戰**：312 年擊敗馬克森提烏斯，取得羅馬。
+    - **寬容政策**：313 年他與李錫尼在米蘭會面後發布的文書，准許「基督徒與其他人」自由信奉各自的宗教，並無償歸還沒收的教會財產。
+    - **尼西亞會議**：325 年召集主教討論教義爭端，由皇帝介入教會事務。
+    - **新都**：330 年啟用君士坦丁堡，帝國重心東移。337 年臨終前受洗。
+  H: |-
+    - **Milvian Bridge**: He defeated Maxentius in 312 and took Rome.
+    - **Toleration**: The document issued after he met Licinius in Milan in 313 allowed “the Christians and others” to follow whatever religion they preferred, and returned confiscated church property without payment.
+    - **Council of Nicaea**: In 325 he called the bishops together to settle a dispute over doctrine, bringing the emperor into church affairs.
+    - **A new capital**: Constantinople was inaugurated in 330, shifting the empire's weight eastward. He was baptised shortly before his death in 337.
+  r: 基督教由受迫害的宗教變成受皇帝支持的宗教。君士坦丁堡後來作為拜占庭帝國的首都，存續到 1453 年。
+  R: Christianity went from a persecuted religion to one backed by the emperor. Constantinople remained the Byzantine capital until 1453.
+  v: 戰前的異象有兩種早期說法。拉克坦提烏斯說，君士坦丁在夢中受命把記號畫在盾牌上；優西比烏則說，他在正午看見天上有光的十字架與「以此征服」的文字，並稱這是皇帝多年後親口發誓告訴他的。德雷克（H. A. Drake）強調他的政策也有維持帝國穩定的政治考量，基督教信仰與統治需要同時起作用。
+  V: Two early versions of the vision exist. Lactantius says Constantine was told in a dream to mark a sign on the shields. Eusebius says he saw a cross of light in the sky at midday with the words “conquer by this”, and that the emperor swore to it years later. H. A. Drake stresses that his policies also served the stability of the empire, so belief and the needs of rule worked together.
+
+- id: muhammad
+  src: [sebeos-history, judd-2011]
+  b: 六世紀末的阿拉伯半島沒有統一政權，由許多部族組成，北方則有拜占庭與薩珊兩大帝國長期交戰。麥加是商業與朝拜的中心。依伊斯蘭傳統，穆罕默德出身古萊什部族，幼年失去雙親，成年後從事商隊貿易。
+  B: Late sixth-century Arabia had no single government and was home to many tribes, while the Byzantine and Sasanian empires fought to the north. Mecca was a centre of trade and pilgrimage. Muslim tradition says Muhammad belonged to the Quraysh, was orphaned young and worked in the caravan trade.
+  h: |-
+    - **開始宣教**：依傳統記載，他約在 610 年於麥加附近的希拉山洞首次領受啟示，之後宣講獨一的神，遭到麥加權貴反對。
+    - **遷往麥地那**：622 年他與追隨者遷往雅斯里卜（後稱麥地那），這一年成為伊斯蘭曆的元年。
+    - **組成共同體**：一份通稱《麥地那憲章》的協議規範各部族的互助與賠償，並把爭端交由他裁決。
+    - **取得麥加**：630 年進入麥加，半島多數部族陸續歸附。632 年在麥地那去世。
+  H: |-
+    - **Beginning to preach**: Tradition places the first revelation in the cave of Hira near Mecca about 610. He preached one God and met opposition from the Meccan elite.
+    - **Move to Medina**: In 622 he and his followers moved to Yathrib, later called Medina. The Islamic calendar counts from that year.
+    - **Forming a community**: An agreement known as the Constitution of Medina set rules for mutual aid and compensation among the clans and referred disputes to him.
+    - **Taking Mecca**: He entered Mecca in 630 and most tribes of the peninsula joined him. He died in Medina in 632.
+  r: 繼承他領導地位的哈里發在數十年間征服薩珊帝國與拜占庭的敘利亞、埃及。伊斯蘭教後來成為世界主要宗教之一。
+  R: Within decades the caliphs who followed him conquered the Sasanian Empire and Byzantine Syria and Egypt. Islam became one of the world's major religions.
+  v: 完整的穆斯林傳記成書於他去世一個多世紀以後，因此史家也參考教外文獻。傳為謝別奧斯所作的七世紀亞美尼亞史書說，他教人認識亞伯拉罕的神，禁止吃自死的動物、飲酒、說謊與通姦。唐納（Fred Donner）主張，早期運動是包含部分猶太人與基督徒的「信士運動」，後來才逐漸成為界線分明的宗教；評論者賈德（Steven Judd）稱這是具挑戰性的重新詮釋，並非定論。
+  V: The full Muslim biographies were written more than a century after his death, so historians also use outside sources. The seventh-century Armenian history attributed to Sebeos says he taught people to know the God of Abraham and forbade carrion, wine, falsehood and adultery. Fred Donner argues that it began as a “Believers' movement” that included some Jews and Christians and only gradually became a distinct religion. The reviewer Steven Judd calls this a provocative reinterpretation, and it is not a settled view.
+
+- id: charlemagne
+  src: [einhard-charlemagne, mckitterick-2008]
+  b: 父親矮子丕平取代墨洛溫王朝，成為法蘭克國王。768 年丕平去世，查理與弟弟卡洛曼分治；771 年卡洛曼去世後，查理成為唯一的國王。
+  B: His father Pepin the Short replaced the Merovingians as king of the Franks. After Pepin's death in 768 Charles shared the kingdom with his brother Carloman, and ruled alone from Carloman's death in 771.
+  h: |-
+    - **長年征戰**：他併吞義大利的倫巴底王國，並與薩克森人打了三十多年。艾因哈德說，戰爭結束時一萬名薩克森人連同妻兒被遷走，薩克森人必須放棄原有信仰、改信基督教。
+    - **隆塞斯瓦耶斯**：778 年從西班牙撤軍時，後衛在庇里牛斯山遭加斯科涅人伏擊，後來成為《羅蘭之歌》的題材。
+    - **加冕**：800 年聖誕節，教宗利奧三世在羅馬為他加冕為皇帝。
+    - **提倡學習**：他延請阿爾昆等學者到宮廷，自己學習文法、修辭與天文。艾因哈德說，他把寫字板放在枕頭下練字，但因開始得太晚，成效不佳。
+  H: |-
+    - **Decades of war**: He annexed the Lombard kingdom in Italy and fought the Saxons for more than thirty years. Einhard says that at the end ten thousand Saxons were resettled with their wives and children, and that the Saxons had to give up their religion for Christianity.
+    - **Roncevaux**: In 778, on the way back from Spain, Gascons ambushed his rearguard in the Pyrenees. The Song of Roland later grew from this.
+    - **Coronation**: On Christmas Day 800 Pope Leo III crowned him emperor in Rome.
+    - **Learning**: He brought Alcuin and other scholars to court and studied grammar, rhetoric and astronomy. Einhard says he kept writing tablets under his pillow to practise, with little success because he began too late.
+  r: 帝國在他的孫輩手中分裂，形成後來法蘭西與德意志地區的雛形。宮廷與修道院抄寫的書籍保存了許多古典拉丁文獻。
+  R: His grandsons divided the empire, a step towards the later French and German lands. Books copied at his court and in monasteries preserved many classical Latin works.
+  v: 艾因哈德說，查理曼若事先知道教宗的打算，那天就不會走進教堂。這句話是謙辭還是真的意外，史家一直有爭論。艾因哈德是受過國王恩惠的廷臣，書中多有讚美；麥基特里克（Rosamond McKitterick）因此把死後形成的形象與他在世時的史料分開檢視。
+  V: Einhard says Charlemagne would not have entered the church that day had he known what the pope intended. Historians still debate whether this was modesty or real surprise. Einhard was a courtier who owed much to the king and praised him freely. Rosamond McKitterick therefore examines the image built after his death separately from the evidence of his lifetime.
+
+- id: genghis-khan
+  src: [yuanshi-1, pederson-2014]
+  b: 十二世紀的蒙古高原由許多互相征戰的部族分占，金朝在南方操縱各部關係。鐵木真的父親也速該被害後，部眾離散，家庭陷入困境。
+  B: In the twelfth century rival tribes divided the Mongolian plateau, while the Jin dynasty to the south played them against one another. After the death of Temüjin's father Yesügei, his followers scattered and the family fell on hard times.
+  h: |-
+    - **統一各部**：他先依附克烈部的汪罕，後來兩人決裂。《元史》記載，他派人假稱弟弟哈撒兒願意歸降，趁對方不備夜襲，擊敗汪罕，接著打敗乃蠻部。
+    - **稱汗**：1206 年在斡難河源召開大會，建九游白旗，受尊為「成吉思皇帝」。
+    - **對外征戰**：多次攻打西夏，1211 年起進攻金朝。《元史》說，西域殺害使者後，他在 1219 年親自率軍西征花剌子模。
+    - **去世**：1227 年攻打西夏期間去世，《元史》記為六十六歲。書中說他臨終前還交代借道宋境、進攻金朝的策略。
+  H: |-
+    - **Uniting the tribes**: He first served Ong Khan of the Kereit and later broke with him. The History of Yuan (Yuanshi) says he sent men pretending that his brother Qasar wished to submit, and then attacked by night. He went on to defeat the Naiman.
+    - **Becoming khan**: In 1206 an assembly at the source of the Onon raised a white standard with nine tails and hailed him as Chinggis.
+    - **Foreign wars**: He attacked Western Xia repeatedly and the Jin from 1211. The Yuanshi says he marched west against Khwarazm in 1219 after his envoys were killed.
+    - **Death**: He died in 1227 during the war with Western Xia, aged sixty-six by the Yuanshi's count. It says his last instructions were to pass through Song territory to attack the Jin.
+  r: 後代建立橫跨歐亞的蒙古帝國，使東西之間的使節、商人與工匠往來更頻繁；征服過程也造成大規模的屠殺與城市毀壞。
+  R: His descendants ruled a Mongol empire across Eurasia, and envoys, merchants and artisans moved more freely between east and west. The conquests also brought massacres and ruined cities on a vast scale.
+  v: 《元史》在明初編成，連編者都感嘆「當時史官不備」，許多事蹟可能失載。關於擴張的原因，皮德森（Neil Pederson）等人以蒙古中部的樹木年輪重建氣候，發現十三世紀初溫暖而且持續濕潤，草原生產力可能因此提高。這是有利條件之一，不能單獨解釋征服。
+  V: The Yuanshi was compiled in the early Ming, and its own editors regretted that “the historians of the time were incomplete” and much may be lost. On why the Mongols expanded, Neil Pederson and colleagues used tree rings from central Mongolia and found the early thirteenth century warm and persistently wet, which may have made the steppe more productive. That was a favourable condition and does not explain the conquests alone.
+
+- id: kublai-khan
+  src: [yuanshi-7, yuanshi-208, marco-polo-yule]
+  b: 忽必烈是成吉思汗的孫子，兄長蒙哥在位時負責漢地事務，身邊聚集了不少漢人謀士。1259 年蒙哥去世，隔年忽必烈在開平即位，並與弟弟阿里不哥爭奪汗位。
+  B: Kublai was a grandson of Genghis Khan. Under his elder brother Möngke he managed the Chinese territories and gathered Chinese advisers. Möngke died in 1259. Kublai was enthroned at Kaiping the next year and fought his brother Ariq Böke for the title.
+  h: |-
+    - **定國號**：1271 年改國號為「大元」。《元史》收錄的詔書說，名稱取自《易經》「乾元」之義。隔年把中都改稱大都，即今北京。
+    - **滅南宋**：1276 年元軍進入臨安，1279 年消滅南宋最後的抵抗。
+    - **遠征日本**：1274 年與 1281 年兩次出兵。《元史》說，第二次出征時大風毀壞船隻，將領挑選堅固的船先行離開，把十餘萬士兵遺棄在島上。
+    - **紙幣**：馬可·波羅描述，大汗以桑樹皮製成的紙印鈔，在全國通行，並說這等於掌握了「煉金的祕密」。
+  H: |-
+    - **A dynastic name**: In 1271 he named the state Da Yuan. The edict in the Yuanshi takes the name from the phrase qianyuan in the Book of Changes. The next year Zhongdu was renamed Dadu, now Beijing.
+    - **End of the Southern Song**: Yuan troops entered Lin'an in 1276 and crushed the last resistance in 1279.
+    - **Attacks on Japan**: He sent fleets in 1274 and 1281. The Yuanshi says that on the second a storm wrecked the ships, and the commanders took the soundest vessels and abandoned over 100,000 men on an island.
+    - **Paper money**: Marco Polo describes notes made from mulberry bark that passed as money throughout the realm, and jokes that the khan had “the secret of alchemy”.
+  r: 元朝是第一個由非漢族建立、統治整個中國的王朝。大都的位置與規劃影響了後來明清的北京。
+  R: The Yuan was the first dynasty founded by a non-Han people to rule all of China. The site and layout of Dadu shaped the later Beijing of the Ming and Qing.
+  v: 遠征日本失敗常被歸因於「神風」。《元史》同時指出，統兵官員彼此意見不合，「故皆棄軍歸」，忽必烈在出兵前也已擔心諸將不和。馬可·波羅對他多有稱頌，內容經他人筆錄並在傳抄中改動，引用時需要與中文、波斯文史料對照。
+  V: The failure in Japan is often put down to a “divine wind”. The Yuanshi also blames quarrelling commanders who “all abandoned the army and returned”, and says Kublai had worried about discord before they sailed. Marco Polo's flattering account was written down by another and altered in copying, so it needs checking against Chinese and Persian sources.
+
+- id: zheng-he
+  src: [mingshi-304, tianfei-stele, dolyk-2026]
+  b: 鄭和是雲南人，早年進入燕王朱棣府中服侍，在靖難之役立功，升為太監。朱棣即位為永樂帝後，派他率船隊出使西洋。
+  B: Zheng He came from Yunnan and entered the service of Zhu Di, Prince of Yan. He won merit in the civil war that made Zhu Di the Yongle Emperor and was promoted to grand eunuch. The emperor then sent him to the “Western Ocean”.
+  h: |-
+    - **規模**：《明史》說，1405 年首次出航有士卒二萬七千八百多人，大船六十二艘。1431 年的碑文則說「巨舶百餘艘」。
+    - **到過的地方**：碑文列出占城、爪哇、錫蘭山、古里、忽魯謨斯、阿丹與東非的木骨都束等，共三十多國。
+    - **動用武力**：他在舊港擒獲陳祖義。1410 年前後與錫蘭山國王亞烈苦奈兒交戰，把國王俘虜回國，皇帝後來將他釋放。
+    - **貢物**：碑文記載忽魯謨斯進獅子、阿丹進「麒麟」，番名「祖剌法」，也就是長頸鹿。
+    - **最後一次**：1431 年第七次出航前，他在福建長樂立碑感謝天妃保佑；他在這次航行期間或返國後去世。
+  H: |-
+    - **Scale**: The History of Ming (Mingshi) gives the first voyage of 1405 over 27,800 men and sixty-two large ships. The stele that Zheng He and his colleagues set up in 1431 speaks of “more than a hundred great ships”.
+    - **Places visited**: The stele names Champa, Java, Ceylon, Calicut, Hormuz, Aden, Mogadishu in East Africa and others, over thirty countries in all.
+    - **Use of force**: He captured Chen Zuyi at Palembang. Around 1410 he fought King Alakeshvara of Ceylon and took him to China, where the emperor later released him.
+    - **Tribute**: The stele records lions from Hormuz and from Aden a qilin, “called zulafa abroad”, which is a giraffe.
+    - **The last voyage**: Before the seventh voyage in 1431 he set up the stele at Changle, Fujian, to thank the goddess Tianfei. He died during that voyage or after his return.
+  r: 船隊把明朝與印度洋沿岸的往來推向高峰。1433 年之後朝廷不再派出同樣規模的船隊，民間貿易與移民仍然繼續。
+  R: The fleets brought Ming ties with the Indian Ocean to a peak. The court sent none on that scale after 1433, though private trade and migration went on.
+  v: 《明史》說出航是為了尋找失蹤的建文帝，並「耀兵異域，示中國富強」；碑文強調的是宣揚德化與神明保佑。寶船長四十四丈、寬十八丈的說法也有爭議：近年的研究回顧指出，文獻互相矛盾、古代尺度難以換算，又缺少考古實物，因此實際大小沒有定論。
+  V: The Mingshi says the aims were to look for the vanished Jianwen Emperor and “to display arms abroad and show China's wealth and power”. The stele speaks of spreading virtue and divine protection. The ships' size, 44 by 18 zhang in the Mingshi, is also disputed. A recent review points to contradictory texts, uncertain units and the lack of archaeological remains, so the true size is unsettled.
+
+- id: sejong-the-great
+  src: [hunminjeongeum, sejong-sillok-25, sejong-sillok-26]
+  b: 世宗是朝鮮王朝第四代國王，1418 年即位。當時官員以漢文書寫，或用借漢字標記語法的「吏讀」，一般百姓很難用文字表達自己的意思。
+  B: Sejong was the fourth king of Joseon and came to the throne in 1418. Officials wrote in Classical Chinese or in idu, which used Chinese characters to mark Korean grammar. Most people had no practical way to write what they wanted to say.
+  h: |-
+    - **創制文字**：《世宗實錄》在 1443 年十二月記載，國王「親制諺文二十八字」，分初聲、中聲、終聲，合起來成為一字。
+    - **說明用意**：《訓民正音》序文說，百姓「有所欲言，而終不得伸其情者多矣」，因此新制二十八字，希望人人容易學習、方便日用。
+    - **造字原理**：《解例》說明，子音字母模仿發音時舌、唇、齒、喉的形狀，再加筆畫表示較強的音；母音以天、地、人為基本形。
+    - **反對意見**：1444 年，崔萬理等人上疏，認為另造文字違背「事大慕華」，也擔心官吏不再學習漢文。世宗反問：吏讀的本意不也是便民嗎？
+  H: |-
+    - **Making the script**: The Sejong Sillok for the twelfth month of 1443 says the king “personally created twenty-eight letters”, divided into initial, medial and final sounds that combine into syllables.
+    - **Stating the purpose**: The preface to Hunminjeongeum says many people “have something to say but cannot express it”, so he made twenty-eight letters that all could learn easily and use every day.
+    - **Design**: The explanatory text says consonants imitate the shape of the tongue, lips, teeth and throat, with strokes added for stronger sounds. Vowels are built from signs for heaven, earth and human.
+    - **Opposition**: In 1444 Choe Malli and others protested that a separate script broke with respect for China and that clerks would stop learning Chinese. Sejong asked in reply whether idu too had not been made for the people's convenience.
+  r: 這套字母後來稱為韓文（한글），今天是朝鮮半島通用的文字。說明造字原理的《解例》本在 1940 年重新發現，使後人能直接讀到創制者的解釋。
+  R: The alphabet, now called Hangul, is the standard script of the Korean peninsula. A copy of the explanatory edition was rediscovered in 1940, so its makers' own account of the design can still be read.
+  v: 字母是國王獨自創制，還是與集賢殿學者合作，學者看法不同。《實錄》寫的是國王「親制」，而隔年參與以諺文翻譯韻書的學者名單也見於《實錄》。王朝自己的紀錄傾向把功勞歸於國王，閱讀時需要留意。
+  V: Scholars differ on whether the king devised the letters alone or with the scholars of the Hall of Worthies. The Sillok says he made them “personally”, and the next year it names scholars set to translate a rhyme dictionary with the new letters. A dynasty's own annals tend to credit the king, which readers should keep in mind.
+
+- id: christopher-columbus
+  src: [columbus-journal]
+  b: 十五世紀葡萄牙沿非洲海岸尋找通往亞洲的航路。哥倫布出身熱那亞，主張向西橫渡大西洋可以到達亞洲，但他低估了地球的大小。1492 年他獲得卡斯提亞女王伊莎貝拉與亞拉岡國王斐迪南支持。
+  B: In the fifteenth century Portugal sought a route to Asia around Africa. Columbus, from Genoa, argued that Asia could be reached by sailing west, though he underestimated the size of the Earth. In 1492 Isabella of Castile and Ferdinand of Aragon agreed to support him.
+  h: |-
+    - **看見陸地**：日誌記載，10 月 12 日凌晨兩點，「平塔號」最先發現陸地，喊出的水手是羅德里戈·德·特里亞納。哥倫布則說自己前一晚已看見燈光。
+    - **宣告占有**：登上當地人稱為瓜納哈尼的島嶼後，他展開王室旗幟，要同行者作證，他替國王與女王占有這座島。
+    - **對居民的描述**：他寫道，島民友善、沒有鐵製武器，「會是很好的僕人」，也容易改信基督教，並打算帶六人回國學習語言。
+    - **尋找黃金**：他看到島民鼻上的金飾，決定繼續尋找「西潘戈」（日本）。
+    - **後續航行**：之後又三次橫渡大西洋，擔任伊斯帕尼奧拉島總督時因治理問題被逮捕送回西班牙。
+  H: |-
+    - **Sighting land**: The journal says the Pinta found land first at two in the morning of 12 October, seen by a sailor named Rodrigo de Triana. Columbus claimed to have seen a light the evening before.
+    - **Taking possession**: On the island its people called Guanahani he unfurled the royal banner and called on his companions to witness that he took it for the king and queen.
+    - **On the islanders**: He wrote that they were friendly, had no iron weapons, “would be good servants” and would easily become Christians, and that he meant to take six home to learn the language.
+    - **Looking for gold**: Seeing gold worn in their noses, he resolved to go on in search of Cipango (Japan).
+    - **Later voyages**: He crossed the Atlantic three more times. As governor of Hispaniola he was arrested over his rule and sent back to Spain.
+  r: 歐洲與美洲從此持續往來，作物、牲畜、疾病與人口大規模移動，稱為哥倫布交換。美洲原住民因疾病、戰爭與強迫勞動大量死亡。
+  R: Lasting contact between Europe and the Americas began, with a vast movement of crops, animals, diseases and people known as the Columbian Exchange. Disease, war and forced labour killed Indigenous Americans in huge numbers.
+  v: 他過去常被視為英雄；現今研究同時檢視他對泰諾人的奴役與暴力，而第一次接觸的日誌已經透露這種眼光。現存的日誌不是原稿，而是拉斯·卡薩斯整理的摘要，只有部分段落標明是哥倫布的原話。
+  V: Once celebrated as a hero, he is now also studied for the enslavement of and violence against the Taíno, an outlook already visible in the journal of the first contact. The original journal is lost. What survives is a digest by Bartolomé de las Casas, which marks only some passages as Columbus's own words.
+
+- id: martin-luther
+  src: [luther-theses, luther-worms]
+  b: 十六世紀初，教會販售贖罪券，部分收入用來興建羅馬的聖彼得大教堂。路德是奧斯定會修士，在威登堡大學教授神學，他從聖經研究中認為人因信心而非善功稱義。
+  B: In the early sixteenth century the church sold indulgences, partly to pay for St Peter's in Rome. Luther was an Augustinian friar who taught theology at Wittenberg. From his study of the Bible he came to hold that people are justified by faith and not by works.
+  h: |-
+    - **《九十五條論綱》**：1517 年提出。第 27 條批評「錢幣一落進錢箱，靈魂就飛出煉獄」的說法；第 43 條說幫助窮人勝過購買贖罪券；第 86 條質問，富有的教宗為何不用自己的錢蓋聖彼得大教堂。
+    - **沃木斯會議**：1521 年他在皇帝查理五世面前拒絕撤回著作，說除非被聖經或明白的理由說服，否則不能違背良心。他隨後被宣告為不受法律保護的人。
+    - **翻譯聖經**：他藏身瓦特堡，把新約譯成德文，1522 年出版；1534 年完成全本聖經。
+    - **農民戰爭**：1525 年他反對農民以武力起事，支持諸侯鎮壓。
+  H: |-
+    - **Ninety-five Theses**: Issued in 1517. Thesis 27 attacks the claim that a soul flies out of purgatory as soon as the coin rings in the box. Thesis 43 says giving to the poor is better than buying pardons. Thesis 86 asks why so rich a pope does not build St Peter's with his own money.
+    - **Diet of Worms**: In 1521, before Emperor Charles V, he refused to take back his writings unless convinced by Scripture or clear reason, since he could not act against his conscience. He was then declared an outlaw.
+    - **Translating the Bible**: In hiding at the Wartburg he put the New Testament into German, printed in 1522. The whole Bible followed in 1534.
+    - **Peasants' War**: In 1525 he opposed the peasants' armed rising and backed the princes who crushed it.
+  r: 西方教會分裂為天主教與多個新教教派，影響各國政治、教育與戰爭。他的德文聖經對書面德語的形成影響很大。
+  R: Western Christianity split into the Catholic church and several Protestant ones, with effects on politics, schooling and war. His German Bible did much to shape written German.
+  v: 論綱的前言說，這些命題是要在威登堡進行學術辯論，語氣仍承認教宗的地位；他是否真的把論綱釘在教堂門上，史家有不同看法。沃木斯演說的英譯本以「我站在這裡，不能再說別的，願神幫助我」作結，常見的名句有多個版本。他晚年敵視猶太人的著作，後來也遭到反猶主義者利用。
+  V: The preface says the theses were meant for academic debate at Wittenberg, and they still accept the pope's office. Historians disagree on whether he nailed them to the church door. The English version of the Worms speech ends “I stand here and can say no more. God help me”, and the famous line exists in several forms. His late writings against Jews were later exploited by antisemites.
+
+- id: oda-nobunaga
+  src: [shincho-koki, lamers-2000]
+  b: 十五世紀後半以後，室町幕府無力控制各地大名，日本進入戰國時代。織田信長繼承尾張國的一支勢力，最初並不是最強的大名。
+  B: From the later fifteenth century the Muromachi shogunate could not control the regional lords, and Japan entered the Warring States period. Oda Nobunaga inherited a branch of power in Owari and was not at first among the strongest lords.
+  h: |-
+    - **崛起**：1560 年在桶狹間擊敗今川義元。1568 年擁護足利義昭進入京都，1573 年又將他逐出，室町幕府實際上結束。
+    - **火燒比叡山**：1571 年攻打延曆寺。《信長公記》說，根本中堂等建築與經卷全部燒毀，僧人、婦女與兒童也遭斬首。
+    - **長篠之戰**：1575 年與德川家康聯軍，以大量火繩槍與柵欄擊敗武田勝賴。
+    - **安土城**：1576 年起在琵琶湖畔築城，建造高聳的天主，徵集京都、奈良與堺的工匠。
+    - **本能寺之變**：1582 年部將明智光秀突襲他在京都的住處。《信長公記》記載，他得知來者是明智後說「不及是非」，最後自盡。
+  H: |-
+    - **Rise**: He defeated Imagawa Yoshimoto at Okehazama in 1560. In 1568 he brought Ashikaga Yoshiaki to Kyoto, and in 1573 he drove him out, which in effect ended the Muromachi shogunate.
+    - **Burning of Mount Hiei**: In 1571 he attacked Enryakuji. The chronicle Shinchō kōki says the halls and scriptures all burned, and monks, women and children were beheaded.
+    - **Nagashino**: In 1575 he and Tokugawa Ieyasu beat Takeda Katsuyori with massed matchlocks behind palisades.
+    - **Azuchi Castle**: From 1576 he built a castle with a soaring keep by Lake Biwa, using craftsmen from Kyoto, Nara and Sakai.
+    - **Honnō-ji**: In 1582 his general Akechi Mitsuhide attacked his lodging in Kyoto. The chronicle says that on learning it was Akechi he remarked that nothing could be done about it, and took his own life.
+  r: 他控制了以京都為中心的地區，打破許多寺院與大名的獨立勢力，豐臣秀吉與德川家康在這個基礎上完成統一。
+  R: He controlled the region around Kyoto and broke the independence of many temples and lords. Toyotomi Hideyoshi and Tokugawa Ieyasu completed the unification on that base.
+  v: 《信長公記》由家臣太田牛一撰寫，是最重要的史料之一，立場接近信長，但對比叡山的慘況仍寫下「哀なれ」等感嘆。拉默斯（Jeroen Lamers）的傳記把他視為十六世紀後期日本軍事與政治統一的主要推動者。明智光秀為何叛變，至今沒有定論。
+  V: The Shinchō kōki was written by his retainer Ōta Gyūichi and is one of the main sources. It stands close to Nobunaga, yet it calls the scene on Mount Hiei pitiful. Jeroen Lamers's biography treats him as the prime mover of Japan's military and political unification in the late sixteenth century. Why Akechi rebelled is still unsettled.
+
+- id: toyotomi-hideyoshi
+  src: [sword-collection-edict, vaporis-2020]
+  b: 秀吉出身低微，在織田信長手下逐步升為重要將領。1582 年信長在本能寺身亡後，他迅速回軍擊敗明智光秀，取得繼承信長勢力的優勢。
+  B: Hideyoshi came from humble origins and rose to be a leading general under Oda Nobunaga. After Nobunaga died at Honnō-ji in 1582, he hurried back, defeated Akechi Mitsuhide and gained the lead in taking over Nobunaga's power.
+  h: |-
+    - **完成統一**：1585 年任關白，1590 年攻下小田原，全國大名都服從他的指揮。
+    - **刀狩令**：1588 年下令收繳農民的刀、弓、槍與火器。命令說收來的金屬會用於建造大佛，農民專心耕作就能子孫繁榮。
+    - **檢地**：在各地丈量土地、登記耕作者，作為徵收年貢的依據。
+    - **侵略朝鮮**：1592 年與 1597 年兩次出兵，造成朝鮮重大傷亡；1598 年他去世後撤軍。
+  H: |-
+    - **Unification**: He became kampaku (imperial regent) in 1585. After taking Odawara in 1590 he had every lord in the country under his command.
+    - **Sword hunt**: In 1588 he ordered farmers to hand over swords, bows, spears and firearms. The edict said the metal would go into a Great Buddha and that farmers who kept to their fields would prosper for generations.
+    - **Land surveys**: Fields were measured and cultivators registered across the country as the basis for tax.
+    - **Invasions of Korea**: He sent armies in 1592 and 1597, with terrible loss of life in Korea. They withdrew after his death in 1598.
+  r: 德川家康在他死後取得政權，但沿用了檢地與區分武士、農民的做法。朝鮮的人口、農田與文物受到嚴重破壞，許多工匠被帶到日本。
+  R: Tokugawa Ieyasu took power after his death but kept the land surveys and the separation of warriors from farmers. Korea suffered great damage to its people, farmland and cultural treasures, and many craftsmen were taken to Japan.
+  v: 刀狩令自稱出於對農民的慈悲，但條文本身也說，農民持有武器會妨礙徵收年貢並引發暴動。同時流傳的評論更直說，大佛只是藉口，目的是防止農民起事。瓦波里斯（Constantine Vaporis）指出，他不是第一個收繳武器的大名，卻是第一個嘗試在全國實施的人。
+  V: The edict presents itself as compassion for farmers, yet it also says that weapons in their hands hinder tax collection and lead to risings. A commentary printed with it says outright that the Buddha was a pretext and the aim was to prevent peasant revolts. Constantine Vaporis notes that he was not the first warlord to collect weapons but the first to try it nationwide.
+
+- id: tokugawa-ieyasu
+  src: [buke-shohatto-1615]
+  b: 家康出身三河國的小大名家，幼年曾在今川家當人質。他先後與織田信長結盟、臣服豐臣秀吉，1590 年被移封到關東，以江戶為據點。
+  B: Ieyasu came from a minor lordly house in Mikawa and spent part of his childhood as a hostage of the Imagawa. He allied with Oda Nobunaga and later submitted to Toyotomi Hideyoshi. In 1590 he was moved to the Kantō, with Edo as his base.
+  h: |-
+    - **關原之戰**：1600 年擊敗以石田三成為首的陣營，重新分配各地大名的領地。
+    - **建立幕府**：1603 年受任征夷大將軍，在江戶開設幕府。兩年後把職位讓給兒子秀忠，表明政權由德川家世襲，自己仍在幕後掌權。
+    - **消滅豐臣家**：1614 年至 1615 年兩次進攻大坂，豐臣秀賴自盡。
+    - **《武家諸法度》**：1615 年大坂戰後頒布十三條規定：城池修補必須申報、不得新建，大名不得私自締結婚姻，發現鄰國結黨必須舉報，並要求武士文武兼修、生活節儉。
+    - **去世**：1616 年去世，後來在日光東照宮受祭祀。
+  H: |-
+    - **Sekigahara**: In 1600 he defeated the camp led by Ishida Mitsunari and redistributed the lords' domains.
+    - **The shogunate**: He was made shogun in 1603 and set up his government at Edo. Two years later he passed the title to his son Hidetada, showing that it would stay in the family, and kept power behind the scenes.
+    - **End of the Toyotomi**: He attacked Osaka twice in 1614–1615, and Toyotomi Hideyori killed himself.
+    - **Laws for the Military Houses**: Thirteen articles followed the fall of Osaka in 1615. Castle repairs had to be reported and new building was banned, lords could not arrange marriages privately, and plots in neighbouring domains had to be reported. Warriors were told to practise both letters and arms and to live frugally.
+    - **Death**: He died in 1616 and was later enshrined at Nikkō Tōshō-gū.
+  r: 德川幕府延續到 1867 年，日本經歷兩百多年大致和平的時期，江戶成為全國最大的城市。
+  R: The Tokugawa shogunate lasted until 1867. Japan had more than two centuries of general peace, and Edo grew into its largest city.
+  v: 《武家諸法度》解釋理由時說「峻壘浚隍，大亂之本」，又說「以緣成黨，是姦謀之本」，可見和平建立在對大名的嚴密防範之上。法令在家康生前制定，形式上由將軍秀忠頒布。後世流傳的許多家康格言多為後人附會，引用時要小心。
+  V: The laws give their reasons, saying that high walls and deep moats are “the root of great disorder”, and forming factions through marriage is “the root of treachery”. The peace rested on close control of the lords. The laws were drawn up in Ieyasu's lifetime and formally issued under the shogun Hidetada. Many sayings attributed to him are later inventions and should be quoted with care.
+
+- id: koxinga
+  src: [qingshigao-224, campbell-formosa, buck-2012, han-2025]
+  b: 父親鄭芝龍是往來中國、日本與台灣之間的海商與海盜，後來接受明朝招撫；母親是日本人。明朝北京陷落後，南明隆武帝賜他姓朱，因此人稱「國姓爺」，荷蘭人據此稱他 Koxinga。
+  B: His father Zheng Zhilong was a sea trader and pirate working between China, Japan and Taiwan who later took service with the Ming. His mother was Japanese. After Beijing fell, the Southern Ming Longwu Emperor gave him the imperial surname Zhu. He was called Guoxingye, “Lord of the Imperial Surname”, which the Dutch wrote as Koxinga.
+  h: |-
+    - **起兵抗清**：1646 年父親降清，他勸阻無效後自行募兵，以廈門、金門為根據地。《清史稿》記載，清廷多次派人招降，又以他父親的性命相逼，他始終沒有接受。
+    - **進攻南京**：1659 年率水師進入長江，攻下鎮江後圍困南京，因輕敵而大敗。
+    - **攻取台灣**：1661 年率軍由鹿耳門登陸，圍攻熱蘭遮城約九個月。《清史稿》說他告訴荷蘭人：「土地我故有，當還我；珍寶恣爾載歸。」
+    - **荷蘭投降**：1662 年 2 月雙方訂立十八條協議。第一條約定不再追究先前的敵對行為，第二條把城堡、大砲與公司財物交給鄭方，荷蘭人則可帶走私人財物與航行所需的補給。
+    - **去世**：同年去世，由兒子鄭經繼承。
+  H: |-
+    - **Resisting the Qing**: In 1646 his father surrendered against his advice. He raised his own troops and based himself at Xiamen and Kinmen. The Draft History of Qing (Qingshigao) says the court offered terms repeatedly and threatened his father's life, but he never accepted.
+    - **Attack on Nanjing**: In 1659 he sailed up the Yangzi, took Zhenjiang and besieged Nanjing, but overconfidence led to a heavy defeat.
+    - **Taking Taiwan**: In 1661 he landed by way of Luermen and besieged Fort Zeelandia for about nine months. The Qingshigao has him tell the Dutch that the land was his of old and must be returned, while they could carry off their treasures.
+    - **Dutch surrender**: In February 1662 the two sides agreed on eighteen articles. The first put past hostilities aside. The second handed over the castle, guns and company goods, while the Dutch could take private property and supplies for the voyage.
+    - **Death**: He died the same year and was succeeded by his son Zheng Jing.
+  r: 鄭氏在台灣設立官職、學校並推行屯墾，福建移民增加。1683 年鄭克塽降清，隔年台灣納入清朝版圖。
+  R: The Zheng regime set up offices and schools in Taiwan and opened farmland with soldier-settlers, and more migrants came from Fujian. Zheng Keshuang surrendered to the Qing in 1683, and Taiwan was brought into the empire the next year.
+  v: 不同政權與地區把他塑造成民族英雄、開台聖王或殖民者，形象差異很大。比較 1710 至 1910 年戲劇與文學的研究指出，荷蘭作品把他寫成野蠻的異教徒，日本作品強調他的日本血統與忠誠，清末革命者則把他塑造成反清領袖。上述史料也都從征服者或殖民者的角度書寫，很少記下台灣原住民的觀點。
+  V: Different regimes and places have cast him as national hero, founding deity or coloniser. A study of plays and literature from 1710 to 1910 finds that Dutch works made him a savage pagan, Japanese ones stressed his Japanese ancestry and loyalty, and late Qing revolutionaries made him an anti-Qing leader. The sources used here also speak for conquerors or colonisers and say little of how Taiwan's Indigenous peoples saw events.
+
+- id: napoleon
+  src: [code-civil-1804, popkin-2026]
+  b: 拿破崙出生於剛被法國取得的科西嘉島，在法國軍校受訓成為砲兵軍官。法國大革命使許多貴族軍官離開，也讓有能力的年輕人快速升遷。
+  B: Napoleon was born on Corsica soon after France acquired it and trained as an artillery officer in French military schools. The Revolution drove out many noble officers and let able young men rise quickly.
+  h: |-
+    - **奪取政權**：他在義大利戰役成名，1799 年發動霧月政變，成為第一執政；1804 年稱帝。
+    - **《民法典》**：1804 年頒布。第 8 條規定所有法國人享有民事權利；但第 213 條要求妻子服從丈夫，第 1781 條規定在工資爭議中採信雇主的說法。
+    - **殖民地**：1802 年恢復奴隸制，並派軍前往聖多明哥。遠征失敗，海地在 1804 年宣布獨立。
+    - **征戰歐洲**：1805 年在奧斯特里茨獲勝，1812 年入侵俄羅斯，損失大部分軍隊。
+    - **失敗與流放**：1814 年退位，隔年短暫復位，在滑鐵盧戰敗後被流放到聖赫勒拿島，1821 年去世。
+  H: |-
+    - **Seizing power**: He made his name in Italy, became First Consul through the Brumaire coup of 1799 and emperor in 1804.
+    - **The Civil Code**: Issued in 1804. Article 8 gives every French person civil rights, but article 213 requires wives to obey their husbands and article 1781 takes the master's word in wage disputes.
+    - **The colonies**: In 1802 he restored slavery and sent an army to Saint-Domingue. The expedition failed and Haiti declared independence in 1804.
+    - **War in Europe**: He won at Austerlitz in 1805. He invaded Russia in 1812 and lost most of his army.
+    - **Defeat and exile**: He abdicated in 1814, returned briefly the next year, and after Waterloo was exiled to Saint Helena, where he died in 1821.
+  r: 《民法典》隨征服傳到歐洲許多地區，成為不少國家民法的範本。神聖羅馬帝國瓦解，被占領地區的抵抗也助長了民族主義。
+  R: The Civil Code spread with his conquests and became a model for civil law in many countries. The Holy Roman Empire came to an end, and resistance to occupation fed nationalism.
+  v: 他常被說成把革命成果制度化的人，但法典中男女、雇主與勞工的地位並不平等。波普金（Jeremy Popkin）指出，法國 1794 年已在全國殖民地廢除奴隸制，拿破崙在八年後試圖恢復，造成他第一次重大軍事失敗，也使部分殖民地的奴隸制延續到 1848 年。
+  V: He is often credited with giving the Revolution lasting institutions, but his code did not treat men and women, or masters and workers, as equals. Jeremy Popkin notes that France abolished slavery throughout its empire in 1794. Napoleon's attempt to restore it eight years later brought his first major military defeat and kept slavery alive in some colonies until 1848.
+
+- id: sun-yat-sen
+  src: [minbao-foreword, sun-inauguration, provisional-constitution-1912, sun-testament]
+  b: 孫中山出生於廣東香山，少年時到夏威夷讀書，後來在香港習醫。甲午戰爭期間，他在 1894 年於檀香山成立興中會，開始推動推翻清朝的革命。
+  B: Sun Yat-sen was born in Xiangshan, Guangdong, went to school in Hawaii and studied medicine in Hong Kong. During the First Sino-Japanese War he founded the Revive China Society in Honolulu in 1894 and began to work for the overthrow of the Qing.
+  h: |-
+    - **提出三大主義**：1905 年在東京成立同盟會，並在《民報》發刊詞提出民族、民權、民生三大主義，主張政治革命與社會革命「畢其功於一役」。
+    - **就任臨時大總統**：1911 年武昌起義時他人在海外。1912 年 1 月 1 日在南京就職，宣言說「國家之本，在於人民」，並提出民族、領土、軍政、內治與財政的統一。
+    - **讓位**：清帝退位後，他把職位讓給袁世凱。同年 3 月公布的《臨時約法》規定，中華民國的主權屬於國民全體。
+    - **聯俄容共**：1924 年改組國民黨，與蘇聯及中國共產黨合作，並創辦黃埔軍校。
+    - **去世**：1925 年 3 月 12 日在北京去世。遺囑說「革命尚未成功」，要求召開國民會議、廢除不平等條約。
+  H: |-
+    - **Three principles**: In 1905 he founded the Tongmenghui in Tokyo. In the first issue of Minbao he set out nationalism, democracy and the people's livelihood, and argued that political and social revolution could be achieved in one stroke.
+    - **Provisional president**: He was abroad when the Wuchang uprising broke out in 1911. He took office in Nanjing on 1 January 1912, declaring that “the foundation of the state lies in the people” and calling for unity of peoples, territory, army, administration and finance.
+    - **Stepping aside**: After the Qing emperor abdicated he gave way to Yuan Shikai. The Provisional Constitution published that March placed sovereignty in the whole body of citizens.
+    - **Alliance with the Soviets**: In 1924 he reorganised the Nationalist Party, cooperated with the Soviet Union and the Chinese Communists, and founded the Whampoa Military Academy.
+    - **Death**: He died in Beijing on 12 March 1925. His testament says “the revolution is not yet accomplished” and asks for a national assembly and an end to the unequal treaties.
+  r: 三民主義後來寫入中華民國憲法。海峽兩岸都尊崇他，中華民國稱他為國父，中華人民共和國稱他為革命先行者。
+  R: The Three Principles were later written into the constitution of the Republic of China. He is honoured on both sides of the Taiwan Strait, as Father of the Nation in the Republic of China and as a forerunner of the revolution in the People's Republic.
+  v: 他的主張隨時期改變：1905 年的發刊詞寫清朝統治是「異種殘之」，1912 年的就職宣言則改說合漢、滿、蒙、回、藏諸族為一人。遺囑由汪精衛筆記，他在去世前一天簽字。革命由許多團體與地方勢力共同推動，不能只歸功於一人。
+  V: His position shifted over time. The 1905 foreword speaks of China being ravaged by “an alien race”, while the 1912 declaration calls for joining Han, Manchu, Mongol, Hui and Tibetan as one people. Wang Jingwei wrote down the testament and Sun signed it the day before he died. Many groups and regional forces drove the revolution, so it cannot be credited to one man.
