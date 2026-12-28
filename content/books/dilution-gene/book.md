@@ -55,6 +55,7 @@ relationships:
   - type: variant
     targetId: calico-tortoiseshell
     note: 稀釋三花是灰、奶油與白
+  - { type: related, targetId: bayes-theorem, note: 從小貓的顏色推算黑貓帶有灰色基因的機率 }
 references:
   - title: A homozygous single-base deletion in MLPH causes the dilute coat color phenotype in the domestic cat
     authors: Ishida, David, Eizirik, Schäffer et al.

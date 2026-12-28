@@ -35,7 +35,7 @@ relationships:
     targetId: orange-coat-genetics
     note: 橘色是貓最容易觀察的性聯性狀
   - type: related
-    label: 條件機率 Conditional Probability
+    targetId: bayes-theorem
     note: 先知道性別，再計算後代機率
 references:
   - title: A deletion at the X-linked ARHGAP36 gene locus is associated with the orange coloration of tortoiseshell and calico cats

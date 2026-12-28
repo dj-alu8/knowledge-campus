@@ -16,7 +16,7 @@ relationships:
   quick-sort: { note: 'Needs less extra space, but O(n²) in the worst case' }
   heap-sort: { note: 'Needs only constant extra space, but is not stable' }
   insertion-sort: { note: Often used instead for very short subranges }
-  快取區域性 Cache Locality: { label: Cache Locality, note: 'Merging reads and writes sequentially, which is cache-friendly' }
+  cpu-cache: { note: 'Merging reads and writes sequentially, which is cache-friendly' }
 ---
 
 # Quick Insight {#quick-insight level=1}

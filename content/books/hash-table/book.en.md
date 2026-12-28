@@ -13,6 +13,7 @@ relationships:
   binary-search-tree: { note: "Use it when you need order or range queries" }
   linear-search: { note: "For small data searched once, just scan" }
   bloom-filter: { note: "Answers only \"maybe\" or \"definitely not\", but saves a great deal of space" }
+  cpu-cache: { note: "Explains why open addressing is often faster" }
 ---
 
 # Quick Insight {#quick-insight level=1}
@@ -99,17 +100,59 @@ so the expected time is $O(1 + \alpha)$. As long as growing keeps $\alpha$ below
 
 Linear probing is far more sensitive, because runs of occupied slots keep getting longer. Under the same uniform assumption, the expected number of probes for an unsuccessful lookup is about $\frac{1}{2}\left(1 + \frac{1}{(1-\alpha)^2}\right)$:
 
-| $\alpha$ | Expected probes |
-| :-: | :-: |
-| 0.5 | 2.5 |
-| 0.75 | 8.5 |
-| 0.9 | 50.5 |
+```line-chart
+x: Load factor α | 0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9
+y: Places checked by one unsuccessful lookup
+Linear probing: 1 1.12 1.28 1.52 1.89 2.5 3.62 6.06 13 50.5
+Separate chaining: 1 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9
+note: Calculated from the formulas for uniform hashing; chaining counts looking at the slot itself as one
+```
 
-That is why open addressing must grow while plenty of slots are still free.
+At $\alpha = 0.5$ it takes 2.5 probes, but at $\alpha = 0.9$ it takes 50.5. That is why open addressing must grow while plenty of slots are still free.
+
+## Chaining versus open addressing
+
+| Aspect | Separate chaining | Open addressing |
+| --- | --- | --- |
+| Extra space | A pointer for every item | More slots must stay empty |
+| Load factor | May exceed 1 | Must stay below 1, usually at most 0.5 to 0.9 |
+| Deletion | Remove the node | Needs a "deleted" marker or shifting |
+| Walking through memory | Nodes are scattered and often wait for memory | Neighbouring places, friendly to the [[cpu-cache|cache]] |
+| Address of an item | Can stay the same when growing | Changes when growing |
+| Suits | Large items, frequent deletion, fixed addresses | Small items, mostly lookups |
 
 ## The worst case
 
 If every key lands in one slot, a lookup degrades to linear search, $O(n)$. An attacker who knows the hash function can cause collisions on purpose. The remedy is **universal hashing**: pick a function at random from a family in which any two distinct keys collide with probability at most $1/m$, whatever the input.
+
+## Case study: bringing down a server with collisions
+
+Websites often put form fields in a hash table. If the hash function is public and fixed, an attacker can work out tens of thousands of field names that all land in one slot. Inserting $n$ such keys takes $1 + 2 + \cdots + n$ comparisons, which is $O(n^2)$:
+
+| Number of keys | Comparisons when spread out | When all collide |
+| ---: | ---: | ---: |
+| 1,000 | about 1,000 | about 500,000 |
+| 100,000 | about 100,000 | about 5 billion |
+
+Crosby and Wallach demonstrated the attack in 2003. Using less bandwidth than a typical dial-up modem, they made a network monitoring system drop as much as 71% of its traffic.
+
+Languages have responded in two ways:
+
+- **Make it impossible to guess**: since version 3.3, Python mixes a different random value into string hashes each time it starts. Since 3.4 it uses SipHash, which was designed for this purpose.
+- **Make the worst case less bad**: since Java 8, `HashMap` turns the list in an overcrowded slot into a balanced tree, which brings a lookup from $O(n)$ down to $O(\log n)$ (the keys must be comparable).
+
+## The pause when growing
+
+Insertion is $O(1)$ amortized, but the one that triggers growth moves every item. With a hundred million entries, that single operation may pause for several seconds.
+
+**Incremental rehashing** spreads the work out:
+
+1. Create a new table twice the size and keep the old one.
+2. On every later operation, also move one slot from the old table to the new.
+3. Until it is finished, lookups check both tables and insertions go only to the new one.
+4. Discard the old table once it is empty.
+
+The price is keeping two tables for a while and slightly slower operations. Redis works this way, because it cannot make all its users wait together.
 
 ## What makes a good hash function?
 
@@ -256,6 +299,31 @@ class HashTable {
 
 - You need sorted traversal, the nearest value or range queries; use a [[binary-search-tree|search tree]].
 - Every single operation needs a strict time limit, because the one that triggers growth is unusually slow.
+
+## How do languages do it?
+
+| Implementation | Collisions | When it grows | What is special |
+| --- | --- | --- | --- |
+| Python `dict` (CPython 3.13) | Open addressing with a scattered probing order | More than 2/3 full | Keeps indices apart from the data and preserves insertion order |
+| Java `HashMap` (JDK 21) | Separate chaining | Load factor above 0.75 | A slot with 8 items becomes a tree if the table is large enough |
+| C++ `std::unordered_map` | Separate chaining in practice | Load factor above 1.0 (default) | The standard guarantees that items keep their addresses when it grows |
+| Redis 7.2 | Separate chaining | Normally at about 1 | Incremental rehashing |
+
+The thresholds differ because collisions are handled differently: open addressing must leave slots empty, while chaining can be filled further.
+
+## Consistent hashing: sharing data among servers
+
+Suppose `hash(key) % 4` decides which server holds an item. Add a fifth server and switch to `% 5`, and about **80%** of the data has to move. For a cache that is almost like losing everything.
+
+**Consistent hashing** arranges the hash values in a ring:
+
+1. Each server stands somewhere on the ring, according to its own hash.
+2. Each item goes clockwise from its position to the first server it meets.
+3. When a server joins, only the items in the stretch just before it have to move.
+
+Going from 4 servers to 5 moves only about **20%** on average, exactly the share the new server should have anyway.
+
+With a single point each, the stretches differ greatly in length. In practice every server takes many places on the ring, called **virtual nodes**, which makes the shares much more even.
 
 ## Comparison
 

@@ -49,12 +49,13 @@ describe('外觀模式', () => {
       expect(new Set(possibleOffspring(m, f, sex).map(phenotypeKey))).toEqual(brute)
     }
   })
-  // 單獨執行約 0.6 秒；其他測試檔同時搶 CPU 時會變慢，所以允許重試，但不放寬上限
+  // 單獨執行約 0.6 秒。量的是這個程序用掉的 CPU 時間，才不會因為其他測試檔搶 CPU 而失敗
   it('最寬鬆的條件也能很快算完', { retry: 2 }, () => {
-    const t = performance.now()
+    const t = process.cpuUsage()
     possibleOffspring(compatible('female', { color: 'black-series' }), compatible('male', { color: 'black-series' }), 'female')
     possibleOffspring(compatible('female', {}), compatible('male', {}), 'female')
-    expect(performance.now() - t).toBeLessThan(3000)
+    const { user, system } = process.cpuUsage(t)
+    expect((user + system) / 1000).toBeLessThan(3000)
   })
 })
 

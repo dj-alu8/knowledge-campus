@@ -31,6 +31,7 @@ relationships:
   - { type: alternative, targetId: bellman-ford, note: 可以處理負權邊，並偵測負環 }
   - { type: alternative, targetId: floyd-warshall, note: 一次求出所有節點對的最短距離 }
   - { type: application, label: 網路路由 Network Routing, note: 連結狀態路由協定用它計算路由表 }
+  - { type: related, targetId: great-circle, note: 用大圓距離當作航線圖的邊長 }
 references:
   - { title: A note on two problems in connexion with graphs, authors: E. W. Dijkstra, year: 1959, source: 'Numerische Mathematik 1, 269–271', url: 'https://doi.org/10.1007/BF01386390', verified: true }
   - { title: Fibonacci heaps and their uses in improved network optimization algorithms, authors: 'Michael L. Fredman, Robert E. Tarjan', year: 1987, source: 'Journal of the ACM 34(3), 596–615', url: 'https://doi.org/10.1145/28869.28874', verified: true }

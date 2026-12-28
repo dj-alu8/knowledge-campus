@@ -21,13 +21,18 @@ relationships:
   - { type: related, targetId: hash-table, note: "同樣以查表換取快速對應" }
   - { type: related, targetId: memory-allocation, note: "在虛擬位址空間裡再切成小塊" }
   - { type: used-by, targetId: linux-page-fault, note: "Linux 如何處理一次缺頁" }
+  - { type: used-by, targetId: linux-page-allocator, note: "Linux 如何找出連續的實體頁框，大頁特別需要它" }
+  - { type: related, targetId: cpu-cache, note: "TLB 是位址轉換專用的快取" }
 references:
   - { title: "Virtual Memory", authors: "Peter J. Denning", year: 1970, source: "ACM Computing Surveys 2(3), 153–189", url: "https://doi.org/10.1145/356571.356573", verified: true }
   - { title: "One-Level Storage System", authors: "T. Kilburn, D. B. G. Edwards, M. J. Lanigan, F. H. Sumner", year: 1962, source: "IRE Transactions on Electronic Computers EC-11(2), 223–235", url: "https://doi.org/10.1109/TEC.1962.5219356", verified: true }
   - { title: "Operating Systems: Three Easy Pieces", authors: "Remzi H. Arpaci-Dusseau, Andrea C. Arpaci-Dusseau", year: 2018, source: "Arpaci-Dusseau Books", url: "https://pages.cs.wisc.edu/~remzi/OSTEP/", verified: true }
+  - { title: "Efficient virtual memory for big memory servers", authors: "Arkaprava Basu, Jayneel Gandhi, Jichuan Chang, Mark D. Hill, Michael M. Swift", year: 2013, source: "ISCA '13, 237–248", url: "https://doi.org/10.1145/2485922.2485943", verified: true }
+  - { title: "Practical, transparent operating system support for superpages", authors: "Juan Navarro, Sitaram Iyer, Peter Druschel, Alan Cox", year: 2002, source: "ACM SIGOPS Operating Systems Review 36(SI), 89–104", url: "https://doi.org/10.1145/844128.844138", verified: true }
+  - { title: "Transparent Hugepage Support", source: "The Linux Kernel documentation", url: "https://docs.kernel.org/admin-guide/mm/transhuge.html", verified: true }
 status: published
 createdAt: 2026-12-23
-updatedAt: 2026-12-24
+updatedAt: 2026-12-28
 schemaVersion: 1
 ---
 
@@ -110,6 +115,19 @@ flowchart LR
 4. 從磁碟讀入，更新頁表。
 5. **重新執行**剛才那道指令，程式毫無察覺。
 
+## 缺頁有哪幾種？
+
+缺頁不一定代表記憶體不足，也不一定要讀磁碟：
+
+| 種類 | 發生了什麼 | 核心怎麼做 | 代價 |
+| --- | --- | --- | --- |
+| 次要缺頁 | 頁已經在記憶體，或只需要一頁空白，但頁表還沒有填 | 填上頁表 | 小 |
+| 主要缺頁 | 內容還在磁碟 | 讀入後再填頁表 | 大 |
+| 寫入時複製 | 寫入一個共用而唯讀的頁 | 複製一份給寫入者 | 小到中 |
+| 不合法的存取 | 位址不屬於這個行程，或沒有權限 | 終止程式 | 無法繼續 |
+
+[[linux-page-fault|Linux 的缺頁處理]]說明了核心如何分辨這些情況。
+
 # 深入分析 {#deep-dive level=4}
 
 ## TLB：把常用的對應記下來
@@ -129,6 +147,40 @@ $$
 48 位元的位址空間、4 KB 的頁，共有 $2^{36}$ 頁。每個項目 8 位元組，一張平坦的表要 512 GB。
 
 **多層頁表**把 36 位元切成 4 段，每段 9 位元，像樹一樣逐層查。沒有用到的區域，整棵子樹都不必存在。代價是 TLB 沒命中時，要多讀好幾次記憶體。
+
+以位址 `0x7F3A12345ABC` 為例，硬體依序這樣走：
+
+```mermaid
+flowchart TD
+  A["第 1 層：第 254 項"] --> B["第 2 層：第 232 項"]
+  B --> C["第 3 層：第 145 項"]
+  C --> D["第 4 層：第 325 項"]
+  D --> E["頁框號，接上偏移 0xABC"]
+```
+
+四層就是四次記憶體讀取，之後才讀得到真正要的資料。後面的程式可以算出同樣的四個數字。
+
+## 頁該做多大？
+
+許多 64 位元處理器支援不只一種頁大小。頁越大，樹就能越早結束，TLB 的每一項也能涵蓋更多記憶體：
+
+| 頁大小 | 查幾層 | 1,500 項 TLB 能涵蓋 | 平均浪費（半頁） |
+| ---: | :-: | ---: | ---: |
+| 4 KB | 4 | 約 6 MB | 2 KB |
+| 2 MB | 3 | 約 3 GB | 1 MB |
+| 1 GB | 2 | 約 1.5 TB | 512 MB |
+
+這裡假設三種頁都能使用 1,500 項；實際的處理器通常為 1 GB 的頁準備少得多的項目。
+
+TLB 能涵蓋的範圍稱為 **TLB reach**。資料庫若隨機存取幾十 GB 的資料，4 KB 的頁幾乎每次都會讓 TLB 沒命中，改用大頁才有明顯改善。
+
+大頁也有代價：
+
+- **需要連續的實體記憶體**。系統執行久了，記憶體變得零碎，就很難找到，這由 [[linux-page-allocator|Linux 的頁配置器]]負責。
+- **一次清空或複製 2 MB**，單次缺頁的停頓較長。
+- **只用到一小部分時浪費很多**。
+
+Linux 的**透明大頁**會在適合時自動使用 2 MB 的頁，程式不必修改。對延遲敏感的服務有時會選擇關閉它，應以實際量測決定。
 
 ## 缺頁有多貴？
 

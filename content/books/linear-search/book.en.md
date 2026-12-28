@@ -14,7 +14,7 @@ relationships:
   big-o-notation: { note: Understand the meaning of O(n) }
   binary-search: { note: Much faster when the data is already sorted }
   hash-table: { note: Trades extra space for average O(1) lookups }
-  快取區域性 Cache Locality: { label: Cache Locality, note: Explains why scanning small data sequentially is fast }
+  cpu-cache: { note: Explains why scanning small data sequentially is fast }
 ---
 
 # Quick Insight {#quick-insight level=1}

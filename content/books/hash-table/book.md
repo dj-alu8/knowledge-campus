@@ -24,13 +24,19 @@ relationships:
   - { type: alternative, targetId: binary-search-tree, note: "需要排序或範圍查詢時使用" }
   - { type: alternative, targetId: linear-search, note: "只查一次的小資料，直接掃描即可" }
   - { type: variant, targetId: bloom-filter, note: "只回答「可能有或一定沒有」，但省下大量空間" }
+  - { type: related, targetId: cpu-cache, note: "解釋開放定址法為什麼常常比較快" }
 references:
   - { title: "Hash Table Methods", authors: "W. D. Maurer, T. G. Lewis", year: 1975, source: "ACM Computing Surveys 7(1), 5–19", url: "https://doi.org/10.1145/356643.356645", verified: true }
   - { title: "Universal Classes of Hash Functions", authors: "J. Lawrence Carter, Mark N. Wegman", year: 1979, source: "Journal of Computer and System Sciences 18(2), 143–154", url: "https://doi.org/10.1016/0022-0000(79)90044-8", verified: true }
+  - { title: "Denial of Service via Algorithmic Complexity Attacks", authors: "Scott A. Crosby, Dan S. Wallach", year: 2003, source: "12th USENIX Security Symposium", url: "https://www.usenix.org/conference/12th-usenix-security-symposium/denial-service-algorithmic-complexity-attacks", verified: true }
+  - { title: "SipHash: A Fast Short-Input PRF", authors: "Jean-Philippe Aumasson, Daniel J. Bernstein", year: 2012, source: "INDOCRYPT 2012, Lecture Notes in Computer Science, 489–508", url: "https://doi.org/10.1007/978-3-642-34931-7_28", verified: true }
+  - { title: "PEP 456 – Secure and interchangeable hash algorithm", source: "Python Enhancement Proposals", url: "https://peps.python.org/pep-0456/", verified: true }
+  - { title: "JEP 180: Handle Frequent HashMap Collisions with Balanced Trees", source: "OpenJDK", url: "https://openjdk.org/jeps/180", verified: true }
+  - { title: "Consistent hashing and random trees", authors: "David Karger, Eric Lehman, Tom Leighton, Rina Panigrahy, Matthew Levine, Daniel Lewin", year: 1997, source: "STOC '97, 654–663", url: "https://doi.org/10.1145/258533.258660", verified: true }
 visualization: { pluginId: hash-table, chapterId: how-it-works }
 status: published
 createdAt: 2026-12-23
-updatedAt: 2026-12-23
+updatedAt: 2026-12-28
 schemaVersion: 1
 ---
 
@@ -118,17 +124,59 @@ $$
 
 線性探測對負載因子敏感得多，因為連續的占用格會越聚越長。在相同的均勻假設下，不成功查詢的期望探測次數約為 $\frac{1}{2}\left(1 + \frac{1}{(1-\alpha)^2}\right)$：
 
-| $\alpha$ | 期望探測次數 |
-| :-: | :-: |
-| 0.5 | 2.5 |
-| 0.75 | 8.5 |
-| 0.9 | 50.5 |
+```line-chart
+x: 負載因子 α | 0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9
+y: 一次不成功的查詢要看幾個位置
+線性探測: 1 1.12 1.28 1.52 1.89 2.5 3.62 6.06 13 50.5
+鏈結法: 1 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9
+note: 依均勻雜湊的公式計算；鏈結法把查看格子本身也算一次
+```
 
-所以開放定址法必須在表格還有不少空格時就擴充。
+$\alpha = 0.5$ 時只要 2.5 次，$\alpha = 0.9$ 時卻要 50.5 次。所以開放定址法必須在表格還有不少空格時就擴充。
+
+## 鏈結法與開放定址法的取捨
+
+| 比較 | 鏈結法 | 開放定址法 |
+| --- | --- | --- |
+| 額外空間 | 每個元素要存指標 | 要保留較多空格 |
+| 負載因子 | 可以超過 1 | 必須小於 1，通常不超過 0.5 到 0.9 |
+| 刪除 | 直接移除節點 | 需要「已刪除」記號或搬移 |
+| 走訪記憶體 | 節點四散，常要等記憶體 | 位置相鄰，對[[cpu-cache|快取]]友善 |
+| 元素的位址 | 擴充時可以不變 | 擴充時會改變 |
+| 適合 | 元素大、經常刪除、需要固定位址 | 元素小、以查詢為主 |
 
 ## 最壞情況
 
 所有鍵都落在同一格時，查詢退化成線性搜尋 $O(n)$。攻擊者若知道雜湊函式，可以故意製造大量碰撞。對策是**通用雜湊**：從一組函式中隨機挑一個，任兩個不同鍵的碰撞機率不超過 $1/m$，不論輸入為何。
+
+## 案例：用碰撞癱瘓伺服器
+
+網站常把表單欄位放進雜湊表。如果雜湊函式是公開且固定的，攻擊者可以事先找出幾萬個會落在同一格的欄位名稱。放入 $n$ 個這樣的鍵要比較 $1 + 2 + \cdots + n$ 次，總共是 $O(n^2)$：
+
+| 鍵的數量 | 分散時的比較次數 | 全部碰撞時 |
+| ---: | ---: | ---: |
+| 1,000 | 約 1,000 | 約 50 萬 |
+| 100,000 | 約 10 萬 | 約 50 億 |
+
+2003 年 Crosby 與 Wallach 示範了這種攻擊：他們只用不到一般撥接數據機的頻寬，就讓一套網路監控系統漏掉多達 71% 的封包。
+
+各語言的回應有兩類：
+
+- **讓攻擊者猜不到**：Python 從 3.3 起，每次啟動都為字串雜湊加入不同的隨機值；3.4 起改用專為此設計的 SipHash。
+- **讓最壞情況不那麼壞**：Java 8 起，`HashMap` 某一格的元素太多時，會把清單改成平衡樹，查詢由 $O(n)$ 降到 $O(\log n)$（鍵必須可以比較大小）。
+
+## 擴充時的停頓
+
+均攤下來，新增是 $O(1)$，但擴充的那一次要搬動全部元素。表格有一億筆時，那一次操作可能停頓好幾秒。
+
+**漸進式擴充**把工作攤開：
+
+1. 建立一張兩倍大的新表，舊表先留著。
+2. 之後每次操作，順便把舊表的一格搬到新表。
+3. 搬完之前，查詢要看兩張表；新增一律放進新表。
+4. 舊表清空後丟棄。
+
+代價是一段時間內要保留兩張表，每次操作也略慢。Redis 就採用這種方式，因為它不能讓所有使用者一起等待。
 
 ## 好的雜湊函式
 
@@ -275,6 +323,31 @@ class HashTable {
 
 - 需要依大小走訪、找最接近的值或範圍查詢，改用[[binary-search-tree|搜尋樹]]。
 - 每一次操作都必須有嚴格的時間上限，因為擴充的那一次會特別慢。
+
+## 各語言怎麼做？
+
+| 實作 | 碰撞處理 | 何時擴充 | 特別之處 |
+| --- | --- | --- | --- |
+| Python `dict`（CPython 3.13） | 開放定址，探測順序會打散 | 超過 2/3 滿 | 索引與資料分開存放，保留新增順序 |
+| Java `HashMap`（JDK 21） | 鏈結法 | 負載因子超過 0.75 | 一格達到 8 個且表格夠大時改成樹 |
+| C++ `std::unordered_map` | 實務上都是鏈結法 | 負載因子超過 1.0（預設） | 標準保證擴充後元素的位址不變 |
+| Redis 7.2 | 鏈結法 | 平時約為 1 | 漸進式擴充 |
+
+門檻不同，是因為處理碰撞的方式不同：開放定址法必須留下空格，鏈結法則可以放得更滿。
+
+## 一致性雜湊：把資料分給多台伺服器
+
+假設用 `hash(key) % 4` 決定資料放在哪一台伺服器。加入第 5 台後改成 `% 5`，大約 **80%** 的資料都要搬家，快取幾乎等於全部失效。
+
+**一致性雜湊**把雜湊值排成一個圓環：
+
+1. 每台伺服器依自己的雜湊值，站在圓環上的某處。
+2. 每筆資料從自己的位置順時針走，交給遇到的第一台。
+3. 加入一台伺服器時，只有它前面那一段的資料要搬。
+
+由 4 台增加到 5 台，平均只需搬動約 **20%**，也就是新伺服器本來就該分到的那一份。
+
+只放一個點時，各段長短差異很大。實務上會讓每台伺服器在圓環上占很多個位置，稱為**虛擬節點**，分配就會平均得多。
 
 ## 比較
 

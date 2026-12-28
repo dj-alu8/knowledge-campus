@@ -22,6 +22,7 @@ relationships:
   - { type: alternative, targetId: linked-list, note: "已知位置時插入不必搬移，但無法直接跳到第 i 個" }
   - { type: used-by, targetId: stack, note: "尾端當作堆疊頂端" }
   - { type: related, targetId: binary-search, note: "需要 O(1) 隨機存取，正是陣列的強項" }
+  - { type: related, targetId: cpu-cache, note: 連續存放為什麼這麼快 }
 references:
   - { title: "Amortized Computational Complexity", authors: "Robert Endre Tarjan", year: 1985, source: "SIAM Journal on Algebraic and Discrete Methods 6(2), 306–318", url: "https://doi.org/10.1137/0606031", verified: true }
 status: published

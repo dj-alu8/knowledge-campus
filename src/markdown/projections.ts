@@ -31,9 +31,20 @@ export function circle(lon: number, lat: number, radius: number, steps = 48): [n
   })
 }
 
-export type FigureLine = { caption: string } & ({ kind: 'world'; projection: ProjectionName } | { kind: 'size'; as: 'mercator' | 'true'; countries: string[] })
+export type FigureLine = { caption: string } & ({ kind: 'world'; projection: ProjectionName } | { kind: 'size'; as: 'mercator' | 'true'; countries: string[] } | { kind: 'driving' } | { kind: 'path'; from: [number, number]; to: [number, number] })
 
-/** 每行一張圖：`投影 | 說明`，或 `size mercator|true 國家代碼… | 說明` */
+/** 大圓航線上的點，t 由 0 到 1 */
+export function greatCircle([lon1, lat1]: [number, number], [lon2, lat2]: [number, number], steps = 60): [number, number][] {
+  const vector = (lon: number, lat: number) => [Math.cos(lat * RAD) * Math.cos(lon * RAD), Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD)]
+  const a = vector(lon1, lat1), b = vector(lon2, lat2)
+  const angle = Math.acos(Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))
+  return Array.from({ length: steps + 1 }, (_, i) => {
+    const [x, y, z] = a.map((v, k) => (Math.sin((1 - i / steps) * angle) * v + Math.sin((i / steps) * angle) * b[k]) / Math.sin(angle))
+    return [Math.atan2(y, x) / RAD, Math.asin(z) / RAD]
+  })
+}
+
+/** 每行一張圖：`投影 | 說明`、`size mercator|true 國家代碼… | 說明`、`path 經度,緯度 經度,緯度 | 說明`、`driving | 說明` */
 export function parseMapFigures(code: string): FigureLine[] {
   const lines = code.split('\n').map((l) => l.trim()).filter(Boolean)
   if (!lines.length || lines.length > 4) throw new Error('1–4')
@@ -42,6 +53,12 @@ export function parseMapFigures(code: string): FigureLine[] {
     const [name, as, ...countries] = (bar < 0 ? line : line.slice(0, bar)).trim().split(/\s+/)
     const caption = bar < 0 ? '' : line.slice(bar + 1).trim()
     if (name === 'size' && (as === 'mercator' || as === 'true') && countries.length > 0 && countries.length <= 3 && countries.every((c) => /^[A-Z]{3}$/.test(c))) return { kind: 'size', as, countries, caption }
+    if (name === 'driving' && !as) return { kind: 'driving', caption }
+    if (name === 'path' && countries.length === 1) {
+      const [from, to] = [as, countries[0]].map((p) => p.split(',').map(Number) as [number, number])
+      const valid = [from, to].every((p) => p.length === 2 && Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 80)
+      if (valid && from[0] !== to[0] && Math.abs(from[0] - to[0]) < 180) return { kind: 'path', from, to, caption }
+    }
     if (Object.hasOwn(PROJECTIONS, name) && !as) return { kind: 'world', projection: name as ProjectionName, caption }
     throw new Error(line)
   })

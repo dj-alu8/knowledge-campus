@@ -20,6 +20,7 @@ relationships:
   bellman-ford: { note: Handles negative edges and detects negative cycles }
   floyd-warshall: { note: Finds the shortest distances between all pairs at once }
   網路路由 Network Routing: { label: Network Routing, note: Link-state routing protocols use it to compute routing tables }
+  great-circle: { note: Great-circle distances serve as edge lengths for sea routes }
 ---
 
 # Quick Insight {#quick-insight level=1}

@@ -22,6 +22,7 @@ relationships:
   - { type: alternative, targetId: dynamic-array, note: "需要索引或循序掃描時通常更快" }
   - { type: used-by, targetId: hash-table, note: "用鏈結法存放碰撞的元素" }
   - { type: used-by, targetId: page-replacement, note: "LRU 以雙向串列維護使用順序" }
+  - { type: related, targetId: cpu-cache, note: 為什麼走訪串列常比陣列慢很多 }
 references:
   - { title: "A Pragmatic Implementation of Non-blocking Linked-Lists", authors: "Timothy L. Harris", year: 2001, source: "Lecture Notes in Computer Science (DISC 2001), 300–314", url: "https://doi.org/10.1007/3-540-45414-4_21", verified: true }
 status: published

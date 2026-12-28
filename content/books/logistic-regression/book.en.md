@@ -12,6 +12,7 @@ relationships:
   gradient-descent: { note: "Must be solved step by step" }
   neural-network: { note: "Stacking many of them gives a neural network" }
   decision-tree: { note: "Classifies through a series of questions" }
+  bayes-theorem: { note: Why log-odds can be added up }
 ---
 
 # Quick Insight {#quick-insight level=1}

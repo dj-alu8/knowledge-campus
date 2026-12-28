@@ -21,6 +21,7 @@ relationships:
   - { type: prerequisite, targetId: gradient-descent, note: "需要逐步求解" }
   - { type: used-by, targetId: neural-network, note: "把很多個疊起來就是神經網路" }
   - { type: alternative, targetId: decision-tree, note: "以一連串的問題分類" }
+  - { type: related, targetId: bayes-theorem, note: 對數勝算為什麼可以相加 }
 references:
   - { title: "The Regression Analysis of Binary Sequences", authors: "D. R. Cox", year: 1958, source: "Journal of the Royal Statistical Society: Series B 20(2), 215–232", url: "https://doi.org/10.1111/j.2517-6161.1958.tb00292.x", verified: true }
   - { title: "The Elements of Statistical Learning, 2nd edition", authors: "Trevor Hastie, Robert Tibshirani, Jerome Friedman", year: 2009, source: "Springer", url: "https://hastie.su.domains/ElemStatLearn/", verified: true }

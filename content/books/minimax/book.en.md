@@ -14,6 +14,7 @@ relationships:
   recursion: { note: "Each level is the same problem with the roles swapped" }
   dfs: { note: "Visits the game tree depth first" }
   a-star-search: { note: "Search without an opponent" }
+  driving-side: { note: A game in which the interests agree }
 ---
 
 # Quick Insight {#quick-insight level=1}

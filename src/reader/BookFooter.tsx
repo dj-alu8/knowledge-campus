@@ -1,13 +1,18 @@
 import { isChinese, language, tr } from '@/core/i18n'
 import { ArrowRight, ExternalLink, Plus } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { BookCover } from '@/covers/BookCover'
 import { collectRelated, type RelatedLink } from '@/core/relationships'
 import type { BookSummary, KnowledgeBook } from '@/core/schema'
 import { useStore } from '@/data/store'
 
+/** 一組關聯先列出的數量；多很多時才收起，避免只藏一兩本 */
+const SHOWN = 6
+
 export function RelatedBooks({ book }: { book: KnowledgeBook }) {
   const { published } = useStore()
+  const [open, setOpen] = useState<string[]>([])
   const groups = new Map<string, RelatedLink<BookSummary>[]>()
   for (const l of collectRelated(book.id, published)) groups.set(l.label, [...(groups.get(l.label) ?? []), l])
   if (!groups.size) return null
@@ -18,7 +23,7 @@ export function RelatedBooks({ book }: { book: KnowledgeBook }) {
         <div key={label} className="mt-5">
           <h3 className="text-base text-ink-2">{label}</h3>
           <ul className="mt-2 grid gap-2 sm:grid-cols-2">
-            {links.map((l, i) => (
+            {(links.length > SHOWN * 2 && !open.includes(book.id + label) ? links.slice(0, SHOWN) : links).map((l, i) => (
               <li key={i}>
                 {l.book ? (
                   <Link to={`/book/${l.book.slug}`} className="group flex h-full items-center gap-3 rounded-xl border border-line bg-surface p-3 hover:shadow-lift">
@@ -34,6 +39,7 @@ export function RelatedBooks({ book }: { book: KnowledgeBook }) {
               </li>
             ))}
           </ul>
+          {links.length > SHOWN * 2 && !open.includes(book.id + label) && <button type="button" className="btn mt-3" onClick={() => setOpen([...open, book.id + label])}>{tr(`顯示全部 ${links.length} 本`, `Show all ${links.length}`)}</button>}
         </div>
       ))}
     </section>

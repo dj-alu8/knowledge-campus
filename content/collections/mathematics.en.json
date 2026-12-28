@@ -2,6 +2,8 @@
   "description": "The language and tools that support every field.",
   "domain": "Mathematics",
   "shelves": {
-    "mathematics/geometry": "Shapes, surfaces and space, and their use in things such as maps"
+    "mathematics/geometry": "Shapes, surfaces and space, and their use in things such as maps",
+    "mathematics/game-theory": "How to think when the outcome depends on other people's choices as well as your own",
+    "mathematics/modeling": "Describing the real world with a few rules, then simulating it on a computer"
   }
 }

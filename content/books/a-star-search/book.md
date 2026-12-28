@@ -26,6 +26,7 @@ relationships:
   - { type: prerequisite, targetId: graph, note: "在圖上尋找路徑" }
   - { type: related, targetId: binary-heap, note: "每次取出估計總長最小的點" }
   - { type: related, targetId: bfs, note: "每步長度相同且沒有估計時的做法" }
+  - { type: related, targetId: great-circle, note: 在地圖上找路時常用的估計值 }
 references:
   - { title: "A Formal Basis for the Heuristic Determination of Minimum Cost Paths", authors: "Peter E. Hart, Nils J. Nilsson, Bertram Raphael", year: 1968, source: "IEEE Transactions on Systems Science and Cybernetics 4(2), 100–107", url: "https://doi.org/10.1109/TSSC.1968.300136", verified: true }
 visualization: { pluginId: a-star-search, chapterId: how-it-works }

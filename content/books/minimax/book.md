@@ -25,6 +25,7 @@ relationships:
   - { type: prerequisite, targetId: recursion, note: "每一層都是同樣的問題，只是換人" }
   - { type: related, targetId: dfs, note: "以深度優先走訪對局樹" }
   - { type: related, targetId: a-star-search, note: "沒有對手時的搜尋" }
+  - { type: related, targetId: driving-side, note: 利益一致時的賽局 }
 references:
   - { title: "Programming a Computer for Playing Chess", authors: "Claude E. Shannon", year: 1950, source: "Philosophical Magazine 41(314), 256–275", url: "https://doi.org/10.1080/14786445008521796", verified: true }
   - { title: "An Analysis of Alpha-Beta Pruning", authors: "Donald E. Knuth, Ronald W. Moore", year: 1975, source: "Artificial Intelligence 6(4), 293–326", url: "https://doi.org/10.1016/0004-3702(75)90019-3", verified: true }

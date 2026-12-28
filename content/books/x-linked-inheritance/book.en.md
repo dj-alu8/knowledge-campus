@@ -20,8 +20,7 @@ relationships:
     note: Sex chromosomes are a kind of chromosome
   orange-coat-genetics:
     note: Orange is the easiest sex-linked trait to see in cats
-  條件機率 Conditional Probability:
-    label: Conditional probability
+  bayes-theorem:
     note: Offspring odds are calculated after conditioning on sex
 evidence:
   - claim: A male cat's X always comes from his mother, so an orange male got his orange from her.

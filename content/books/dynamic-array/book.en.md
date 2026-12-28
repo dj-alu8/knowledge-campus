@@ -12,6 +12,7 @@ relationships:
   linked-list: { note: "Inserts without shifting at a known position, but cannot jump to the i-th element" }
   stack: { note: "Its end serves as the top of a stack" }
   binary-search: { note: "Needs O(1) random access, which is exactly what arrays offer" }
+  cpu-cache: { note: Why contiguous storage is so fast }
 ---
 
 # Quick Insight {#quick-insight level=1}

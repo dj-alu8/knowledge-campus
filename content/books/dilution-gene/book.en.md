@@ -28,6 +28,7 @@ relationships:
     note: Dilute orange is cream
   calico-tortoiseshell:
     note: A dilute calico is grey, cream and white
+  bayes-theorem: { note: Work out from the kittens how likely a black cat is to carry grey }
 evidence:
   - claim: Grey coats come from a single missing base in the MLPH gene, and a cat needs two copies to show it.
   - claim: The same dilution gene turns black into grey and orange into cream.

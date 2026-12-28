@@ -23,6 +23,8 @@ relationships:
   - { type: used-by, targetId: dfs, note: "沿一條路走到底再回頭" }
   - { type: used-by, targetId: dijkstra, note: "在加權圖上找最短路徑" }
   - { type: related, targetId: union-find, note: "只在乎是否連通時更輕巧" }
+  - { type: used-by, targetId: driving-side, note: 國家是點，邊界是邊 }
+  - { type: related, targetId: epidemic-sir, note: 疫情沿著接觸網路擴散 }
 references:
   - { title: "Algorithm 447: Efficient Algorithms for Graph Manipulation", authors: "John Hopcroft, Robert Tarjan", year: 1973, source: "Communications of the ACM 16(6), 372–378", url: "https://doi.org/10.1145/362248.362272", verified: true }
 status: published

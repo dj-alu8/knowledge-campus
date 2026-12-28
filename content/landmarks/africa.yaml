@@ -286,7 +286,7 @@
     - [寬度, Width, 205 公尺, 205 m]
     - [船隻最大吃水, Largest ship draught, 20.1 公尺, 20.1 m]
   rel:
-    related: [opening-of-suez-canal, suez-crisis, panama-canal]
+    related: [opening-of-suez-canal, suez-crisis, panama-canal, great-circle]
 - id: drakensberg
   zh: 龍山山脈
   en: Drakensberg

@@ -25,6 +25,18 @@
       "name": "幾何",
       "englishName": "Geometry",
       "description": "形狀、曲面與空間的性質，以及它們在地圖等地方的應用。"
+    },
+    {
+      "id": "mathematics/game-theory",
+      "name": "賽局與決策",
+      "englishName": "Game Theory & Decisions",
+      "description": "結果同時取決於自己與別人的選擇時，該怎麼想。"
+    },
+    {
+      "id": "mathematics/modeling",
+      "name": "數學建模",
+      "englishName": "Mathematical Modelling",
+      "description": "用少數幾條規則描述真實世界，再用電腦模擬。"
     }
   ]
 }

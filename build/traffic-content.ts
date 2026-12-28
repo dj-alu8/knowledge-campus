@@ -226,7 +226,7 @@ export function loadTraffic(root: string): TrafficContent {
       metadata: { countryCode: c.code, nativeName: c.native, languages: c.langs[0], drivingSide: w.side, speedUnit: c.unit, signStandard: c.standard, signStandardNote: std[0], speedLimits: limits.map((x) => x.zh), traits: Object.keys(c.traits).length ? c.traits : undefined, completeness: c.level, notes: c.note?.[0], officialSource: first?.zh, ...extra.zh },
       metadataEn: { languages: c.langs[1], signStandardNote: std[1], speedLimits: limits.map((x) => x.en), notes: c.note?.[1], officialSource: first?.en, ...extra.en },
       chapters: [c.s, undefined, c.note, vienna, main ? [`行駛方向來自 Wikidata（CC0），公約狀態來自聯合國條約集，速限與規則逐項標示來源。沒有列出來源的項目都是待查證。`, 'The driving side comes from Wikidata (CC0) and the treaty status from the UN Treaty Collection. Each limit and rule shows its own source, and anything without one is unverified.'] : ['行駛方向來自 Wikidata（CC0），公約狀態來自聯合國條約集。速限與交通規則還沒有找到可以對照的官方條文，因此標示為待查證。', 'The driving side comes from Wikidata (CC0) and the treaty status from the UN Treaty Collection. No official text has been checked for speed limits and rules yet, so they are marked as unverified.']],
-      refs: [...new Map([...refs, ...['un-sign', 'wikidata'].flatMap((k) => officialSource(k, where)?.ref ?? []), ...extra.refs].map((x) => [x.url, x])).values()], verified: main,
+      refs: [...new Map([...refs, ...['un-sign', 'wikidata'].flatMap((k) => officialSource(k, where)?.ref ?? []), ...extra.refs].map((x) => [x.url, x])).values()], related: ['driving-side'], verified: main,
     })
   }
 

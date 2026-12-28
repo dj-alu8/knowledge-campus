@@ -15,6 +15,7 @@ relationships:
   graph: { note: "Finds paths in a graph" }
   binary-heap: { note: "Takes the node with the smallest estimated total" }
   bfs: { note: "What it becomes with equal steps and no estimate" }
+  great-circle: { note: A common estimate when searching on a map }
 ---
 
 # Quick Insight {#quick-insight level=1}

@@ -12,6 +12,8 @@ relationships:
   hash-table: { note: "Also maps quickly by table lookup" }
   memory-allocation: { note: "Divides the virtual address space into smaller blocks" }
   linux-page-fault: { note: "How Linux handles one page fault" }
+  linux-page-allocator: { note: "How Linux finds contiguous frames, which huge pages need" }
+  cpu-cache: { note: "The TLB is a cache just for address translation" }
 ---
 
 # Quick Insight {#quick-insight level=1}
@@ -93,6 +95,19 @@ The offset stays the same; only the number in front changes.
 4. It reads the page from disk and updates the page table.
 5. It **reruns** the same instruction, and the program notices nothing.
 
+## What kinds of page fault are there?
+
+A page fault does not always mean that memory is short, or that the disk must be read:
+
+| Kind | What happened | What the kernel does | Cost |
+| --- | --- | --- | --- |
+| Minor fault | The page is already in memory, or only a blank page is needed, but the page table is not filled in | Fills in the page table | Small |
+| Major fault | The content is still on disk | Reads it, then fills in the page table | Large |
+| Copy-on-write | A write to a shared, read-only page | Gives the writer its own copy | Small to medium |
+| Illegal access | The address does not belong to the process, or permission is missing | Ends the program | Cannot continue |
+
+[[linux-page-fault|Page faults in Linux]] explains how a kernel tells them apart.
+
 # Deep Dive {#deep-dive level=4}
 
 ## TLB: remembering recent mappings
@@ -112,6 +127,40 @@ At a 99% hit rate that is only 1% slower. Programs tend to access nearby places,
 A 48-bit address space with 4 KB pages has $2^{36}$ pages. At 8 bytes per entry, one flat table would take 512 GB.
 
 A **multi-level page table** splits the 36 bits into 4 parts of 9 bits and walks them like a tree. For unused regions, whole subtrees simply do not exist. The price is several more memory reads on a TLB miss.
+
+For the address `0x7F3A12345ABC`, the hardware takes these steps:
+
+```mermaid
+flowchart TD
+  A["Level 1: entry 254"] --> B["Level 2: entry 232"]
+  B --> C["Level 3: entry 145"]
+  C --> D["Level 4: entry 325"]
+  D --> E["Frame number, joined with offset 0xABC"]
+```
+
+Four levels mean four memory reads before the data itself can be read. The program below computes the same four numbers.
+
+## How large should a page be?
+
+Many 64-bit processors support more than one page size. With larger pages the walk ends sooner, and each TLB entry covers more memory:
+
+| Page size | Levels to walk | Covered by 1,500 TLB entries | Average waste (half a page) |
+| ---: | :-: | ---: | ---: |
+| 4 KB | 4 | about 6 MB | 2 KB |
+| 2 MB | 3 | about 3 GB | 1 MB |
+| 1 GB | 2 | about 1.5 TB | 512 MB |
+
+This assumes 1,500 entries for each size. Real processors usually have far fewer entries for 1 GB pages.
+
+The memory a TLB can cover is its **TLB reach**. A database that jumps around tens of gigabytes misses the TLB almost every time with 4 KB pages, and that is where huge pages help clearly.
+
+Huge pages have a price too:
+
+- **They need contiguous physical memory.** After running for a long time, memory becomes fragmented and such blocks are hard to find. That is the job of the [[linux-page-allocator|Linux page allocator]].
+- **They clear or copy 2 MB at once**, so a single fault pauses for longer.
+- **They waste a lot** when only a small part is used.
+
+**Transparent huge pages** in Linux use 2 MB pages automatically where they fit, without changes to programs. Services that are sensitive to latency sometimes turn them off. Measure before deciding.
 
 ## How expensive is a page fault?
 

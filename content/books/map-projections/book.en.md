@@ -14,6 +14,7 @@ relationships:
   svalbard-seed-vault: { note: 'At 78° north, one of the most enlarged places on this site''s landmark map' }
   age-of-discovery: { note: Ocean voyages needed maps on which a constant compass bearing could be followed }
   big-o-notation: { note: Another tool you can only use once you know what it ignores }
+  great-circle: { note: 'The sequel: finding the path that really is shortest' }
 ---
 
 # Quick Insight {#quick-insight level=1}
@@ -386,5 +387,7 @@ Take the idea "the higher the latitude, the bigger the exaggeration" to the othe
 3. On the landmark map, move from the [[galapagos-islands|Galápagos Islands]] near the equator to the [[svalbard-seed-vault|Svalbard Global Seed Vault]] and notice how the scale changes.
 
 ## What to read next
+
+The sequel is [[great-circle|The Shortest Way Around the Earth]]: if straight lines mislead, how do you find the route that really is shortest?
 
 To see why navigators needed a map like this, read [[age-of-discovery|the Age of Discovery]]. For the mathematics, Snyder's manual in the references gives complete formulas for many projections.

@@ -11,6 +11,7 @@
   --coral: #d4694d; --coral-ink: #a8452c; --coral-soft: #f9e2da;
   --sky: #cfe6ea; --sky-ink: #2b6472;
   --wood: #a9774a; --wood-2: #8a5d37; --wood-3: #c79a6b; --wood-back: #7b5231;
+  --series-1: #2f8560; --series-2: #c98a1c; --series-3: #3b78b8;
   --shadow: 34 48 43;
 }
 [data-theme='dark'] {
@@ -22,6 +23,7 @@
   --coral: #e58a70; --coral-ink: #f2a993; --coral-soft: #4a2c24;
   --sky: #27444b; --sky-ink: #a4d2dc;
   --wood: #5f4530; --wood-2: #4a3524; --wood-3: #7a5b40; --wood-back: #33251a;
+  --series-1: #49a57c; --series-2: #bd8420; --series-3: #5b8fd6;
   --shadow: 0 0 0;
 }
 
@@ -32,6 +34,7 @@
   --color-brass: var(--brass); --color-brass-ink: var(--brass-ink); --color-brass-soft: var(--brass-soft);
   --color-coral: var(--coral); --color-coral-ink: var(--coral-ink); --color-coral-soft: var(--coral-soft);
   --color-sky: var(--sky); --color-sky-ink: var(--sky-ink);
+  --color-series-1: var(--series-1); --color-series-2: var(--series-2); --color-series-3: var(--series-3);
   --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
   --font-display: 'LXGW WenKai TC', 'Noto Serif TC', 'PMingLiU', serif;
   --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;

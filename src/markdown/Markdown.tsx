@@ -13,6 +13,7 @@ import { resolveAsset } from '@/data/assets'
 import { useStore } from '@/data/store'
 import { CatFigures } from './CatFigures'
 import { CodeBlock } from './CodeBlock'
+import { LineChart } from './LineChart'
 import { ArrayDiagram, Mermaid } from './diagrams'
 import { remarkCodeTabs, remarkWikiLinks } from './remark'
 
@@ -55,6 +56,7 @@ const components = (bookId?: string): Components => ({
     if (lang === 'mermaid') return <Mermaid code={text} />
     if (lang === 'diagram-array') return <ArrayDiagram code={text} />
     if (lang === 'cat-figure') return <CatFigures code={text} />
+    if (lang === 'line-chart') return <LineChart code={text} />
     if (lang === 'map-figure') return <Suspense fallback={<div className="panel h-60" />}><MapFigures code={text} /></Suspense>
     if (lang === 'code-tabs') {
       try {

@@ -21,6 +21,7 @@ relationships:
   - { type: related, targetId: svalbard-seed-vault, note: 北緯 78 度，本站景觀地圖上放大最多的景點之一 }
   - { type: related, targetId: age-of-discovery, note: 遠洋航行需要能沿固定羅盤方向前進的地圖 }
   - { type: related, targetId: big-o-notation, note: 同樣是先說清楚「忽略了什麼」才能使用的工具 }
+  - { type: related, targetId: great-circle, note: 續篇：計算球面上真正最短的路 }
 references:
   - { title: 'Map projections: A working manual', authors: John P. Snyder, year: 1987, source: 'U.S. Geological Survey Professional Paper 1395', url: 'https://doi.org/10.3133/pp1395', verified: true }
   - { title: An album of map projections, authors: 'John P. Snyder, Philip M. Voxland', year: 1989, source: 'U.S. Geological Survey Professional Paper 1453', url: 'https://doi.org/10.3133/pp1453', verified: true }
@@ -407,5 +408,7 @@ Python 版本會印出：
 3. 在景觀地圖從赤道附近的[[galapagos-islands|加拉巴哥群島]]移到[[svalbard-seed-vault|斯瓦爾巴全球種子庫]]，感受比例尺的改變。
 
 ## 接下來可以讀什麼？
+
+續篇是[[great-circle|地球上最短的路]]：直線既然會騙人，真正最短的航線該怎麼算？
 
 想知道航海時代的人為什麼需要這種地圖，可以讀[[age-of-discovery|大航海時代]]。想深入數學，參考資料中 Snyder 的手冊列出了各種投影的完整公式。

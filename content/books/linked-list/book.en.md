@@ -12,6 +12,7 @@ relationships:
   dynamic-array: { note: "Usually faster when you need indexing or sequential scans" }
   hash-table: { note: "Separate chaining stores colliding items in lists" }
   page-replacement: { note: "LRU keeps recency order in a doubly linked list" }
+  cpu-cache: { note: Why walking a list is often much slower than an array }
 ---
 
 # Quick Insight {#quick-insight level=1}

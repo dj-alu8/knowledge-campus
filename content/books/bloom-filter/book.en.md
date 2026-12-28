@@ -9,6 +9,7 @@ metadata:
   applications: ["Avoiding needless disk reads in databases","Summaries of web caches","Exchanging set summaries in distributed systems"]
 relationships:
   hash-table: { note: "Understand hash functions and collisions first" }
+  bayes-theorem: { note: How far a "maybe present" can be trusted }
 ---
 
 # Quick Insight {#quick-insight level=1}

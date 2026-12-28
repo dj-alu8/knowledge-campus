@@ -13,6 +13,8 @@ relationships:
   dfs: { note: "Follows one path to its end before backing up" }
   dijkstra: { note: "Finds shortest paths in a weighted graph" }
   union-find: { note: "A lighter tool when only connectivity matters" }
+  driving-side: { note: Countries are vertices and borders are edges }
+  epidemic-sir: { note: Epidemics spread along a network of contacts }
 ---
 
 # Quick Insight {#quick-insight level=1}

@@ -11,6 +11,7 @@ relationships:
   decision-tree: { note: "Controlled by depth and pruning" }
   k-nearest-neighbors: { note: "Controlled by the size of k" }
   neural-network: { note: "Uses dropout and early stopping" }
+  bayes-theorem: { note: "Why precision is so low when an event is rare" }
 ---
 
 # Quick Insight {#quick-insight level=1}
@@ -71,6 +72,18 @@ As a model grows more complex, or trains longer:
 
 The place where validation error turns from falling to rising is where to stop.
 
+Here is a simulation. The true pattern is a sine curve with added noise, only 20 points are used for training, and the degree of the polynomial varies.
+
+```line-chart
+x: Polynomial degree | 0 1 2 3 4 5 6 7 8 9 10 11 12
+y: Mean squared error
+Training error: 0.561 0.256 0.252 0.056 0.052 0.045 0.042 0.038 0.035 0.031 0.028 0.025 0.021
+Validation error: 0.594 0.237 0.241 0.078 0.081 0.08 0.084 0.088 0.093 0.1 0.11 0.138 0.203
+note: Average of 500 simulations; the noise alone has a squared error of about 0.06
+```
+
+Training error keeps falling and never warns you to stop. Validation error is lowest at degrees 3 to 5, then climbs slowly. At degree 12 it is more than twice the minimum.
+
 ## Cross-validation
 
 With little data, a single validation split depends heavily on luck. **k-fold cross-validation** lets every example serve once as validation:
@@ -89,6 +102,34 @@ With leave-one-out validation ($k = 6$) on the six points above, the line has a 
 - **Early stopping**: stop when validation error no longer falls.
 - **Dropout**: randomly switch off some neurons while training a network so they do not rely on each other too much.
 - **Data augmentation**: flip or crop images to create reasonable variations.
+
+## Why does accuracy mislead?
+
+Suppose 100 of 10,000 transactions are fraud. A model that always answers "not fraud" is **99%** accurate, yet it catches none.
+
+When classes differ greatly in size, split the results into four cells, the **confusion matrix**:
+
+| | Model says fraud | Model says not fraud |
+| --- | --- | --- |
+| **Really fraud** | Caught (TP) | Missed (FN) |
+| **Not fraud** | False alarm (FP) | Correctly passed (TN) |
+
+Two questions follow:
+
+- **Precision**: of those the model flagged, how many are real? $\dfrac{TP}{TP + FP}$
+- **Recall**: of the real ones, how many were caught? $\dfrac{TP}{TP + FN}$
+
+A model usually gives a score, and you decide how high it must be to count as fraud. Different thresholds give different results (assumed numbers for illustration):
+
+| Threshold | Caught | False alarms | Precision | Recall | $F_1$ | Accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Low | 90 | 900 | 9.1% | 90% | 0.17 | 90.9% |
+| Middle | 70 | 70 | 50% | 70% | 0.58 | 99.0% |
+| High | 40 | 4 | 90.9% | 40% | 0.56 | 99.4% |
+
+At the low threshold only 1 alarm in 11 is real. The model is not especially bad. There are simply so many normal transactions, which is the effect of the [[bayes-theorem|base rate]].
+
+$F_1$ is the harmonic mean of the two and is high only when both are. Which threshold to choose depends on **which mistake costs more**: missing a cancer and doing one extra check are not the same.
 
 # Deep Dive {#deep-dive level=4}
 
@@ -113,6 +154,12 @@ One often falls as the other rises. The goal is the smallest sum, not a zero in 
 
 No. Modern neural networks often have more parameters than training examples and still generalize. In some cases, once a model is large enough to memorize the data completely, the test error falls again, which is called **double descent**. The reasons are an active research topic. So the judge is always validation data, not the number of parameters.
 
+## What else matters when classes are imbalanced?
+
+- **Keep the proportions when splitting.** A random validation set might contain no fraud at all.
+- **Resample only after splitting.** If you copy the rare class first, the same example lands on both sides, which is data leakage.
+- **Look at the precision–recall curve.** The ROC curve divides false alarms by the number of normal examples. When there are very many of those, even a flood of false alarms barely moves it.
+
 ## The form of regularization
 
 $$
@@ -120,6 +167,16 @@ $$
 $$
 
 The larger $\lambda$ is, the smaller the coefficients and the smoother the model. Choose $\lambda$ with validation data.
+
+| Method | What it does | Effect | Suits |
+| --- | --- | --- | --- |
+| L2 (ridge) | Penalizes squared coefficients | All shrink, but few become 0 | A sensible default |
+| L1 (lasso) | Penalizes absolute coefficients | Some become exactly 0 | Picking a few out of many features |
+| Early stopping | Limits training time | Coefficients have no time to grow | Models trained step by step |
+| Dropout | Switches off random neurons | No reliance on single neurons | Larger neural networks |
+| Data augmentation | Creates reasonable variations | Like having more data | Images and sound |
+
+L1 makes coefficients exactly 0 because its penalty pushes towards 0 equally hard however small they are. The push of L2 weakens as they shrink.
 
 # Implementation {#implementation level=5}
 
@@ -154,6 +211,13 @@ def cross_validate(fit, xs, ys, k):
         model = fit([xs[i] for i in train], [ys[i] for i in train])
         total += sum((model(xs[i]) - ys[i]) ** 2 for i in range(fold, len(xs), k))
     return total / len(xs)
+
+def score(tp, fp, fn):
+    """Return (precision, recall, F1)"""
+    precision = tp / (tp + fp) if tp + fp else 0
+    recall = tp / (tp + fn) if tp + fn else 0
+    both = precision + recall
+    return precision, recall, 2 * precision * recall / both if both else 0
 ```
 
 ```javascript
@@ -182,7 +246,17 @@ function crossValidate(fit, xs, ys, k) {
   }
   return total / xs.length
 }
+
+// return [precision, recall, F1]
+function score(tp, fp, fn) {
+  const precision = tp + fp ? tp / (tp + fp) : 0
+  const recall = tp + fn ? tp / (tp + fn) : 0
+  const both = precision + recall
+  return [precision, recall, both ? 2 * precision * recall / both : 0]
+}
 ```
+
+`score(70, 70, 30)` gives a precision of 0.5, a recall of 0.7 and an $F_1$ of about 0.58, the "middle" row above.
 
 ## Common mistakes
 
@@ -190,6 +264,7 @@ function crossValidate(fit, xs, ys, k) {
 2. **The same person in both training and test data.** Several images of one patient, for instance, belong together on one side.
 3. **Splitting time series at random.** That predicts the past from the future. Train on earlier data and validate on later.
 4. **Trying a hundred settings and reporting only the best validation score.** Part of it is luck.
+5. **Looking only at accuracy when classes are imbalanced.** First work out the accuracy of "always guess the larger class", then see by how much the model beats it.
 
 # Beyond {#beyond level=6}
 

@@ -20,6 +20,7 @@ metadata:
   implementations: [python, javascript]
 relationships:
   - { type: prerequisite, targetId: hash-table, note: "先理解雜湊函式與碰撞" }
+  - { type: related, targetId: bayes-theorem, note: 「可能存在」有多可信 }
 references:
   - { title: "Space/Time Trade-offs in Hash Coding with Allowable Errors", authors: "Burton H. Bloom", year: 1970, source: "Communications of the ACM 13(7), 422–426", url: "https://doi.org/10.1145/362686.362692", verified: true }
   - { title: "Network Applications of Bloom Filters: A Survey", authors: "Andrei Broder, Michael Mitzenmacher", year: 2004, source: "Internet Mathematics 1(4), 485–509", url: "https://doi.org/10.1080/15427951.2004.10129096", verified: true }
