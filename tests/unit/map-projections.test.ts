@@ -4,6 +4,7 @@ import { feature } from 'topojson-client'
 import type { MultiPolygon, Polygon, Position } from 'geojson'
 import { describe, expect, it } from 'vitest'
 import { project } from '../../src/history/shape'
+import { circle, parseMapFigures, PROJECTIONS, trueSize } from '@/markdown/projections'
 import { loader } from './book-code'
 
 const NAMES = ['mercatorY', 'millerY', 'mercatorScale', 'millerScale', 'numericScale']
@@ -78,5 +79,31 @@ describe.each(['book.md', 'book.en.md'])('地圖投影（%s）', (file) => {
     const [russia, brazil] = [measure('Russian Empire', 1880), measure('Empire of Brazil', 1880)]
     expect((russia.real / brazil.real).toFixed(1)).toBe('2.6')
     expect(((russia.real * russia.miller) / (brazil.real * brazil.miller)).toFixed(1)).toBe('7.6')
+  })
+})
+
+describe('地圖插圖', () => {
+  const size = (points: [number, number][]) => Math.abs(points.slice(1).reduce((s, [x, y], i) => s + points[i][0] * y - x * points[i][1], 0) / 2)
+  const drawn = (p: (lon: number, lat: number) => [number, number], lat: number) => size(circle(10, lat, 1, 360).map(([lon, y]) => p(lon, y)))
+
+  it('等積投影畫出的圓面積都相同，麥卡托與 Miller 依公式放大', () => {
+    const real = 2 * Math.PI * (1 - Math.cos(rad))
+    const sec = (x: number) => 1 / Math.cos(x * rad)
+    for (const lat of [-60, 0, 45, 70]) {
+      expect(drawn(PROJECTIONS['gall-peters'], lat) / real).toBeCloseTo(1, 2)
+      expect(drawn(trueSize(0, lat), lat) / real).toBeCloseTo(1, 2)
+      expect(drawn(PROJECTIONS.mercator, lat) / real / sec(lat) ** 2).toBeCloseTo(1, 2)
+      expect(drawn(PROJECTIONS.miller, lat) / real / (sec(lat) * sec(0.8 * lat))).toBeCloseTo(1, 2)
+    }
+  })
+
+  it('書中的插圖都能解析，國家代碼存在；拒絕未知的寫法', () => {
+    const ids = new Set(json('public/history/base.json').topology.objects.countries.geometries.map((g: { id: string }) => g.id))
+    for (const file of ['book.md', 'book.en.md']) {
+      const blocks = [...readFileSync(`content/books/map-projections/${file}`, 'utf8').matchAll(/```map-figure\r?\n([\s\S]*?)```/g)].map((m) => parseMapFigures(m[1]))
+      expect(blocks.map((b) => b.length)).toEqual([2, 4])
+      for (const f of blocks.flat()) if (f.kind === 'size') expect(f.countries.every((c) => ids.has(c))).toBe(true)
+    }
+    for (const bad of ['', 'globe | x', '__proto__ | x', 'size big GRL | x', 'size true <b> | x']) expect(() => parseMapFigures(bad)).toThrow()
   })
 })

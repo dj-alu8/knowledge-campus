@@ -227,6 +227,13 @@ spotted | 斑點：條紋斷成點
 tabby tail=up wag | 尾巴豎直
 ```
 
+- 地圖插圖：`map-figure` 區塊，每行一張，最多 4 張，以真實海岸線繪製。`投影 | 說明` 畫出世界地圖與變形橢圓，投影有 `mercator`、`gall-peters`、`miller`、`natural-earth`；`size mercator 國家代碼… | 說明` 與 `size true 國家代碼… | 說明` 以相同比例尺比較國家（最多 3 國，代碼見 `public/history/base.json`）：
+
+```map-figure
+size mercator GRL COD | 麥卡托地圖上的大小
+size true GRL COD | 實際大小
+```
+
 - 逐步動畫：不寫在內文，而是在 front matter 加 `visualization: { pluginId: <id>, chapterId: how-it-works }`，英文版共用同一個設定。
 
 不支援原始 HTML。

@@ -80,7 +80,7 @@ test('同步：訪客的書可併入帳號，出現在另一台裝置；兩邊�
 
   // 登出後是訪客：看得到訪客自己的書，看不到帳號的版本
   await page.goto('/#/account')
-  await page.getByRole('button', { name: '登出' }).click()
+  await page.getByRole('button', { name: '登出', exact: true }).click()
   await expect(page.getByRole('heading', { level: 1, name: '登入' })).toBeVisible()
   await page.goto('/#/book/synced-book')
   await expect(page.getByRole('heading', { level: 1, name: book.title })).toBeVisible()

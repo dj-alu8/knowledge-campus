@@ -73,6 +73,7 @@
 - **網址狀態**：查詢參數一律用 `useUrlState()`（`src/app/url.ts`），不要直接呼叫 `setParams`；內容存在網址的文字框用 `UrlInput`（`src/app/UrlInput.tsx`），直接以網址當值會讓注音輸入重複；新值取決於舊值時傳入函式。博物館與平行歷史是把本機狀態延後寫入網址，另外處理。
 - **地圖頁**：用 `src/history/MapFrame.tsx` 的 `MapFrame`、`MapPanel`、`PanelBelow`，載入、縮放按鈕與面板都在裡面。移動地圖直接呼叫 `fit`，不需要等待或計時。博物館選到什麼由 `src/history/selection.ts` 決定。
 - **建築**：`models.tsx` 加模型，`buildings.ts` 加一筆。footprint 不可重疊，深度排序依賴它。
+- **地圖插圖**：書中的 `map-figure` 區塊（`src/markdown/MapFigures.tsx`），投影公式在 `src/markdown/projections.ts`；底圖與博物館共用 `fetchBase()`，不另存一份。
 - **館藏**：`content/collections/<id>.json`。`domain`（英文版在 `<id>.en.json`）相同的館藏會自動收成一大類，例如「電腦科學」；分組邏輯在 `src/library/domains.ts`。
 - **動畫**：`src/viz/plugins/<id>.ts` 以 `definePlugin` 匯出，會自動載入；書籍以 `visualization: {pluginId, chapterId}` 引用。演算法必須真的執行並用 recorder 留下步驟，不可寫死。新的畫面型態才需要動 `renderers/`。外掛共用的工具放 `src/viz/shared.ts`（不可放在 `plugins/`，否則會被當成外掛），新外掛要加進 `tests/unit/viz-plugins.test.ts` 並對照參考實作。
 - **貓咪學院**：`src/cats/`。知識只來自館藏書籍，不另存一份；每日推薦與冷知識由 `facts.ts` 從 `evidence` 取得。

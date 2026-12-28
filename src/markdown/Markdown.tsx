@@ -1,7 +1,7 @@
 import { tr } from '@/core/i18n'
 import 'katex/dist/katex.min.css'
 import type { Element } from 'hast'
-import { memo, useMemo, type ReactNode } from 'react'
+import { lazy, memo, Suspense, useMemo, type ReactNode } from 'react'
 import ReactMarkdown, { defaultUrlTransform, type Components } from 'react-markdown'
 import { Link } from 'react-router'
 import rehypeKatex from 'rehype-katex'
@@ -15,6 +15,8 @@ import { CatFigures } from './CatFigures'
 import { CodeBlock } from './CodeBlock'
 import { ArrayDiagram, Mermaid } from './diagrams'
 import { remarkCodeTabs, remarkWikiLinks } from './remark'
+
+const MapFigures = lazy(() => import('./MapFigures'))
 
 /** 不啟用 raw HTML；sanitize 在 KaTeX 之前執行，只信任 KaTeX 自己產生的標記 */
 const schema = {
@@ -53,6 +55,7 @@ const components = (bookId?: string): Components => ({
     if (lang === 'mermaid') return <Mermaid code={text} />
     if (lang === 'diagram-array') return <ArrayDiagram code={text} />
     if (lang === 'cat-figure') return <CatFigures code={text} />
+    if (lang === 'map-figure') return <Suspense fallback={<div className="panel h-60" />}><MapFigures code={text} /></Suspense>
     if (lang === 'code-tabs') {
       try {
         return <CodeBlock items={JSON.parse(text) as { lang: string; code: string }[]} />

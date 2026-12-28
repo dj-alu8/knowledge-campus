@@ -21,6 +21,7 @@ export function keepBook(book: KnowledgeBook): Promise<void> {
     if (/^```\w/m.test(text)) jobs.push(import('@/markdown/highlight').then((m) => m.highlight('', 'python')))
     const diagrams = [...text.matchAll(/^```mermaid\s*\n([^]*?)^```/gm)].map((m) => m[1])
     if (diagrams.length) jobs.push(import('@/markdown/diagrams').then((m) => m.prepareMermaid(diagrams)))
+    if (/^```map-figure/m.test(text)) jobs.push(import('@/markdown/MapFigures').then((m) => m.loadAtlas()))
     if (book.visualization) {
       const { pluginId } = book.visualization
       jobs.push(import('@/viz/VisualizationPlayer'), import('@/viz/registry').then(async (m) => (await m.loadPlugin(pluginId))?.panel?.()))

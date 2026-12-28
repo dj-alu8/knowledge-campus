@@ -49,6 +49,11 @@ schemaVersion: 1
 
 格陵蘭與剛果民主共和國的實際面積差不多。但在常見的麥卡托地圖上，格陵蘭看起來大了十幾倍。地圖沒有算錯，它只是選擇保住角度，放棄了面積。
 
+```map-figure
+size mercator GRL COD | 麥卡托地圖上的大小
+size true GRL COD | 實際大小
+```
+
 ## 解決什麼問題？
 
 投影不能消除變形，只能決定**變形放在哪裡**：
@@ -111,6 +116,13 @@ schemaVersion: 1
 - **仍是圓形，但大小不一**：等角投影。
 - **面積都一樣，但有的被壓扁**：等積投影。
 - **大小與形狀都有一點改變**：折衷投影。
+
+```map-figure
+mercator | 麥卡托：圓形不變，越往兩極越大
+gall-peters | 高爾-彼得斯：面積相同，形狀被拉長或壓扁
+miller | Miller（本站使用）：都變一點，高緯度仍偏大
+natural-earth | Natural Earth：經線彎曲，四角收圓
+```
 
 # 運作原理 {#how-it-works level=3}
 

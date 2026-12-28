@@ -39,7 +39,7 @@ interface BaseFile {
 }
 
 export const historyUrl = (file: string) => `${import.meta.env.BASE_URL}history/${file}`
-const nameOf = (x: { z: string; e: string }) => (language === 'en' ? x.e : x.z || x.e)
+export const nameOf = (x: { z: string; e: string }) => (language === 'en' ? x.e : x.z || x.e)
 
 let base: Promise<BaseMap> | null = null
 export function loadBaseMap(): Promise<BaseMap> {
@@ -50,10 +50,14 @@ export function loadBaseMap(): Promise<BaseMap> {
   return base
 }
 
-async function build(): Promise<BaseMap> {
+export async function fetchBase(): Promise<BaseFile> {
   const res = await fetch(historyUrl('base.json'))
   if (!res.ok) throw new Error(`base.json ${res.status}`)
-  const { topology: t, labels, cities } = (await res.json()) as BaseFile
+  return (await res.json()) as BaseFile
+}
+
+async function build(): Promise<BaseMap> {
+  const { topology: t, labels, cities } = await fetchBase()
   const { countries, lakes, rivers } = t.objects
   const list = feature(t, countries).features.map((f): Country => ({
     id: String(f.id), name: nameOf(f.properties), at: project(f.properties.x, f.properties.y), rank: f.properties.r, shape: makeShape(toPolygons(f.geometry as never)),

@@ -28,6 +28,11 @@ A rule that turns positions on the sphere into positions on a plane is called a 
 
 Greenland and the Democratic Republic of the Congo have about the same real area. On the familiar Mercator map, though, Greenland looks more than ten times larger. The map has not miscalculated. It chose to preserve angles and gave up on area.
 
+```map-figure
+size mercator GRL COD | Size on a Mercator map
+size true GRL COD | Real size
+```
+
 ## What problem does it solve?
 
 A projection cannot remove distortion. It can only decide **where the distortion goes**:
@@ -90,6 +95,13 @@ Draw many small circles of equal size on the Earth and see what the projection t
 - **Still circles, but of different sizes**: a conformal projection.
 - **All the same area, but some are squashed**: an equal-area projection.
 - **Size and shape both change a little**: a compromise projection.
+
+```map-figure
+mercator | Mercator: still circles, but larger towards the poles
+gall-peters | Gall–Peters: equal areas, but stretched or squashed
+miller | Miller (used on this site): a little of both, still too large at high latitudes
+natural-earth | Natural Earth: curved meridians and rounded corners
+```
 
 # How It Works {#how-it-works level=3}
 
