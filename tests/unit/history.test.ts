@@ -77,7 +77,7 @@ describe('內建歷史資料', () => {
     const events = own.filter((b) => b.type === 'historical-event')
     expect(events.filter((b) => b.references.some((r) => r.verified)).length).toBeGreaterThanOrEqual(100)
     const verified = JSON.parse(readFileSync('content/history/verified.json', 'utf8')) as Record<string, { dates?: boolean; text?: boolean }>
-    for (const b of own) if (!verified[b.id]?.dates && !verified[b.id]?.text) expect(b.references.filter((r) => /wiki/i.test(r.url ?? '')).every((r) => !r.verified), b.id).toBe(true)
+    for (const b of own) if (!verified[b.id]?.dates && !verified[b.id]?.text) expect(b.references.filter((r) => /wikidata\.org|wikipedia\.org/.test(r.url ?? '')).every((r) => !r.verified), b.id).toBe(true)
   })
   it('每個地點都有各時期沿革，且落在存在期間內', () => {
     for (const e of index.entities.filter((x) => x.type === 'historical-place')) {

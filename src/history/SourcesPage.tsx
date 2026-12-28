@@ -33,7 +33,8 @@ export default function SourcesPage() {
   useTitle(tr('歷史資料來源', 'History data sources'))
   const { published } = useStore()
   const books = published.filter((b) => isHistory(b.type) && b.origin === 'builtin')
-  const checked = books.filter((b) => b.references.some((r) => r.verified)).length
+  // 只看 Wikidata 與維基百科；引用的史料與研究已查證，不代表年代核對過
+  const checked = books.filter((b) => b.references.some((r) => r.verified && /wikidata\.org|wikipedia\.org/.test(r.url ?? ''))).length
   return (
     <>
       <TopBar crumbs={[{ label: tr('校園', 'Campus'), to: '/' }, { label: tr('世界歷史博物館', 'World History Museum'), to: '/museum' }, { label: tr('資料來源', 'Sources') }]} />
