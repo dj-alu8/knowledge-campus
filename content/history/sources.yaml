@@ -109,6 +109,18 @@
 - { id: ford-tulane, title: Address at a Tulane University Convocation, authors: [Gerald R. Ford], year: 1975, source: The American Presidency Project, url: "https://www.presidency.ucsb.edu/documents/address-tulane-university-convocation", read: text }
 - { id: sa-constitution-1993, title: "Constitution of the Republic of South Africa, Act 200 of 1993", source: Department of Justice, url: "https://www.justice.gov.za/trc/legal/sacon93.htm", read: text }
 - { id: hrw-1995-sa, title: "Human Rights Watch World Report 1995: South Africa", year: 1995, source: Human Rights Watch, url: "https://www.hrw.org/reports/1995/WR95/AFRICA-09.htm", read: text }
+- { id: thucydides, title: The History of the Peloponnesian War, authors: [Thucydides, Richard Crawley (translator)], source: Project Gutenberg, url: "https://www.gutenberg.org/ebooks/7142", read: text }
+- { id: herodotus-8, title: "The History of Herodotus, volume 2", authors: [Herodotus, G. C. Macaulay (translator)], source: Project Gutenberg, url: "https://www.gutenberg.org/ebooks/2456", read: text }
+- { id: polybius-3, title: "The Histories, Book 3", authors: [Polybius], source: "LacusCurtius, University of Chicago", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/3*.html", read: text }
+- { id: polybius-15, title: "The Histories, Book 15", authors: [Polybius], source: "LacusCurtius, University of Chicago", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/15*.html", read: text }
+- { id: valesianus-2, title: "Excerpta Valesiana, part 2: The History of King Theodoric", source: "LacusCurtius, University of Chicago", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Excerpta_Valesiana/2*.html", read: text }
+- { id: jiutangshu-9, title: "舊唐書．卷九．玄宗下", authors: [劉昫等], source: 維基文庫, url: "https://zh.wikisource.org/wiki/舊唐書/卷9", read: text }
+- { id: jiutangshu-11, title: "舊唐書．卷十一．代宗", authors: [劉昫等], source: 維基文庫, url: "https://zh.wikisource.org/wiki/舊唐書/卷11", read: text }
+- { id: jiutangshu-200, title: "舊唐書．卷二百上．安祿山", authors: [劉昫等], source: 維基文庫, url: "https://zh.wikisource.org/wiki/舊唐書/卷200上", read: text }
+- { id: urban-clermont, title: "Urban II: Speech at Council of Clermont, 1095, Six Versions", source: "Internet Medieval Sourcebook, Fordham University", url: "https://sourcebooks.fordham.edu/source/urban2-5vers.asp", read: text }
+- { id: mainz-1096, title: "The Crusaders in Mainz, May 27, 1096", authors: [Solomon bar Samson], source: "Internet Medieval Sourcebook, Fordham University", url: "https://sourcebooks.fordham.edu/source/1096jews-mainz.asp", read: text }
+- { id: fulcher-1099, title: "The Capture of Jerusalem, 1099", authors: [Fulcher of Chartres], source: "Internet Medieval Sourcebook, Fordham University", url: "https://sourcebooks.fordham.edu/source/fulcher-cde.asp", read: text }
+- { id: songshi-23, title: "宋史．卷二十三．欽宗", authors: [脫脫等], source: 維基文庫, url: "https://zh.wikisource.org/wiki/宋史/卷023", read: text }
 
 # —— 學術研究 ——
 - { id: barmash-2020, title: "The Laws of Hammurabi: At the Confluence of Royal and Scribal Traditions", authors: [Pamela Barmash], year: 2020, source: Oxford University Press, url: "https://doi.org/10.1093/oso/9780197525401.001.0001", read: abstract }
@@ -191,3 +203,17 @@
 - { id: demmer-2021, title: After Saigon's Fall, authors: [Amanda C. Demmer], year: 2021, source: Cambridge University Press, url: "https://doi.org/10.1017/9781108770354", read: abstract }
 - { id: minnaar-1994, title: Political Violence in South Africa, authors: [Anthony Minnaar], year: 1994, source: Journal of Theoretical Politics 6(3), url: "https://doi.org/10.1177/0951692894006003008", read: abstract }
 - { id: barclay-2017, title: "Outcasts of Empire: Japan’s Rule on Taiwan’s “Savage Border,” 1874–1945", authors: [Paul D. Barclay], year: 2017, source: University of California Press, url: "https://doi.org/10.1525/luminos.41", read: abstract }
+- { id: zerefos-2020, title: "The Role of Weather during the Greek–Persian “Naval Battle of Salamis” in 480 B.C.", authors: [Christos Zerefos, Stavros Solomos, Dimitris Melas, John Kapsomenakis, Christos Repapis], year: 2020, source: Atmosphere, url: "https://doi.org/10.3390/atmos11080838", read: abstract }
+- { id: robinson-2017, title: Thucydides on the Causes and Outbreak of the Peloponnesian War, authors: [Eric Robinson], year: 2017, source: The Oxford Handbook of Thucydides, url: "https://doi.org/10.1093/oxfordhb/9780199340385.013.23", read: abstract }
+- { id: millender-2017, title: Sparta and the Crisis of the Peloponnesian League in Thucydides’ History, authors: [Ellen Millender], year: 2017, source: The Oxford Handbook of Thucydides, url: "https://doi.org/10.1093/oxfordhb/9780199340385.013.21", read: abstract }
+- { id: lander-2021, title: "The Power in the West: A History of the State of Qin", authors: [Brian Lander], year: 2021, source: "The King's Harvest, Yale University Press", url: "https://doi.org/10.12987/yale/9780300255089.003.0005", read: abstract }
+- { id: ma-2017, title: "Scribes, Assistants, and the Materiality of Administrative Documents in Qin-Early Han China", authors: [Tsang Wing Ma], year: 2017, source: T’oung Pao, url: "https://doi.org/10.1163/15685322-10345p01", read: abstract }
+- { id: salmon-1960, title: The Strategy of the Second Punic War, authors: [E. T. Salmon], year: 1960, source: Greece and Rome, url: "https://doi.org/10.1017/s0017383500014571", read: abstract }
+- { id: fronda-2010, title: "Between Rome and Carthage: Southern Italy during the Second Punic War", authors: [Michael P. Fronda], year: 2010, source: Cambridge University Press, url: "https://doi.org/10.1017/cbo9780511750830", read: abstract }
+- { id: north-2008, title: Caesar at the Lupercalia, authors: [J. A. North], year: 2008, source: Journal of Roman Studies, url: "https://doi.org/10.3815/007543508786239210", read: abstract }
+- { id: dopico-2026, title: "Early Imperial Conspiracy Narratives about M. Brutus: Nicolaus of Damascus to Josephus", authors: [Juan Dopico], year: 2026, source: Mnemosyne, url: "https://doi.org/10.1163/1568525x-bja10360", read: abstract }
+- { id: watts-2021, title: "Justinian, Roman Progress, and the Death of the Western Roman Empire", authors: [Edward J. Watts], year: 2021, source: "The Eternal Decline and Fall of Rome, Oxford University Press", url: "https://doi.org/10.1093/oso/9780190076719.003.0011", read: abstract }
+- { id: drompp-2017, title: "The Uyghur Empire (744–840)", authors: [Michael R. Drompp], year: 2017, source: Oxford Research Encyclopedia of Asian History, url: "https://doi.org/10.1093/acrefore/9780190277727.013.53", read: abstract }
+- { id: riley-smith-1984, title: The First Crusade and the Persecution of the Jews, authors: [Jonathan Riley-Smith], year: 1984, source: Studies in Church History, url: "https://doi.org/10.1017/s0424208400007531", read: abstract }
+- { id: shepkaru-2012, title: The Preaching of the First Crusade and the Persecutions of the Jews, authors: [Shmuel Shepkaru], year: 2012, source: Medieval Encounters, url: "https://doi.org/10.1163/157006712x634576", read: abstract }
+- { id: wyatt-2024, title: "States Follow Their Sovereigns: Sign and Symbol in Song Huizong’s Migration into Jurchen Captivity", authors: [Don J. Wyatt], year: 2024, source: China and Asia, url: "https://doi.org/10.1163/2589465x-05020003", read: abstract }

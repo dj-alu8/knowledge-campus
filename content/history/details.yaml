@@ -5,152 +5,210 @@
 # 沒有 src 的條目：由編者依通行敘述整理，尚未對照原始文獻；書末參考資料的「已查證」只涵蓋條目與年代。
 
 - id: code-of-hammurabi
-  b: 漢摩拉比統治巴比倫四十多年，後期統一了美索不達米亞南部與中部。被征服的城邦各有慣例，國王需要展示自己是維護正義的統治者。
-  B: Hammurabi ruled Babylon for over forty years and in his later reign united southern and central Mesopotamia. The conquered cities had their own customs, and the king needed to present himself as a guardian of justice.
+  src: [hammurabi-laws, barmash-2020]
+  b: 漢摩拉比統治巴比倫四十多年，後期統一了美索不達米亞南部與中部。被征服的城邦各有慣例，國王需要展示自己是維護正義的統治者。石碑的序言說，神召喚他「使強者不得傷害弱者」。
+  B: Hammurabi ruled Babylon for over forty years and in his later reign united southern and central Mesopotamia. The conquered cities had their own customs, and the king needed to present himself as a guardian of justice. The prologue on the stele says the gods called him so that “the strong should not harm the weak”.
   h: |-
-    - 石碑頂端刻著國王站在太陽神沙瑪什面前，表示他的權威來自掌管正義的神。
-    - 條文多以「如果某人……則……」書寫，涵蓋買賣、租借、婚姻、繼承與傷害。
-    - 刑罰依當事人的身分而不同，自由人、平民與奴隸並不平等。
-    - 石碑後來被埃蘭人當作戰利品帶到蘇薩，1901 年至 1902 年間由法國考古隊發現，現藏羅浮宮。
+    - **石碑**：頂端刻著國王站在太陽神沙瑪什面前，表示他的權威來自掌管正義的神。
+    - **條文**：多以「如果某人……則……」書寫，涵蓋買賣、租借、債務、婚姻、繼承、傷害與醫療。
+    - **身分不同，刑罰不同**：第 196 條規定弄瞎他人眼睛者，自己的眼睛也要被弄瞎；第 199 條則規定，受害者若是奴隸，只需賠償其價值的一半。
+    - **結語**：國王請受委屈的人到石碑前讀銘文，從中了解自己的案子，並為他祝福。
+    - **流傳**：石碑後來被埃蘭人當作戰利品帶到蘇薩，1901 年至 1902 年間由法國考古隊發現，現藏羅浮宮。
   H: |-
-    - The top of the stele shows the king before the sun god Shamash, so his authority comes from the god of justice.
-    - Most provisions read “if a person … then …” and cover trade, leases, marriage, inheritance and injury.
-    - Penalties depend on status. Free persons, commoners and slaves were not treated equally.
-    - Elamites later carried the stele to Susa as booty. A French expedition found it in 1901–1902 and it is now in the Louvre.
+    - **The stele**: the top shows the king before the sun god Shamash, so his authority comes from the god of justice.
+    - **The provisions**: most read “if a person … then …” and cover trade, leases, debt, marriage, inheritance, injury and medical treatment.
+    - **Status decides the penalty**: under provision 196, a man who puts out another man's eye loses his own. Under 199, if the victim is a slave, he pays half the slave's value.
+    - **The epilogue**: the king invites anyone wronged to come before the stele, read the inscription, understand his own case and bless the king.
+    - **Afterlife**: Elamites later carried the stele to Susa as booty. A French expedition found it in 1901–1902 and it is now in the Louvre.
+  r: 這些條文在漢摩拉比死後很久仍被抄寫，成為學習書寫與法律思考的範本。二十世紀初重新發現後，它常被拿來與《希伯來聖經》的律法比較，也成為古代法律最有名的代表。它不是最早的法典，烏爾納姆等更早的統治者已有類似的條文集。
+  R: The provisions were copied long after Hammurabi's death as models for learning to write and to reason about law. Since their rediscovery they have often been compared with the laws of the Hebrew Bible and have become the best-known example of ancient law. They were not the first such collection. Earlier rulers such as Ur-Nammu had left similar ones.
+  v: 它是否真的當作法律施行，一直有爭論。Barmash 指出，在實際案件中尋找引用它的證據，只能得到一些線索，沒有定論。她認為不必把法律限定為一套照章適用的規則，這些條文的權威來自書吏的訓練與法律思考，藉由比較相近的案例推敲何謂公正，同時也是一篇頌揚國王的王室銘文。
+  V: Whether it was ever applied as law has long been debated. Barmash notes that the search for its use in actual cases has produced hints but no definitive evidence. In her view law need not mean a set of rules to be applied. The authority of the text came from the training and legal thinking of scribes, who weighed one variation of a case against another, and it is at the same time a royal inscription in praise of the king.
 
 - id: battle-of-salamis
-  b: 波斯王薛西斯一世率大軍入侵希臘。溫泉關失守後，波斯軍進入雅典城，雅典人已先撤到薩拉米斯島等地。
-  B: Xerxes I of Persia invaded Greece with a large army. After Thermopylae fell the Persians entered Athens, whose people had already withdrawn to Salamis and elsewhere.
+  src: [herodotus-8, zerefos-2020]
+  b: 波斯王薛西斯一世率大軍入侵希臘。溫泉關失守後，波斯軍進入雅典城，雅典人已先撤到薩拉米斯島等地。希臘聯軍內部意見分歧，伯羅奔尼撒各邦想退守地峽，雅典、埃伊納與麥加拉則主張留在薩拉米斯作戰。
+  B: Xerxes I of Persia invaded Greece with a large army. After Thermopylae fell the Persians entered Athens, whose people had already withdrawn to Salamis and elsewhere. The Greek allies were divided. The Peloponnesians wanted to fall back to defend the Isthmus, while Athens, Aegina and Megara wanted to stay and fight at Salamis.
   h: |-
-    - 雅典將領地米斯托克利主張在狹窄水道迎戰，讓波斯艦隊的數量優勢難以發揮。
-    - 依希羅多德記載，他派人誘使波斯人相信希臘人即將逃走，波斯艦隊因而駛入海峽。
-    - 希臘三列槳戰船在擁擠的水域衝撞敵艦，波斯艦隊損失慘重。
-    - 薛西斯率部分軍隊返回亞洲，留下的部隊隔年在普拉提亞戰敗。
+    - **密使**：依希羅多德記載，雅典將領地米斯托克利眼看意見不被採納，便派家僕西金諾斯告訴波斯人，希臘人即將逃走。
+    - **包圍**：波斯艦隊連夜移動，堵住海峽出口，希臘人反而無法撤離，只能一戰。
+    - **海戰**：狹窄水道讓波斯的數量優勢難以發揮。前方的船隻掉頭逃走時，與後方想向前表現的船隻相撞，損失因此更重。
+    - **傷亡**：薛西斯的兄弟阿里亞比格涅斯戰死。希羅多德說，希臘人多會游泳，能游到薩拉米斯島，許多波斯方的士兵則溺死。
+    - **之後**：薛西斯率部分軍隊返回亞洲，留下的部隊隔年在普拉提亞戰敗。
   H: |-
-    - The Athenian commander Themistocles argued for fighting in the narrows, where Persian numbers would count for less.
-    - Herodotus says he sent a messenger to convince the Persians that the Greeks were about to flee, and their fleet moved into the strait.
-    - Greek triremes rammed enemy ships in the crowded water, and the Persian fleet suffered heavy losses.
-    - Xerxes returned to Asia with part of his army. The force he left behind was defeated at Plataea the next year.
+    - **A secret message**: Herodotus says that the Athenian commander Themistocles, about to be outvoted, sent his servant Sicinnus to tell the Persians that the Greeks were planning to flee.
+    - **The trap**: the Persian fleet moved by night to close the exits of the strait. The Greeks could no longer leave and had to fight.
+    - **The battle**: in the narrows Persian numbers counted for less. When the leading ships turned to flee they ran into those behind, which were pressing forward to be seen in action, and losses mounted.
+    - **The dead**: Xerxes' brother Ariabignes was killed. Herodotus says most Greeks could swim and reached Salamis, while many on the Persian side drowned.
+    - **Afterwards**: Xerxes returned to Asia with part of his army. The force he left behind was defeated at Plataea the next year.
   r: 波斯未能征服希臘本土，雅典憑藉海軍成為提洛同盟的領導者，也埋下日後與斯巴達衝突的原因。
   R: Persia failed to conquer mainland Greece. Athens, strong at sea, came to lead the Delian League, which later fed its conflict with Sparta.
+  v: 主要記載來自數十年後寫作的希羅多德，波斯方面沒有留下戰役的敘述，雙方艦隊的數量與密使故事的細節都難以確認。Zerefos 等人以現代觀測與氣象模擬研究海峽的風，認為清晨的西北風與上午十點後轉強的南來海風，先有利於希臘人，後來又使波斯艦隊難以退往外海，並推測地米斯托克利了解這個規律。這項研究以今日的氣候推想古代，不能證明當天的天氣。
+  V: Our main account is by Herodotus, who wrote decades later. No Persian narrative survives, and neither the size of the fleets nor the details of the secret message can be confirmed. Using modern observations and simulations of winds in the strait, Zerefos and colleagues argue that a north-westerly in the early morning and a southern sea breeze after about ten o'clock first helped the Greeks and later kept the Persians from escaping to open water, and that Themistocles knew the pattern. The study reasons from today's climate and cannot prove what the weather was on the day.
 
 - id: peloponnesian-war
-  b: 波斯戰爭後，雅典把提洛同盟逐漸變成自己的帝國，斯巴達與其盟邦感到威脅。
-  B: After the Persian Wars, Athens gradually turned the Delian League into an empire of its own, and Sparta and its allies felt threatened.
+  src: [thucydides, robinson-2017, millender-2017]
+  b: 波斯戰爭後，雅典把提洛同盟逐漸變成自己的帝國，斯巴達與其盟邦感到威脅。雙方曾訂立三十年和約，卻因科林斯等盟邦的糾紛而破裂。
+  B: After the Persian Wars, Athens gradually turned the Delian League into an empire of its own, and Sparta and its allies felt threatened. The two sides had sworn a thirty years' truce, which broke down over disputes involving Corinth and other allies.
   h: |-
-    - 前 431 年開戰。伯里克利讓居民退入城牆，避免與斯巴達陸戰；隔年城內爆發瘟疫，他本人也在前 429 年病逝。
-    - 前 421 年雙方訂立《尼西亞斯和約》，但和平並不穩固。
-    - 前 415 年雅典遠征西西里，兩年後全軍覆沒。
-    - 斯巴達取得波斯資助建立艦隊，前 405 年在羊河擊敗雅典海軍，雅典隔年投降。
+    - **開戰**：前 431 年戰爭開始。伯里克利讓鄉間居民退入城牆，避免與斯巴達陸戰。
+    - **瘟疫**：隔年疫病在擁擠的城內爆發。修昔底德描述，從鄉間湧入的人擠在悶熱的棚屋裡，死者層層相疊，葬禮的習俗也無法維持。伯里克利在前 429 年病逝。
+    - **不穩的和平**：前 421 年訂立《尼西亞斯和約》，但衝突未停。前 416 年雅典要求中立的米洛斯屈服，修昔底德讓雅典使者說出「強者做他們能做的，弱者承受他們必須承受的」。
+    - **西西里遠征**：前 415 年雅典遠征敘拉古，兩年後全軍覆沒，被俘的至少七千人關在採石場。
+    - **結束**：斯巴達取得波斯資助建立艦隊，前 405 年在羊河擊敗雅典海軍，雅典隔年投降。
   H: |-
-    - War began in 431 BCE. Pericles kept the population behind the walls and avoided land battle. Plague broke out the next year, and he died of it in 429 BCE.
-    - The Peace of Nicias was agreed in 421 BCE but did not hold.
-    - Athens sent an expedition to Sicily in 415 BCE. Two years later it was destroyed.
-    - With Persian money Sparta built a fleet and defeated the Athenian navy at Aegospotami in 405 BCE. Athens surrendered the next year.
+    - **Outbreak**: war began in 431 BCE. Pericles brought the country people behind the walls and avoided land battle with Sparta.
+    - **Plague**: disease broke out the next year in the crowded city. Thucydides describes newcomers from the country packed into stifling cabins, the dying lying one upon another, and burial customs breaking down. Pericles died in 429 BCE.
+    - **An unstable peace**: the Peace of Nicias was agreed in 421 BCE, but conflict went on. In 416 BCE Athens demanded the submission of neutral Melos. Thucydides has its envoys say that “the strong do what they can and the weak suffer what they must”.
+    - **Sicily**: an expedition against Syracuse sailed in 415 BCE and was destroyed two years later. At least seven thousand prisoners were held in the quarries.
+    - **The end**: with Persian money Sparta built a fleet and defeated the Athenian navy at Aegospotami in 405 BCE. Athens surrendered the next year.
+  r: 雅典失去帝國、艦隊與長牆，一度由斯巴達扶植的三十人政權統治。斯巴達成為希臘的霸主，但地位並不穩固，前四世紀各城邦繼續爭戰，後來由馬其頓取得優勢。
+  R: Athens lost its empire, its fleet and its Long Walls, and was ruled for a time by the Thirty, a regime backed by Sparta. Sparta now dominated Greece, but not securely. The cities went on fighting in the fourth century BCE until Macedon gained the upper hand.
+  v: 修昔底德區分公開的理由與真正的原因，認為雅典壯大引起斯巴達的恐懼，使戰爭無法避免。許多現代學者不同意，常從他自己的敘述中找出雅典或斯巴達應負主要責任的證據；Robinson 檢視後認為，修昔底德的解釋仍比其他說法更有說服力。Millender 則注意斯巴達一方，指出它的戰略缺乏彈性，盟邦日益不滿，戰爭也動搖了它的霸主地位。修昔底德本人是雅典將領，書中的演說是他重新撰寫的，不是逐字紀錄。
+  V: Thucydides separates the stated grievances from the real cause, the growth of Athens and the alarm it inspired in Sparta, which made war inevitable. Many modern scholars disagree and often use his own narrative to lay the main blame on Athens or on Sparta. Reviewing them, Robinson finds his explanation still more convincing than the alternatives. Millender looks at the Spartan side, where an inflexible strategy and growing discontent among allies weakened its leadership. Thucydides was himself an Athenian general, and the speeches in his work are his own compositions, not transcripts.
 
 - id: qin-unification
-  b: 戰國後期七雄並立。秦國自商鞅變法後以軍功授爵、強化戶籍與農業，國力逐漸超過東方六國。
-  B: Seven major states competed in the late Warring States period. Since Shang Yang’s reforms, Qin had rewarded military merit and tightened registration and farming, and it outgrew its six eastern rivals.
+  src: [shiji-6, lander-2021, ma-2017]
+  b: 戰國後期七雄並立，戰爭愈來愈長、花費愈來愈大，各國都需要新的財源與兵源。秦國自商鞅變法後以軍功授爵，平民也能取得爵位，並強化戶籍與農業，國力逐漸超過東方六國。
+  B: Seven major states competed in the late Warring States period. Wars grew longer and more expensive, and every state needed new sources of revenue and soldiers. Since Shang Yang's reforms Qin had awarded ranks for military service, open to commoners, and tightened registration and farming, and it outgrew its six eastern rivals.
   h: |-
-    - 前 230 年滅韓，前 228 年攻占趙都邯鄲。
-    - 前 227 年燕國太子丹派荊軻行刺秦王政，未能成功。
-    - 前 225 年滅魏；前 223 年王翦率大軍滅楚。
-    - 前 222 年滅燕與趙的殘餘勢力，前 221 年齊國投降，秦王政改稱始皇帝。
+    - **韓與趙**：前 230 年滅韓，前 228 年攻占趙都邯鄲。
+    - **荊軻**：前 227 年燕國太子丹派荊軻行刺秦王政，失敗後秦軍隨即攻燕。
+    - **魏與楚**：前 225 年滅魏；前 223 年王翦率大軍滅楚。
+    - **燕與齊**：前 222 年滅燕與趙的殘餘勢力，前 221 年王賁自燕地南下，俘虜齊王建。
+    - **稱帝**：秦王政改稱始皇帝。《史記》記載，他分天下為三十六郡，收繳兵器鑄成十二座金人，統一度量衡、車軌與文字，並把各地豪富遷到咸陽。
   H: |-
-    - Qin conquered Han in 230 BCE and took Handan, the capital of Zhao, in 228 BCE.
-    - In 227 BCE Prince Dan of Yan sent Jing Ke to assassinate the king of Qin, without success.
-    - Wei fell in 225 BCE, and Wang Jian’s large army conquered Chu in 223 BCE.
-    - Yan and the remnants of Zhao fell in 222 BCE. Qi surrendered in 221 BCE, and the king took the title First Emperor.
+    - **Han and Zhao**: Qin conquered Han in 230 BCE and took Handan, the capital of Zhao, in 228 BCE.
+    - **Jing Ke**: in 227 BCE Prince Dan of Yan sent him to assassinate the king of Qin. He failed, and Qin attacked Yan at once.
+    - **Wei and Chu**: Wei fell in 225 BCE, and Wang Jian's large army conquered Chu in 223 BCE.
+    - **Yan and Qi**: Yan and the remnants of Zhao fell in 222 BCE. In 221 BCE Wang Ben marched south from Yan and captured King Jian of Qi.
+    - **First Emperor**: the king took this new title. The *Records of the Grand Historian* says he divided the realm into thirty-six commanderies, melted down weapons into twelve bronze figures, standardized measures, axle widths and writing, and moved rich families to Xianyang.
+  r: 秦朝只維持十五年，但皇帝稱號、郡縣制度與統一的文字為後來的王朝沿用。沉重的勞役與刑罰引起反抗，前 209 年陳勝、吳廣起事，各地舊勢力隨之復起。
+  R: The Qin dynasty lasted only fifteen years, but later dynasties kept the title of emperor, the system of commanderies and counties and the unified script. Heavy labour service and punishments provoked resistance. Chen Sheng and Wu Guang rose in 209 BCE, and the old powers revived across the country.
+  v: 我們對統一過程的了解主要來自《史記》，它寫於一百多年後的漢朝，漢人對秦也多有批評。Lander 從更長的時間看，認為秦的興起橫跨六百年，由牧馬的小邦到占有關中，再經由變法強化國家，統一不只是始皇一人的功業。近幾十年出土的里耶、睡虎地等簡牘，讓學者能直接看到秦的行政；Ma 以這些文書研究史與佐的分工，指出行政需求增加，使書吏不再限於世襲家族。
+  V: We know the course of the conquest mainly from the *Records of the Grand Historian*, written more than a century later under the Han, whose writers were often critical of Qin. Lander takes a longer view. Qin rose over six hundred years, from a small polity breeding horses to the control of the Guanzhong Basin and then to state-strengthening reforms, so unification was not the work of the First Emperor alone. Documents excavated in recent decades at Liye, Shuihudi and elsewhere show Qin administration directly. Ma uses them to study scribes and their assistants and finds that growing administrative needs opened the profession beyond hereditary families.
 
 - id: second-punic-war
+  src: [polybius-3, polybius-15, fronda-2010, salmon-1960]
   b: 第一次布匿戰爭後，迦太基失去西西里，轉而經營伊比利亞半島。漢尼拔攻打與羅馬友好的薩貢托，引發戰爭。
-  B: Having lost Sicily in the First Punic War, Carthage built up its power in Iberia. Hannibal’s attack on Saguntum, a friend of Rome, led to war.
+  B: Having lost Sicily in the First Punic War, Carthage built up its power in Iberia. Hannibal's attack on Saguntum, a friend of Rome, led to war.
   h: |-
-    - 前 218 年漢尼拔率軍連同戰象翻越阿爾卑斯山，進入義大利北部。
-    - 前 216 年在坎尼以包圍戰術重創羅馬軍，但未能迫使羅馬投降。
-    - 羅馬改採避免決戰的策略，並攻擊迦太基在伊比利亞的據點。
-    - 西庇阿登陸北非，漢尼拔被召回，前 202 年在扎馬戰敗；隔年雙方議和。
+    - **翻越阿爾卑斯山**：前 218 年漢尼拔率軍連同戰象進入義大利北部。波利比烏斯引用漢尼拔自己留下的銘文，說抵達時只剩步兵兩萬、騎兵不到六千。
+    - **坎尼**：前 216 年他以包圍戰術重創羅馬軍，波利比烏斯記載約七萬名步兵戰死，其他古代作者的數字較低。
+    - **羅馬的應對**：羅馬沒有投降，改採避免決戰的策略，並攻擊迦太基在伊比利亞的據點。
+    - **扎馬**：西庇阿登陸北非，漢尼拔被召回，前 202 年在扎馬戰敗。
+    - **和約**：迦太基交出所有戰象，軍艦只留十艘，五十年內賠償一萬塔蘭特，未經羅馬同意不得開戰。
   H: |-
-    - In 218 BCE Hannibal crossed the Alps with his army and war elephants and entered northern Italy.
-    - In 216 BCE he encircled and crushed a Roman army at Cannae, but Rome did not surrender.
-    - Rome avoided pitched battle and attacked Carthaginian bases in Iberia.
-    - Scipio landed in North Africa. Hannibal was recalled and lost at Zama in 202 BCE, and peace followed the next year.
-  r: 迦太基失去海外領地與大部分艦隊，羅馬成為西地中海的主導力量。
-  R: Carthage lost its overseas possessions and most of its fleet, and Rome became the dominant power in the western Mediterranean.
+    - **Across the Alps**: in 218 BCE Hannibal led his army and war elephants into northern Italy. Polybius cites an inscription left by Hannibal himself, which put his surviving force at 20,000 foot and no more than 6,000 horse.
+    - **Cannae**: in 216 BCE he encircled and crushed a Roman army. Polybius counts about 70,000 infantry killed. Other ancient writers give lower figures.
+    - **The Roman response**: Rome did not surrender. It avoided pitched battle and attacked Carthaginian bases in Iberia.
+    - **Zama**: Scipio landed in North Africa. Hannibal was recalled and lost at Zama in 202 BCE.
+    - **The treaty**: Carthage gave up all its elephants and all but ten warships, agreed to pay ten thousand talents over fifty years, and could not go to war without Roman consent.
+  r: 迦太基失去海外領地與大部分艦隊，羅馬成為西地中海的主導力量，並很快介入希臘世界。不得自行開戰的條款日後也使迦太基難以對付鄰近的努米底亞，成為第三次布匿戰爭的導火線。
+  R: Carthage lost its overseas possessions and most of its fleet. Rome became the dominant power in the western Mediterranean and was soon involved in the Greek world. The ban on making war without consent later left Carthage unable to deal with neighbouring Numidia, which helped bring on the Third Punic War.
+  v: 漢尼拔希望羅馬的盟邦大舉倒戈，坎尼之後卻只成功一部分。Fronda 逐一檢視南義大利各城的處境，認為選擇哪一方取決於各地的政治、外交、軍事與經濟條件，也反映羅馬先前兩百年擴張留下的關係。戰爭責任也有爭論，Salmon 認為迦太基經營西班牙，正是為了日後進攻義大利而準備基地。迦太基自己的記載沒有流傳下來，現存敘述多半來自羅馬一方或親近羅馬的作者。
+  V: Hannibal hoped that Rome's allies would desert in large numbers, but even after Cannae he was only partly successful. Fronda examines the cities of southern Italy one by one and argues that each choice depended on local political, diplomatic, military and economic conditions and on relations formed during two centuries of Roman expansion. Responsibility for the war is also debated. Salmon held that Carthage went to Spain precisely to build a base for a later attack on Italy. No Carthaginian account survives, and most of what we have comes from the Roman side or from authors close to it.
 
 - id: assassination-of-caesar
-  b: 凱撒在內戰中擊敗龐培一派後集大權於一身，前 44 年初被任命為終身獨裁官，部分元老擔心共和制度將被取代。
-  B: After defeating Pompey’s side in civil war, Caesar held overwhelming power. Early in 44 BCE he was made dictator for life, and some senators feared the end of the Republic.
+  src: [suetonius-julius, north-2008, dopico-2026]
+  b: 凱撒在內戰中擊敗龐培一派後集大權於一身，前 44 年初被任命為終身獨裁官，部分元老擔心共和制度將被取代。同年二月的牧神節上，安東尼向他獻上王冠，他當眾拒絕，但稱王的傳言沒有平息。
+  B: After defeating Pompey's side in civil war, Caesar held overwhelming power. Early in 44 BCE he was made dictator for life, and some senators feared the end of the Republic. At the Lupercalia in February Antony offered him a diadem. He refused it in public, but rumours that he meant to be king went on.
   h: |-
-    - 以布魯圖斯與卡西烏斯為首的數十名元老參與密謀。
-    - 三月十五日，凱撒在龐培劇院附屬的議事廳遇刺。
-    - 羅馬民眾並未支持刺殺者，他們很快離開羅馬。
-    - 安東尼、屋大維與雷必達結成後三頭同盟，前 42 年在腓立比擊敗刺殺者的軍隊。
+    - **密謀**：蘇維托尼烏斯說有六十多人參與，由卡西烏斯、馬可斯·布魯圖斯與德基穆斯·布魯圖斯領導。
+    - **三月十五日**：元老院在龐培劇院附屬的議事廳開會，凱撒在會場遇刺，身中二十三刀。
+    - **「還有你，孩子？」**：蘇維托尼烏斯記載，凱撒只在第一刀時呻吟一聲，沒有說話；他另外提到，有人說凱撒用希臘語對布魯圖斯說了這句話。「布魯圖斯，還有你嗎」是莎士比亞劇中的臺詞。
+    - **刺殺之後**：羅馬民眾並未支持刺殺者，他們很快離開羅馬。
+    - **後三頭同盟**：安東尼、屋大維與雷必達結盟，前 42 年在腓立比擊敗刺殺者的軍隊。
   H: |-
-    - Several dozen senators led by Brutus and Cassius joined the plot.
-    - Caesar was killed on 15 March in a hall attached to Pompey’s Theatre, where the Senate was meeting.
-    - The Roman public did not rally to the assassins, who soon left the city.
-    - Antony, Octavian and Lepidus formed the Second Triumvirate and defeated the assassins’ army at Philippi in 42 BCE.
+    - **The plot**: Suetonius says more than sixty men joined, led by Cassius, Marcus Brutus and Decimus Brutus.
+    - **15 March**: the Senate met in a hall attached to Pompey's Theatre. Caesar was attacked there and stabbed twenty-three times.
+    - **“You too, my child?”**: Suetonius reports that Caesar only groaned at the first blow and said nothing. He adds that some writers had him say these words to Brutus in Greek. “Et tu, Brute” is a line from Shakespeare.
+    - **After the murder**: the Roman public did not rally to the assassins, who soon left the city.
+    - **The Second Triumvirate**: Antony, Octavian and Lepidus joined forces and defeated the assassins' army at Philippi in 42 BCE.
+  r: 刺殺沒有恢復共和，反而引發新的內戰。凱撒的養子屋大維最後擊敗安東尼，在前 27 年成為奧古斯都，建立由一人主導的元首制。
+  R: The murder did not restore the Republic but set off new civil wars. Caesar's adopted son Octavian finally defeated Antony and in 27 BCE became Augustus, at the head of a system dominated by one man.
+  v: 刺殺者自稱解放者，後世對他們的評價一直分歧。Dopico 比較帝國初期的記載，發現布魯圖斯的故事沿用了其他陰謀敘事的常見寫法，並被當成服從皇帝的反面教材，因此不能直接視為事實紀錄。凱撒是否想當國王也沒有定論。North 研究牧神節的性質，指出其中沒有加冕的成分，獻冠若是事先安排，原本的打算應該就是讓凱撒公開拒絕。
+  V: The assassins called themselves liberators, and opinion on them has been divided ever since. Comparing accounts from the early empire, Dopico finds that the story of Brutus borrows stock elements of other conspiracy narratives and served as a lesson in obedience to emperors, so it cannot simply be read as a record of fact. Whether Caesar wanted to be king is also unsettled. North shows that the Lupercalia had no element of coronation, and argues that if the offer of the diadem was arranged, the plan must have been for Caesar to refuse it in public.
 
 - id: fall-of-western-rome
+  src: [valesianus-2, watts-2021]
   b: 四世紀末以後，帝國東西兩半各有皇帝。西部接連失去不列顛、北非等地，稅收與兵源減少，軍隊愈來愈依賴日耳曼將領。
   B: From the end of the fourth century the empire had separate emperors in east and west. The west lost Britain, North Africa and other lands, its revenue and recruits shrank, and its armies relied more and more on Germanic commanders.
   h: |-
-    - 410 年西哥德人劫掠羅馬城；455 年汪達爾人再度劫掠。
-    - 五世紀後半，西部皇帝多由掌握軍權的將領擁立或廢黜。
-    - 476 年奧多亞塞廢黜年少的羅慕路斯·奧古斯都，沒有另立西部皇帝，並承認東部皇帝的名義。
+    - **羅馬遭劫**：410 年西哥德人劫掠羅馬城；455 年汪達爾人再度劫掠。
+    - **將領立帝**：五世紀後半，西部皇帝多由掌握軍權的將領擁立或廢黜。475 年歐瑞斯特逼走皇帝尼波斯，立自己年少的兒子羅慕路斯為帝。
+    - **476 年**：奧多亞塞率軍殺死歐瑞斯特，進入拉溫納廢黜羅慕路斯。一部六世紀的史書說，他憐惜羅慕路斯年幼，饒他一命，給他每年六千枚金幣的收入，送他到坎帕尼亞與親戚同住。
+    - **沒有新皇帝**：奧多亞塞沒有另立西部皇帝，並承認東部皇帝的名義。被趕走的尼波斯在達爾馬提亞仍自稱皇帝，直到 480 年遇害。
   H: |-
-    - Visigoths sacked Rome in 410, and Vandals did so again in 455.
-    - In the later fifth century, western emperors were mostly raised and removed by the generals who controlled the army.
-    - In 476 Odoacer deposed the young Romulus Augustulus, named no western successor, and acknowledged the eastern emperor.
+    - **Rome sacked**: Visigoths sacked the city in 410, and Vandals did so again in 455.
+    - **Generals and emperors**: in the later fifth century, western emperors were mostly raised and removed by those who controlled the army. In 475 Orestes drove out the emperor Nepos and put his own young son Romulus on the throne.
+    - **476**: Odoacer killed Orestes, entered Ravenna and deposed Romulus. A sixth-century chronicle says he pitied the boy's youth, spared his life, gave him an income of six thousand gold pieces and sent him to live with relatives in Campania.
+    - **No successor**: Odoacer named no western emperor and acknowledged the one in the east. The exiled Nepos still claimed the title in Dalmatia until he was murdered in 480.
   r: 義大利由奧多亞塞與其後的東哥德王國統治；以君士坦丁堡為首都的東羅馬帝國則延續到 1453 年。
   R: Italy was ruled by Odoacer and then by the Ostrogothic Kingdom. The eastern empire, with its capital at Constantinople, lasted until 1453.
+  v: 當時的人是否覺得帝國已經滅亡，很有疑問。Watts 指出，奧多亞塞與狄奧多里克都把自己的政權說成西羅馬國家的延續，義大利甚至一度復甦。「西羅馬已經滅亡、需要收復」的說法，出自六世紀的東部作者馬爾切利努斯，後來正好配合查士丁尼西征的理由。現代史家也有不同重點，有的強調經濟與城市生活急遽衰退，有的強調羅馬制度與文化的延續轉型。
+  V: It is doubtful whether people at the time felt that the empire had fallen. Watts points out that Odoacer and Theoderic both presented their regimes as continuations of the western Roman state, and that Italy even recovered for a while. The claim that the west had fallen and needed restoring came from the eastern author Marcellinus Comes in the sixth century, and it suited Justinian's campaigns of reconquest. Modern historians also differ in emphasis. Some stress sharp economic and urban decline, others the continuity and transformation of Roman institutions.
 
 - id: an-lushan-rebellion
-  b: 唐玄宗後期，邊境節度使掌握軍、政、財權。安祿山一人兼領三鎮，與宰相楊國忠互相猜忌。
-  B: Late in Emperor Xuanzong’s reign, frontier governors held military, civil and financial power. An Lushan controlled three commands at once and was at odds with the chancellor Yang Guozhong.
+  src: [jiutangshu-200, jiutangshu-9, jiutangshu-11, drompp-2017]
+  b: 唐玄宗後期，邊境節度使掌握軍、政、財權。安祿山出身營州，父系不詳，母親是突厥人，通曉多種語言，由邊境小將升到一人兼領平盧、范陽、河東三鎮。他與宰相楊國忠互相猜忌，楊國忠多次上奏說他必反。
+  B: Late in Emperor Xuanzong's reign, frontier governors held military, civil and financial power. An Lushan came from Yingzhou, of uncertain paternal descent and a Turkic mother. He spoke several languages and rose from minor officer to governor of Pinglu, Fanyang and Hedong at once. He was at odds with the chancellor Yang Guozhong, who repeatedly warned that he would rebel.
   h: |-
-    - 755 年底安祿山自范陽起兵，不久攻下洛陽，隔年稱帝，國號燕。
-    - 756 年叛軍攻入長安，玄宗逃往四川；途中禁軍譁變，楊國忠與楊貴妃身亡。
-    - 肅宗在靈武即位，757 年在回紇援軍協助下收復兩京。
-    - 安祿山死於其子之手，史思明父子繼續叛亂，至 763 年才平定。
+    - **起兵**：755 年底安祿山以討伐楊國忠為名自范陽起兵。《舊唐書》說天下太平已久，人們不知戰事，禁衛軍多是市井商販，朝廷只得臨時出錢募兵。叛軍不久攻下洛陽，隔年稱帝，國號燕。
+    - **長安失守**：756 年潼關失守，玄宗逃往四川；途中禁軍譁變，楊國忠與楊貴妃身亡。
+    - **收復兩京**：肅宗在靈武即位，757 年在回紇騎兵協助下收復長安與洛陽。
+    - **叛軍內鬥**：安祿山晚年失明、病重，757 年初遭兒子慶緒與親信殺害；慶緒後來又被史思明所殺，史思明再死於兒子朝義之手。
+    - **平定**：763 年史朝義敗死，叛亂結束。
   H: |-
-    - An Lushan rose at Fanyang at the end of 755, soon took Luoyang, and declared himself emperor of Yan the next year.
-    - In 756 the rebels entered Chang’an and Xuanzong fled to Sichuan. On the way his guards mutinied, and Yang Guozhong and Yang Guifei died.
-    - Emperor Suzong took the throne at Lingwu and recovered both capitals in 757 with Uyghur help.
-    - An Lushan was killed by his son. Shi Siming and his son carried on the revolt until it was put down in 763.
-  r: 藩鎮割據延續到唐末，朝廷對河北等地失去直接控制，經濟重心也加速往南方移動。
-  R: Semi-independent military governors persisted to the end of the Tang. The court lost direct control of areas such as Hebei, and the economic centre moved south more quickly.
+    - **Revolt**: at the end of 755 An Lushan rose at Fanyang, claiming to act against Yang Guozhong. The *Old Book of Tang* says that after long peace people knew nothing of war, the palace guards were men from the market stalls, and the court had to pay for hurried recruiting. The rebels soon took Luoyang, and he declared himself emperor of Yan the next year.
+    - **Loss of Chang'an**: the Tong Pass fell in 756 and Xuanzong fled to Sichuan. On the way his guards mutinied, and Yang Guozhong and Yang Guifei died.
+    - **Recovery**: Emperor Suzong took the throne at Lingwu and regained Chang'an and Luoyang in 757 with the help of Uyghur cavalry.
+    - **Rebels divided**: blind and ill, An Lushan was killed early in 757 by his son Qingxu and close attendants. Qingxu was later killed by Shi Siming, who died in turn at the hands of his own son Chaoyi.
+    - **The end**: Shi Chaoyi was defeated and died in 763.
+  r: 藩鎮割據延續到唐末，朝廷對河北等地失去直接控制，經濟重心也加速往南方移動。唐朝改以鹽稅與兩稅法籌措財源。回紇因出兵相助，與唐朝維持密切的政治與經濟往來。
+  R: Semi-independent military governors persisted to the end of the Tang. The court lost direct control of areas such as Hebei, and the economic centre moved south more quickly. The dynasty turned to a salt monopoly and the two-tax system for revenue. The Uyghurs, who had sent troops, kept close political and economic ties with the Tang.
+  v: 常有人說這場戰爭造成三千多萬人死亡，這是把戶口數字直接相減的結果。《舊唐書》記載，754 年有九百六十多萬戶、五千二百多萬人，764 年只剩二百九十多萬戶、一千六百九十多萬人。但戶籍登記的是政府能課稅的人口，戰後許多人逃亡、隱匿，或住在不向朝廷申報的藩鎮，減少的不等於死亡人數。實際死亡人數很多，但無法確知。史書把禍亂歸咎於楊貴妃與楊國忠，也帶有後人的道德評價，節度使制度本身的問題同樣重要。
+  V: It is often said that the war killed more than thirty million people. That figure simply subtracts one census from another. The *Old Book of Tang* records over 9.6 million households and 52 million people in 754, but only 2.9 million households and 16.9 million people in 764. These registers counted people the state could tax. After the war many had fled, gone unregistered or lived under governors who did not report to the court, so the drop is not a death toll. The number of dead was large but cannot be known. The histories blame Yang Guifei and Yang Guozhong, which reflects later moral judgement. The system of frontier governors mattered at least as much.
 
 - id: first-crusade
-  b: 拜占庭皇帝阿歷克塞一世面對塞爾柱突厥人的壓力，向西方求援。教宗烏爾班二世 1095 年在克萊蒙會議呼籲武裝遠征。
-  B: Pressed by the Seljuk Turks, the Byzantine emperor Alexios I asked the West for help. In 1095 Pope Urban II called for an armed expedition at the Council of Clermont.
+  src: [urban-clermont, mainz-1096, fulcher-1099, riley-smith-1984, shepkaru-2012]
+  b: 拜占庭皇帝阿歷克塞一世面對塞爾柱突厥人的壓力，向西方求援。教宗烏爾班二世 1095 年在克萊蒙會議呼籲武裝遠征，並允諾赦免參加者的罪罰。會議的正式紀錄沒有保存下來，現存幾個版本的演說內容差異不小。
+  B: Pressed by the Seljuk Turks, the Byzantine emperor Alexios I asked the West for help. In 1095 Pope Urban II called for an armed expedition at the Council of Clermont and promised those who went remission of sins. The acts of the council are lost, and the surviving versions of his speech differ considerably.
   h: |-
-    - 1096 年，平民組成的隊伍先行出發，在萊茵地區攻擊猶太社群，到小亞細亞後大多被殲滅。
-    - 1097 年，由各地貴族率領的主力圍攻尼西亞，並在多里萊烏姆獲勝。
-    - 1098 年攻下安條克。
-    - 1099 年七月攻陷耶路撒冷，大量穆斯林與猶太居民遭到屠殺。
+    - **攻擊猶太社群**：1096 年春，部分十字軍在萊茵地區攻擊猶太人。希伯來文編年史記載，埃米科伯爵的隊伍在五月攻入美因茲，一天之內有一千一百人遇難，有些人寧可自盡也不受洗。
+    - **平民隊伍**：先行出發的平民到小亞細亞後大多被殲滅。
+    - **主力東進**：1097 年由各地貴族率領的主力圍攻尼西亞，並在多里萊烏姆獲勝；1098 年攻下安條克。
+    - **耶路撒冷**：1099 年 7 月 15 日城破，大量穆斯林與猶太居民遭到屠殺。富爾徹寫道，所羅門聖殿一帶有近一萬人被殺，婦女與兒童也沒有倖免。
   H: |-
-    - In 1096 popular bands left first. They attacked Jewish communities in the Rhineland and were mostly destroyed in Asia Minor.
-    - In 1097 the main armies under various nobles besieged Nicaea and won at Dorylaeum.
-    - Antioch was taken in 1098.
-    - Jerusalem fell in July 1099, and many of its Muslim and Jewish inhabitants were massacred.
-  r: 十字軍在黎凡特建立耶路撒冷王國等政權，其後兩百年間又有多次遠征。
-  R: Crusaders set up the Kingdom of Jerusalem and other states in the Levant, and further expeditions followed over the next two centuries.
+    - **Attacks on Jews**: in spring 1096 some crusaders attacked Jewish communities in the Rhineland. A Hebrew chronicle says that when Count Emicho's band broke into Mainz in May, eleven hundred people died in one day, some taking their own lives rather than accept baptism.
+    - **The popular bands**: these left first and were mostly destroyed in Asia Minor.
+    - **The main armies**: led by various nobles, they besieged Nicaea and won at Dorylaeum in 1097, and took Antioch in 1098.
+    - **Jerusalem**: the city fell on 15 July 1099 and many of its Muslim and Jewish inhabitants were massacred. Fulcher of Chartres wrote that almost ten thousand were killed around the Temple of Solomon and that neither women nor children were spared.
+  r: 十字軍在黎凡特建立耶路撒冷王國等政權，其後兩百年間又有多次遠征。萊茵地區的殉難者在猶太社群的哀歌中長久受到紀念。
+  R: Crusaders set up the Kingdom of Jerusalem and other states in the Levant, and further expeditions followed over the next two centuries. The martyrs of the Rhineland were long remembered in Jewish laments.
+  v: 為什麼以耶路撒冷為目標的遠征先攻擊歐洲的猶太人，中世紀與現代作者提出過多種解釋。Riley-Smith 整理事件經過，稱之為西歐史上第一次集體迫害。Shepkaru 不排除其他原因，但認為號召中對穆斯林暴行的渲染激起報復情緒，參加者無法立刻對付遠方的敵人，便轉向身邊的猶太人。耶路撒冷的死亡人數也難以確定，富爾徹的數字和「血沒腳踝」的描寫不能當作統計，一般認為他當時人在埃德薩，並未親見。
+  V: Medieval and modern writers have offered many explanations of why an expedition bound for Jerusalem first attacked Jews in Europe. Riley-Smith, tracing the events, calls them the first pogrom in western European history. Shepkaru does not rule out other causes but argues that graphic accounts of Muslim atrocities roused a wish for revenge that could not be satisfied against a distant enemy and was turned on Jews close at hand. The number killed in Jerusalem is also uncertain. Fulcher's figure and his image of blood up to the ankles are not statistics, and he is generally thought to have been in Edessa at the time, not an eyewitness.
 
 - id: jingkang-incident
+  src: [songshi-23, wyatt-2024]
   b: 北宋與新興的金朝結盟攻遼。遼亡後，金人看出宋軍虛弱，又因燕京等地的歸屬與盟約爭執，轉而攻宋。
   B: Northern Song allied with the rising Jin against the Liao. Once Liao fell, the Jin had seen how weak the Song army was, and disputes over Yanjing and the treaty terms turned them against the Song.
   h: |-
-    - 1125 年底金軍南下，徽宗讓位給欽宗。
-    - 1126 年初開封第一次被圍，宋朝以割地賠款換取退兵。
-    - 同年金軍再度南下，年底攻破開封外城。
-    - 1127 年，金人擄走徽宗、欽宗與大批宗室、工匠北去；趙構在南方即位，是為宋高宗。
+    - **徽宗讓位**：1125 年底金軍南下，徽宗讓位給欽宗。
+    - **第一次圍城**：1126 年初金軍抵達開封，李綱督戰守城。宋朝答應交付鉅額金銀，並割讓太原、中山、河間三鎮，金軍才撤退。李綱一度遭罷免，太學生陳東等人與數萬民眾到宮門前上書，要求復用。
+    - **太原陷落**：朝廷事後在割地與抵抗之間反覆，九月太原失守，金軍再度南下。
+    - **開封城破**：年底大雪嚴寒，援軍不至。《宋史》記載，朝廷相信郭京能以「六甲法」退敵，開城門出戰，結果大敗，金兵登城。
+    - **北遷**：1127 年金人索取金銀，立張邦昌為帝，再押走徽宗、欽宗、宗室與工匠，連同禮器、圖書、渾天儀等。五月，趙構在應天府（今河南商丘）即位，是為宋高宗。
   H: |-
-    - Jin armies marched south at the end of 1125, and Emperor Huizong abdicated in favour of Qinzong.
-    - Kaifeng was besieged for the first time in early 1126. The Song promised land and payments to make the Jin withdraw.
-    - The Jin returned the same year and broke the outer walls of Kaifeng at the year’s end.
-    - In 1127 they took Huizong, Qinzong and many members of the court and craftsmen north. Zhao Gou took the throne in the south as Emperor Gaozong.
+    - **Abdication**: Jin armies marched south at the end of 1125, and Emperor Huizong abdicated in favour of Qinzong.
+    - **The first siege**: the Jin reached Kaifeng in early 1126 and Li Gang led the defence. They withdrew after the Song promised huge sums in gold and silver and the three garrisons of Taiyuan, Zhongshan and Hejian. When Li Gang was dismissed, the student Chen Dong and tens of thousands of residents petitioned at the palace gate for his return.
+    - **Loss of Taiyuan**: the court wavered between ceding land and fighting. Taiyuan fell in the ninth month and the Jin came south again.
+    - **Kaifeng taken**: in the snow and bitter cold at the year's end no relief came. The *History of Song* says the court trusted Guo Jing, who claimed he could drive off the enemy with a magical drill. He opened a gate and attacked, was routed, and the Jin climbed the walls.
+    - **Carried north**: in 1127 the Jin demanded gold and silver, set up Zhang Bangchang as emperor, and took away Huizong, Qinzong, the imperial clan and craftsmen, along with ritual vessels, books and an armillary sphere. In the fifth month Zhao Gou took the throne at Yingtian (modern Shangqiu, Henan) as Emperor Gaozong.
+  r: 宋室後來南遷，以臨安（今杭州）為行在，與金朝長期對峙，1141 年議和後大致以淮河為界。大批人口隨之南移。徽宗與欽宗都死在北方。
+  R: The court later moved south and settled at Lin'an (modern Hangzhou). It faced the Jin for more than a century, with a border roughly along the Huai River after the peace of 1141. Large numbers of people moved south too. Huizong and Qinzong both died in the north.
+  v: 傳統史書多責備徽宗沉迷藝術、任用蔡京等人；《宋史》對欽宗則較同情，認為他即位時亂勢已成，只是君臣不能同心，一味求和。Wyatt 研究宋人筆記中大量預言北宋滅亡的故事，發現它們多以徽宗為中心，而且大多寫於亡國之後，與其說是預兆，不如說是後人為這場災難尋找解釋。
+  V: Traditional histories blame Huizong for his devotion to the arts and his reliance on men such as Cai Jing. The *History of Song* is kinder to Qinzong. It says the disaster had already taken shape when he came to the throne, though ruler and ministers could not work together and thought only of peace. Wyatt studies the many anecdotes in Song miscellanies that foretell the fall of the dynasty. Most centre on Huizong, and most were written after the event, so they are less omens than attempts to explain a catastrophe.
 
 - id: founding-of-mongol-empire
   b: 十二世紀的蒙古高原有許多互相爭戰的部族。鐵木真幼年喪父，靠結盟與戰功逐步壯大。
