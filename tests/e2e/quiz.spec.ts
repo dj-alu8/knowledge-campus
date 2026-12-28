@@ -24,7 +24,9 @@ test('小測驗：靠左靠右快問快答，紀錄正確率與錯題集，錯�
     else {
       right++
       // 答對自動換題
-      await expect.poll(async () => (await page.getByTestId('quiz-result').isVisible()) || (await heading.textContent()) !== title).toBe(true)
+      // 一次讀完畫面：分兩次讀時，最後一題可能剛好在中間換成結果頁
+      await expect.poll(async () => (await heading.allTextContents())[0] !== title).toBe(true)
+      await expect(page.getByTestId('quiz-question').or(page.getByTestId('quiz-result'))).toBeVisible()
     }
   }
   expect(total).toBe(12)

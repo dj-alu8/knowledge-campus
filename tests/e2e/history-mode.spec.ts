@@ -55,7 +55,11 @@ plain.describe('離線', () => {
     await expect(page.getByRole('heading', { level: 1, name: '二分搜尋' })).toBeVisible()
     await page.evaluate(() => navigator.serviceWorker.ready)
     // 第一次造訪時已載入的檔案也要保存完成
-    await expect.poll(() => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (n) => (await (await caches.open(n)).keys()).map((r) => r.url)))).flat().filter((u) => /assets\/(zh-|binary-search)/.test(u)).length)).toBeGreaterThanOrEqual(2)
+    await expect.poll(() => page.evaluate(async () => {
+      const loaded = performance.getEntriesByType('resource').map((r) => r.name).filter((u) => /\/assets\/[^?]+\.(js|css)$/.test(u))
+      const saved = await Promise.all(loaded.map((u) => caches.match(u, { ignoreVary: true })))
+      return { some: loaded.some((u) => /assets\/zh-/.test(u)), missing: loaded.filter((_, n) => !saved[n]) }
+    })).toEqual({ some: true, missing: [] })
     await page.route('**/api/session', (r) => r.fulfill({ json: { accounts: false } }))
     await context.setOffline(true)
     await page.goto('/book/binary-search')

@@ -95,12 +95,21 @@ export function startPwa(onReplaced: () => void) {
 
   const sw = navigator.serviceWorker
   performance.setResourceTimingBufferSize(1000)
-  /** 第一次造訪時，畫面用到的檔案在 Service Worker 啟動前就載入了，補交給它保存 */
-  const loaded = () => performance.getEntriesByType('resource').map((r) => r.name).filter((u) => u.startsWith(SITE.href))
+  /**
+   * 第一次造訪時，畫面用到的檔案在 Service Worker 接手前就開始載入，沒有經過它，補交給它保存。
+   * 檔案下載完才會有紀錄，接手的當下可能還有檔案在下載，所以要持續觀察，不能只讀取一次。
+   */
+  const keepLoaded = () => {
+    const since = performance.now()
+    new PerformanceObserver((list) => {
+      const urls = list.getEntries().filter((r) => r.startTime <= since && r.name.startsWith(SITE.href)).map((r) => r.name)
+      if (urls.length) send(sw.controller, { type: 'keep', urls })
+    }).observe({ type: 'resource', buffered: true })
+  }
   let had = !!sw.controller
   const begin = () => {
     set({ ready: true })
-    send(sw.controller, { type: 'keep', urls: loaded() })
+    keepLoaded()
     start()
   }
   sw.addEventListener('controllerchange', () => {
