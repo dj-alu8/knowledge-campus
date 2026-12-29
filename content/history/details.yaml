@@ -4471,3 +4471,417 @@
   R: Its written constitution, Bill of Rights and federal system have been studied by many countries. American technology, universities, film and music reach the whole world, and military and financial power put it at the centre of the international order after 1945.
   v: 「向荒野拓殖」的舊敘事忽略了原住民。Susan Sleeper-Smith 描寫俄亥俄河谷的農業村落與貿易網，Colin Calloway 則說明條約常被用來奪地，卻也是主權之間的契約，部族至今仍據以主張權利。憲法的解讀同樣有歷史，Simon Gilhooley 認為，以制憲時代的精神約束後人的做法，部分源自內戰前為奴隸制辯護的爭論。
   V: The old tale of settling a wilderness leaves out the people already there. Susan Sleeper-Smith describes the farming villages and trade networks of the Ohio Valley. Colin Calloway shows that treaties were often used to take land but were also contracts between sovereigns, which tribes still invoke. How the Constitution is read has a history too. Simon Gilhooley argues that binding later generations to the spirit of the founding owes something to pre-war arguments in defence of slavery.
+
+- id: liao-dynasty
+  src: [liaoshi-1, liaoshi-45, rossabi-liao, marsone-2004, kim-2020-bohai, yang-2026-names]
+  b: 契丹人原是蒙古草原東部的游牧民族，以馬、牛、羊維生。Morris Rossabi 說明，嚴冬會使牲畜大量死亡，契丹人因此需要向中原換取糧食、絲與茶；中原分裂時，則趁機南下奪地。
+  B: The Khitan were pastoral nomads of the eastern steppe who lived from horses, cattle and sheep. Morris Rossabi explains that a hard winter could kill their herds, so they traded with China for grain, silk and tea. When China was divided they also seized land there.
+  h: |-
+    - **阿保機建國**：《遼史．太祖紀》記載，耶律阿保機在稱帝以前就攻下河東九郡，俘獲九萬五千人，並在潢河以南築城。916 年他在龍化州受尊號，建元神冊，立長子為皇太子，兩年後築皇都。
+    - **滅渤海、取燕雲**：926 年遼滅渤海國。938 年後晉割讓燕雲十六州，契丹取得長城以南的農業地帶，今天的北京成為遼的南京。
+    - **分治兩種人口**：《遼史．百官志》說太宗「以國制治契丹，以漢制待漢人」。北面官管理宮帳與部族，南面官管理漢人州縣、賦稅與軍馬。
+    - **渤海遺民**：Alexander Kim 研究亡國後留在遼境的渤海人，指出遼的政策多次改變，1029 年東京爆發了渤海人最大的一次反抗。
+    - **與宋並立**：1005 年澶淵之盟後，宋每年送銀與絹，雙方維持百餘年大致和平，邊境設有互市。
+    - **滅亡與西遷**：女真人起兵後，遼在 1125 年滅亡。耶律大石率眾西行，在中亞建立西遼。
+  H: |-
+    - **Abaoji's state**: The History of Liao says that before he took the throne Yelü Abaoji had overrun nine commanderies in Hedong, carried off 95,000 people and built a walled town south of the Huang River. In 916 he received an imperial title, proclaimed a reign era and named an heir. Two years later he built an imperial capital.
+    - **Balhae and the Sixteen Prefectures**: The Liao destroyed Balhae in 926. In 938 the Later Jin ceded sixteen prefectures, which gave the Khitan farmland south of the Great Wall. Present-day Beijing became their southern capital.
+    - **Two administrations**: The History of Liao says that Khitan were governed by Khitan institutions and Chinese by Chinese ones. Northern offices ran the camps and tribes, and southern offices the Chinese prefectures, taxes and troops.
+    - **The people of Balhae**: Alexander Kim studies those who stayed under Liao rule. Policy towards them changed several times, and their greatest rebellion broke out at the Eastern Capital in 1029.
+    - **Beside the Song**: After the Treaty of Chanyuan in 1005 the Song sent silver and silk each year. A broad peace with border markets lasted more than a century.
+    - **Fall and flight west**: Jurchen armies ended the dynasty in 1125. Yelü Dashi led followers to Central Asia and founded the Western Liao.
+  r: 遼讓草原與農業地區在同一個政權下並存，這種分治方式常被拿來與後來的金、元、清比較。遼代的佛塔與寺院至今仍見於中國北方。俄語等語言稱中國為 Kitai，也源自「契丹」。
+  R: The Liao held steppe and farmland in one state, and its divided administration is often compared with those of the later Jin, Yuan and Qing. Liao pagodas and temples still stand in northern China. The Russian name for China, Kitai, comes from “Khitan”.
+  v: 過去常以「漢化」描述契丹。Pierre Marsone 質疑這個公式，認為前兩位君主同時以契丹君主與中國式皇帝自居，從未打算征服全中國。Ruowei Yang 分析漢文與契丹文碑刻中以「奴」為名的例子，也發現契丹人把漢語成分納入自己的命名系統，不是單純模仿。《遼史》由元朝官員編成，記載簡略，須與墓誌和考古資料對照。
+  V: The Khitan were long described as steadily “sinicised”. Pierre Marsone questions the formula and argues that the first two rulers saw themselves as Khitan sovereigns and Chinese emperors at once, with no aim of conquering all China. Ruowei Yang studies names containing the word for “slave” on Chinese and Khitan stelae, and finds that Khitans absorbed Chinese elements into their own naming system. The History of Liao was compiled under the Yuan and is thin, so it has to be checked against epitaphs and archaeology.
+
+- id: jin-dynasty-jurchen
+  src: [jinshi-44, jinshi-51, lin-2018-jin, khaymurzina-2024, khaymurzina-2026, xia-2026]
+  b: 女真人居住在今天中國東北的森林與河谷，曾受遼控制並繳納貢物。《金史．兵志》說，早期各部沒有其他徭役，壯年男子都是士兵，平時漁獵，有事時由部長召集出征。
+  B: The Jurchen lived in the forests and river valleys of what is now northeast China, and paid tribute to the Liao. The military treatise of the History of Jin says that in early days every able-bodied man was a soldier. In peace they hunted and fished, and in war the chiefs called them out.
+  h: |-
+    - **滅遼與北宋**：完顏阿骨打在 1115 年稱帝。金在 1125 年滅遼，1127 年攻陷開封，俘走徽宗與欽宗，之後與南宋大致以淮河為界。
+    - **猛安謀克**：這是合軍事與戶口為一的編制。《兵志》記載，女真人口不多，朝廷便把猛安謀克戶遷到漢地雜居，允許與契丹人、漢人通婚，也曾授予渤海人、漢人世襲的官職，勢力穩固後又收回。
+    - **禮制改變**：M. A. Khaymurzina 研究熙宗在位時期，指出祭祖與祭孔成為國家典禮。推動者多是非女真出身的官員，也因此引起女真貴族反對。
+    - **女真文與科舉**：《選舉志》記載，1171 年創設女真進士科，用女真文字作答，既選拔本族人才，也讓文字不致荒廢。Khaymurzina 指出，學校以女真文教授儒家經典。
+    - **佛教**：Hang Lin 認為，金代是禪宗取得優勢的關鍵時期，對佛教發展的重要性至少不下於南宋。
+    - **亡於蒙古**：1214 年金把都城遷到開封。1234 年蒙古與南宋聯軍攻破蔡州，金朝滅亡。
+  H: |-
+    - **Defeating the Liao and Song**: Wanyan Aguda proclaimed himself emperor in 1115. The Jin destroyed the Liao in 1125, took Kaifeng in 1127 and carried off two Song emperors. The border with the Southern Song then ran roughly along the Huai River.
+    - **Meng'an and mouke**: These units combined army and household registers. The treatise says that because the Jurchen were few, such households were settled among the Chinese and allowed to marry Khitan and Chinese. Bohai and Chinese leaders were given hereditary posts, which were withdrawn once the state felt secure.
+    - **New rituals**: M. A. Khaymurzina shows that under Xizong the worship of imperial ancestors and of Confucius became state cults. The advisers behind this were mostly not Jurchen, and the nobility fought back.
+    - **Script and examinations**: A Jurchen-language examination was created in 1171. The treatise says it was meant both to find talent and to keep the script in use. Khaymurzina notes that schools taught the Confucian classics in Jurchen.
+    - **Buddhism**: Hang Lin argues that Chan Buddhism gained its dominance in the Jin period, which mattered at least as much to Buddhism as the Southern Song.
+    - **Fall**: The court moved to Kaifeng in 1214. Mongol and Southern Song forces took Caizhou in 1234 and ended the dynasty.
+  r: 金讓北京第一次成為統治中國北方大部分地區的都城，元、明、清都沿用這個地點。十七世紀的滿洲人自認是女真後裔，最初建立的國號也叫「金」。
+  R: Under the Jin, Beijing became for the first time the capital of most of northern China, and the Yuan, Ming and Qing followed. The Manchus of the seventeenth century claimed Jurchen descent and first named their own state Jin.
+  v: 《金史》編者認為，金因皇室猜忌宗族、武力衰退而亡，這是元代史官的道德式評論。近年研究不再把金代文化當成南宋的附屬。Lili Xia 分析金代文人如何以肖像與詩文紀念蘇軾，認為他們對北宋遺產有自己的詮釋，與南宋不同。
+  V: The compilers of the History of Jin blamed the fall on suspicion within the ruling clan and the decay of its army, a moral verdict by Yuan historians. Recent work no longer treats Jin culture as an appendage of the Southern Song. Lili Xia studies how Jin literati remembered Su Shi in portraits and poems, and finds an interpretation of the Northern Song legacy distinct from the southern one.
+
+- id: kamakura-shogunate
+  src: [azuma-kagami-1, hachiman-gudokun, yavuzcan-2025, choi-yi-2021, conlan-2011, kunitake-2025, testa-2020, jansen-1995]
+  b: 十二世紀後期，平氏掌握京都朝廷，引起其他武士與貴族不滿。《吾妻鏡》從 1180 年寫起，記述以仁王下令討伐平氏，被流放伊豆的源賴朝因此起兵，並以鎌倉為根據地。
+  B: In the late twelfth century the Taira clan dominated the court in Kyoto, to the anger of other warriors and nobles. The Azuma Kagami opens in 1180, when Prince Mochihito called for the overthrow of the Taira. Minamoto no Yoritomo, then an exile in Izu, rose in revolt and made Kamakura his base.
+  h: |-
+    - **守護與地頭**：1185 年平氏在壇之浦滅亡。賴朝取得在各地設置守護與地頭的權力，前者負責軍事治安，後者管理莊園與徵收年貢。1192 年他受任征夷大將軍。
+    - **執權政治**：賴朝死後，實權落入妻子政子的娘家北條氏。1221 年後鳥羽上皇舉兵失敗，被流放隱岐，幕府開始在京都派駐機構監視朝廷。
+    - **武家法律**：1232 年頒布《御成敗式目》，整理武士社會的慣例，處理土地、繼承與犯罪，後來的武家政權長期引用。
+    - **對抗蒙古**：元軍在 1274 與 1281 年兩度進攻。Lyong Choi 與 Sang Hun Yi 指出，幕府既不談判，也不與大陸上的反蒙勢力結盟，選擇獨自在本土防守，並從政權結構解釋這項決定。
+    - **海底證據**：S. Kunitake 等人整理鷹島海域的發掘。目前已找到三艘沉船，並有鐵盔、箭囊、石彈與中韓陶瓷。
+    - **滅亡**：抗元戰爭沒有新土地可以賞賜，武士負擔沉重。1333 年足利尊氏與新田義貞倒戈，幕府滅亡。
+  H: |-
+    - **Stewards and constables**: The Taira were destroyed at Dan-no-ura in 1185. Yoritomo won the right to appoint military constables (shugo) in the provinces and stewards (jitō) on estates. He was named shōgun in 1192.
+    - **Hōjō regents**: After his death power passed to the Hōjō, the family of his wife Masako. In 1221 the retired emperor Go-Toba raised an army, lost and was exiled to Oki. The shogunate then kept officials in Kyoto to watch the court.
+    - **Warrior law**: The Goseibai Shikimoku of 1232 set out customary rules on land, inheritance and crime. Later warrior governments went on citing it.
+    - **Facing the Mongols**: Yuan fleets attacked in 1274 and 1281. Lyong Choi and Sang Hun Yi note that the shogunate neither negotiated nor allied with anti-Mongol forces on the continent, but chose to fight alone at home. They look for the reason in the way its government was built.
+    - **Evidence under the sea**: S. Kunitake and E. E. Voytishek review the excavations off Takashima. Three wrecks have been found so far, with iron helmets, quivers, stone balls and Chinese and Korean ceramics.
+    - **Collapse**: The defence brought no new land to hand out as reward, and warriors were left poor. In 1333 Ashikaga Takauji and Nitta Yoshisada changed sides and the shogunate fell.
+  r: 鎌倉幕府開啟武士掌握政治的時代。Marius Jansen 主編的論文集追溯這種制度如何在十二到十九世紀逐步發展，最後在長期和平中轉為官僚化的武士階層。鎌倉新佛教與寫實的雕刻也影響後世。
+  R: It opened the age of government by warriors. The volume edited by Marius Jansen traces how warrior rule grew from the twelfth to the nineteenth century and ended in a samurai class turned into bureaucrats by long peace. The new Buddhist schools and realistic sculpture of the time also lasted.
+  v: 幕府始於哪一年有 1180、1183、1185、1192 年等說法，因為權力是逐步取得的。Gaye Yavuzcan 從源氏與藤原氏比較這段過渡中的改變與延續。《吾妻鏡》由幕府方面在十三世紀末以後編成，偏向北條氏。《八幡愚童訓》把擊退元軍歸功於八幡神，Thomas Conlan 指出，「神風」是後來形成的說法。Giuseppina Aurora Testa 則介紹武士竹崎季長為自己戰功留下的繪卷。
+  V: Its beginning has been put in 1180, 1183, 1185 or 1192, because power was gathered step by step. Gaye Yavuzcan weighs change against continuity through the Minamoto and Fujiwara. The Azuma Kagami was compiled on the shogunate's side from the late thirteenth century and favours the Hōjō. The Hachiman Gudōkun credits the god Hachiman with driving off the Mongols, and Thomas Conlan notes that the “divine wind” is a later myth. Giuseppina Aurora Testa discusses the illustrated scrolls of the invasions, linked with the warrior Takezaki Suenaga.
+
+- id: baekje
+  src: [samguk-sagi-23, samguk-sagi-26, mohan-baekje, kil-2024, so-2025]
+  b: 《三國史記》說，溫祚因高句麗王位由兄長繼承而南下，在漢水以南的慰禮城建國，時為公元前 18 年；王室自稱出於扶餘，因此以扶餘為姓。考古與中國史料則顯示，它由馬韓的一個小國逐漸壯大。
+  B: The Samguk Sagi says that Onjo left Goguryeo when another son was made heir, went south and founded a state at Wirye, south of the Han River, in 18 BCE. The royal house claimed Buyeo origins and took Buyeo as its surname. Archaeology and Chinese texts suggest instead that one of the small Mahan states grew gradually stronger.
+  h: |-
+    - **吸收移民**：Pankaj Mohan 認為，來自遼東的人口帶來技術與文字文化，推動百濟由部落聯合轉為中央集權國家。
+    - **都城南遷**：475 年高句麗攻陷漢城，百濟遷都熊津。《三國史記》記載，聖王十六年（538 年）再遷泗沘，國號改稱南扶餘。
+    - **與南朝往來**：同書記載，541 年聖王派使者到梁朝，請求《毛詩》博士、《涅槃經》等經義，以及工匠與畫師，都獲得同意。
+    - **佛教**：Ki Tae Kil 指出，武寧王與聖王時期重新振興佛教，傳說謙益赴印度求取戒律，回國後譯出律書七十二卷。
+    - **聖王戰死**：551 年百濟與新羅合作奪回漢江流域，新羅隨即獨占。《三國史記》說，554 年聖王親率五十人夜行，遇伏身亡。
+    - **滅亡**：660 年唐與新羅聯軍滅百濟。遺民得到倭國援助發動復國，663 年在白江口戰敗。
+  H: |-
+    - **Newcomers**: Pankaj Mohan argues that people from Liaodong brought technology and literate culture, and helped turn a tribal state into a centralised one.
+    - **Capitals moved south**: Goguryeo took Hanseong in 475 and the court fled to Ungjin. The Samguk Sagi says King Seong moved again in 538, to Sabi, and renamed the state Southern Buyeo.
+    - **Ties with southern China**: In 541, it reports, King Seong asked the Liang court for a scholar of the Book of Odes, commentaries on the Nirvana Sutra, craftsmen and painters. The request was granted.
+    - **Buddhism**: Ki Tae Kil describes a revival under Kings Muryeong and Seong. The monk Gyeomik is said to have travelled to India for the monastic rules and to have led a translation in seventy-two volumes.
+    - **Death of King Seong**: In 551 Baekje and Silla retook the Han valley together, and Silla then kept it. The Samguk Sagi says the king set out by night in 554 with fifty men and was killed in an ambush.
+    - **Fall**: Tang and Silla forces conquered Baekje in 660. A restoration movement helped by Wa (Japan) was beaten at the Baek River in 663.
+  r: 百濟把佛教、經典、曆法與工藝傳到日本。Mohan 指出，亡國後渡海的遺民繼續影響日本的文化與宗教。武寧王陵與扶餘、益山等地的遺址，現在列入世界遺產。
+  R: Baekje passed Buddhism, texts, calendars and crafts to Japan. Mohan notes that refugees who crossed after its fall went on shaping Japanese culture and religion. The tomb of King Muryeong and the remains at Gongju, Buyeo and Iksan are part of a World Heritage site.
+  v: 《三國史記》成書於十二世紀，由高麗官員以新羅為正統編寫，早期紀年未必可靠。百濟自己的文字史料很少，出土文物因此特別重要。Hyun Sook So 研究 639 年彌勒寺石塔的舍利器，認為器表裝飾受隋代影響，但紋樣選擇與中國不同，較接近百濟自己的佛像光背。
+  V: The Samguk Sagi was written in the twelfth century by Goryeo officials who favoured Silla, and its early dates may not be reliable. Few texts by Baekje itself survive, so finds matter a great deal. Hyun Sook So studies the reliquaries placed in the Mireuksa pagoda in 639. Decorating their surfaces follows Sui practice, but the chosen patterns differ from Chinese ones and resemble the halo of a Baekje Buddha.
+
+- id: balhae
+  src: [xintangshu-219, ku-parhae, balhae-change-2024, choe-chiwon-2023, kim-2019-koryo, kim-2020-bohai]
+  b: 668 年唐與新羅滅高句麗後，許多高句麗人與靺鞨人被遷到營州。《新唐書》記載，契丹人李盡忠起兵殺死營州都督，當地的靺鞨與高句麗餘眾趁機東走，大祚榮擊退唐軍追兵，在東牟山築城立國。
+  B: After Tang and Silla destroyed Goguryeo in 668, many Goguryeo and Mohe people were moved to Yingzhou. The New Book of Tang says that when the Khitan rebelled and killed the governor there, these people broke away to the east. Dae Joyeong beat back the Tang pursuit and built a walled base at Mount Dongmo.
+  h: |-
+    - **建國**：698 年大祚榮自立，唐後來冊封他為渤海郡王，國名由此而來。Ku Nanhee 指出，武王與文王時期擴張疆域，並以外交維持與唐、新羅的平衡。
+    - **海東盛國**：《新唐書》說，渤海多次派學生到長安太學，學習古今制度，終於成為「海東盛國」，有五京、十五府、六十二州。
+    - **多次遷都**：同書記載，文王在天寶末年遷往上京，後來又遷東京，他死後才遷回上京。上京遺址在今黑龍江寧安，格局仿照長安。
+    - **王位危機**：2024 年一篇韓國研究結合新發現的王室墓葬，認為文王死後的繼位過程有政變成分，是渤海史的轉折。
+    - **對外往來**：渤海與日本長期互派使節，也與新羅並立。一篇研究崔致遠外交文書的論文指出，他寫給不同唐朝官員時，對渤海的描述並不一致，目的是維護新羅的地位。
+    - **滅亡**：926 年契丹攻陷上京。Alexander Kim 追蹤遺民的去向，有人投奔高麗，也有許多人留在遼境。
+  H: |-
+    - **Foundation**: Dae Joyeong set up his state in 698, and the Tang later made him Prince of Balhae. Ku Nanhee notes that Kings Mu and Mun extended its borders and used diplomacy to hold their own with Tang and Silla.
+    - **A flourishing land**: The New Book of Tang says that kings sent students to the academy at Chang'an to learn institutions old and new. Balhae became the “flourishing state east of the sea”, with five capitals, fifteen prefectures and sixty-two districts.
+    - **Moving capitals**: King Mun moved to Sanggyeong in the 750s and later to Donggyeong. The court returned to Sanggyeong after his death. Its remains, at Ning'an in Heilongjiang, follow the plan of Chang'an.
+    - **Crisis of succession**: A Korean study of 2024 draws on newly found royal tombs. It sees signs of a coup in the struggles after King Mun's death and calls them a turning point.
+    - **Neighbours**: Balhae and Japan exchanged embassies for two centuries. A study of the Silla writer Choe Chiwon finds that his letters describe Balhae differently to different Tang readers, always to protect Silla's standing.
+    - **Fall**: The Khitan took Sanggyeong in 926. Alexander Kim traces the survivors, some of whom went to Goryeo while many stayed under Liao rule.
+  r: 渤海把中央官制、佛寺與城市規劃帶到今天的中國東北與俄羅斯濱海地區。部分王族與百姓進入高麗，使高麗得以自稱高句麗與渤海的繼承者。
+  R: Balhae carried central offices, Buddhist temples and planned cities into what are now northeast China and the Russian Maritime region. Some of its royal house and people entered Goryeo, which could then claim to be heir to both Goguryeo and Balhae.
+  v: 渤海沒有留下自己編寫的史書，主要依靠唐、日本與新羅方面的記載。《新唐書》稱王室出自「粟末靺鞨附高麗者」，這句話的解讀正是族屬爭論的起點。韓國學界多強調它繼承高句麗，中國學界多視為唐代地方政權，俄國學界則著重靺鞨的成分。出土碑誌仍不足以平息爭議。
+  V: No history written by Balhae itself survives, so scholars depend on Tang, Japanese and Silla records. The New Book of Tang describes the royal line as Sumo Mohe attached to Goguryeo, and the dispute over origins begins with how that phrase is read. Korean scholars tend to stress descent from Goguryeo, Chinese scholars a regional regime of the Tang, and Russian scholars the Mohe element. The inscriptions found so far have not settled the matter.
+
+- id: golden-horde
+  src: [rubruck, novgorod-chronicle, ibn-battuta-fordham, vasary-golden-horde, nedashkovsky-2021, abylov-2025, acar-2025]
+  b: 成吉思汗把西方的土地分給長子朮赤一系。1236 至 1241 年，朮赤之子拔都率軍西征，征服欽察草原與羅斯諸國，之後留在伏爾加河下游，建立自己的汗廷。
+  B: Genghis Khan assigned the western lands to the line of his eldest son Jochi. Between 1236 and 1241 Jochi's son Batu led the great western campaign, conquered the Kipchak steppe and the Rus principalities, and then stayed on the lower Volga to hold his own court.
+  h: |-
+    - **移動的汗廷**：盧布魯克的威廉在 1253 年經過拔都的營地。他寫道，營地周圍一日路程內有三十人，每人每天供應一百匹母馬的奶。
+    - **清查戶口與徵稅**：《諾夫哥羅德編年史》記載，1257 年傳來韃靼人要徵收商稅與什一稅的消息，全城整年不安。1259 年使者帶人來清點戶口，平民高喊寧願為聖索菲亞而死，上層則要大家接受。
+    - **月即別汗**：1330 年代，伊本．巴圖塔把月即別列為世界七大君主之一，並描寫隨汗移動的帳幕與車隊。István Vásáry 也把月即別在位時期視為黃金時代。
+    - **城市與商路**：Leonard F. Nedashkovsky 研究伏爾加河下游的大城與周邊聚落，由錢幣判斷發展階段，也發現羅斯人與摩爾多瓦人居住的證據。
+    - **改信伊斯蘭**：別兒哥汗已是穆斯林，月即別使伊斯蘭教成為主流。Tungysh Abylov 等人強調安納托利亞蘇非教團的角色。
+    - **分裂**：1360 年代爆發內亂，脫脫迷失一度重新統一，又被帖木兒擊潰。十五世紀分為喀山、克里米亞、阿斯特拉罕等汗國。
+  H: |-
+    - **A court on the move**: William of Rubruck passed through Batu's camp in 1253. He wrote that thirty men lived within a day's distance around it, each supplying the milk of a hundred mares every day.
+    - **Census and tax**: The Chronicle of Novgorod says the city was restless all through 1257 at news that the Tartars wanted customs dues and a tithe. When envoys came to count households in 1259 the common people swore to die for St Sophia, while the great men told them to accept.
+    - **Uzbek Khan**: In the 1330s Ibn Battuta named him among the seven mighty kings of the world and described his moving city of tents and wagons. István Vásáry also calls his reign the golden age.
+    - **Cities and trade**: Leonard F. Nedashkovsky studies the big towns of the lower Volga and the settlements around them. Coins date their growth, and there are traces of Russian and Mordvin residents.
+    - **Islam**: Berke was already a Muslim, and under Uzbek Islam became dominant. Tungysh Abylov and colleagues stress the part played by Sufi orders from Anatolia.
+    - **Break-up**: Civil war broke out in the 1360s. Toqtamish reunited the realm until Timur crushed him, and in the fifteenth century it split into Kazan, Crimea, Astrakhan and other khanates.
+  r: 羅斯諸公必須取得汗的敕書才能統治，莫斯科的王公因代收貢賦而壯大。Serkan Acar 指出，十六世紀初克里米亞汗穆罕默德．格來仍試圖恢復金帳汗國，短暫控制喀山與阿斯特拉罕，最後失敗。今天韃靼人的歷史記憶也追溯到這個政權。
+  R: Rus princes needed the khan's patent to rule, and those of Moscow grew strong by collecting tribute for him. Serkan Acar shows that the Crimean khan Mehmed Giray still tried to revive the Horde in the early sixteenth century. He held Kazan and Astrakhan for a short time and failed. Tatars today trace part of their history to this state.
+  v: 「金帳」是後來俄文史料的稱呼，當時多稱朮赤兀魯思。Vásáry 在 2016 年指出，英語世界仍沒有一部專門通史。羅斯編年史由教士寫成，著重災難與神意；旅行者則只看到汗廷與城市。「韃靼枷鎖」造成俄國落後的說法，也有學者認為過於簡化。
+  V: “Golden Horde” is a later Russian name, and contemporaries spoke of the ulus of Jochi. Vásáry noted in 2016 that there was still no English monograph on its history. The Rus chronicles were written by clerics who saw disaster and divine judgement, while travellers saw only the court and the towns. Many scholars also find it too simple to blame Russian backwardness on a “Tatar yoke”.
+
+- id: ilkhanate
+  src: [monks-kublai, lane-2019, biran-ilkhanate, kamola-2019, naiemi-2025, ho-2012]
+  b: 成吉思汗的軍隊在 1220 年代攻入伊朗，之後數十年由蒙古軍官鬆散統治。George Lane 指出，加茲溫的代表曾請求蒙哥派一位宗王來治理，旭烈兀因此在 1250 年代率軍西來。
+  B: Genghis Khan's armies struck Iran in the 1220s, and for decades Mongol commanders ruled it loosely. George Lane notes that a delegation from Qazvin asked the Great Khan Möngke to send a prince of the blood, and Hülegü came west in the 1250s.
+  h: |-
+    - **建國**：旭烈兀在 1256 年摧毀伊斯瑪儀派的山城，1258 年攻陷巴格達，結束阿拔斯哈里發國。1260 年其部隊在阿音札魯特敗給馬木路克。
+    - **與歐洲聯絡**：為了夾擊馬木路克，伊兒汗多次遣使歐洲。《忽必烈汗的僧侶》記述，出身中國北方的景教僧掃馬在 1287 年奉阿魯渾之命西行，見到法國國王，又在加斯科涅為英王愛德華一世主持聖餐。Colleen Ho 指出，歐洲人對蒙古人的態度也由恐懼轉為期待結盟。
+    - **合贊改宗**：1295 年合贊汗改信伊斯蘭教。Michal Biran 指出，伊斯蘭教此後成為國教，行政則混合蒙古、伊朗與穆斯林成分。
+    - **宗教處境改變**：同一部敘利亞文傳記也寫到，改宗之初，馬拉蓋的教長遭到勒索與追捕，只好喬裝成僕人去見合贊。
+    - **拉施德丁的史書**：宰相拉施德丁主持編纂《史集》。Stefan Kamola 研究現存抄本，指出他同時追求政治與宗教目標，也與同代史家哈沙尼競爭。
+    - **瓦解**：1335 年不賽因死後沒有子嗣，權貴各立傀儡，國家分裂。
+  H: |-
+    - **Foundation**: Hülegü destroyed the Ismaili castles in 1256 and took Baghdad in 1258, ending the Abbasid caliphate. In 1260 his troops lost to the Mamluks at Ain Jalut.
+    - **Envoys to Europe**: The Ilkhans hoped for allies against the Mamluks. The Monks of Kublai Khan tells how Rabban Sauma, a Christian monk from northern China, went west for Arghun in 1287, met the king of France and celebrated communion for Edward I in Gascony. Colleen Ho notes that European fear of the Mongols gave way at times to hopes of alliance.
+    - **Ghazan's conversion**: Ghazan became a Muslim in 1295. Michal Biran notes that Islam was then the state religion, while the administration mixed Mongol, Iranian and Muslim elements.
+    - **Christians under pressure**: The same Syriac life says that in the first months the patriarch at Maragha was hunted for money, and had to reach Ghazan disguised as a servant.
+    - **Rashid al-Din**: The vizier directed the Collected Histories. Stefan Kamola's study of the manuscripts shows that he had political and theological aims, and a rival in the historian Qashani.
+    - **Break-up**: Abu Sa'id died in 1335 without an heir. Magnates set up puppet khans and the realm fell apart.
+  r: Lane 與 Biran 都認為，伊兒汗國使「伊朗」在阿拉伯征服之後，首次重新成為一個獨立的政治單位。中國的繪畫題材經由宮廷進入波斯細密畫，馬拉蓋天文台的學者也交流東西方曆算知識。
+  R: Lane and Biran both argue that the Ilkhanate made Iran a separate political unit for the first time since the Arab conquest. Chinese motifs entered Persian painting through the court, and scholars at the Maragha observatory shared astronomical knowledge from east and west.
+  v: 蒙古征服的破壞與後來的文化繁榮，兩者該如何衡量，一直有爭論。Lane 認為近年研究較肯定蒙古人與伊朗社會合作的一面，但征服時的屠殺同樣有大量記載。Atri Hatef Naiemi 也質疑把合贊汗的新城只當成改信伊斯蘭的產物，認為它融合了波斯伊斯蘭與蒙古傳統。
+  V: How to weigh the destruction of the conquest against the later cultural flowering is still argued over. Lane says that recent work takes a more positive view of Mongol cooperation with Iranian society, yet the massacres are also amply recorded. Atri Hatef Naiemi questions the idea that Ghazan's new city simply expressed his conversion, and sees a blend of Perso-Islamic and Mongol traditions.
+
+- id: chagatai-khanate
+  src: [changchun-xiyouji, pegolotti, tucker-2000, gok-turker-2022, lee-2019-turkic]
+  b: 成吉思汗把阿爾泰山以西、河中地區一帶的草原分給次子察合台。1221 年長春真人丘處機西行時，記下「二太子」察合台隨軍西征，在天山峽谷鑿石開路，架設四十八座橋，寬度可容兩車並行。
+  B: Genghis Khan gave his second son Chagatai the steppes west of the Altai towards Transoxiana. When the Daoist master Qiu Chuji travelled through in 1221, his companion noted that the “second prince” had cut a road through a gorge of the Tian Shan and built forty-eight bridges, each wide enough for two carts.
+  h: |-
+    - **阿里馬城**：《長春真人西遊記》描寫這座位於伊犁河流域的城市以果園得名，居民引水灌田，並織造棉布。後來它成為察合台汗廷常駐的地點之一。
+    - **受制於大汗**：Ömer Gök 與 Özgür Türker 指出，汗國初期必須依附帝國中央，汗位也受中央政局左右。
+    - **海都時期**：十三世紀後半，窩闊台的孫子海都控制中亞並與忽必烈長期作戰。Ernest Tucker 評介 Michal Biran 的研究，指出海都並未爭奪大汗之位，他的事業反而促成十四世紀初獨立的察合台汗國。
+    - **商路**：佛羅倫斯商人裴戈羅提在十四世紀寫下前往中國的行程，從訛答剌到阿里馬需騎驢四十五天，並說商人認為這條路日夜都安全。
+    - **定居與改宗**：Gök 與 Türker 認為，怯別與答兒麻失里兩位汗推動行政與社會轉變，引起保守的游牧貴族反對。
+    - **分裂**：1340 年代汗國分為東部的蒙兀兒斯坦與西部。東部的禿忽魯帖木兒在 1360 與 1361 年兩度西征，仍無法長久統一。
+  H: |-
+    - **Almaliq**: The Travels of Qiu Chuji describe this town in the Ili valley. It was named for its orchards, and its people irrigated fields and wove cotton. It later became one of the usual seats of the Chagatai court.
+    - **Under the Great Khan**: Ömer Gök and Özgür Türker note that in its early stage the khanate depended on the imperial centre and was directly affected by events there.
+    - **The age of Qaidu**: In the later thirteenth century Ögedei's grandson Qaidu held Central Asia and fought Kublai for decades. Reviewing Michal Biran's study, Ernest Tucker reports that Qaidu did not seek the supreme title, and that his career helped an independent Chagatai khanate to emerge in the early fourteenth century.
+    - **The road east**: The Florentine Pegolotti set out the journey to China in the fourteenth century. From Otrar to Almaliq took forty-five days with pack-asses, and merchants said that the road from Tana was perfectly safe by day and night.
+    - **Settling and converting**: Gök and Türker credit the khans Kebek and Tarmashirin with changes in government and society, which conservatives opposed.
+    - **Division**: In the 1340s the khanate split into Moghulistan in the east and a western half. Tughluq Temür marched west in 1360 and 1361 but could not reunite them for long.
+  r: 西半部的權貴爭鬥讓帖木兒崛起，他長期立成吉思汗後裔為名義上的汗。「察合台語」這個名稱後來指中亞的突厥文學語言，沿用到二十世紀初。東部汗室的後代之一海答兒寫下蒙兀兒斯坦的歷史，巴布爾的母親也出自這個家族。
+  R: Rivalry among the western magnates opened the way for Timur, who long kept descendants of Genghis Khan as nominal khans. “Chagatai” later named the literary Turkic of Central Asia, in use until the early twentieth century. The mother of Babur, founder of the Mughal Empire, came from the eastern line.
+  v: 這個汗國沒有留下自己的官修史書，資料多來自伊兒汗國、元朝與旅行者，因此常被當成其他汗國的邊陲。Joo-Yup Lee 指出，後來中亞的蒙古後裔自認是突厥人中最顯赫的一支，但這裡的「突厥」指的是內亞游牧者，並不表示他們否認蒙古出身。現代民族國家的分類不能直接套用。
+  V: No official history of its own survives. Most evidence comes from the Ilkhanate, the Yuan and travellers, so it is often treated as the edge of other realms. Joo-Yup Lee shows that Mongol successors in Central Asia saw themselves as the foremost branch of the Turks. “Turk” there meant Inner Asian nomads and included a Mongol identity, so modern national categories do not fit.
+
+- id: akkadian-empire
+  src: [barton-sargon, abc-20, sumerian-king-list, schrakamp-akkad, carvalho-2025, van-dijk-2017, weiss-2017, watanabe-2019]
+  b: 公元前三千紀，兩河流域南部分屬許多蘇美城邦，彼此爭奪水源與土地。《蘇美王表》說薩爾貢的父親是園丁，他曾任基什王的司酒官，後來建立阿卡德城並稱王。
+  B: In the third millennium BCE southern Mesopotamia was divided among Sumerian cities that fought over water and land. The Sumerian King List says that Sargon's father was a gardener and that he had been cupbearer to a king of Kish before he built Agade and became its king.
+  h: |-
+    - **統一**：Ingo Schrakamp 指出，薩爾貢擊敗烏魯克王盧伽爾扎格西，把巴比倫尼亞併入單一國家。他和子孫的軍隊西到地中海，東到伊朗高原，南到波斯灣。
+    - **出身傳說**：一篇後世流傳的自述說，他的母親把他放進籃子漂在河上，由汲水人阿基救起，伊什塔女神愛上當園丁的他，他因此稱王。
+    - **派駐官員**：巴比倫的《早期諸王編年史》說，他每隔一段路程就安置朝臣，統一治理各地，但晚年各地起兵，把他圍困在阿卡德城。
+    - **女祭司恩赫杜安娜**：薩爾貢之女擔任烏爾月神的大祭司。Alexandre Galvão Carvalho 認為，她的職務與詩作有助於在蘇美城邦鞏固阿卡德的權力。
+    - **自稱為神**：納拉姆辛在位時自稱「四方之王」，名字前加上神的記號。Renate van Dijk 研究他的勝利石碑，說明軍旗如何出現在王權圖像中。
+    - **瓦解**：Schrakamp 指出，沙爾卡利沙里在位時，西方部族與古提人入侵，行省脫離，阿卡德降為小國。
+  H: |-
+    - **Unification**: Ingo Schrakamp describes how Sargon beat Lugalzagesi of Uruk and joined all Babylonia in one state. His armies and those of his heirs reached the Mediterranean, highland Iran and the Gulf.
+    - **A birth legend**: A text composed in his name says that his mother set him adrift on the river in a basket. Akki the irrigator drew him out and raised him as a gardener, the goddess Ishtar loved him, and he became king.
+    - **Officials in place**: The Babylonian Chronicle of Early Kings says that he stationed courtiers at intervals and ruled the lands in unity. In his old age all of them rebelled and besieged him in Agade.
+    - **Enheduanna**: His daughter was high priestess of the moon god at Ur. Alexandre Galvão Carvalho argues that her office and her writings helped to maintain Akkadian power in the Sumerian cities.
+    - **A king as god**: Naram-Sin called himself king of the four quarters and wrote his name with the sign for a god. Renate van Dijk studies the standards carried by his soldiers on the famous Victory Stele.
+    - **Collapse**: Under Shar-kali-sharri, Schrakamp writes, westerners and Gutians broke in, provinces fell away and Agade shrank to a petty state.
+  r: 阿卡德語成為此後兩千年西亞外交與行政的重要語言。烏爾第三王朝、亞述與巴比倫的君主都以薩爾貢為榜樣，納拉姆辛則在後世故事中成為傲慢招災的例子。阿卡德城本身的位置至今仍未確定。
+  R: Akkadian served diplomacy and administration in western Asia for some two thousand years. Kings of Ur, Assyria and Babylonia looked back to Sargon as a model, while later tales made Naram-Sin a warning against pride. The site of Agade itself has still not been identified.
+  v: 帝國為何滅亡有不同解釋。Harvey Weiss 認為，約公元前 2200 年開始的大旱使北部旱作農業崩潰。Takaaki Watanabe 等人由阿曼珊瑚推測，冬季沙塵風期延長也有影響。但氣候資料的定年誤差可達百年以上，政治分裂與外敵入侵同樣重要。《早期諸王編年史》寫於千餘年後，把薩爾貢的困境歸因於得罪馬爾杜克神，不能直接當成史實。
+  V: Explanations of the fall differ. Harvey Weiss argues that a megadrought from about 2200 BCE ruined rain-fed farming in the north. From Omani corals, Takaaki Watanabe and colleagues infer a longer season of winter dust storms. Such records can carry dating errors of a century or more, and political break-up and invasion mattered too. The Chronicle of Early Kings, written long afterwards, blames Sargon's troubles on an offence against the god Marduk, and cannot be read as plain fact.
+
+- id: neo-assyrian-empire
+  src: [luckenbill-1924, abc-3, chavalas-neo-assyria, cogan-2012, radner-2015, faust-2021]
+  b: 亞述原是底格里斯河上游的城市與王國，青銅時代末期一度縮小。公元前十世紀末起，國王每年出征，重新控制周邊。Mordechai Cogan 把這段歷史分為兩段：九世紀以武力取得財富，八世紀中葉以後才進入帝國階段。
+  B: Assyria was an old city and kingdom on the upper Tigris that had shrunk at the end of the Bronze Age. From the late tenth century BCE its kings campaigned year after year to win back control. Mordechai Cogan divides the story in two. In the ninth century Assyria seized wealth by arms, and the imperial stage began in the middle of the eighth.
+  h: |-
+    - **行省化**：提格拉特帕拉沙爾三世在公元前 745 年即位後，把征服地改設行省，派總督治理，並建立常備軍。
+    - **遷徙人口**：他與後繼者把大批居民遷到帝國另一端。公元前 720 年代，北國以色列滅亡，居民也遭遷移。Karen Radner 認為，遷徙與長途驛遞、王權思想一起維繫了帝國。
+    - **圍困耶路撒冷**：辛那赫里布的年代記說，他在公元前 701 年攻下猶大四十六座城，帶走 200,150 人，把希西家「如籠中鳥」般關在耶路撒冷。但文中沒有說城被攻破。
+    - **尼尼微**：辛那赫里布以尼尼微為都，修築宮殿與引水渠。亞述巴尼拔在此收集大量泥板，《吉爾伽美什史詩》因此保存下來。
+    - **征服埃及**：公元前 671 年以撒哈頓攻下孟斐斯，帝國版圖達到最大，但控制並不長久。
+    - **突然覆亡**：《尼尼微陷落編年史》記載，巴比倫與米底聯軍在公元前 612 年圍城三個月，把城市變成廢墟，亞述王同時死去。殘部退到哈蘭，公元前 609 年反攻失敗。
+  H: |-
+    - **Provinces**: After Tiglath-pileser III came to the throne in 745 BCE conquered lands were turned into provinces under governors, and a standing army was formed.
+    - **Deportation**: He and his successors moved whole communities to the far side of the empire. The kingdom of Israel fell in the 720s and many of its people were taken away. Karen Radner sees resettlement, a relay post and an ideology of absolute kingship as the ties that held the empire together.
+    - **Jerusalem besieged**: Sennacherib's annals claim that in 701 BCE he took forty-six cities of Judah and 200,150 people, and shut up Hezekiah in Jerusalem “like a caged bird”. They do not say that the city fell.
+    - **Nineveh**: Sennacherib made it his capital, with a great palace and canals. Ashurbanipal gathered a library of clay tablets there, which preserved the Epic of Gilgamesh.
+    - **Egypt**: Esarhaddon took Memphis in 671 BCE. The empire was then at its largest, but it could not hold Egypt for long.
+    - **Sudden end**: The Babylonian chronicle says that Babylonians and Medes besieged Nineveh for three months in 612 BCE and made it a ruin heap, and that the Assyrian king died. The remnant withdrew to Harran and failed to retake it in 609.
+  r: Radner 稱亞述為開路的帝國，行省、道路與驛遞成為後來波斯與羅馬的範本。Avraham Faust 則認為，真正改變統治方式的是波斯人，他們把遠方行省視為值得經營的地方，才突破帝國規模的上限。
+  R: Radner calls Assyria a pathfinder empire whose methods served as templates for Persia and Rome. Avraham Faust thinks the real break came with the Persians, who saw distant provinces as worth developing and so escaped the limits on how large an empire could grow.
+  v: 亞述王的銘文誇耀戰果，《舊約》則從受害者立場書寫，兩者都要對照考古。Faust 分析南黎凡特的遺址，發現被併吞的行省大多荒涼而少受重視，亞述的活動集中在面對繁榮屬國的邊境。Mark Chavalas 提到，帝國為何在數十年內崩潰，仍令學者困惑，甚至有人稱為「歷史的醜聞」。
+  V: Royal inscriptions boast of victories and the Hebrew Bible speaks for the victims, so both need checking against archaeology. From sites in the southern Levant Faust finds that the annexed provinces were mostly poor and neglected, while Assyrian activity clustered on the borders facing prosperous client states. Mark Chavalas notes that scholars are still puzzled by how fast the empire collapsed, which has been called a “historical scandal”.
+
+- id: hittite-empire
+  src: [hittite-code, breasted-records-3, giusfredi-hittite, van-den-hout-2012, glatz-2012, guo-2022, manning-2023]
+  b: 西臺人使用一種印歐語言，公元前二千紀初已在安納托利亞中部活動。約公元前 1650 年，王室以哈圖沙為都，逐步統一周邊。都城位於內陸高原，農業依賴不穩定的降雨。
+  B: The Hittites spoke an Indo-European language and were living in central Anatolia early in the second millennium BCE. Around 1650 BCE their kings made Hattusa the capital and brought the surrounding lands together. It stood on an inland plateau where farming relied on uncertain rain.
+  h: |-
+    - **由口傳到文書**：Theo van den Hout 指出，近五百年間，西臺由幾乎不使用文字發展為龐大的文書行政。現存文書約三萬件，內部用楔形文字，對外紀念碑則用安納托利亞象形文字。
+    - **法律**：西臺法典多以賠償處理傷害與殺人。條文寫道，弄瞎自由人或打掉牙齒，從前罰一磅銀，現在只罰二十個半謝克爾；傷害奴隸則減半。
+    - **帝國時期**：蘇庇路里烏瑪一世在公元前十四世紀擊敗米坦尼，控制敘利亞北部，Federico Giusfredi 把此後兩百年稱為跨區域的帝國階段。
+    - **卡迭石與和約**：約公元前 1274 年，西臺與拉美西斯二世在卡迭石交戰，雙方都未取得決定勝利。約十六年後訂立和約，保存在埃及神廟與哈圖沙泥板上，內容包括互不侵犯、共同防禦與引渡逃亡者。
+    - **和約確實有效**：Zhiyun Guo 比對兩國君主的書信，認為此後的外交事務幾乎都依據和約條款進行。
+    - **崩潰**：公元前 1200 年前後哈圖沙遭棄置，帝國解體。
+  H: |-
+    - **From speech to paperwork**: Theo van den Hout traces how in almost five hundred years the state went from near illiteracy to a true bureaucracy. Some 30,000 texts survive. Cuneiform served internal business and Anatolian hieroglyphs the public monuments.
+    - **Law**: The Hittite code mostly settles injury and killing by payment. One clause says that blinding a free man or knocking out his teeth used to cost a pound of silver and now cost twenty half-shekels. For a slave the fine was half.
+    - **Empire**: Suppiluliuma I beat Mitanni in the fourteenth century BCE and took northern Syria. Federico Giusfredi dates the interregional empire to the two centuries that followed.
+    - **Kadesh and the treaty**: The Hittites fought Ramesses II at Kadesh about 1274 BCE without a decisive result. Some sixteen years later they made a treaty, preserved in Egyptian temples and on tablets from Hattusa. It provided for non-aggression, mutual defence and the return of fugitives.
+    - **A treaty that worked**: Comparing the letters of the two kings, Zhiyun Guo finds that almost all later dealings between the states followed its clauses.
+    - **Collapse**: Hattusa was abandoned around 1200 BCE and the empire broke up.
+  r: 敘利亞北部的新西臺小國繼續使用象形文字數百年。二十世紀初解讀西臺語後，學者才確認它是已知最早留下文字的印歐語言之一，和約的複本也陳列在聯合國總部。
+  R: Small Neo-Hittite states in northern Syria went on using the hieroglyphs for centuries. When Hittite was deciphered in the early twentieth century it proved to be among the earliest recorded Indo-European languages. A copy of the treaty hangs at the United Nations in New York.
+  v: 滅亡的原因仍在討論。Sturt Manning 等人分析當地杜松年輪，發現約公元前 1198 至 1196 年連續嚴重乾旱，與崩潰時間吻合，但未主張乾旱是唯一原因。Claudia Glatz 則提醒，西臺文書強調中央控制，考古所見卻是各地持續協商、並不完整的帝國。
+  V: Why it fell is still debated. From juniper tree rings Sturt Manning and colleagues find an unusually severe drought around 1198–1196 BCE, which coincides with the collapse, though coincidence in time does not make it the only cause. Claudia Glatz warns that Hittite documents stress central control while archaeology shows an empire continually negotiated and never complete.
+
+- id: parthian-empire
+  src: [shiji-123, plutarch-lives, gregoratti-parthia, invernizzi-2007, khounani-2024]
+  b: 塞琉古帝國東部在公元前三世紀中葉鬆動。裏海東南方的帕尼人首領阿爾薩息占據帕提亞，建立安息王朝。中國史書的「安息」就是由阿爾薩息的名字音譯而來。
+  B: The eastern part of the Seleucid Empire began to slip away in the middle of the third century BCE. Arsaces, leader of the Parni from southeast of the Caspian, took Parthia and founded the Arsacid dynasty. The Chinese name for the state, Anxi, transcribes his name.
+  h: |-
+    - **擴張**：米特里達梯一世在公元前二世紀中葉取得米底與巴比倫尼亞，後來以泰西封為主要都城。Leonardo Gregoratti 指出，幼發拉底河此後成為與羅馬之間的界線。
+    - **尼薩**：早期王城遺址在今土庫曼。Antonio Invernizzi 認為，舊尼薩很可能是供奉阿爾薩息諸王的聖所，顯示草原出身的統治者正在改變。
+    - **葡萄酒帳目**：Alireza Khounani 解讀尼薩出土的陶片文書，指出酒莊多由私人承租，王室提供勞力、保護邊境並收取貢賦與銀稅。
+    - **漢朝的觀察**：《史記》說安息有大小數百城，是最大的國家，商人乘車船行走數千里，錢幣刻有國王的面容，國王一死就改鑄，並在皮革上橫寫文字。
+    - **卡萊之戰**：公元前 53 年，克拉蘇進攻美索不達米亞。普魯塔克說，安息騎兵有駱駝隊不斷補充箭矢，羅馬軍約兩萬人死亡、一萬人被俘。克拉蘇的頭顱送到王廷時，演員正演出歐里庇得斯的《酒神的女信徒》。
+    - **滅亡**：王位爭奪與羅馬多次入侵削弱王朝。224 年波斯地區的阿爾達希爾擊敗末代國王，建立薩珊帝國。
+  H: |-
+    - **Expansion**: Mithridates I took Media and Babylonia in the mid-second century BCE, and Ctesiphon later became the chief capital. Leonardo Gregoratti notes that the Euphrates then divided Rome from Parthia.
+    - **Nisa**: The early royal site lies in Turkmenistan. Antonio Invernizzi reports that Old Nisa probably served as a sanctuary for the Arsacid kings, a sign of how a ruling class from the steppe was changing.
+    - **Wine accounts**: From inscribed potsherds found there Alireza Khounani shows that vineyards were mostly run by private tenants. The crown supplied labour for irrigation, guarded the frontier and took its share in kind and silver.
+    - **Seen from Han China**: The Shiji calls it the largest of states, with several hundred cities. Merchants travelled thousands of li by cart and boat, coins bore the king's face and were recast when he died, and people wrote in horizontal lines on leather.
+    - **Carrhae**: Crassus invaded in 53 BCE. Plutarch says that camels kept the Parthian horsemen supplied with arrows, that 20,000 Romans died and 10,000 were captured, and that the head of Crassus reached the king during a performance of the Bacchae of Euripides.
+    - **End**: Disputes over the throne and Roman invasions wore the dynasty down. In 224 Ardashir of Persis defeated the last king and founded the Sasanian Empire.
+  r: 安息位於絲路中段，羅馬與漢朝的商品多經由這裡轉手。宮殿與寺院常見的拱形大廳「伊萬」在此時流行，後來成為伊朗與伊斯蘭建築的特色。
+  R: Parthia sat in the middle of the trade between Rome and China and profited as a go-between. The iwan, a great vaulted hall open on one side, became common in this period and later a hallmark of Iranian and Islamic architecture.
+  v: 安息自己的敘事史料幾乎沒有保存，歷史多由希臘羅馬作家與敵對的薩珊傳統寫成，因此長期被描繪成鬆散的封建國家。普魯塔克的故事富有戲劇性，數字與細節須保留。錢幣、尼薩陶片與巴比倫的天文日記，現在成為重建其制度的重要依據。
+  V: Hardly any Parthian narrative survives. Their history was written by Greek and Roman authors and by a hostile Sasanian tradition, so they were long pictured as a loose feudal state. Plutarch's tale is dramatic, and its figures and details need caution. Coins, the ostraca of Nisa and Babylonian astronomical diaries now carry much of the weight in rebuilding how the state worked.
+
+- id: sasanian-empire
+  src: [procopius-wars-1, daryaee-rezakhani, soltani-2021, khalifa-zadeh-2023, lawrence-wilkinson-2017, habibi-2023]
+  b: 三世紀初，安息王權衰弱。波斯地區統治者阿爾達希爾起兵，224 年擊敗安息末王。Touraj Daryaee 與 Khodadad Rezakhani 指出，新王朝形成「伊朗之國」（Iranshahr）的政治觀念，影響後來的伊朗。
+  B: Parthian royal power was weak by the early third century. Ardashir, ruler of Persis, rebelled and defeated the last Parthian king in 224. Touraj Daryaee and Khodadad Rezakhani note that the new dynasty shaped the idea of Iranshahr, the Empire of Iran, which long outlived it.
+  h: |-
+    - **對抗羅馬**：沙普爾一世在 260 年俘虜羅馬皇帝瓦勒良，並在岩壁上刻下浮雕與銘文誇耀戰功。
+    - **祭司卡提爾**：祆教受到王室扶持。Mohammad Soltani 研究祭司卡提爾的岩雕，指出不是國王的人也能以自己為主角立碑，顯示他的影響力。
+    - **嚈噠的威脅**：普羅科匹厄斯記述，卑路斯國王攻打嚈噠時落入陷阱，自己與約三十個兒子出征，只留下年幼的卡瓦德，波斯隨後一度向嚈噠納貢。
+    - **庫思老一世**：532 年他與查士丁尼訂立「永久和平」，普羅科匹厄斯說羅馬付出一百一十坎帝納里黃金。Mahir Khalifa-Zadeh 等人指出，他把軍事與行政重新分區，加強高加索防務。
+    - **長城與水利**：Dan Lawrence 與 Tony Wilkinson 以衛星影像研究邊境，分析戈爾甘與傑爾賓特長城如何與灌溉、聚落和堡壘配合。
+    - **滅亡**：602 至 628 年與東羅馬的大戰耗盡國力。阿拉伯軍隊在 630 年代攻下泰西封，651 年末王伊嗣俟三世遇害。
+  H: |-
+    - **War with Rome**: Shapur I captured the emperor Valerian in 260 and celebrated it in reliefs and an inscription cut into the rock.
+    - **Kartir the priest**: The Zoroastrian clergy had royal support. Mohammad Soltani shows that the priest Kartir set up rock reliefs with himself as the central figure, something no one but a king had done before.
+    - **The Hephthalites**: Procopius tells how King Peroz marched against them with some thirty of his sons and was led into a trap. Only young Kavad had stayed behind, and for a time the Persians paid the Hephthalites tribute.
+    - **Khosrow I**: In 532 he made an “endless peace” with Justinian, for which Procopius says the Romans paid 110 centenaria of gold. Mahir Khalifa-Zadeh and Katarzyna Maksymiuk examine how he regrouped the army and provinces to defend the Caucasus.
+    - **Walls and water**: Using satellite images, Dan Lawrence and Tony Wilkinson study how the Gorgan and Derbent walls fitted in with canals, settlements and forts.
+    - **Fall**: The great war with Byzantium from 602 to 628 drained the state. Arab armies took Ctesiphon in the 630s, and the last king, Yazdegerd III, was killed in 651.
+  r: 薩珊的宮廷禮儀、官制、銀幣與織錦影響早期伊斯蘭帝國，也傳到中亞與唐朝。王子卑路斯逃到長安求援，祆教徒則在後來移居印度，形成帕西社群。
+  R: Sasanian court ceremony, offices, silver coins and silks shaped the early Islamic empires and travelled to Central Asia and Tang China. A prince named Peroz fled to Chang'an for help. Zoroastrians who later moved to India became the Parsi community.
+  v: 薩珊常被描述為中央集權、以祆教為國教的國家，但這個形象多來自伊斯蘭時期的文獻與王室自我宣傳。普羅科匹厄斯則是敵國作者。Hossein Habibi 由扎格羅斯中部的考古資料指出，游牧與季節移牧人口在文化形成中同樣重要，國家的經濟角色也需要重新評估。
+  V: The Sasanians are often shown as a centralised state with a Zoroastrian church. Much of that picture comes from texts of the Islamic period and from royal self-praise, and Procopius wrote for the other side. Working from the archaeology of the central Zagros, Hossein Habibi stresses the part of nomadic and transhumant people and calls for a new look at the economic role of the state.
+
+- id: safavid-iran
+  src: [don-juan-persia, abisaab-1994, daglar-2025, gungorurler-2024, matthee-1994, baghdiantz-2005, kiyanrad-2017]
+  b: 薩法維原是阿爾達比勒的蘇非教團，十五世紀轉向什葉派，並得到安納托利亞與亞塞拜然的突厥部族支持。追隨者戴紅色高帽，因此稱為「奇茲爾巴什」，意思是紅頭。
+  B: The Safavids began as a Sufi order at Ardabil. In the fifteenth century they turned to Shi'ism and won followers among the Turkoman tribes of Anatolia and Azerbaijan. These wore tall red caps, and so were called Qizilbash, or “red heads”.
+  h: |-
+    - **定什葉派為國教**：1501 年伊斯瑪儀占領大不里士稱王，以十二伊瑪目之名宣講。Rula Jurdi Abisaab 指出，王室邀請黎巴嫩阿米勒山等地的學者前來傳授教義與教法，他們因此取得很大的權勢。
+    - **民間故事**：Mehmet Dağlar 認為，流傳民間的英雄史詩也幫助什葉派信仰深入民眾。
+    - **察爾迪蘭**：1514 年鄂圖曼擊敗薩法維。後來皈依天主教的波斯人胡安（Don Juan of Persia）說，自己年輕時還見過參戰的老人，並寫下雙方動輒數十萬人的誇大數字。
+    - **阿拔斯一世**：他在 1598 年前後遷都伊斯法罕，改革軍隊並收回失地。Rudi Matthee 指出，他為減少對鄂圖曼的依賴，嘗試把絲綢改由俄國出口，成效有限。
+    - **新朱爾法**：1604 年起，阿拔斯強制遷徙朱爾法的亞美尼亞人。Ina Baghdiantz-MacCabe 說明，只有富裕的絲商能住進新朱爾法，工匠與僕役則住在城內。
+    - **衰亡**：1639 年與鄂圖曼議和。Selim Güngörürler 指出，雙方正式承認鄂圖曼地位較高，和平須靠使節持續維護。1722 年阿富汗軍隊攻陷伊斯法罕，1736 年納迪爾稱王。
+  H: |-
+    - **A Shi'i state**: Ismail took Tabriz in 1501 and had the sermon read in the name of the Twelve Imams. Rula Jurdi Abisaab shows that the shahs invited scholars from Jabal Amil in Lebanon and elsewhere to teach doctrine and law, and that these men rose to great power.
+    - **Popular tales**: Mehmet Dağlar argues that heroic epics read among the people also helped to spread Shi'ism.
+    - **Chaldiran**: The Ottomans won a great battle in 1514. Don Juan of Persia, a Persian who became a Catholic, says old men who had fought there were still telling of it in his youth, and gives wildly inflated armies of hundreds of thousands.
+    - **Abbas I**: He moved the capital to Isfahan about 1598, reformed the army and won back lost land. Rudi Matthee shows that he tried to send silk through Russia to depend less on the Ottomans, with limited success.
+    - **New Julfa**: From 1604 Abbas deported the Armenians of Julfa. Ina Baghdiantz-MacCabe finds that only the rich silk merchants could live in New Julfa, while artisans and servants lived among Muslims in Isfahan.
+    - **Decline**: Peace with the Ottomans came in 1639. Selim Güngörürler shows that both sides formally accepted Ottoman seniority, and that envoys had to keep the peace alive. Afghan forces took Isfahan in 1722, and Nader made himself shah in 1736.
+  r: 今天伊朗以什葉派為主要信仰，這個格局在薩法維時期形成。伊斯法罕的王侯廣場、清真寺與橋梁，以及地毯、細密畫，都是王朝留下的重要遺產。
+  R: Iran's Shi'i majority dates from Safavid rule. The great square, mosques and bridges of Isfahan are among the dynasty's best-known remains, along with its carpets and miniature painting.
+  v: 改宗並非一次完成，也伴隨強制。Abisaab 把它放在與鄂圖曼對抗的背景下，認為宗教同時用來劃定疆界。Sarah Kiyanrad 比較教法學者與旅行者的記載，發現對基督徒、猶太人與祆教徒商人的限制，在理論與日常交易之間有落差。王朝衰亡是否由於宮廷腐化，學者也有爭論。
+  V: Conversion took a long time and involved force. Abisaab sets it against the rivalry with the Ottomans and sees religion as a way of marking territory too. Sarah Kiyanrad compares legal opinions with travellers' reports and asks how far rules on Christian, Jewish and Zoroastrian merchants matched daily practice. Whether a decadent court explains the fall is likewise disputed.
+
+- id: minoan-civilization
+  src: [homer-odyssey, thucydides, evans-1921, strasser-1997, letesson-2017, rapakko-2023, richards-2022, bruins-2025]
+  b: 克里特位於愛琴海南端，靠近埃及與黎凡特的航線。公元前三千紀，島上聚落擴大，並輸入銅、錫、黃金與象牙。約公元前 1900 年，克諾索斯、費斯托斯與馬利亞出現第一批宮殿。
+  B: Crete lies at the southern edge of the Aegean, close to the sea routes to Egypt and the Levant. Its settlements grew in the third millennium BCE and imported copper, tin, gold and ivory. The first palaces rose at Knossos, Phaistos and Malia around 1900 BCE.
+  h: |-
+    - **宮殿的功能**：宮殿兼有儀式、作坊與倉儲。Thomas Strasser 重新檢查圓形石坑，認為克諾索斯與費斯托斯的坑並非穀倉，只有馬利亞的是，因此過去高估了宮殿的儲糧能力。
+    - **空間與地位**：Jonas Rapakko 用地理資訊系統比較五座宮殿，分析曲折的入口如何拉開訪客與內部的社會距離。
+    - **文字**：島上使用線形文字 A 記帳，至今尚未解讀，因此我們不知道他們如何稱呼自己。
+    - **海上往來**：陶器、壁畫風格與文字出現在愛琴海島嶼與埃及，阿克羅蒂里等地深受影響。
+    - **錫拉火山爆發**：Hendrik Bruins 與 Johannes van der Plicht 直接以放射性碳比較埃及文物，認為爆發早於法老雅赫摩斯，也就是早於新王國開始。
+    - **邁錫尼時期**：約公元前 1450 年許多宮殿被毀，克諾索斯改用記錄希臘語的線形文字 B。Michael Richards 等人分析人骨同位素，大多數人是本地出身，只有四人可能來自島外，不支持大規模移入。
+  H: |-
+    - **What palaces did**: They combined ritual, workshops and storage. Thomas Strasser re-examined the large stone-lined pits and concluded that those at Knossos and Phaistos were not granaries, though those at Malia were. The storage capacity of the early palaces had been overestimated.
+    - **Space and rank**: Jonas Rapakko uses mapping software to compare five palaces and shows how winding approaches put social distance between visitors and the interior.
+    - **Writing**: Accounts were kept in Linear A, which is still undeciphered, so we do not know what the Minoans called themselves.
+    - **Across the sea**: Pottery, painting styles and script turn up on Aegean islands and in Egypt, and towns such as Akrotiri were deeply influenced.
+    - **The Thera eruption**: Comparing radiocarbon dates of Egyptian museum objects directly, Hendrik Bruins and Johannes van der Plicht place the eruption before Pharaoh Ahmose, and so before the New Kingdom.
+    - **Mycenaean Crete**: Many palaces were destroyed about 1450 BCE, and Knossos began to keep records in Linear B, which is Greek. Michael Richards and colleagues tested human remains. Most people were local and only four may have come from outside, which does not suggest a mass migration.
+  r: 荷馬《奧德賽》說克里特有九十座城，居民說不同語言，米諾斯在克諾索斯為王。修昔底德稱米諾斯是傳說中第一個建立海軍、清除海盜的人。這些故事比宮殿時代晚了許多世紀，但保存了對這座島的記憶。
+  R: Homer's Odyssey gives Crete ninety cities, many languages and King Minos at Knossos. Thucydides calls Minos the first ruler known to have built a navy and suppressed piracy. These stories come many centuries after the palaces but keep a memory of the island's importance.
+  v: 「米諾斯」是伊文思依傳說命名的，不是當時人的自稱。他的《米諾斯宮殿》建立分期，也以混凝土重建遺址，使復原與原物難以區分。Quentin Letesson 與 Carl Knappett 指出，研究長期集中於宮殿，早期發掘品質又不足，一般城鎮仍缺乏整體認識。所謂和平的海上霸權，同樣缺少直接證據。
+  V: “Minoan” is Arthur Evans's label, taken from legend. His Palace of Minos set out the periods still used, but he also rebuilt parts of Knossos in concrete, so that restoration and original are hard to tell apart. Quentin Letesson and Carl Knappett point out that research has long centred on palaces and that early excavations were poorly recorded, which leaves ordinary towns little understood. The idea of a peaceful sea empire also lacks direct proof.
+
+- id: mycenaean-greece
+  src: [homer-iliad, schliemann-1880, chadwick-1953, davis-stocker-2016, evrenopoulos-2024, isaakidou-2002, kramer-hajos-2016, finne-2017]
+  b: 公元前十七世紀起，希臘本土出現埋有大量黃金、武器與舶來品的墓葬，顯示新興的武士菁英。Jack Davis 與 Sharon Stocker 指出，皮洛斯很早就是克里特物品與觀念傳入本土的管道。
+  B: From the seventeenth century BCE graves on the Greek mainland were filled with gold, weapons and imports, the mark of a new warrior elite. Jack Davis and Sharon Stocker note that Pylos was an early channel for goods and ideas from Minoan Crete.
+  h: |-
+    - **豎穴墓**：施里曼在 1876 年發掘邁錫尼，1880 年出版的報告描述黃金面具與胸板。書中序言統計五座墓約有十六或十七具遺骸，其中有女性與兒童。
+    - **宮殿國家**：公元前十四至十三世紀，邁錫尼、梯林斯、皮洛斯與底比斯各有宮殿，周圍築起巨石城牆。統治者稱為瓦納克斯（wanax）。
+    - **線形文字 B**：1952 年文特里斯解讀出這是希臘語。John Chadwick 次年撰文說明，新出土的文書驗證了結果。內容多是人員、羊毛、油與祭品的清單。
+    - **臨時紀錄**：John Evrenopoulos 檢查皮洛斯文書室的泥板，認為整理相當鬆散，較像短期使用的便條，不像正式檔案。
+    - **宗教宴會**：Valasia Isaakidou 等人在皮洛斯發現燒過的去肉獸骨，與《奧德賽》描寫的祭祀相符。
+    - **宮殿崩潰**：約公元前 1200 年各地宮殿相繼被毀，皮洛斯約在公元前 1180 年焚毀，Davis 與 Stocker 指出原因仍未確定。
+  H: |-
+    - **Shaft graves**: Heinrich Schliemann dug at Mycenae in 1876. His report describes gold masks and breastplates, and its preface counts some sixteen or seventeen bodies in five tombs, women and children among them.
+    - **Palace states**: In the fourteenth and thirteenth centuries BCE Mycenae, Tiryns, Pylos and Thebes had palaces, several behind walls of huge stones. The ruler was called the wanax.
+    - **Linear B**: In 1952 Michael Ventris showed that the script wrote Greek. John Chadwick reported the next year that newly published tablets confirmed it. Most are lists of people, wool, oil and offerings.
+    - **Short-lived notes**: John Evrenopoulos examined the tablets from the archive rooms at Pylos. They were loosely organised and look more like temporary notes than a formal archive.
+    - **Sacrifice and feasting**: At Pylos, Valasia Isaakidou and colleagues found burnt animal bones stripped of meat, which matches the sacrifices described in the Odyssey.
+    - **Collapse**: Palaces were destroyed one after another around 1200 BCE. Pylos burned about 1180, and Davis and Stocker state that the cause is undetermined.
+  r: 《伊利亞德》說阿伽門農率領邁錫尼等地的一百艘船，是最大的隊伍。史詩混合了不同時代的記憶，不能當成史書，但邁錫尼、皮洛斯的重要地位確實得到考古印證。希臘語與部分神祇的名字也由此延續下來。
+  R: The Iliad gives Agamemnon of Mycenae a hundred ships, the largest contingent. The epics mix memories of several ages and are not history, but archaeology has confirmed that Mycenae and Pylos were major centres. The Greek language and the names of several gods also come down from this period.
+  v: 施里曼相信自己找到阿伽門農的墓，但這些墓比傳說的特洛伊戰爭早數百年。崩潰的解釋包括地震、戰爭、內亂與貿易中斷。Martin Finné 等人用洞穴石筍研究皮洛斯附近的氣候，討論乾旱與宮殿毀滅的先後。Margaretha Kramer-Hajos 發現，優卑亞灣沿岸在宮殿消失後反而繁榮，顯示崩潰並非各地相同。
+  V: Schliemann linked the graves with Agamemnon, but they are centuries older than any likely date for a Trojan War. Explanations of the collapse include earthquakes, war, revolt and broken trade. Martin Finné and colleagues used a cave stalagmite to set changes in climate beside the destruction of Pylos. Margaretha Kramer-Hajos finds that the shores of the Euboean Gulf flourished after the palaces had gone, so the collapse was not the same everywhere.
+
+- id: sparta
+  src: [plutarch-lives, old-oligarch, aristotle-politics, thucydides, lewis-helots, bayliss-2022, ober-weingast-2018, maehle-2018, holladay-1977]
+  b: 斯巴達由拉科尼亞的幾個村落合併而成。公元前八至七世紀，它征服西鄰麥西尼亞，把當地人變成耕作的黑勞士。公民人數遠少於黑勞士，如何維持控制成為制度的核心。
+  B: Sparta grew out of several villages in Laconia. In the eighth and seventh centuries BCE it conquered Messenia to the west and turned its people into helots who worked the land. Citizens were far outnumbered, and keeping control lay at the heart of the system.
+  h: |-
+    - **混合的政體**：兩位世襲國王、二十八人的長老會、公民大會，以及每年選出的五名監察官互相牽制。
+    - **公共教育與共餐**：色諾芬說，傳說的立法者萊克格斯不讓各家自行請奴隸教子，改設官員統一管教。成年男子每天共餐，亞里斯多德說，繳不出份額的人會失去公民資格。
+    - **女性**：色諾芬也寫道，斯巴達要求女性鍛鍊身體。許多女性擁有土地，這在希臘並不常見。
+    - **黑勞士**：Andrew Bayliss 說明，黑勞士供應大麥、酒與油，也隨軍作戰。普魯塔克記述，年輕人奉命帶匕首潛伏，夜間殺死黑勞士。修昔底德則說，大地震後黑勞士據守伊托美山反抗。
+    - **霸權**：斯巴達領導伯羅奔尼撒同盟，參與擊退波斯，並在公元前 404 年擊敗雅典。
+    - **衰落**：公元前 371 年敗於底比斯，麥西尼亞獨立。Josiah Ober 與 Barry Weingast 認為，不能重新分配利益，使貧窮公民不斷被除名，兵源因此枯竭。
+  H: |-
+    - **A mixed constitution**: Two hereditary kings, a council of twenty-eight elders, an assembly and five ephors elected each year held one another in check.
+    - **Training and common meals**: Xenophon says that the legendary lawgiver Lycurgus did not leave boys to slave tutors chosen by each family but put them under a public official. Grown men ate together daily, and Aristotle adds that those who could not pay their share lost full citizenship.
+    - **Women**: Xenophon also reports that women were made to train their bodies. Many owned land, which was unusual in Greece.
+    - **Helots**: Andrew Bayliss notes that they supplied barley, wine and oil and also served in war. Plutarch describes young men sent out with daggers to kill helots by night. Thucydides says that after an earthquake helots rose and held Mount Ithome.
+    - **Leadership**: Sparta led the Peloponnesian League, helped to drive back Persia and defeated Athens in 404 BCE.
+    - **Decline**: Thebes won at Leuctra in 371 BCE and Messenia became free. Josiah Ober and Barry Weingast argue that because gains could not be shared out anew, poorer citizens kept dropping out of the ruling class until the army ran short of men.
+  r: 斯巴達成為紀律、簡樸與愛國的象徵，柏拉圖、盧梭等人都曾討論。近代的軍國主義與納粹德國也利用這個形象，把一個依靠奴役的社會美化成典範。
+  R: Sparta became a byword for discipline, simplicity and devotion to the state, and thinkers from Plato to Rousseau discussed it. Modern militarists, Nazi Germany among them, used the same image and made a model of a society that lived by enslaving others.
+  v: 記述斯巴達的多是外人，後世稱為「斯巴達幻影」。亞里斯多德批評黑勞士不斷伺機反叛，色諾芬雖然推崇制度，也承認當時的斯巴達人已不守舊法。A. J. Holladay 重新檢討由出土物推論簡樸生活的說法，Ingvar Mæhle 指出「平等者」之間其實貧富懸殊並依賴庇護關係。David Lewis 整理黑勞士的爭論，包括屠殺兩千人的記載是否可信。
+  V: Most accounts come from outsiders, and historians speak of a “Spartan mirage”. Aristotle criticised a system in which helots were always waiting to revolt, and even the admiring Xenophon admits that Spartans of his day no longer kept the old laws. A. J. Holladay re-examines the idea, once drawn from excavated offerings, that austerity set in during the sixth century. Ingvar Mæhle argues that the “equals” differed greatly in wealth and relied on patronage. David Lewis surveys disputes over the helots, including the alleged massacre of two thousand.
+
+- id: carthage
+  src: [aristotle-politics, polybius-6, hoyos-2019, lewis-2018-carthage, fronda-2010, hobson-2019, mccarty-2019, smith-2013-tophet, xella-2013]
+  b: 傳說推羅公主狄多在公元前 814 年建城。考古所見的最早居住層約在公元前八世紀。迦太基位於突尼斯灣，扼守東西地中海之間的航道，推羅衰落後成為西部腓尼基城市的領袖。
+  B: Legend says that Dido, a princess of Tyre, founded the city in 814 BCE. The earliest settlement found by archaeologists dates to about the eighth century. Carthage stood on the Gulf of Tunis beside the passage between the eastern and western Mediterranean, and led the Phoenician cities of the west as Tyre declined.
+  h: |-
+    - **政體**：亞里斯多德稱讚它的制度穩定，沒有值得一提的民變，也沒有淪為僭主政治。他拿它與斯巴達比較，列舉共餐團體、一百零四人的法庭、國王與長老會，但批評重視財富。
+    - **貿易與擴張**：Dexter Hoyos 指出，公元前 479 至 265 年間，它的繁榮不下於任何希臘城邦，並與羅馬三度訂約，影響遠及直布羅陀海峽以外。
+    - **多元社會**：Hoyos 也強調，迦太基吸收希臘、埃及與利比亞文化，實際上是多元文化的城市。
+    - **奴隸與農業**：David Lewis 反駁 Moses Finley 的看法，認為奴隸在迦太基貴族的大型農場中相當重要，羅馬人後來也學習其農學技術。
+    - **三次布匿戰爭**：公元前 264 至 241 年失去西西里。漢尼拔在公元前 218 年翻越阿爾卑斯山，Michael Fronda 研究義大利南部城市，說明為何只有部分城市倒向他。公元前 202 年迦太基在札馬戰敗。
+    - **毀滅**：羅馬在公元前 149 年開戰，三年後攻陷並焚毀城市，倖存者被賣為奴隸。
+  H: |-
+    - **Government**: Aristotle praised its stability, with no popular revolt worth notice and no tyranny. He compared it with Sparta and listed its dining clubs, a court of one hundred and four, kings and a council, but objected to the weight given to wealth.
+    - **Trade and reach**: Dexter Hoyos writes that between 479 and 265 BCE it matched any leading Greek city in size and prosperity. It made three treaties with Rome and its interests extended beyond Gibraltar.
+    - **A mixed society**: Hoyos also stresses its openness to Greek, Egyptian and Libyan influences, which made it multicultural in effect.
+    - **Slaves and farming**: David Lewis rejects Moses Finley's view that Carthage relied on other kinds of dependants. Slaves mattered on the great estates of the aristocracy, and Romans later learned from Carthaginian writers on farming.
+    - **Three wars with Rome**: Sicily was lost between 264 and 241 BCE. Hannibal crossed the Alps in 218. Michael Fronda studies the cities of southern Italy to explain why only some of them joined him. Carthage was beaten at Zama in 202.
+    - **Destruction**: Rome attacked again in 149 BCE. Three years later the city was taken and burned, and the survivors were sold as slaves.
+  r: 羅馬後來在原址重建城市，成為北非首府與拉丁基督教的中心。Matthew Hobson 指出，布匿語言、官職與喪葬習俗在羅馬統治下仍延續很久，毀滅並不等於文化消失。
+  R: Rome later rebuilt the city, which became the capital of its African province and a centre of Latin Christianity. Matthew Hobson shows that Punic language, offices and burial customs lasted long under Roman rule. The destruction of the city was not the end of its culture.
+  v: 迦太基的圖書散失，歷史主要由敵人書寫。波利比烏斯認為，漢尼拔戰爭時迦太基的政體已經衰退，羅馬則正興盛。最激烈的爭論是「托非特」墓地是否證明以嬰兒獻祭。Patricia Smith 等人依據骨骸年齡主張有獻祭；Paolo Xella 等人撰文談到，這些人的形象幾乎都由外人描繪。Matthew McCarty 整理兩方證據與新的發掘。「在廢墟撒鹽」則是近代才出現的說法。
+  V: The city's libraries are lost, and its history was written mainly by enemies. Polybius thought that by Hannibal's time its constitution was past its best while Rome's was rising. The fiercest argument is over whether the “tophet” cemetery proves the sacrifice of infants. Patricia Smith and colleagues read the ages of the remains as evidence for it. Paolo Xella and colleagues remind readers that nearly all portraits of these people were drawn by outsiders. Matthew McCarty reviews the debate and the newer excavations. The tale that salt was sown on the ruins is a modern invention.
