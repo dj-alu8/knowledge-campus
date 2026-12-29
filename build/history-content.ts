@@ -15,7 +15,7 @@ const TYPE_OF_FILE: Record<string, KnowledgeType> = {
   events: 'historical-event', people: 'historical-person', polities: 'historical-polity', periods: 'historical-period', places: 'historical-place', routes: 'historical-route',
 }
 /** 內建歷史資料整理的日期；內容更新時一併修改 */
-const REVIEWED = '2026-12-28'
+const REVIEWED = '2026-12-29'
 
 const ids = z.array(z.string()).default([])
 const date = z.union([z.string(), z.number()])

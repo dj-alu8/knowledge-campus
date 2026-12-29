@@ -26,6 +26,8 @@
 
 本機帳號：`build/vite-plugin-accounts.ts` 讓 `vite` 與 `vite preview` 提供 `/api/*`，資料由 `build/account-store.ts` 寫入 `.campus-accounts/`（可用 `CAMPUS_ACCOUNTS_DIR` 指定，e2e 用暫存資料夾）。`src/data/index.ts` 在啟動時查詢登入狀態：已登入時個人資料改用 `RemoteUserDataRepository`，否則用 Dexie。靜態網站沒有 API，自動維持訪客模式。登入、登出會重新載入頁面。
 
+帳號與書籍同步的檔案一律用 `build/atomic-write.ts` 的 `readText()`、`writeAtomic()` 讀寫：同一個檔案依序處理。Windows 上直接 `rename` 蓋過正在讀取的檔案會失敗，註冊時會偶發 500。
+
 書籍同步：登入時每個帳號使用自己的 IndexedDB（`accountDb()`），訪客沿用原本的資料庫，兩者不混用。`src/data/library-sync.ts` 把自建書、覆寫、館藏設定與刪除紀錄同步到 `build/library-store.ts`（`library/<帳號>/`，每筆一個檔案）；單筆格式與上限在 `src/core/library-item.ts`，瀏覽器與伺服器共用。衝突以伺服器版本號判斷，較新的保留原 ID、另一份存成衝突副本，不可改成直接覆蓋。草稿不同步。只有登入時才動態載入同步程式，靜態網站不可多送任何 API 請求。
 
 個人資料的操作：格式與套用方式在 `src/core/user-ops.ts`，伺服器與瀏覽器共用。登入時 `RemoteUserDataRepository` 先把操作寫進帳號資料庫的 `outbox` 再送出，離線時留著補傳；每筆有 `opId`，伺服器據此去除重複。新增操作時要能重複套用，並用 `at` 避免舊操作蓋掉之後的修改。連不上伺服器時，`loadAccount()` 沿用上次登入的帳號。

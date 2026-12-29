@@ -3301,3 +3301,393 @@
   R: Under the interim constitution a party with at least 80 seats could name a deputy president, and one with at least 20 was entitled to cabinet posts, so the National Party and Inkatha both joined a government of national unity. The homelands were abolished, a final constitution was adopted in 1996, and the Truth and Reconciliation Commission began to examine past abuses. 27 April became Freedom Day.
   v: 這次轉型常被稱為「奇蹟」，但過程並不和平，1990 年至 1994 年間有上萬人死於政治暴力。Minnaar 在當時就指出，衝突不能只看成反對與維護種族隔離兩方之爭，快速都市化、非正式聚落擴張與資源競爭也是原因。政治權利平等之後，土地、財富與就業的差距仍然很大，如何評價當年的妥協，至今仍是南非的重要爭論。
   V: The transition is often called a miracle, but it was not peaceful, and well over ten thousand people died in political violence between 1990 and 1994. Writing at the time, Minnaar argued that the conflict was not simply between opponents and defenders of apartheid. Rapid urbanization, the spread of squatter settlements and competition for resources also played a part. Equal political rights left great gaps in land, wealth and employment, and how to judge the compromises of those years is still debated in South Africa.
+
+# —— 政權與文明（依文獻撰寫） ——
+
+- id: shang-dynasty
+  src: [shiji-3, shangshu-duoshi, shangshu-jiugao, keightley-1979, fang-2022, shang-mausoleum-2024]
+  b: 《史記．殷本紀》說，湯推翻夏朝後建立商朝，其後多次遷都，到盤庚時已是第五次。考古發現的鄭州商城約在西元前 1509 至前 1315 年之間，一般視為商代早期的都城；晚期的都城在今日安陽的殷墟。
+  B: The Shiji says that Tang overthrew the Xia and founded the Shang, and that the capital had moved five times by the reign of Pan Geng. The walled city at Zhengzhou, dated to about 1509–1315 BCE, is generally taken to be an early Shang capital. The late capital was at Yinxu, in today's Anyang.
+  h: |-
+    - **卜辭裡的國家**：吉德煒（David Keightley）1979 年主要用武丁時期的卜辭，從主權、領土、宗教與親屬、同盟與戰爭、交換等方面說明商代國家的樣貌。卜辭也提到周，當時周曾是商的屬邦。
+    - **王陵與祭祀**：2021 至 2022 年的勘查在殷墟王陵區外圍發現兩道壕溝，以及四百七十多座祭祀坑。
+    - **戰俘**：鄭州商城宮殿區的一條溝裡埋有約一百個人頭骨。2022 年的同位素研究分析其中十一個頭骨，認為他們很可能是商朝早期向安陽一帶擴張時抓來的戰俘。
+    - **牧野之戰**：《史記》記載，周武王率諸侯伐紂，甲子日商軍戰敗，紂王登上鹿臺投火而死。
+  H: |-
+    - **The state in the inscriptions**: in 1979 David Keightley used divinations, mostly from the reign of Wu Ding, to describe the Shang state in terms of sovereignty, territory, religion and kinship, alliance and war, and exchange. The Zhou appear in them too, as a member of the Shang state.
+    - **Royal tombs and sacrifice**: a survey in 2021–2022 found two moats around the royal cemetery at Yinxu and more than 470 sacrificial pits.
+    - **Captives**: about a hundred human skulls lay in a ditch in the palace area at Zhengzhou. An isotope study in 2022 tested eleven of them and concluded that they were most likely prisoners taken as the early Shang expanded towards Anyang.
+    - **The battle of Muye**: the Shiji says that King Wu of Zhou led the regional lords against King Zhou of Shang. Defeated on a jiazi day, the Shang king climbed the Deer Terrace and died in the flames.
+  r: 商代留下成熟的青銅鑄造技術與目前已知最早的成熟漢字。《尚書．多士》裡，周人對商朝遺民說「惟殷先人有冊有典」，承認商人早有文書傳統。《史記》記載，周朝也封紂王之子武庚，讓他延續商的祭祀。
+  R: The Shang left advanced bronze casting and the earliest known mature form of Chinese writing. In the Duoshi chapter of the Book of Documents, the Zhou tell the conquered Shang elite that their forebears had records and archives. The Shiji adds that the Zhou enfeoffed the last king's son, Wu Geng, so that Shang sacrifices could go on.
+  v: 紂王的「酒池肉林」與炮格之刑出自《史記》，成書時距離商亡已約九百年。更早的《尚書．酒誥》也把商的滅亡歸咎於縱酒，但那是勝利者周人的說法。卜辭則是王室占卜的紀錄，談的是國王關心的事，很少直接說明平民的生活。
+  V: The last king's “pool of wine and forest of meat” and his torture by fire come from the Shiji, written some nine hundred years after the fall. The older Jiugao chapter of the Documents also blames drink, but it speaks for the victorious Zhou. The oracle bones record royal divination. They show what concerned the king and say little directly about commoners.
+
+- id: zhou-dynasty
+  src: [shiji-4, shangshu-kanggao, shangshu-duoshi, li-feng-2001, li-feng-2006, grundmann-2021, luo-2023]
+  b: 周人興起於渭水流域，原是商的屬邦。《史記．周本紀》記載，武王在牧野擊敗商軍後分封功臣與親族，太公望封於齊，周公封於魯，召公封於燕。
+  B: The Zhou rose in the Wei river valley as a subordinate of the Shang. After King Wu won at Muye, the Shiji says, he granted lands to allies and kin. Taigong Wang received Qi, the Duke of Zhou received Lu, and the Duke of Shao received Yan.
+  h: |-
+    - **天命**：《尚書．康誥》說文王「克明德慎罰」，因此上天命他滅商。〈多士〉則告訴商朝遺民，遷徙他們是天命，不是周王一人的意思。
+    - **冊命與官署**：李峰研究青銅器銘文裡的任命儀式，認為西周政府已分成王室、民政與軍事三個系統，是中國最早的官僚政府。
+    - **西北的據點**：姚河塬遺址有城牆、高等級墓地、祭祀坑、宮殿、鑄銅作坊與刻字甲骨。Luo 2023 年的報告認為，這些發現有助於重新認識西周中心與邊地的關係。
+    - **國人與厲王**：《史記》說，厲王派人監視批評者並處死他們，人們在路上只敢用眼神示意。召公勸告：「防民之口，甚於防水。」
+    - **東遷**：西元前 771 年幽王在驪山下被殺，平王遷都雒邑。《史記》說此後王室衰微，齊、楚、秦、晉開始強大；桓王討伐鄭國時還被射傷。
+  H: |-
+    - **Heaven's mandate**: in the Kanggao chapter of the Documents, King Wen made virtue bright and was careful with punishments, so Heaven ordered him to destroy the Shang. The Duoshi tells the Shang elite that their removal was Heaven's command and not one man's wish.
+    - **Appointments and offices**: from appointment ceremonies recorded on bronzes, Li Feng argues that Western Zhou government had three branches, for the royal household, civil affairs and the military, and that it was China's earliest bureaucracy.
+    - **A north-western centre**: Yaoheyuan had walls, elite cemeteries, sacrificial pits, a palace complex, a bronze foundry and inscribed oracle bones. Luo's 2023 report says these finds help to reassess how Zhou centres and peripheries were related.
+    - **King Li and his critics**: the Shiji says King Li had critics watched and killed until people on the road dared only exchange glances. The Duke of Shao warned that stopping people's mouths is more dangerous than damming a river.
+    - **The move east**: King You was killed below Mount Li in 771 BCE and King Ping moved to Luoyi. The Shiji says the royal house then declined while Qi, Chu, Qin and Jin grew strong. King Huan was even wounded by an arrow when he attacked Zheng.
+  r: 天命成為後來各朝說明改朝換代的主要語言。Grundmann 認為，它起初是替滅商辯護的說法，不久發展成以道德解釋興亡的歷史理論，並讓上天不再只屬於某一個家族。
+  R: The Mandate of Heaven became the main language for explaining dynastic change. Grundmann describes how it began as a claim to justify the conquest and soon grew into a moral theory of history. It also separated the high god from any single ruling lineage.
+  v: 《史記》用幽王寵愛褒姒來解釋西周滅亡，其中還有龍涎化為女子的傳說。李峰 2006 年的專書改從地理與政治權力的關係，結合銅器銘文、考古與文獻說明衰落的過程。他主張西周是官僚政府，屬於個人的學術論點。克商的年代也還沒有共識。
+  V: The Shiji explains the fall of the Western Zhou by King You's love for Bao Si, with a legend about dragon spittle. Li Feng's 2006 book instead studies geography and political power, combining bronzes, archaeology and texts. The view that the state was a bureaucracy is one scholar's argument. The date of the conquest is also still debated.
+
+- id: qin-dynasty
+  src: [shiji-6, shiji-68, lander-2021, liye-2013, yates-2018, ma-2017, korolkov-2024]
+  b: 秦原是替周王養馬的西方小國，周室東遷後逐步占有關中。《史記．商君列傳》記載，商鞅變法讓百姓編組連坐、依軍功授爵，努力耕織的人可免徭役，宗室沒有軍功就不能列入屬籍。蘭德（Brian Lander）認為，西元前四世紀的這些改革是秦國崛起的起點。
+  B: Qin began as a small western polity that bred horses for the Zhou, and it gradually occupied the Guanzhong basin after the Zhou court moved east. The Shiji says that Shang Yang's reforms grouped households under mutual liability, gave rank for military merit, exempted productive farmers and weavers from labour service, and cut royal kin without merit from the register. Brian Lander dates the start of Qin's rise to these fourth-century BCE reforms.
+  h: |-
+    - **皇帝與郡縣**：《史記．秦始皇本紀》記載，西元前 221 年統一後，朝廷不再分封諸子，把天下分為三十六郡，並統一度量衡、車軌與文字。
+    - **一座縣城的檔案**：湖南里耶一號井出土秦代遷陵縣的文書，內容包括罰款與刑罰、囚犯口糧、買爵、軍需與公文格式。葉山（Robin Yates）整理其中引用的法律，說明法令如何在地方執行。
+    - **書吏**：馬增榮比較里耶、睡虎地與張家山的文書，指出行政需求增加，使書吏不再只由世襲家族擔任。
+    - **焚書**：《史記》說，西元前 213 年李斯建議燒毀民間收藏的《詩》、《書》與諸子著作，醫藥、卜筮與農業的書不在此列。
+    - **滅亡**：西元前 209 年陳勝起兵，各地響應，三年後秦朝滅亡。
+  H: |-
+    - **Emperor and commanderies**: the Shiji records that after unification in 221 BCE the court declined to enfeoff the princes. It divided the realm into thirty-six commanderies and standardised measures, axle widths and script.
+    - **One county's archive**: Well no. 1 at Liye in Hunan held papers of Qin's Qianling County on fines and punishments, convict rations, purchase of rank, military supplies and document forms. Robin Yates surveys the laws they cite to show how law worked locally.
+    - **Scribes**: comparing documents from Liye, Shuihudi and Zhangjiashan, Tsang Wing Ma finds that growing paperwork opened the scribal profession beyond hereditary families.
+    - **Burning of books**: the Shiji says that in 213 BCE Li Si proposed burning privately held copies of the Odes, the Documents and the masters' writings, sparing works on medicine, divination and farming.
+    - **Collapse**: Chen Sheng rebelled in 209 BCE, others followed, and the dynasty was gone within three years.
+  r: 皇帝稱號、郡縣與文書行政由漢朝繼承，成為帝制中國的基礎。統一的文字與度量衡便利了跨地區的治理。沉重的徭役與刑罰也讓秦成為後世談論暴政時最常舉的例子。
+  R: Han inherited the title of emperor, the commanderies and administration by document, and these became the base of imperial China. A common script and common measures made it easier to govern across regions. Heavy labour service and harsh punishments also made Qin the standard example of tyranny.
+  v: 秦的形象長期由漢代史書決定。出土文書顯示，地方官依照細密的規定辦事，也處理獎勵與口糧，與「只有嚴刑」的印象不完全相同。Korolkov 還指出，秦漢國家在水利維護上很依賴地方社群決定與出力，並非事事由朝廷直接控制。這些簡牘多來自少數遺址，不能代表全國。
+  V: Han histories long fixed the image of Qin. Excavated papers show officials following detailed rules that also covered rewards and rations, which does not quite match a picture of punishment alone. Korolkov adds that Qin and Han relied on local communities for decisions and labour in maintaining waterworks, so the court did not control everything. These slips come from a few sites and cannot stand for the whole empire.
+
+- id: han-dynasty
+  src: [hanshu-28, hanshu-24, yantielun-1, houhanshu-78, ma-2017, granger-2024, korolkov-2024]
+  b: 秦朝滅亡後，劉邦在西元前 202 年擊敗項羽稱帝。漢初沿用許多秦制，同時分封諸侯王。《漢書．食貨志》引董仲舒的話，說漢朝興起後對秦代的重稅與土地兼併「循而未改」。
+  B: After the fall of Qin, Liu Bang defeated Xiang Yu and took the throne in 202 BCE. Early Han kept many Qin institutions while also setting up kings. The Hanshu treatise on food and money quotes Dong Zhongshu, who complained that Han had carried on Qin's heavy levies and concentration of land without change.
+  h: |-
+    - **戶口與郡縣**：《漢書．地理志》記載，平帝時全國有一百零三個郡國、一千三百一十四個縣邑，共一千二百二十三萬多戶、五千九百五十九萬多人。
+    - **鹽鐵專賣**：武帝用兵使財政吃緊，桑弘羊推行鹽鐵官營、均輸與平準，由官府買賣貨物、調節物價。
+    - **鹽鐵之辯**：武帝死後，朝廷召集各地的賢良文學討論政策。《鹽鐵論》裡，文學批評官府「與民爭利」，大夫則反問，停辦以後邊防軍費要從哪裡來。
+    - **驛站文書**：敦煌附近懸泉置出土的文書記有一百一十五匹馬的名字。Granger 認為，懸泉置是目前紀錄最完整的漢代驛站。
+    - **造紙**：《後漢書》記載，西元 105 年蔡倫獻上用樹皮、麻頭、破布與漁網製成的紙。
+  H: |-
+    - **People and counties**: the Hanshu treatise on geography lists, for the reign of Emperor Ping, 103 commanderies and kingdoms, 1,314 counties, over 12.23 million households and over 59.59 million people.
+    - **Salt and iron**: Emperor Wu's wars strained the treasury. Sang Hongyang ran state salt and iron, along with transport and price-balancing offices that bought and sold goods.
+    - **The debate**: after Emperor Wu's death the court called scholars from the provinces to discuss policy. In the Yantie lun they accuse the state of competing with the people for profit, and the minister asks how the frontier would then be paid for.
+    - **A relay station**: documents from Xuanquan near Dunhuang name 115 horses. Granger calls it the best documented working postal station of the Han.
+    - **Paper**: the Houhanshu says that in 105 CE Cai Lun presented paper made from bark, hemp, rags and fishing nets.
+  r: 漢朝把秦的郡縣與文書行政延續數百年，並把經學與官員選拔連在一起。後來的王朝常以漢朝的疆域與戶口當成比較的標準，《元史．地理志》就是一例。專賣與民爭利的問題也在後代一再出現。
+  R: Han kept Qin's commanderies and paperwork going for centuries and tied classical learning to the choice of officials. Later dynasties measured their own territory and population against it, as the geography treatise of the Yuanshi does. The quarrel over state monopolies also returned again and again.
+  v: 漢朝強盛的形象需要與同時代的批評並看。《漢書．食貨志》說武帝末年「天下虛耗，人復相食」。戶口數字是官府為徵稅登記的人口，不等於實際人數。《鹽鐵論》由桓寬在會議之後整理成書，兩方的對話經過編寫，不能視為逐字紀錄。
+  V: The image of a mighty Han needs to be read beside its own critics. The Hanshu says that by the end of Emperor Wu's wars the realm was drained and people ate one another. Its census counts people registered for tax, which is not the same as everyone alive. Huan Kuan compiled the Yantie lun after the event, so its dialogue is shaped and is not a transcript.
+
+- id: tang-dynasty
+  src: [jiutangshu-38, jiutangshu-50, jiutangshu-200, jiutangshu-3, lewis-2021, wang-2026-keju]
+  b: 隋末各地起兵，太原留守李淵在 618 年建立唐朝，數年間平定群雄。路易斯（Mark Edward Lewis）指出，唐初的土地國有、按戶徵收糧食布帛與勞役、府兵、坊市等制度，都承襲自受游牧民族主導的北朝。
+  B: As revolts spread at the end of the Sui, Li Yuan, the commander at Taiyuan, founded the Tang in 618 and defeated his rivals within a few years. Mark Edward Lewis notes that its early institutions came from the nomad-dominated Northern dynasties. They included state-owned land, levies of grain, cloth and labour per household, divisional armies, and walled wards with official markets.
+  h: |-
+    - **律令**：《舊唐書．刑法志》記載，房玄齡等人在貞觀年間定律五百條，分為十二卷，刑罰分笞、杖、徒、流、死五類，共二十等。
+    - **天可汗**：630 年唐軍擒獲東突厥的頡利可汗，西北各族君長請太宗加號「天可汗」。
+    - **長安**：《舊唐書．地理志》說，都城東西約十八里、南北約十五里，有東西兩市與一百零八坊。
+    - **邊軍膨脹**：同一篇記載，天寶年間邊境有十個節度使，共四十九萬兵、八萬多匹馬。每年邊防開支由開元以前的不到二百萬，增加到一千二百一十萬（布帛與糧食合計）。
+    - **安史之亂**：身兼三鎮的安祿山在 755 年起兵。戰亂到 763 年才結束，朝廷從此難以直接控制河北。
+  H: |-
+    - **Law**: the Jiutangshu treatise on law says that Fang Xuanling and others fixed five hundred articles in twelve sections in the 630s. The five kinds of punishment, from light beating to death, had twenty degrees.
+    - **Heavenly Qaghan**: in 630 Tang troops captured the Eastern Türk ruler Illig (Xieli) Qaghan, and leaders from the north-west asked Taizong to take the title Heavenly Qaghan.
+    - **Chang'an**: the treatise on geography gives the capital as about eighteen li by fifteen, with two markets and 108 wards.
+    - **A swollen frontier army**: the same treatise lists ten frontier commands in the 740s and 750s with 490,000 men and over 80,000 horses. Yearly costs rose from under two million units before the Kaiyuan era to 12.1 million, counting cloth and grain together.
+    - **The An Lushan Rebellion**: An Lushan, who held three commands, rebelled in 755. The war lasted until 763, and the court never fully regained direct control of Hebei.
+  r: 唐代的律令、都城規劃與佛教文化影響日本、新羅與渤海。路易斯認為，安史之亂摧毀了早期的制度，隨後出現的按財產徵稅、商業稅、以考試衡量專長的仕途與海上貿易，成為後期帝制中國的主要特徵。
+  R: Tang law, city planning and Buddhist culture shaped Japan, Silla and Balhae. Lewis argues that the An Lushan Rebellion swept away the early institutions. What followed, including taxes on actual wealth and trade, careers based on tested skills and ocean trade, became typical of late imperial China.
+  v: 舊世族何時失去優勢，學者看法不同。有人主張世族直到唐末黃巢之亂仍主導政治；Erik H. Wang 在 2026 年以大量墓誌重新統計，認為門第的優勢在唐初之後便快速下降，科舉的作用則持續上升。《舊唐書》的兵額與開支是官方數字，實際人數未必相同。
+  V: Scholars disagree about when the old aristocracy lost its lead. Some hold that it dominated until the Huang Chao Rebellion at the end of the Tang. Erik H. Wang's 2026 study of many tomb epitaphs finds that the advantage of pedigree fell quickly after the early Tang while the value of examination success kept rising. The army sizes and costs in the Jiutangshu are official figures and may not match reality.
+
+- id: song-dynasty
+  src: [songshi-7, songshi-181, songshi-23, dongjing-menghua-lu, de-pee-2009, smith-2023, hartman-2023]
+  b: 960 年後周將領趙匡胤受部下擁立稱帝，結束五代頻繁的改朝換代。宋朝收回將領兵權，擴大科舉，以文官治理國家，北方則有遼與西夏並立。
+  B: In 960 Zhao Kuangyin, a general of the Later Zhou, was raised to the throne by his troops, ending the rapid turnover of the Five Dynasties. The Song took armies out of generals' hands, widened the examinations and governed through civil officials, while Liao and Western Xia stood to the north.
+  h: |-
+    - **澶淵之盟**：《宋史．真宗本紀》記載，1004 年底契丹軍到達澶州，統帥撻覽中弩而死，真宗渡河到北城。雙方互派使者，交換誓書後撤兵。
+    - **交子**：《宋史．食貨志》說，四川使用沉重的鐵錢，買賣不便，先由十六戶富民發行交子。後來富民無力兌付、訴訟不斷，朝廷設立交子務接手，禁止民間自行印製。
+    - **開封**：孟元老在《東京夢華錄》裡回憶，都城「八荒爭湊，萬國咸通」，街上有酒店、香鋪、肉餅店與各種市集。
+    - **靖康之變**：1127 年金軍俘虜徽宗與欽宗，北宋滅亡。高宗在南方重建朝廷，後來以臨安為行在。
+    - **南宋滅亡**：1276 年元軍進入臨安，1279 年最後的抵抗在崖山結束。
+  H: |-
+    - **The Chanyuan covenant**: the Songshi says that a Khitan army reached Chanzhou at the end of 1004. Its commander Talan was killed by a crossbow bolt, and Emperor Zhenzong crossed the river to the northern wall. Envoys went back and forth, sworn letters were exchanged and the armies withdrew.
+    - **Paper money**: in Sichuan heavy iron coins made trade awkward, says the Songshi treatise on money, and sixteen rich households issued notes called jiaozi. When they could no longer redeem them and lawsuits piled up, the state set up an office to take over and banned private printing.
+    - **Kaifeng**: Meng Yuanlao remembered a capital where goods and people arrived from every direction, with taverns, incense shops, meat-pie sellers and markets.
+    - **The Jingkang disaster**: in 1127 the Jin captured the emperors Huizong and Qinzong, and the Northern Song ended. Gaozong rebuilt the court in the south, later at Lin'an.
+    - **The end**: Yuan troops entered Lin'an in 1276, and the last resistance ended at Yashan in 1279.
+  r: 宋代的紙幣、印刷、城市商業與科舉社會影響深遠，元朝的紙幣制度也自稱仿效唐、宋、金。史樂民（Paul Jakov Smith）認為，澶淵之盟帶來一種新的政治模式，以財富、土地與王朝尊嚴換取和平，並確立文臣對武將的優勢。
+  R: Song paper money, printing, urban commerce and examination society had lasting effects, and Yuan paper money openly followed Tang, Song and Jin models. Paul Jakov Smith argues that the Chanyuan covenant created a new political model. It traded wealth, land and dynastic pride for peace, and put civil officials above soldiers.
+  v: 「積弱」是常見的評語，但澶淵之後的和平維持了很久。史樂民認為，和平後來瓦解，不只因為好戰的皇帝，也與新對手興起、朝廷黨爭及同盟變動有關。蔡涵墨（Charles Hartman）質疑儒家士大夫主導宋代政治的傳統看法，提出技術官僚與儒家之間的連續光譜。《東京夢華錄》寫於北宋亡國之後，充滿懷舊之情；De Pee 則指出，開封的繁華同時依賴朝廷開支，也與朝廷爭奪街道空間。
+  V: The Song is often called weak, yet the peace after Chanyuan held for a long time. Smith argues that it later broke down through new rivals, court factions and shifting alliances as well as ambitious emperors. Charles Hartman questions the idea that Confucian scholars simply dominated Song politics and proposes a continuum between technocratic and Confucian governance. Meng Yuanlao wrote after the dynasty lost the north, and his book is full of nostalgia. De Pee points out that Kaifeng's commerce lived on court spending while competing with the court for street space.
+
+- id: yuan-dynasty
+  src: [yuanshi-7, yuanshi-58, yuanshi-93, yuanshi-101, yuanshi-208, frank-2025, vogel-2025]
+  b: 蒙古在 1234 年滅金，控制華北。忽必烈 1260 年即位後與弟弟阿里不哥爭位，重心逐漸南移；1271 年他改國號為大元，1279 年滅南宋。
+  B: The Mongols destroyed the Jin in 1234 and held north China. Kublai took the throne in 1260, fought his brother Ariq Böke for it, and moved his base southward. He named the dynasty Great Yuan in 1271 and finished off the Southern Song in 1279.
+  h: |-
+    - **行省**：《元史．地理志》記載，中央設中書省，地方設十一個行中書省，下轄一百八十五路。書中認為元的疆域超過漢、唐，西北難以用里數計算。
+    - **戶口**：平定南宋後的 1290 年再次登記，全國共一千三百一十九萬多戶、五千八百八十三萬多人，山區溪洞的居民沒有算入。
+    - **驛站**：《元史》說「站赤」就是驛傳，陸路用馬、牛、驢或車，水路用船，遼東還有狗站。站戶要供應馬匹、糧食與來往使者的飲食。
+    - **紙幣**：1260 年發行中統鈔，以銀為準。發行日久，「物重鈔輕」，1287 年改發至元鈔，一貫抵中統鈔五貫；1309 年又發至大銀鈔，《元史》說不到一年就因面值倍數過高而停用。
+    - **遠征**：忽必烈兩次攻打日本都失敗，《元史》記載第二次遇大風，十餘萬士兵被遺棄在島上。
+  H: |-
+    - **Provinces**: the Yuanshi treatise on geography describes a central secretariat and eleven branch secretariats over 185 circuits. It claims that Yuan territory exceeded Han and Tang and that the north-west could not be measured in li.
+    - **Population**: a count in 1290, after the southern conquest, gave over 13.19 million households and over 58.83 million people. It left out hill and valley communities.
+    - **Relay stations**: the Yuanshi explains the jam as a postal relay using horses, oxen, donkeys or carts on land and boats on water, with dog stations in Liaodong. Station households had to supply horses, grain and meals for envoys.
+    - **Paper money**: Zhongtong notes were issued in 1260 against silver. As they lost value, Zhiyuan notes replaced them in 1287 at one to five. Silver notes followed in 1309, but the Yuanshi says they were dropped within a year because the ratios were too steep.
+    - **Expeditions**: Kublai's two attacks on Japan failed. The Yuanshi says that a storm struck the second and over a hundred thousand soldiers were left behind on an island.
+  r: 行省制度成為後來省級區劃的前身，大都則奠定北京作為全國都城的基礎。元朝也使中國與伊朗、中亞的人員及知識往來更頻繁。
+  R: The branch secretariats were forerunners of later provinces, and Dadu laid the ground for Beijing as a national capital. The dynasty also increased the movement of people and knowledge between China, Iran and Central Asia.
+  v: 教科書常說元朝把人分成蒙古、色目、漢人、南人四等。Frank 2025 年的研究採用這個架構，認為它讓漢人多半只能擔任低階職務，並間接促成王朝的衰亡。界線在實際生活中有多嚴格，仍需要個別史料說明。傅漢思（Hans Ulrich Vogel）則指出，馬可·波羅對忽必烈經濟政策的讚美帶有理想化色彩，但元末明初的中文史料也有類似的肯定。《元史》在明初倉促編成，由取代元朝的政權主持。
+  V: Textbooks often say the Yuan ranked people in four classes, Mongols, Semu, northern Chinese and southern Chinese. Frank's 2025 study follows this scheme and argues that it kept most Chinese in minor posts and contributed to the dynasty's fall. How strictly the lines held in daily life has to be shown case by case. Hans Ulrich Vogel finds Marco Polo's praise of Kublai's economic policy idealised, but notes similar approval in Chinese sources of the late Yuan and early Ming. The Yuanshi was compiled in haste in the early Ming, by the regime that had replaced the Yuan.
+
+- id: ming-dynasty
+  src: [mingshi-77, mingshi-78, mingshi-81, mingshi-304, mingshi-24, huang-1975, robinson-2024, duan-2022, chen-2024-drought]
+  b: 元末饑荒與民變四起，出身貧農的朱元璋在 1368 年於南京稱帝，軍隊北上攻占大都。他廢除宰相，把權力集中到皇帝手中，並重新登記土地與人口。
+  B: Famine and revolt spread at the end of the Yuan. Zhu Yuanzhang, who came from a poor farming family, took the throne at Nanjing in 1368, and his armies captured Dadu. He abolished the post of chancellor, gathered power in the emperor's hands and registered land and people anew.
+  h: |-
+    - **里甲與黃冊**：《明史．食貨志》記載，每一百一十戶編為一里，由十戶輪流擔任里長，戶口登記在黃冊上，每十年更新。
+    - **寶鈔**：1375 年發行大明寶鈔，禁止民間以金銀交易。《明史》說，到 1560 年代，寶鈔已停用一百多年，稅課則改收白銀。
+    - **遠航**：1405 至 1433 年，鄭和多次率領船隊到東南亞與印度洋。
+    - **一條鞭法**：把田賦、徭役與各種雜費合併，依田畝折收白銀。《明史》稱它簡便，嘉靖年間時行時停，後來才普遍施行。
+    - **外族士兵**：魯大維（David Robinson）指出，明朝以絲綢、白銀、官服等資源，長期維繫與蒙古等非漢族武裝的關係。
+    - **加派與滅亡**：1618 年起為遼東戰事加稅，三次共增加五百二十萬兩。1644 年李自成攻入北京，崇禎皇帝自縊。
+  H: |-
+    - **Village groups and registers**: the Mingshi treatise on food and money describes units of 110 households with ten taking turns as head. People were entered in the Yellow Registers, which were renewed every ten years.
+    - **Paper money**: Great Ming notes were issued in 1375 and trade in gold and silver was banned. By the late 1560s, the Mingshi says, the notes had been out of use for over a hundred years and taxes were collected in silver.
+    - **Voyages**: between 1405 and 1433 Zheng He led several fleets to Southeast Asia and the Indian Ocean.
+    - **The Single Whip**: land tax, labour service and sundry fees were merged and charged in silver by acreage. The Mingshi calls it simple. It was tried on and off in the Jiajing era before becoming general.
+    - **Non-Han soldiers**: David Robinson shows that the Ming spent silk, silver, robes and other resources to keep up ties with Mongol and other non-Han fighters.
+    - **Surtaxes and collapse**: from 1618 three surcharges for the war in Liaodong added 5.2 million taels. In 1644 Li Zicheng took Beijing and the Chongzhen Emperor hanged himself.
+  r: 紫禁城、長城的磚石段落與大運河的整修，構成今日許多人對傳統中國的印象。賦稅以白銀繳納，使明朝經濟與日本、美洲的白銀連在一起。清朝入關後沿用不少明代的制度。
+  R: The Forbidden City, the brick and stone stretches of the Great Wall and the rebuilt Grand Canal shape how many people now picture old China. Paying tax in silver tied the Ming economy to the mines of Japan and the Americas. The Qing kept many Ming institutions.
+  v: 明朝為何滅亡，沒有單一答案。Chen 等人 2024 年整理一千八百零二筆旱災與一千九百七十七筆饑荒紀錄，估計崇禎年間約三分之二的饑荒可由旱災解釋，同時強調蝗災、戰爭、經濟與救災能力也有作用。Duan 則指出蠶桑業衰退與太平洋絲綢貿易受挫。黃仁宇用《明實錄》與地方志互相核對財政文件，呈現出相當複雜的實際運作。《明史》自己也說，太平日久，登記人口反而減少，因為許多人隱匿逃籍。
+  V: No single cause explains the fall. Chen and colleagues collected 1,802 drought records and 1,977 famine records in 2024. They estimate that drought accounts for about two thirds of the famines of the Chongzhen years, while locusts, war, the economy and relief also mattered. Duan points to the decline of silk raising and setbacks in the Pacific silk trade. Ray Huang checked fiscal papers against the Veritable Records and local gazetteers and showed how complicated the workings of finance really were. The Mingshi itself notes that registered population fell during long peace because people hid from the registers.
+
+- id: qing-dynasty
+  src: [dayi-juemilu-1, nanking-1842-en, shimonoseki-1895, abdication-1912, perdue-2017, kim-2018, iliukhov-2022]
+  b: 女真首領努爾哈赤統一各部，以八旗組織軍民，1616 年建立後金。皇太極在 1636 年改國號為清，並以「滿洲」稱呼本族。1644 年清軍利用明朝滅亡的時機入關，遷都北京。
+  B: The Jurchen leader Nurhaci united the tribes, organised soldiers and households into the Eight Banners and founded the Later Jin in 1616. Hong Taiji renamed the state Qing in 1636 and his people Manchu. In 1644 Qing forces used the fall of the Ming to pass the Great Wall and moved the capital to Beijing.
+  h: |-
+    - **對「華夷」的回應**：雍正皇帝在 1729 年刊行《大義覺迷錄》，反駁不承認滿洲統治的言論。他說滿洲就像籍貫，舜是東夷人、文王是西夷人，都無損於他們的聖德。
+    - **消滅準噶爾**：濮德培（Peter Perdue）指出，清朝以遠征、外交與大規模後勤消滅準噶爾，取得中部歐亞的控制權，再以測繪與官修戰史鞏固成果。
+    - **治理新疆**：Kwangmin Kim 說，清朝在新疆駐軍二萬五千至四萬五千人，每年由內地運送八十五萬至四百萬兩白銀。太平天國期間撥款中斷，統治在 1864 年瓦解；1877 年收復，1884 年設省。
+    - **條約與割讓**：1842 年《南京條約》割讓香港、開放五口；1895 年《馬關條約》割讓臺灣與澎湖。
+    - **退位**：1912 年 2 月 12 日的詔書宣布把統治權「公諸全國」，改為共和立憲國體，並提到合滿、漢、蒙、回、藏五族的領土為一大中華民國。
+  H: |-
+    - **Answering “Chinese and barbarian”**: in 1729 the Yongzheng Emperor published the Dayi juemi lu against those who rejected Manchu rule. Being Manchu, he said, was like having a native place. Shun was an eastern barbarian and King Wen a western one, and neither was less of a sage.
+    - **Destroying the Zunghars**: Peter Perdue describes how expeditions, diplomacy and huge logistics ended the Zunghar state and gave the Qing control of central Eurasia. Surveys, maps and official war histories then secured the gains.
+    - **Ruling Xinjiang**: Kwangmin Kim writes that 25,000–45,000 troops were stationed there, paid for by 850,000 to 4 million taels of silver sent each year. When the silver stopped during the Taiping war, rule collapsed in 1864. The region was retaken in 1877 and made a province in 1884.
+    - **Treaties and cessions**: the Treaty of Nanking of 1842 ceded Hong Kong and opened five ports. The Treaty of Shimonoseki of 1895 ceded Taiwan and the Pescadores.
+    - **Abdication**: the edict of 12 February 1912 handed sovereignty to the whole nation as a constitutional republic. It spoke of joining the lands of Manchus, Han, Mongols, Hui and Tibetans in one Republic of China.
+  r: 濮德培認為，清朝的擴張與準噶爾的抵抗，深刻影響二十世紀的中國如何界定領土與民族。不平等條約、內亂與改革失敗，也成為近代中國政治反覆回顧的歷史記憶。
+  R: Perdue argues that Qing expansion and Zunghar resistance left strong legacies for how twentieth-century China defined its territory and nation. Unequal treaties, civil war and failed reform also became memories that modern Chinese politics returns to.
+  v: 「新清史」重視滿文史料、滿洲認同與內亞特性，並把清朝與其他近代早期帝國比較。支持漢化論的學者則認為，滿洲人可以保有自己的認同，同時也自視為中國文明的一部分。Iliukhov 2022 年的回顧認為，兩種取徑都值得參考。《大義覺迷錄》本身是皇帝替統治辯護的文字，乾隆即位後又下令收回，顯示這個問題在當時就很敏感。
+  V: “New Qing History” stresses Manchu-language sources, Manchu identity and Inner Asian traits, and compares the Qing with other early modern empires. Defenders of the sinicisation thesis reply that Manchus could keep their own identity and still see themselves as part of Chinese civilisation. Iliukhov's 2022 survey recommends taking both approaches into account. The Dayi juemi lu is an emperor's defence of his own rule. The Qianlong Emperor recalled it on taking the throne, which shows how sensitive the question already was.
+
+- id: dutch-formosa
+  src: [campbell-formosa, andrade-1997, zandvliet-1998, van-velzen-2026, van-veen-1996]
+  b: 荷蘭東印度公司想打開對中國的貿易，1622 年占領澎湖，明軍圍困後在 1624 年轉到大員（今安平），興建熱蘭遮城。當地原有西拉雅等原住民村社，也有前來捕魚、買鹿皮的漢人。
+  B: Seeking trade with China, the Dutch East India Company occupied the Pescadores in 1622. Under Ming pressure it moved in 1624 to Tayouan, today's Anping, and built Fort Zeelandia. Siraya and other Indigenous villages already lived there, along with Chinese who came to fish and buy deerskins.
+  h: |-
+    - **轉口貿易**：甘為霖（William Campbell）編譯的荷蘭文獻記錄了送往日本的船貨，其中有絲綢、糖與犀牛角，也有來自福爾摩沙的鹿皮。
+    - **村社自治**：荷蘭傳教士描述，西拉雅各村彼此獨立，沒有共同的首領，由十二人組成的議會處理事務，每兩年更換。
+    - **地方會議**：公司定期召集各村代表舉行地方會議（Landdag）。歐陽泰（Tonio Andrade）把它解讀為展示殖民權力的政治儀式。
+    - **漢人與人頭稅**：公司吸引漢人開墾稻田與蔗園。1651 年對漢人徵收的人頭稅交由承包商代收，每年約二十萬荷盾。
+    - **郭懷一事件**：1652 年漢人起事，十五天內遭鎮壓。荷蘭方面的記述說，約四千名男子與五千名婦女及一些兒童被殺或被俘。公司隔年在赤崁興建新堡壘。
+    - **結束**：1661 年鄭成功登陸，圍城九個月後，荷蘭人在 1662 年 2 月投降。
+  H: |-
+    - **Transit trade**: the Dutch records translated by William Campbell list cargoes for Japan that included silk, sugar and rhinoceros horn, together with deerskins from Formosa.
+    - **Self-governing villages**: Dutch missionaries wrote that Siraya villages were independent of one another, with no common chief. A council of twelve handled affairs and changed every two years.
+    - **The Landdag**: the Company regularly gathered village representatives. Tonio Andrade reads these assemblies as political spectacle that displayed colonial power.
+    - **Chinese settlers and the poll tax**: the Company drew Chinese farmers to grow rice and sugar. In 1651 collection of the poll tax on them was farmed out for about 200,000 guilders a year.
+    - **The 1652 rising**: a revolt of Chinese settlers was crushed in fifteen days. The Dutch account says some 4,000 men, 5,000 women and some children were killed or captured. A new fort was built at Sakam the next year.
+    - **The end**: Koxinga landed in 1661, and after a siege of nine months the Dutch surrendered in February 1662.
+  r: 荷蘭時期把台灣西南部接上東亞與歐洲的貿易網，也開啟大規模的漢人農業移民。Zandvliet 整理當時的地圖，發現測繪重點由海岸與港口，轉到適合軍事占領、移民與登記田地的內陸圖。傳教士教原住民用羅馬字書寫，留下後來稱為「新港文書」的文獻。
+  R: The Dutch years linked south-western Taiwan to trade across East Asia and Europe and began large-scale Chinese farming settlement. Zandvliet shows that mapping moved from coasts and harbours to inland maps for occupation, settlement and land registers. Missionaries taught Indigenous people to write in roman letters, a practice that lived on in the so-called Sinkan manuscripts.
+  v: 現存紀錄大多由公司職員與傳教士留下，傷亡數字和對原住民的評語都帶有立場。Van Velzen 重讀這些檔案與陳第的遊記，強調原住民在鹿群與獵場變化中的主動角色。van Veen 則提醒，前殖民地究竟賺錢還是虧損，學界還在討論。
+  V: Most surviving records were written by Company staff and missionaries, so both casualty figures and remarks about Indigenous people carry a point of view. Van Velzen rereads the archives and Chen Di's travel account to bring out Indigenous agency in the changing deer hunt. Van Veen notes that the debate over the profits and losses of former colonies is not settled.
+
+- id: kingdom-of-tungning
+  src: [xianwang-shilu, taiwan-tongshi-2, shi-lang-memorial, hang-2015, hang-2015-shogun, stein-2021]
+  b: 鄭成功以廈門、金門為基地抗清，1659 年進攻南京失敗後，需要穩定的糧食與後方，1661 年率軍渡海攻打荷蘭人占據的台灣。
+  B: Koxinga fought the Qing from Xiamen and Kinmen. After his attack on Nanjing failed in 1659 he needed grain and a secure base, and in 1661 he crossed the strait against the Dutch in Taiwan.
+  h: |-
+    - **設官與屯墾**：隨軍的戶科官員楊英的《先王實錄》記載，鄭成功把赤崁改為「東都明京」，設承天府與天興、萬年兩縣。他准許文武官員圈地開墾，但一再禁止侵占原住民與百姓正在耕種的田地，並派各鎮軍隊到南北屯墾。
+    - **改稱東寧**：鄭成功在 1662 年去世。連橫《臺灣通史》說，鄭經在 1664 年把東都改為東寧，兩縣升為州，政務交給陳永華。
+    - **經濟與教育**：同書記載，陳永華推廣種蔗製糖與曬鹽，1666 年建成孔廟，並在各社設立學校。英國人也前來要求通商。
+    - **與清談判**：鄭經要求比照朝鮮，稱臣納貢但不剃髮、不登岸，清朝堅持剃髮，談判多次破裂。
+    - **投降**：1683 年施琅在澎湖擊敗鄭軍，鄭克塽投降。施琅隨後上疏，力主保留台灣。
+  H: |-
+    - **Offices and farm colonies**: Yang Ying, who served as a revenue officer on the campaign, records that Koxinga renamed Sakam the Eastern Capital, with Chengtian prefecture and two counties. Officials could claim land, but he repeatedly forbade taking fields already worked by Indigenous people or commoners. Army units were sent north and south to farm.
+    - **Tungning**: Koxinga died in 1662. Lien Heng's history of Taiwan says that in 1664 Zheng Jing renamed the capital Tungning, raised the counties to prefectures and left government to Chen Yonghua.
+    - **Economy and schools**: the same work says Chen promoted sugar and salt, finished a Confucian temple in 1666 and set up schools in the settlements. The English also came to ask for trade.
+    - **Talks with the Qing**: Zheng Jing asked for Korea's status, paying tribute without shaving the head or coming ashore. The Qing insisted on the queue, and the talks broke down several times.
+    - **Surrender**: Shi Lang defeated the Zheng fleet at Penghu in 1683 and Zheng Keshuang gave in. Shi then argued in a memorial for keeping Taiwan.
+  r: 鄭氏帶來軍隊、眷屬與漢人官制，加速台灣西南部的開墾。杭行指出，鄭家與德川幕府在十七世紀中葉有密切的合作，貿易收入可與荷蘭東印度公司相比，有時還超過它。1684 年清朝設台灣府。
+  R: The Zheng regime brought soldiers, families and Chinese institutions and sped up farming in the south-west. Xing Hang shows that the family worked closely with the Tokugawa shogunate in the mid-seventeenth century, and that its yearly earnings matched and sometimes passed those of the Dutch East India Company. In 1684 the Qing made Taiwan a prefecture.
+  v: 它該稱為明朝的延續，還是獨立國家，學者看法不同。鄭經書信自稱「建國東寧」、「於版圖疆域之外，別立乾坤」，同時仍沿用永曆年號。Stein 研究鄭氏寫給馬尼拉的信，認為他們自認統治當地的華人，要求西班牙修改法律，這與明清皇帝對海外華人的冷淡很不同。《臺灣通史》成書於日治時期，帶有強烈的漢民族立場，很少談到原住民所受的壓迫。
+  V: Whether it was a remnant of the Ming or an independent state is debated. Zheng Jing's letters speak of founding a state at Tungning, a separate world beyond the empire's map, while he still used the Ming calendar. Stein studies letters to Manila and argues that the Zheng claimed to rule the Chinese there and demanded changes in Spanish law, unlike the Ming and Qing courts, which cared little for Chinese overseas. Lien Heng wrote under Japanese rule from a strongly Han Chinese viewpoint and said little about what Indigenous people suffered.
+
+- id: tokugawa-shogunate
+  src: [buke-shohatto-1615, buke-shohatto-1635, clements-2022, hellyer-2024, tashiro-2004, hang-2015-shogun, lee-2023]
+  b: 德川家康在 1600 年的關原之戰獲勝，1603 年受任征夷大將軍，1615 年消滅豐臣家。幕府直接統治江戶、大坂、京都與各地礦山，其餘土地分給兩百多位大名。
+  B: Tokugawa Ieyasu won at Sekigahara in 1600, became shogun in 1603 and destroyed the Toyotomi in 1615. The shogunate ruled Edo, Osaka, Kyoto and the mines directly and left the rest to more than two hundred daimyo.
+  h: |-
+    - **約束大名**：1615 年的《武家諸法度》禁止擅自修築城池與私下聯姻。
+    - **參勤交代**：1635 年的修訂規定，大名每年四月輪流到江戶，並要求減少隨從人數，因為過多會耗費領國、勞累人民。同一份法令也禁止建造五百石以上的船。
+    - **領主的遊行**：Clements 研究薩摩藩的隊伍，發現大名經過自己的領地時，也藉接見、贈禮與宴會展現權威，參與者包括文祿、慶長之役被擄來的朝鮮陶工後代。
+    - **四個對外窗口**：Hellyer 說明，幕府在長崎管理與中國、荷蘭商人的貿易，松前藩與愛努人、對馬藩與朝鮮、薩摩藩與琉球各自往來。
+    - **朝鮮使節**：Jeong-Mi Lee 指出，邀請朝鮮使節是幕府向其他武家展示權威的重要活動。
+    - **大政奉還**：開港後政局動盪，1867 年德川慶喜交還政權，隔年舊幕府軍在戊辰戰爭中失敗。
+  H: |-
+    - **Binding the daimyo**: the Laws for Military Houses of 1615 banned castle works and marriages without approval.
+    - **Alternate attendance**: the 1635 revision told lords to come to Edo in turn each fourth month and to bring fewer followers, since large trains drained the provinces and tired the people. It also banned ships of 500 koku and above.
+    - **Lords on parade**: studying the Satsuma domain, Clements finds that lords also used the journey to show power at home, with audiences, gifts and banquets. Those taking part included the descendants of Korean potters captured in the invasions of 1592–1598.
+    - **Four gateways**: Hellyer explains that the shogunate ran trade with Chinese and Dutch merchants at Nagasaki. Matsumae dealt with the Ainu, Tsushima with Korea and Satsuma with Ryukyu.
+    - **Korean embassies**: Jeong-Mi Lee shows that receiving them was an important way for the shogunate to display authority to other warrior houses.
+    - **The end**: turmoil followed the opening of ports. Tokugawa Yoshinobu returned power to the court in 1867, and his side lost the Boshin War the next year.
+  r: 長期和平促進了城市、道路、出版與全國市場的發展，江戶成為世界級的大城市。各藩保有自己的軍隊與財政，幕末時薩摩、長州等藩才有力量推翻幕府。
+  R: Long peace helped cities, roads, publishing and a national market to grow, and Edo became one of the world's great cities. Domains kept their own armies and finances, which later gave Satsuma, Chōshū and others the means to topple the shogunate.
+  v: 「鎖國」常被理解成完全封閉。田代和生整理的研究指出，這是幕府主動塑造對外關係、鞏固正統的政策，不是單純迴避外國。杭行也把它看成由積極參與海外到逐步退出的動態過程，與白銀外流、國內市場成長及鄭氏滅亡有關。
+  V: “Sakoku” is often taken to mean a sealed country. Tashiro sums up research that sees it as an active policy to shape foreign relations and secure legitimacy. Xing Hang also describes a dynamic process, from involvement overseas to withdrawal, linked to the drain of silver, the growth of the home market and the fall of the Zheng.
+
+- id: empire-of-japan
+  src: [charter-oath-1868, meiji-constitution, gunjin-chokuyu, shimonoseki-1895, korean-declaration-1919, potsdam-1945, barclay-2020, hee-2014, lai-2024]
+  b: 倒幕勢力在 1868 年建立以天皇為名義中心的新政府。《五箇條御誓文》提出廣開會議、破除舊習、求知識於世界。政府廢除藩與武士特權，推行徵兵、義務教育與工業化。
+  B: The forces that overthrew the shogunate set up a new government in the emperor's name in 1868. The Charter Oath promised wide deliberation, an end to old customs and a search for knowledge throughout the world. Domains and samurai privileges were abolished, and conscription, compulsory schooling and industry followed.
+  h: |-
+    - **天皇與軍隊**：1882 年的《軍人敕諭》要求軍人效忠天皇、不干預政治。1889 年的憲法規定天皇神聖不可侵犯，並統帥陸海軍，議會則有審議法律與預算的權力。
+    - **取得台灣**：1895 年《馬關條約》割讓臺灣與澎湖。Paul Barclay 指出，武裝抵抗在 1895 至 1915 年間最激烈，並斷續延續到 1930 年代，數萬台灣人傷亡或流離。
+    - **併吞朝鮮**：1910 年併吞韓國。1919 年《己未獨立宣言書》宣告朝鮮為獨立國、朝鮮人為自主民，引發全國示威。
+    - **自治運動**：Christina Lai 比較兩地，認為台灣知識人爭取帝國內的平等地位，朝鮮則要求脫離統治。
+    - **戰爭與動員**：1931 年占領中國東北，1937 年全面侵華，1941 年對美英開戰。Barclay 說，至少二十萬台灣人受到動員，超過三萬人死亡。
+    - **投降**：1945 年日本接受《波茨坦公告》，主權限於本州、北海道、九州、四國與同盟國決定的小島。1947 年新憲法施行。
+  H: |-
+    - **Emperor and army**: the Imperial Rescript to Soldiers of 1882 demanded loyalty to the emperor and no meddling in politics. The constitution of 1889 called the emperor sacred and made him commander of the army and navy, while a parliament could debate laws and the budget.
+    - **Taiwan**: the Treaty of Shimonoseki ceded Taiwan and the Pescadores in 1895. Paul Barclay notes that armed resistance flared from 1895 to 1915 and went on sporadically into the 1930s. Tens of thousands of Taiwanese were killed, wounded or displaced.
+    - **Korea**: Japan annexed Korea in 1910. In 1919 a declaration proclaimed Korea independent and its people self-governing, and protests spread nationwide.
+    - **Home rule movements**: comparing the two, Christina Lai finds that Taiwanese activists sought equal standing within the empire while Koreans demanded independence.
+    - **War and mobilisation**: Japan seized Manchuria in 1931, launched full-scale war on China in 1937 and attacked the United States and Britain in 1941. Barclay counts at least 200,000 Taiwanese mobilised and over 30,000 dead.
+    - **Surrender**: in 1945 Japan accepted the Potsdam Declaration, which limited its sovereignty to the four main islands and minor islands chosen by the Allies. A new constitution took effect in 1947.
+  r: 日本成為亞洲第一個工業化強國，也以戰爭與殖民統治造成亞洲各地巨大的死傷。戰後的領土、賠償、強制勞動與「慰安婦」等問題，至今影響東亞各國的關係。
+  R: Japan became Asia's first industrial great power, and its wars and colonial rule brought enormous death and suffering across Asia. Territory, compensation, forced labour and the “comfort women” still affect relations in East Asia.
+  v: 殖民統治常被簡化成「建設」或「壓迫」。Heé 批評把台灣視為「模範殖民地」的說法，認為調查與科學知識也被用來施行暴力，暴力並沒有隨時間直線減少。Barclay 則同時列出鐵路、港口、公共衛生等建設，以及鎮壓、監視與同化。明治憲法下，內閣、軍部與天皇各應負多少戰爭責任，學界仍有爭論。
+  V: Colonial rule is often reduced to either “development” or “oppression”. Heé criticises the idea of Taiwan as a “model colony”. Surveys and scientific knowledge were, in this view, also used for violence, which did not steadily decline. Barclay sets railways, harbours and public health beside repression, surveillance and assimilation. How responsibility for war should be divided among cabinet, military and emperor under the Meiji constitution is still debated.
+
+- id: goguryeo
+  src: [gwanggaeto-stele, samguk-sagi-18, samguk-sagi-20, shultz-2004, mohan-2016-goguryeo, stoyakin-2024, sim-2025, chase-2011]
+  b: 高句麗興起於鴨綠江中游的山地，早期受漢朝玄菟郡的牽制。考古顯示，都城區由平地的國內城與山上的丸都山城組成，兩者都在今中國吉林集安；427 年遷到平壤。
+  B: Goguryeo arose in the hills along the middle Yalu and was first tied to Han China's Xuantu commandery. Its second capital combined Guonei city on the plain and the Wandu mountain fortress, both at today's Ji'an in Jilin, China. The capital moved to Pyongyang in 427.
+  h: |-
+    - **佛教與學校**：《三國史記》記載，372 年前秦苻堅派使者與僧人順道送來佛像、經文，同年設立太學，隔年頒布律令。
+    - **好太王碑**：414 年長壽王為父親廣開土王立碑。碑文說，他在 396 年攻取百濟五十八城，400 年派步騎五萬援救新羅、擊退倭兵，一生攻破六十四城。
+    - **守墓的人**：碑文後半詳細列出三百三十戶守墓人的來源，並禁止買賣守墓戶。
+    - **薩水之戰**：《三國史記》說，612 年隋煬帝出動一百一十三萬多人，乙支文德誘敵深入，在薩水擊潰隋軍。渡過遼河的三十萬五千人，只有二千七百人回到遼東。
+    - **滅亡**：權臣淵蓋蘇文死後諸子爭權，668 年唐與新羅聯軍攻陷平壤。
+  H: |-
+    - **Buddhism and learning**: the Samguk sagi says that in 372 Fu Jian of Former Qin sent an envoy and the monk Sundo with images and scriptures. An academy was founded the same year and a law code issued the next.
+    - **The Gwanggaeto stele**: King Jangsu raised it for his father in 414. It credits the king with taking 58 walled towns from Baekje in 396 and sending 50,000 men in 400 to save Silla from Wa troops. In all he took 64 towns.
+    - **Tomb keepers**: the last part lists where 330 tomb-keeping households came from and forbids their sale.
+    - **The Salsu river**: the Samguk sagi says that Emperor Yang of Sui sent over 1.13 million men in 612. Eulji Mundeok lured them in and broke them at the Salsu. Of 305,000 who crossed the Liao, only 2,700 returned to Liaodong.
+    - **The end**: after the strongman Yeon Gaesomun died, his sons quarrelled. Tang and Silla forces took Pyongyang in 668.
+  r: 墓室壁畫保存了當時的服飾、狩獵、宴會與信仰。Mohan 認為，高句麗是東北亞第一個以中國式君主制形成的國家，並在四至七世紀把文字、制度與佛教傳往半島南部與日本。渤海與高麗後來都自稱是它的繼承者。
+  R: Painted tombs preserve scenes of dress, hunting, feasting and belief. Mohan sees Goguryeo as the first state in Northeast Asia to emerge as a monarchy on the Chinese model, and as a channel for Chinese ideas and institutions to southern Korea and Japan between the 4th and 7th centuries. Balhae and Goryeo later claimed its legacy.
+  v: 好太王碑中「倭以辛卯年來渡海」一句的斷句與真偽爭論已久。Sim 2025 年主張碑文在日本殖民時期遭到改動，這不是學界共識。隋軍人數與死亡人數出自史書，難以核實；《三國史記》在十二世紀才編成，距離當時很久。高句麗的歸屬在中韓兩國都牽動民族情緒，Chase 發現網路討論增加了參與者，卻沒有讓論述更客觀。
+  V: The line about the Wa crossing the sea in the sinmyo year has long been disputed, both in how to read it and in whether it is genuine. Sim argued in 2025 that the text was altered in the Japanese colonial period, but this is not a consensus. The numbers of the Sui army cannot be checked, and the Samguk sagi was compiled only in the twelfth century. Goguryeo's place in history stirs national feeling in China and South Korea. Chase found that online debate drew in more people without making the discussion more objective.
+
+- id: silla
+  src: [samguk-sagi-7, samguk-sagi-33, gwanggaeto-stele, shultz-2004, mohan-2016-silla, kwaak-2013]
+  b: 新羅由半島東南慶州盆地的政治聯盟發展而來。好太王碑記載，400 年高句麗曾出兵解救被倭人圍困的新羅，可見它當時還是較弱的一方。六世紀法興王採納佛教，並定出官員的服色。
+  B: Silla grew out of a league in the Gyeongju basin of the south-east. The Gwanggaeto stele says that Goguryeo sent troops in 400 to rescue it from the Wa, so it was still a weaker power. In the sixth century King Beopheung accepted Buddhism and fixed the colours of official dress.
+  h: |-
+    - **骨品制**：血統決定一個人能擔任的官職與生活方式。《三國史記》收錄 834 年的禁令，依真骨、六頭品以下各等，規定男女可用的布料、腰帶、梳子與髮釵。
+    - **和白會議**：Mohan 說明，重大國事由貴族會議決定，原則上必須全體一致。
+    - **與唐聯盟**：文武王在 671 年寫給唐將薛仁貴的信中說，唐太宗曾答應他父親，平定兩國之後，平壤以南的百濟土地都給新羅。
+    - **與唐開戰**：滅百濟、高句麗後，唐在當地設置都護府，雙方衝突。《三國史記》說，675 年新羅在買肖城擊退二十萬唐軍，獲得三萬多匹戰馬。唐的勢力其後退往遼東。
+    - **末年**：九世紀王位爭奪不斷，地方豪族興起，後百濟與後高句麗先後建立。935 年敬順王歸降高麗。
+  H: |-
+    - **Bone rank**: birth decided which offices a person could hold and how they could live. The Samguk sagi preserves a decree of 834 that set out, for true-bone nobles and each head rank below, the cloth, belts, combs and hairpins that men and women could use.
+    - **The Hwabaek council**: Mohan explains that a council of nobles decided great matters of state on the principle of unanimity.
+    - **Alliance with Tang**: in a letter of 671 to the Tang general Xue Rengui, King Munmu recalled that Emperor Taizong had promised his father the Baekje lands south of Pyongyang once both rivals were defeated.
+    - **War with Tang**: after Baekje and Goguryeo fell, Tang set up protectorates and the allies clashed. The Samguk sagi says that in 675 Silla beat 200,000 Tang troops at Maeso fortress and took over 30,000 horses. Tang control then withdrew to Liaodong.
+    - **The end**: the ninth century saw fights over the throne and the rise of local strongmen, who founded Later Baekje and Later Goguryeo. King Gyeongsun submitted to Goryeo in 935.
+  r: 新羅統合半島大部分地區，佛國寺、石窟庵與元曉、義湘的佛學留下深遠影響。Seung-hoon Kwaak 認為，華嚴思想支持以國王為中心的統治；到了末期，地方豪族護持禪宗，佛教不再能維繫骨品秩序。
+  R: Silla joined most of the peninsula. Bulguksa, Seokguram and the Buddhist thought of Wonhyo and Uisang had lasting influence. Seung-hoon Kwaak argues that Hwaeom teaching supported rule centred on the king. In the last period local gentry backed Zen masters, and Buddhism no longer held up the bone-rank order.
+  v: 「三國統一」的說法有爭議，因為新羅並未取得高句麗北部，渤海隨後在那裡興起。唐太宗的承諾只見於新羅國王替自己辯護的信，買肖城的兵數與馬匹也可能誇大。Shultz 指出，《三國史記》由高麗的官員編寫，準確性與取捨長期受到批評，建國於西元前 57 年的說法尤其難以證實。
+  V: Calling this the unification of the Three Kingdoms is debated, because Silla did not take northern Goguryeo, where Balhae soon arose. Taizong's promise is known from a letter in which the Silla king defends himself, and the numbers at Maeso may be inflated. Shultz notes that the Samguk sagi was compiled by Goryeo officials and has long been criticised for inaccuracy and omissions. Its founding date of 57 BCE is especially hard to confirm.
+
+- id: goryeo
+  src: [goryeosa-2, yuanshi-208, hahn-2016, robinson-2022, shultz-2004]
+  b: 九世紀末新羅衰落，弓裔在北方建立後高句麗。918 年部將推翻弓裔，擁立王建，國號高麗。935 年新羅歸降，隔年王建消滅後百濟。
+  B: As Silla declined in the late ninth century, Gung Ye founded Later Goguryeo in the north. In 918 his generals overthrew him and raised Wang Geon, who named the state Goryeo. Silla submitted in 935, and Wang Geon destroyed Later Baekje the next year.
+  h: |-
+    - **對契丹的態度**：《高麗史》記載，942 年契丹送來五十匹駱駝。王建因契丹滅亡渤海而拒絕往來，把使者流放海島，駱駝則綁在橋下餓死。
+    - **訓要十條**：943 年王建留下遺訓，要後代護持佛教但不濫建寺院，採納唐制而不必事事相同，重視西京平壤，並減輕徭役與賦稅。
+    - **貿易與社會**：Lee Kang Hahn 認為，高麗比半島上其他王朝更開放，外國商人大量前來，男女地位也相對平等。
+    - **印刷**：高麗兩度雕造《大藏經》。1236 至 1251 年間刻成的八萬多塊經板，今天保存在海印寺。1377 年以金屬活字印成的《直指》，是現存最早的金屬活字印本。
+    - **蒙古時期**：1231 年起蒙古多次入侵，王室一度遷到江華島，後來講和，國王娶元朝公主。元朝遠征日本時，高麗提供船隻與士兵。
+    - **滅亡**：恭愍王在十四世紀中葉試圖擺脫元的控制。1392 年武將李成桂取得王位。
+  H: |-
+    - **The Khitan camels**: the Goryeosa says that in 942 the Khitan sent fifty camels. Wang Geon refused relations because they had destroyed Balhae, exiled the envoys to an island and left the camels to starve under a bridge.
+    - **Ten injunctions**: in 943 he told his heirs to protect Buddhism without building temples to excess, to follow Tang institutions without copying everything, to honour the Western Capital at Pyongyang, and to lighten labour and taxes.
+    - **Trade and society**: Lee Kang Hahn sees Goryeo as more open than any other dynasty on the peninsula. Foreign merchants arrived in numbers and there was considerable equality between men and women.
+    - **Printing**: the Buddhist canon was carved twice. More than 80,000 blocks cut in 1236–1251 survive at Haeinsa. Jikji of 1377 is the oldest extant book printed with movable metal type.
+    - **The Mongol period**: invasions began in 1231 and the court moved for a time to Ganghwa Island. After peace was made, kings married Yuan princesses. Goryeo supplied ships and men for the Yuan expeditions against Japan.
+    - **The end**: King Gongmin tried to break from Yuan control in the mid-fourteenth century. The general Yi Seonggye took the throne in 1392.
+  r: 高麗的疆域與行政整合奠定後來朝鮮半島國家的基礎，青瓷與印刷達到很高的水準，西方語言的 Korea 也源自它的國名。十二世紀編成的《三國史記》，塑造了後人理解古代朝鮮的方式。
+  R: Its territorial and administrative integration laid the base for later states on the peninsula. Celadon and printing reached a very high level, and the name Korea comes from Goryeo. The Samguk sagi, compiled in the twelfth century, still shapes how early Korea is understood.
+  v: 《高麗史》由取代高麗的朝鮮王朝在十五世紀編成，對末期君主多有批評。恭愍王常被寫成反元的民族英雄或失德的君主；魯大維（David Robinson）改從他自己的動機出發，把他放進蒙古帝國瓦解的歐亞局勢來理解。Lee Kang Hahn 強調開放與平等，這個評價與其他王朝的比較有關，不表示當時沒有身分差別。
+  V: The Goryeosa was compiled in the fifteenth century by the dynasty that replaced Goryeo, and it is hard on the last kings. King Gongmin has often been cast as an anti-Yuan hero or a failed ruler. David Robinson starts instead from the king's own motives and places him in a Eurasia where the Mongol Empire was falling apart. Hahn's stress on openness and equality is a comparison with other dynasties and does not mean that status differences were absent.
+
+- id: joseon
+  src: [taejo-sillok-1, hunminjeongeum, jingbirok-1, karlsson-2016, rhee-yang-2010, gonzalez-2026]
+  b: 高麗末年，武將李成桂奉命攻打遼東，途中回師掌權，1392 年即位。《太祖實錄》收錄的即位教書說，國號仍稱高麗，制度沿用前朝；隔年才改國號為朝鮮。
+  B: Late in the Goryeo period the general Yi Seonggye was sent against Liaodong, turned his army back and seized power, taking the throne in 1392. His accession edict in the Taejo sillok kept the name Goryeo and the old institutions. The name Joseon followed the next year.
+  h: |-
+    - **建國方針**：同一份教書宣布整頓宗廟禮制，文科與武科並重，每科錄取三十三人，考生先通過經書考試，並重新制定冠婚喪祭的規範。
+    - **訓民正音**：1443 年世宗制定字母，1446 年頒布，序文說是為了讓有話想說卻無法表達的百姓使用。
+    - **壬辰倭亂**：1592 年日本入侵，國王北逃。柳成龍在《懲毖錄》裡檢討戰前的疏忽與黨爭，希望後人引以為戒。
+    - **與清朝的關係**：1636 年清軍入侵，朝鮮被迫改向清朝稱臣，但許多士人仍懷念明朝。Karlsson 指出，朝鮮自視為當地的文明中心，優於他們眼中的蠻夷鄰國。
+    - **奴婢**：Rhee 與 Yang 估計，十五至十七世紀奴婢約占人口三分之一，可以買賣與繼承，但其中不少人擁有財產、獨立耕作。
+    - **大韓帝國**：1897 年高宗稱帝，改國號為大韓帝國。
+  H: |-
+    - **A founding programme**: the same edict reformed royal ancestral rites, gave equal weight to civil and military examinations with 33 passes in each, tested candidates on the classics first and ordered new rules for coming-of-age, marriage, funerals and sacrifice.
+    - **The alphabet**: King Sejong devised it in 1443 and issued it in 1446. Its preface says it was for people who had something to say and could not express it.
+    - **The Japanese invasion**: Japan attacked in 1592 and the king fled north. In the Jingbirok, Yu Seongnyong examined the neglect and factional quarrels before the war as a warning for the future.
+    - **Relations with the Qing**: after the Qing invasion of 1636 Joseon had to become a Qing tributary, though many scholars stayed loyal to the Ming in memory. Karlsson notes that it saw itself as a centre of civilisation above neighbours it thought barbarian.
+    - **Nobi**: Rhee and Yang estimate that about a third of the population in the 15th to 17th centuries were nobi. They could be sold and inherited, but some owned property and farmed on their own.
+    - **The Korean Empire**: in 1897 King Gojong took the title of emperor and renamed the state.
+  r: 王朝留下《朝鮮王朝實錄》這份長期而連續的宮廷紀錄，韓文字母成為民族認同的重要象徵。儒家的家族禮儀與重視考試的觀念，對今日韓國社會仍有影響。
+  R: The dynasty left the Annals of Joseon, a long and unbroken court record. The Korean alphabet became a key symbol of national identity. Confucian family rites and the high value placed on examinations still influence Korean society.
+  v: 奴婢是否等於奴隸，學者看法不同。Rhee 與 Yang 比較美國南方的黑人奴隸制後認為，兩者雖然都可買賣，朝鮮的奴婢卻與平民混居，界線較模糊，不宜一概稱為奴隸。Gonzalez 等人則從賣身契約看到，十七世紀後期以後的旱澇與饑荒迫使流民把自己或親人賣為奴婢。實錄由朝廷史官編寫，黨派勝負也會影響評價。
+  V: Scholars differ on whether nobi were slaves. Rhee and Yang compare them with Black slavery in the American South. Both groups could be sold, but nobi lived among commoners without a clear dividing line, and the authors think the word slave does not fit in general. Gonzalez and colleagues read self-sale contracts and show droughts and floods after 1660 driving displaced people to sell themselves or relatives. The Annals were written by court historians, and the outcome of factional struggles affected their judgements.
+
+- id: mongol-empire
+  src: [yuanshi-1, rubruck, marco-polo-yule, yuanshi-101, ulus-2011, togan-2026, pederson-2014, kalra-2020, allsen-2001]
+  b: 十二世紀的蒙古高原分屬克烈、乃蠻、塔塔兒等部。鐵木真統一各部，1206 年受尊為成吉思汗。樹木年輪研究發現，十三世紀初的蒙古溫暖而且持續濕潤，草原可能因此養活更多馬匹。
+  B: In the twelfth century the Mongolian plateau was divided among the Kereit, Naiman, Tatar and others. Temüjin united them and was acclaimed Chinggis Khan in 1206. Tree-ring research finds that early thirteenth-century Mongolia was warm and persistently wet, so the grassland may have fed more horses.
+  h: |-
+    - **重組草原社會**：Togan 認為，成吉思汗把以氏族為基礎的社會改造成征服軍隊，汗位繼承也由兄弟相傳逐漸轉向父子相傳。
+    - **擴張**：蒙古軍先後攻打西夏、金與花剌子模。成吉思汗死後，窩闊台滅金並派軍西征，1240 年攻陷基輔；1258 年旭烈兀攻陷巴格達。
+    - **哈拉和林**：1254 年到訪的方濟會修士魯不魯乞說，除了大汗的宮殿，城市還不如法國的聖德尼。城裡有穆斯林商人區與漢人工匠區，十二座不同民族的寺廟、兩座清真寺與一座教堂。
+    - **驛站**：馬可·波羅描述，大路上每隔約二十五哩就有驛站，有些備有四百匹馬。《元史》則規定，使者沒有牌面或文書就不能取用驛馬。
+    - **分裂**：1260 年忽必烈與阿里不哥爭位，此後元朝、伊兒汗國、金帳汗國與察合台汗國各自發展。
+  H: |-
+    - **Steppe society remade**: Togan argues that Chinggis Khan turned a society based on clans into an army of conquest, and that succession shifted from brother to brother towards father to son.
+    - **Expansion**: Mongol armies attacked Western Xia, the Jin and Khwarazm. After Chinggis's death Ögedei destroyed the Jin and sent armies west, taking Kyiv in 1240. Hülegü took Baghdad in 1258.
+    - **Karakorum**: the Franciscan William of Rubruck, there in 1254, thought it, apart from the khan's palace, less impressive than the village of Saint-Denis. It had a quarter of Muslim merchants and one of Chinese artisans, twelve temples of different peoples, two mosques and a church.
+    - **Relay stations**: Marco Polo describes stations about every twenty-five miles on the main roads, some with four hundred horses. The Yuanshi says that envoys without a tablet or document could not take horses.
+    - **Division**: Kublai and Ariq Böke fought for the throne from 1260. The Yuan, the Ilkhanate, the Golden Horde and the Chagatai Khanate then went their own ways.
+  r: 征服造成大量死亡與城市毀壞，許多地區很久才恢復。另一方面，Kalra 說明，驛路、倉儲、資金與安全保障使陸路及海上貿易大幅成長。愛爾森（Thomas Allsen）則把帝國稱為舊大陸的文化「交換所」，尤其是中國與伊朗之間的製圖、印刷、農業與天文知識。
+  R: The conquests killed great numbers and ruined cities, and many regions took long to recover. Kalra shows on the other hand how relay roads, storage, capital and security greatly expanded trade by land and sea. Thomas Allsen calls the empire a cultural “clearing house” for the Old World, above all in cartography, printing, agriculture and astronomy between China and Iran.
+  v: 蒙古是否由部落突然變成國家，也有不同看法。2011 年《Inner Asia》的一篇研究分析蒙古語史料，認為 1206 年的「蒙古兀魯思」承接了克烈等更早的國家傳統，不能只用部落起源解釋。氣候是有利條件，單獨不足以說明征服。死亡人數多由後世推算，差異極大。遊記出自外來者，《元史》編於明初，兩者都不是蒙古人自己的觀點；《蒙古秘史》則由蒙古人寫成，但以成吉思汗家族為中心。
+  V: Whether the Mongols jumped from tribe to state is also debated. A 2011 study in Inner Asia analyses Mongolian sources and argues that the Mongol ulus of 1206 built on earlier states such as that of the Kereit, so a purely tribal origin does not hold. Climate was a favourable condition and cannot explain conquest alone. Death tolls are later estimates and vary enormously. Travellers were outsiders and the Yuanshi was compiled under the Ming, so neither gives the Mongols' own view. The Secret History was written by Mongols, but it centres on Chinggis's family.

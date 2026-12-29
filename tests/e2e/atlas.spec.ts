@@ -105,6 +105,8 @@ test('切換知識圖層時保留地圖位置與縮放', async ({ page }) => {
   await page.getByRole('button', { name: /^知識圖層/ }).click()
   await page.getByRole('link', { name: /^歷史/ }).click()
   await expect(page).toHaveURL(/#\/museum/)
+  // 網址先變、頁面後載入：等博物館自己的地圖出現，否則量到的是舊地圖或空白
+  await expect(page.getByRole('application', { name: /^歷史地圖/ })).toBeVisible({ timeout: 20_000 })
   await ready(page)
   await page.waitForTimeout(300)
   const after = await view(page)

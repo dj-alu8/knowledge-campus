@@ -5,12 +5,12 @@
  * 寫入必須帶著「我是根據哪一版修改的」（baseRev）。伺服器上已有更新的版本時拒絕寫入並交回目前內容，
  * 由瀏覽器決定怎麼合併；伺服器不自行覆蓋任何一方。
  */
-import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
-import { randomBytes } from 'node:crypto'
+import { rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { canonical, fingerprint } from '../src/core/canonical.ts'
 import { MAX_ITEM_BYTES, MAX_LIBRARY_BYTES, MAX_LIBRARY_ITEMS, parseItem, splitKey } from '../src/core/library-item.ts'
 import { AccountError } from './account-store.ts'
+import { readText, writeAtomic } from './atomic-write.ts'
 
 interface Entry { rev: number; size: number; hash: string; deleted?: true; /** 前一版的檔案，保留到下一次寫入 */ previous?: number }
 interface Index { revision: number; items: Record<string, Entry> }
@@ -37,20 +37,14 @@ export class LibraryStore {
 
   private async index(userId: string): Promise<Index> {
     try {
-      return JSON.parse(await readFile(this.path(userId, 'index.json'), 'utf8')) as Index
+      return JSON.parse(await readText(this.path(userId, 'index.json'))) as Index
     } catch (e) {
       if ((e as NodeJS.ErrnoException).code === 'ENOENT') return { revision: 0, items: {} }
       throw e
     }
   }
-  private async write(userId: string, file: string, text: string) {
-    const path = this.path(userId, file)
-    await mkdir(join(path, '..'), { recursive: true })
-    const tmp = `${path}.${randomBytes(4).toString('hex')}.tmp`
-    await writeFile(tmp, text)
-    await rename(tmp, path)
-  }
-  private valueOf = async (userId: string, key: string, e: Entry): Promise<unknown> => (e.deleted ? null : (JSON.parse(await readFile(this.path(userId, this.file(key, e.rev)), 'utf8')) as unknown))
+  private write = (userId: string, file: string, text: string) => writeAtomic(this.path(userId, file), text)
+  private valueOf = async (userId: string, key: string, e: Entry): Promise<unknown> => (e.deleted ? null : (JSON.parse(await readText(this.path(userId, this.file(key, e.rev)))) as unknown))
 
   async revision(userId: string) {
     return (await this.index(userId)).revision

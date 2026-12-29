@@ -3,10 +3,10 @@
  * 本機由 vite 提供，正式環境由 server/main.ts 提供；GitHub Pages 上沒有這個伺服器，網站會維持訪客模式。
  */
 import { createHash, randomBytes, randomUUID, scrypt as scryptCb, timingSafeEqual } from 'node:crypto'
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 import { z } from 'zod'
+import { readText, writeAtomic } from './atomic-write.ts'
 import { describeDevice, type Device } from '../src/core/device.ts'
 import { applyOp, emptyUserData, opSchema, type UserData } from '../src/core/user-ops.ts'
 
@@ -57,21 +57,14 @@ export class AccountStore {
 
   private async read<T>(file: string, fallback: () => T): Promise<T> {
     try {
-      return JSON.parse(await readFile(join(this.dir, file), 'utf8')) as T
+      return JSON.parse(await readText(join(this.dir, file))) as T
     } catch (e) {
       if ((e as NodeJS.ErrnoException).code === 'ENOENT') return fallback()
       throw e
     }
   }
 
-  /** 先寫暫存檔再改名，中途當機也不會留下寫一半的檔案 */
-  private async write(file: string, value: unknown) {
-    const path = join(this.dir, file)
-    await mkdir(join(path, '..'), { recursive: true })
-    const tmp = `${path}.${randomBytes(4).toString('hex')}.tmp`
-    await writeFile(tmp, JSON.stringify(value, null, 1))
-    await rename(tmp, path)
-  }
+  private write = (file: string, value: unknown) => writeAtomic(join(this.dir, file), JSON.stringify(value, null, 1))
 
   private accounts = () => this.read<AccountsFile>('accounts.json', () => ({ accounts: [], sessions: [] }))
   /** 較早建立的帳號檔案沒有新的欄位，以空白補上 */
