@@ -15,7 +15,7 @@ const TYPE_OF_FILE: Record<string, KnowledgeType> = {
   events: 'historical-event', people: 'historical-person', polities: 'historical-polity', periods: 'historical-period', places: 'historical-place', routes: 'historical-route',
 }
 /** 內建歷史資料整理的日期；內容更新時一併修改 */
-const REVIEWED = '2026-12-29'
+const REVIEWED = '2026-12-30'
 
 const ids = z.array(z.string()).default([])
 const date = z.union([z.string(), z.number()])
@@ -48,7 +48,7 @@ const detailSchema = z.strictObject({
 /** sources.yaml：實際讀過的史料與研究。read 是 abstract 時只讀過摘要，會標示在參考資料上 */
 const sourceSchema = z.strictObject({ id: z.string(), title: z.string(), authors: z.array(z.string()).optional(), year: z.number().int().optional(), source: z.string(), url: z.url(), read: z.enum(['text', 'abstract']) })
 type Source = z.infer<typeof sourceSchema>
-const citation = ({ title, authors, year, source, url, read }: Source): KnowledgeBook['references'][number] => ({ title, ...(authors ? { authors: authors.join(', ') } : {}), ...(year ? { year } : {}), source: read === 'abstract' ? `${source}（摘要 abstract）` : source, url, verified: true })
+const citation = ({ title, authors, year, source, url, read }: Source): KnowledgeBook['references'][number] => ({ title, ...(authors ? { authors: authors.join(', ') } : {}), ...(year ? { year } : {}), source: read === 'abstract' ? `${source} (abstract)` : source, url, verified: true })
 
 /** stages.yaml：地點各時期的沿革 [開始, 結束或 null, 中文, 英文] */
 const stagesSchema = z.record(z.string(), z.array(z.tuple([date, date.nullable(), z.string().min(1), z.string().min(1)])).min(1))

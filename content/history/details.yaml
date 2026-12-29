@@ -3691,3 +3691,783 @@
   R: The conquests killed great numbers and ruined cities, and many regions took long to recover. Kalra shows on the other hand how relay roads, storage, capital and security greatly expanded trade by land and sea. Thomas Allsen calls the empire a cultural “clearing house” for the Old World, above all in cartography, printing, agriculture and astronomy between China and Iran.
   v: 蒙古是否由部落突然變成國家，也有不同看法。2011 年《Inner Asia》的一篇研究分析蒙古語史料，認為 1206 年的「蒙古兀魯思」承接了克烈等更早的國家傳統，不能只用部落起源解釋。氣候是有利條件，單獨不足以說明征服。死亡人數多由後世推算，差異極大。遊記出自外來者，《元史》編於明初，兩者都不是蒙古人自己的觀點；《蒙古秘史》則由蒙古人寫成，但以成吉思汗家族為中心。
   V: Whether the Mongols jumped from tribe to state is also debated. A 2011 study in Inner Asia analyses Mongolian sources and argues that the Mongol ulus of 1206 built on earlier states such as that of the Kereit, so a purely tribal origin does not hold. Climate was a favourable condition and cannot explain conquest alone. Death tolls are later estimates and vary enormously. Travellers were outsiders and the Yuanshi was compiled under the Ming, so neither gives the Mongols' own view. The Secret History was written by Mongols, but it centres on Chinggis's family.
+
+- id: sumer
+  src: [enmerkar-aratta, sumerian-king-list, lament-ur, nissen-2016, englund-2012, hammer-2022, kelley-2024, maiocchi-2025]
+  b: 兩河流域南端雨水很少，居民依靠河水、沼澤與灌溉渠道生活。西元前四千年紀，烏魯克等聚落長成大型城市，神廟與宮廷需要管理穀物、牲畜和勞力。
+  B: The far south of Mesopotamia has little rain, and people lived from its rivers, marshes and irrigation canals. In the fourth millennium BCE settlements such as Uruk grew into large cities whose temples and palaces had to manage grain, animals and labour.
+  h: |-
+    - **文字從記帳開始**：尼森（Hans-Jörg Nissen）指出，最早的文字約有六百個符號，是在使用印章與計數物的經濟管理中發展出來的。Robert Englund 則說明，早期的記數與度量方式本身也是管理社會的工具。
+    - **城市的樣子**：Emily Hammer 等人研究拉格什，這座城在約西元前 2600 至 2350 年間廣達數百公頃，位於多水的沼澤環境，城區並不連成一片。
+    - **城邦並立**：烏爾、烏魯克、拉格什與基什等城各有主神和統治者，彼此結盟，也為水源與田地交戰。
+    - **王權的想像**：《蘇美王表》說王權「從天而降」，大洪水之前有五座城、八位國王，共統治 241,200 年，之後王權依次由一座城轉到另一座城。
+    - **被阿卡德取代**：王表說薩爾貢的父親是園丁，薩爾貢曾擔任基什王烏爾扎巴巴的司酒官，後來王權由烏魯克轉到阿卡德。
+    - **烏爾的陷落**：烏爾第三王朝約在西元前 2004 年滅亡。《烏爾城毀滅的哀歌》描寫居民死於飢餓，家人離散。
+  H: |-
+    - **Writing grew from accounts**: Hans-Jörg Nissen notes that the first script had about six hundred signs and developed out of an economic administration that already used seals and counters. Robert Englund adds that archaic number and measuring systems were themselves tools of social control.
+    - **What a city looked like**: Emily Hammer and colleagues studied Lagash, which covered several hundred hectares around 2600–2350 BCE. It stood in a watery, marshy setting and was not one continuous built-up area.
+    - **Rival city-states**: Ur, Uruk, Lagash, Kish and others each had a patron god and a ruler. They made alliances and fought over water and fields.
+    - **Kingship imagined**: The Sumerian King List says kingship “descended from heaven”. Before the flood it counts five cities and eight kings ruling 241,200 years, after which kingship passes from city to city.
+    - **Replaced by Akkad**: The list calls Sargon's father a gardener and Sargon himself cupbearer to Ur-Zababa of Kish. Kingship then passes from Uruk to Agade.
+    - **The fall of Ur**: The Third Dynasty of Ur ended around 2004 BCE. The Lament for Ur describes people dying of hunger and families torn apart.
+  r: 楔形文字後來被用來書寫阿卡德語等多種語言。蘇美語不再是日常口語之後，書吏仍長期學習並抄寫蘇美文學。六十進位的計數方式也留在今天的時間與角度單位裡。
+  R: Cuneiform was later used for Akkadian and many other languages. After Sumerian was no longer spoken, scribes went on learning it and copying its literature. Its counting by sixties survives in our units of time and angle.
+  v: 王表的年數顯然不是紀實，它把同時並存的城邦排成先後相繼，表達的是「王權只有一個」的主張。史詩《恩美卡與阿拉塔之主》說文字是國王為了傳遞太長的口信而發明；近年 Kathryn Kelley 等人與 Massimo Maiocchi 的研究則重新檢討印章、計數物與文字的關係，認為起源過程比單線演進複雜。
+  V: The figures in the King List are plainly not a record. It arranges cities that existed side by side into a single sequence, to make the case that there was only ever one kingship. The epic Enmerkar and the Lord of Aratta has a king invent writing because a message was too long to remember. Recent work by Kathryn Kelley and colleagues and by Massimo Maiocchi re-examines how seals, counters and signs were related and finds a more complicated story than a straight line of development.
+
+- id: babylonia
+  src: [hammurabi-laws, barmash-2020, bryce-2016-old, bryce-2016-laws, jursa-2023, jursa-2007, cyrus-cylinder, pirngruber-2013]
+  b: 西元前二千年紀初，亞摩利人的王朝在兩河流域各地建立政權。布萊斯（Trevor Bryce）認為，巴比倫王國的奠基者是蘇穆拉埃爾，他在約西元前 1880 至 1845 年間興建王宮與城牆。
+  B: Early in the second millennium BCE Amorite dynasties took power across Mesopotamia. Trevor Bryce credits the founding of the kingdom of Babylonia to Sumu-la-El, who built a palace and a great city wall around 1880–1845 BCE.
+  h: |-
+    - **漢摩拉比**：他在西元前 1793 年即位，後期征服南部與幼發拉底河中游。法典序言說神明要他「使強者不得傷害弱者」。
+    - **身分不同，處罰不同**：法典第 196 條規定毀人一眼者毀其一眼，但受害者若是地位較低的自由人或奴隸，則改為賠償銀錢。
+    - **由盛轉衰**：布萊斯指出，他死後不過幾年王國就開始衰退，但五位繼承者仍維持了 155 年，直到約西元前 1595 年。
+    - **新巴比倫帝國**：西元前七世紀末亞述瓦解，巴比倫接收了它的大片領土。尤爾薩（Michael Jursa）說，黎凡特受到大規模破壞，耶路撒冷被毀與猶大人流亡是影響最深的例子；帝國中心則因戰利品致富，展開大型建設。
+    - **波斯征服**：西元前 539 年居魯士取得巴比倫。尤爾薩認為，他尊重城市世家在神廟與行政上的職位，因此得到當地菁英合作。
+    - **天文日誌**：書吏長期逐日記錄天象、物價、水位與時事。Reinhard Pirngruber 發現，日誌裡的歷史記事越來越長，徵兆的比例卻下降。
+  H: |-
+    - **Hammurabi**: He came to the throne in 1793 BCE and later conquered the south and the middle Euphrates. The prologue to his laws says the gods chose him so that “the strong should not harm the weak”.
+    - **Different status, different penalty**: Law 196 takes an eye for an eye, but if the victim was a lower-ranking free person or a slave the penalty was a payment in silver.
+    - **Peak and decline**: Bryce notes that decline set in within a few years of his death, yet five successors kept the kingdom going for another 155 years, until about 1595 BCE.
+    - **The Neo-Babylonian Empire**: When Assyria collapsed in the late seventh century BCE, Babylon inherited much of its territory. Michael Jursa describes large-scale destruction in the Levant, with Jerusalem and the exile of the Judeans the most consequential case, while the centre grew rich on spoils and began a great building programme.
+    - **Persian conquest**: Cyrus took Babylon in 539 BCE. Jursa argues that he won over the urban elite by honouring their families' claims to temple and state offices.
+    - **Astronomical diaries**: Scribes kept long daily records of the sky, prices, river levels and events. Reinhard Pirngruber finds that the historical passages grew longer over time while mentions of omens declined.
+  r: 巴比倫的天文觀測、數學與文學傳到波斯和希臘化世界。巴比倫流亡的經驗在猶太傳統中留下很深的影響，也使「巴比倫」在西方文學裡成為驕奢之城的代稱。
+  R: Babylonian astronomy, mathematics and literature passed to the Persian and Hellenistic worlds. The exile left a deep mark on Jewish tradition, and through it Babylon became a byword for proud luxury in Western literature.
+  v: 漢摩拉比的條文是否真的用來判案仍有討論。布萊斯把它看成治理社會的指導原則，不是必須照辦的規定；巴瑪許（Pamela Barmash）則強調王室與書吏兩種傳統在其中會合。尼布甲尼撒二世的形象長期來自《聖經》，考古與楔形文字文書呈現的是另一面，也就是制度與建設。早期年代採用中年代學，其他系統會相差數十年。
+  V: Whether Hammurabi's laws were applied in court is still debated. Bryce sees them as guidelines for good government, not binding rulings, and Pamela Barmash stresses the meeting of royal and scribal traditions in them. Nebuchadnezzar II was long known chiefly from the Bible. Excavation and cuneiform records add the side of institutions and building. Early dates here follow the Middle Chronology, and other systems differ by decades.
+
+- id: achaemenid-empire
+  src: [cyrus-cylinder, behistun-inscription, herodotus-histories, kuhrt-1983, arrian-anabasis, daneshmand-2021, vollmers-2009, colburn-2019]
+  b: 波斯人原居伊朗高原西南部。約西元前 550 年起，居魯士先後擊敗米底、呂底亞與巴比倫，兒子岡比西斯再征服埃及，二十多年內建立當時已知規模最大的帝國。
+  B: The Persians lived in the south-west of the Iranian plateau. From about 550 BCE Cyrus defeated Media, Lydia and Babylon in turn, and his son Cambyses added Egypt. In a little over twenty years they had built the largest empire known up to that time.
+  h: |-
+    - **大流士奪位**：貝希斯敦銘文是大流士自己的說法。他稱死去的王子巴爾迪亞遭人冒充，自己在阿胡拉馬茲達幫助下殺了冒充者，又在一年內打了十九場仗平定各地叛亂。
+    - **行省與貢賦**：希羅多德說大流士把帝國分成二十個行省，並逐一列出貢額，全年合計 14,560 優卑亞塔蘭特。
+    - **口糧帳冊**：波斯波利斯防禦牆泥板記錄了穀物、酒與牲畜的發放。Gloria Vollmers 研究的帳目年代在西元前 509 至 494 年，追蹤到每一筆的地點與負責人；Parsa Daneshmand 指出，領取者從工人、旅人到王室成員都有。
+    - **道路與語言**：王家大道與驛站連接各地，官方銘文常用古波斯語、埃蘭語與巴比倫語並列，日常行政多用阿拉姆語。
+    - **與希臘交戰**：西元前 490 年與 480 至 479 年兩次出兵希臘本土都沒有成功，但帝國此後仍長期影響希臘城邦之間的競爭。
+    - **滅亡**：西元前 334 年亞歷山大渡海東征，330 年大流士三世被自己的部下殺害。
+  H: |-
+    - **Darius takes power**: The Behistun inscription is Darius's own account. He says an impostor had posed as the dead prince Bardiya, that he killed him with the help of Ahuramazda, and that he fought nineteen battles in a single year to put down revolts.
+    - **Provinces and tribute**: Herodotus says Darius divided the empire into twenty provinces and lists what each paid, 14,560 Euboic talents a year in all.
+    - **Ration accounts**: The Persepolis Fortification tablets record issues of grain, wine and animals. The accounts studied by Gloria Vollmers, dated 509–494 BCE, name the places and people responsible for each issue. Parsa Daneshmand notes that recipients ranged from workers and travellers to the royal family.
+    - **Roads and languages**: The Royal Road and its stations linked the provinces. Royal inscriptions often set Old Persian, Elamite and Babylonian side by side, while everyday administration mostly used Aramaic.
+    - **War with the Greeks**: Expeditions against mainland Greece in 490 and 480–479 BCE failed, but the empire went on shaping rivalries among the Greek cities for generations.
+    - **The end**: Alexander crossed into Asia in 334 BCE. In 330 Darius III was killed by his own officers.
+  r: 帝國以行省、驛道與多語文書統治差異很大的地區，亞歷山大與塞琉古王朝沿用了其中許多做法。後來的薩珊王朝也以恢復伊朗的君主傳統自居。
+  R: The empire governed very different lands through provinces, post roads and records in several languages. Alexander and the Seleucids kept much of this machinery, and the later Sasanians presented themselves as heirs to Iranian kingship.
+  v: 長期以來，這個帝國主要透過希臘人的敵對記述為人所知。泥板、銘文與考古補上了統治者自己的聲音，但王室銘文同樣是宣傳。庫爾特（Amélie Kuhrt）反對把居魯士圓筒讀成特別寬容的證據；Henry Colburn 則以埃及的物質文化質疑「波斯統治薄弱或殘酷」的舊印象。
+  V: For a long time the empire was known mainly through Greek writers who had been its enemies. Tablets, inscriptions and excavation add its own voice, though royal inscriptions are propaganda too. Amélie Kuhrt rejects reading the Cyrus Cylinder as proof of special tolerance, and Henry Colburn uses the material culture of Egypt to question the old view that Persian rule there was either feeble or harsh.
+
+- id: umayyad-caliphate
+  src: [baladhuri-yarmuk, pact-of-umar, dome-of-the-rock, eb1911-caliphate, judd-2016, marsham-umayyad, figueroa-2025]
+  b: 穆罕默德 632 年去世後，阿拉伯軍隊在數十年間取得敘利亞、埃及、伊拉克與伊朗。656 年起爆發第一次內戰，661 年敘利亞總督穆阿維葉成為哈里發，政權中心移到大馬士革。
+  B: Within decades of Muhammad's death in 632, Arab armies had taken Syria, Egypt, Iraq and Iran. The first civil war broke out in 656. In 661 Muawiya, governor of Syria, became caliph and the centre of power moved to Damascus.
+  h: |-
+    - **征服與居民**：九世紀的拜拉祖里記載，敘利亞霍姆斯的居民表示寧願受穆斯林統治，也不願回到從前的壓迫。這是勝利者一方保存的說法。
+    - **圓頂清真寺**：耶路撒冷圓頂清真寺的銘文寫有伊斯蘭曆 72 年（約 692 年），以「有經書的人」稱呼基督徒等，要他們不可說「三」。後來阿拔斯王朝的馬蒙把建造者阿卜杜勒．馬利克的名字換成自己的，卻留下原來的年份。
+    - **錢幣與語言**：1911 年版《大英百科全書》整理說，阿卜杜勒．馬利克約從 693 年起鑄造只有伊斯蘭文字的錢幣，並以阿拉伯語作為官方語言。
+    - **疆域**：八世紀初，領土從伊比利半島延伸到印度河與中亞。
+    - **不同信仰的人**：非穆斯林可以保留信仰，但要繳納人頭稅。《歐麥爾協約》還列出不得新建教堂、須讓座、不得仿穆斯林穿著等限制。
+    - **覆亡**：賈德（Steven Judd）歸納的原因包括王位危機、收入不足，以及靠征服維持的帝國走到極限。750 年阿拔斯家族推翻王朝，一名王室成員逃到伊比利，後來在哥多華建立政權。
+  H: |-
+    - **Conquest and the conquered**: The ninth-century writer al-Baladhuri has the people of Hims in Syria say that they preferred Muslim rule to their earlier oppression. This version was preserved on the victors' side.
+    - **The Dome of the Rock**: Its inscription in Jerusalem bears the date 72 AH, about 692. It addresses Christians and others as “People of the Book” and tells them not to say “Three”. The Abbasid caliph al-Ma'mun later put his own name in place of the builder Abd al-Malik but left the original date.
+    - **Coins and language**: The 1911 Encyclopaedia Britannica relates that from about 693 Abd al-Malik struck coins with purely Islamic legends and made Arabic the official language.
+    - **Extent**: By the early eighth century the caliphate reached from Iberia to the Indus and Central Asia.
+    - **People of other faiths**: Non-Muslims could keep their religion but paid a poll tax. The Pact of Umar adds rules against building new churches, a duty to give up seats and a ban on dressing like Muslims.
+    - **The fall**: Steven Judd points to dynastic crises, falling revenue and the limits of an empire that lived by conquest. The Abbasids overthrew the dynasty in 750. One prince escaped to Iberia and founded a state at Córdoba.
+  r: 阿拉伯語成為從西亞到北非的行政與學術語言。Benjamín Figueroa Lackington 主張，這時的行政改革帶動了外來典籍的翻譯，希臘哲學進入阿拉伯世界的時間因此要往前推。
+  R: Arabic became the language of government and learning from western Asia to North Africa. Benjamín Figueroa Lackington argues that Umayyad administrative reform set off the translation of foreign texts, which would push back the start of the movement that brought Greek philosophy into Arabic.
+  v: 現存的敘事史書多在推翻它的阿拔斯王朝時期寫成，常把伍麥亞統治者描寫成世俗的君王。《歐麥爾協約》託名第二任哈里發，今本的年代與作者都受到質疑，不能當成七世紀的實況。研究者因此倚重銘文、錢幣、書信與詩歌；Andrew Marsham 用後兩者研究公開處刑，認為它們比軼事可靠。
+  V: The surviving narrative histories were mostly written under the Abbasids, who had overthrown the dynasty, and often paint its rulers as worldly kings. The Pact of Umar is ascribed to the second caliph, but its date and authorship are doubted and it cannot be taken as a picture of the seventh century. Historians therefore lean on inscriptions, coins, letters and poetry. Andrew Marsham uses the last two to study public executions and finds them more secure than anecdotes.
+
+- id: abbasid-caliphate
+  src: [yakut-baghdad, van-berkel-2014, ighbariah-2020, figueroa-2025, brown-2025, helman-wazny-2020, gilli-elewy-2011, hassan-2017, brack-2024]
+  b: 伍麥亞王朝後期，許多非阿拉伯裔穆斯林與什葉派支持者對統治不滿。阿拔斯家族以先知叔父後裔的身分，在呼羅珊起兵，750 年取得政權。
+  B: Late in the Umayyad period many non-Arab Muslims and supporters of the Shia were discontented. The Abbasid family, descended from an uncle of the Prophet, raised a revolt in Khurasan and took power in 750.
+  h: |-
+    - **巴格達**：762 年曼蘇爾在底格里斯河畔興建新都。十三世紀初的地理學家雅古特描寫全盛時的城市，說它跨河成兩個半圓，直徑十二哩，有水道與夜間照明，居民據稱兩百萬。
+    - **文書行政**：Maaike van Berkel 研究十世紀初的中央檔案。當時各部門大量使用文書，但原件幾乎沒有留下，只能從史書的引述重建。
+    - **翻譯**：伊本．穆格法約在 756 年去世，生前已把波菲利的《導論》譯成阿拉伯文。Ahmad Ighbariah 指出，這早於翻譯成為固定職業的時期。
+    - **紙張**：八世紀以後紙在中亞與西亞逐漸普及。Agnieszka Helman-Ważny 提醒，只靠文字史料無法確定造紙術如何傳播，必須檢驗出土寫本的材料。
+    - **黑奴起義**：869 至 883 年，伊拉克南部的贊吉人起義。Peter Brown 等人測定當地田壟的年代，發現使用時間比過去依少量文字推定的長得多。
+    - **權力分散**：九世紀後期起，突厥軍人、布韋希家族與塞爾柱人先後控制朝廷，各地王朝自立，哈里發主要保留宗教與名分上的地位。1258 年旭烈兀攻陷巴格達。
+  H: |-
+    - **Baghdad**: In 762 al-Mansur began a new capital on the Tigris. The geographer Yaqut, writing in the early thirteenth century, describes the city at its height as two semicircles facing each other across the river, twelve miles in diameter, with aqueducts, lamps at night and a claimed two million people.
+    - **Government by document**: Maaike van Berkel studies the central archives of the early tenth century. The bureaus used documents in quantity, but almost no originals survive and the system has to be rebuilt from quotations in the chronicles.
+    - **Translation**: Ibn al-Muqaffa, who died around 756, had already put Porphyry's Isagoge into Arabic. Ahmad Ighbariah notes that this came before translation was an established profession.
+    - **Paper**: From the eighth century paper gradually spread through Central and western Asia. Agnieszka Helman-Ważny notes that written sources alone cannot settle how the craft spread, so the material of excavated manuscripts has to be examined.
+    - **The Zanj revolt**: Enslaved people rose in southern Iraq in 869–883. Peter Brown and colleagues dated the field ridges there and found them in use far longer than had been inferred from a few texts.
+    - **Power disperses**: From the later ninth century Turkish soldiers, the Buyids and the Seljuks in turn controlled the court while regional dynasties went their own way. The caliph kept mainly a religious and nominal standing. Hülegü took Baghdad in 1258.
+  r: 阿拉伯文成為哲學、醫學、數學與天文學的共同書寫語言，許多希臘著作後來再由阿拉伯文譯成拉丁文。Mona Hassan 的研究指出，1258 年之後哈里發制度的失落長久留在穆斯林的文化記憶裡。
+  R: Arabic became the shared written language of philosophy, medicine, mathematics and astronomy, and many Greek works later reached Latin through it. Mona Hassan shows that the loss of the caliphate in 1258 stayed long in Muslim cultural memory.
+  v: 雅古特描寫的是幾百年前的盛況，兩百萬的人口無法證實。翻譯運動由誰推動也有爭論，傳統說法歸功於哈里發的贊助，Figueroa Lackington 則主張根源在更早的伍麥亞行政改革。1258 年的破壞程度同樣需要小心，Hend Gilli-Elewy 翻譯的佚名伊拉克編年史提供了較接近當地的視角；另有學者主張圍城後爆發鼠疫，Jonathan Brack 等人重讀史料後認為沒有證據支持。
+  V: Yaqut was describing a splendour centuries in the past, and his two million people cannot be verified. Who drove the translation movement is also disputed. The traditional answer is the patronage of the caliphs, while Figueroa Lackington looks to earlier Umayyad administrative reform. The damage of 1258 needs care as well. The anonymous Iraqi chronicle translated by Hend Gilli-Elewy gives a more local view. Others have argued that plague broke out after the siege, but Jonathan Brack and colleagues reread the texts and found no evidence for it.
+
+- id: ottoman-empire
+  src: [busbecq-1, barbaro-1453, szill-2019, evstafyev-2024, ueno-2026, grant-1999, bouquet-2022]
+  b: 十三世紀末，安納托利亞西北部有許多突厥小公國，鄂圖曼是其中之一，與拜占庭接壤。十四世紀中葉它渡過達達尼爾海峽，在巴爾幹迅速擴張。
+  B: In the late thirteenth century north-western Anatolia held many small Turkish principalities. That of Osman bordered Byzantium. In the mid-fourteenth century his successors crossed the Dardanelles and expanded quickly in the Balkans.
+  h: |-
+    - **攻陷君士坦丁堡**：1453 年穆罕默德二世攻下該城。威尼斯人巴爾巴羅在城內逐日記下圍城經過，包括巨砲轟擊城牆，以及船隻由陸路拖進金角灣。Rike Szill 則研究希臘人克里托布洛斯如何把這位新統治者寫進史書。
+    - **以能力任官**：十六世紀奧地利使節布斯貝克稱讚鄂圖曼人不看出身，高位靠才能與功績取得，並拿來批評歐洲貴族的特權。
+    - **德夫希爾梅**：官府從基督徒家庭徵集男孩，使他們改信伊斯蘭教，訓練成耶尼切里士兵或官員。Nikita Evstafyev 整理十六世紀基督徒的記述，多數視為殘酷的「血稅」，西方旅人也記下設法逃避的家庭，以及少數自願送出孩子的家庭。
+    - **全盛與長期戰爭**：蘇萊曼一世在位時（1520–1566），領土包括匈牙利大部、伊拉克與北非沿岸。1683 年第二次圍攻維也納失敗，之後逐步失去中歐領土。
+    - **改革**：1839 年起的坦志麥特改革重整軍隊、稅制與法律，並宣布臣民不分宗教一律平等。1876 年頒布憲法。
+    - **終結**：第一次世界大戰期間，政府大規模驅逐並殺害亞美尼亞人，許多歷史學者認定為種族滅絕。戰敗後帝國遭占領，1922 年大國民議會廢除蘇丹制。
+  H: |-
+    - **The taking of Constantinople**: Mehmed II captured the city in 1453. The Venetian Nicolò Barbaro kept a day-by-day record from inside the walls, including the great guns and the ships dragged overland into the Golden Horn. Rike Szill studies how the Greek writer Kritoboulos wrote the new ruler into history.
+    - **Office by ability**: The sixteenth-century Habsburg envoy Busbecq praised the Ottomans for ignoring birth and giving high posts for talent and service. He used this to criticise the privileges of European nobles.
+    - **Devshirme**: The state took boys from Christian families, converted them to Islam and trained them as janissaries or officials. Nikita Evstafyev gathers sixteenth-century Christian accounts. Most call it a cruel “blood tax”, while Western travellers also mention families who tried to evade it and some who gave sons willingly.
+    - **Height and long wars**: Under Süleyman I (1520–1566) the empire held most of Hungary, Iraq and much of the North African coast. The second siege of Vienna failed in 1683 and lands in central Europe were gradually lost.
+    - **Reform**: From 1839 the Tanzimat reorganised the army, taxes and law and proclaimed subjects equal whatever their religion. A constitution followed in 1876.
+    - **The end**: During the First World War the government deported and killed Armenians on a vast scale, which many historians recognise as genocide. After defeat the empire was occupied, and in 1922 the Grand National Assembly abolished the sultanate.
+  r: 帝國瓦解後，巴爾幹、土耳其與阿拉伯地區出現許多新國家，部分邊界由戰後協議劃定，至今仍有爭議。法律、建築、飲食與家族記憶也在這些地區留下共同的痕跡。
+  R: Many new states arose in the Balkans, Turkey and the Arab lands when it broke up. Some of their borders were drawn in post-war settlements and are still disputed. Law, architecture, food and family memory carry a shared inheritance across the region.
+  v: 舊說認為蘇萊曼死後帝國便長期衰退。Jonathan Grant 比較軍火與造船能力，發現它在十五至十八世紀的相對位置並沒有下降。Olivier Bouquet 則提醒，改用「轉型」取代「衰退」的新說法也有自己的慣性。「米利特制度」同樣需要修正，Masayuki Ueno 查閱十六至十九世紀的公文，沒有找到固定而由國家認定的教派社群。
+  V: An older view had the empire decline from the death of Süleyman onwards. Jonathan Grant compares arms making and shipbuilding and finds that its relative position did not fall between the fifteenth and eighteenth centuries. Olivier Bouquet warns that the newer language of “transformation” has habits of its own. The “millet system” also needs revising. Masayuki Ueno read state documents from the sixteenth to the nineteenth century and found no fixed, state-recognised confessional communities behind the word.
+
+- id: ancient-egypt
+  src: [stevenson-2016, herodotus-histories, great-hymn-aten, breasted-records-3, rosetta-stone, mayoral-2024]
+  b: 尼羅河每年氾濫，在沙漠中留下一條狹長的肥沃土地。史蒂文森（Alice Stevenson）回顧前王朝時期的研究，指出國家形成是多個地區長期互動的結果；約西元前 3100 年，上下埃及由同一位國王統治。
+  B: The yearly flood of the Nile left a narrow strip of fertile land in the desert. Alice Stevenson's review of the Predynastic period presents state formation as the outcome of long interaction among several regions. By about 3100 BCE one king ruled Upper and Lower Egypt.
+  h: |-
+    - **河流的贈禮**：希羅多德在前五世紀造訪埃及，說希臘船隻所到的下埃及是「河流的贈禮」，由泥沙逐年堆成。
+    - **三個強盛時期**：現代學者把歷史分為古王國、中王國與新王國，其間夾著中央權力分裂的「中間期」。
+    - **王權與神**：國王被視為諸神在人間的代表，負責維持秩序與正義（瑪阿特）。神廟同時擁有土地、工匠與糧倉。
+    - **信仰的變動**：前十四世紀，阿肯那頓獨尊太陽圓盤阿頓。《阿頓大頌歌》讚美太陽照顧所有土地與人民，連敘利亞與努比亞也包括在內；他死後傳統信仰很快恢復。
+    - **對外條約**：拉美西斯二世與西臺訂立的和約，約定互不侵犯並遣返逃亡者，是現存很早的國際條約。
+    - **外來統治者**：前一千年紀，利比亞人、庫施人、亞述人與波斯人先後統治或入侵。西元前 332 年亞歷山大到來，托勒密王朝隨後統治到前 30 年。
+  H: |-
+    - **Gift of the river**: Herodotus visited in the fifth century BCE and called the part of Egypt reached by Greek ships “a gift of the river”, built up from its silt.
+    - **Three strong periods**: Modern scholars divide the history into the Old, Middle and New Kingdoms, separated by “intermediate periods” when central power broke up.
+    - **King and gods**: The king stood for the gods on earth and was to uphold order and justice, called maat. Temples also owned land, workshops and granaries.
+    - **A religious upheaval**: In the fourteenth century BCE Akhenaten gave sole honour to the sun disc, the Aten. The Great Hymn praises it for caring for every land and people, Syria and Nubia included. The old cults soon returned after his death.
+    - **A treaty**: The peace between Ramesses II and the Hittites bound each side not to invade the other and to return fugitives. It is among the earliest international treaties to survive.
+    - **Foreign rulers**: In the first millennium BCE Libyans, Kushites, Assyrians and Persians ruled or invaded in turn. Alexander came in 332 BCE, and the Ptolemies then reigned until 30 BCE.
+  r: 埃及的曆法、醫學與石造建築影響了地中海世界。1822 年商博良以羅塞塔石碑等材料解讀象形文字，埃及人自己的記錄才重新可以閱讀。
+  R: Egyptian calendars, medicine and stone building influenced the Mediterranean world. In 1822 Champollion used the Rosetta Stone and other texts to decipher hieroglyphs, and the Egyptians' own records could be read again.
+  v: 留存下來的多是神廟、墳墓與菁英文字，農民的生活較難看見。氣候與政治的關係也在討論中。Laura Mayoral 與 Ola Olsson 以古氣候資料分析西元前 2685 至 1140 年，認為極端洪水與政治不穩有關，沙漠邊緣雨量增加時國家控制力則下降。這是統計上的關聯，不能解釋每一次王朝更替。
+  V: What survives is mostly temples, tombs and the writing of the elite, and farmers are harder to see. The link between climate and politics is still debated. Using palaeoclimate data for 2685–1140 BCE, Laura Mayoral and Ola Olsson connect extreme floods with instability and find that state capacity fell when rain made the hinterland more liveable. That is a statistical relationship and does not explain every change of dynasty.
+
+- id: old-kingdom-egypt
+  src: [breasted-records-1, tallet-2026, refai-2019, sabbahy-2020, proussakov-2024]
+  b: 早期王朝時期，國王已建立稅收、文書與王陵的傳統。第三王朝左塞爾在薩卡拉興建階梯金字塔，此後王室能動員的人力與物資大幅增加。
+  B: Kings of the Early Dynastic period had already established taxation, written records and royal tombs. In the Third Dynasty Djoser built the Step Pyramid at Saqqara, and the labour and materials a king could command then grew sharply.
+  h: |-
+    - **木材與航運**：巴勒莫石碑記載，第四王朝斯尼夫魯在位時，有四十艘船運來雪松。
+    - **運石日誌**：紅海岸的瓦迪賈夫出土約一千片紙莎草，是已知最早寫有文字的紙莎草。塔萊（Pierre Tallet）說明，其中一份記錄督察梅勒率隊運送圖拉石灰岩的工作。
+    - **工人的身體**：Osama Refai 比較吉薩 195 具遺骨的肌肉附著痕跡，藉以了解工人與官員勞動程度的差別。
+    - **國王與太陽神**：Lisa Sabbahy 認為，王權的正當性建立在國王與太陽神拉、女神哈索爾的親子關係上，金字塔建築群正是這種關係的展示。
+    - **南方遠征**：第六王朝官員哈胡夫與佩皮納赫特在墓中自述遠征努比亞的經歷，後者還提到前去懲罰「沙地居民」。
+    - **瓦解**：佩皮二世之後中央權力衰落，地方長官的地位上升，約西元前 2181 年進入第一中間期。
+  H: |-
+    - **Timber by sea**: The Palermo Stone records forty ships bringing cedar in the reign of Sneferu of the Fourth Dynasty.
+    - **A log of stone transport**: About a thousand papyrus fragments from Wadi el-Jarf on the Red Sea are the oldest inscribed papyri known. Pierre Tallet explains that one set logs an inspector named Merer and his team shipping limestone from Tura.
+    - **The workers' bodies**: Osama Refai compared marks of muscle attachment on 195 skeletons from Giza to study how the labour of workers and officials differed.
+    - **King and sun god**: Lisa Sabbahy argues that royal legitimacy rested on the king's descent from the sun god Ra and the goddess Hathor, and that pyramid complexes put that relationship on display.
+    - **Expeditions south**: The Sixth Dynasty officials Harkhuf and Pepinakht describe in their tombs their journeys to Nubia. Pepinakht also tells of being sent to punish the “Sand-dwellers”.
+    - **Breakdown**: After Pepi II central power weakened while provincial governors gained standing. The First Intermediate Period began around 2181 BCE.
+  r: 金字塔、王室銘文與官員自傳的形式，成為後世埃及反覆引用的典範。吉薩三座大金字塔至今仍是動員與工程能力最直接的證據。
+  R: Its pyramids, royal texts and official autobiographies became models that later Egyptians returned to again and again. The three great pyramids at Giza remain the plainest evidence of its power to organise labour and engineering.
+  v: 瓦解的原因仍有爭論。Dmitry Proussakov 認為低水位與乾旱造成社會與生態危機，並批評近年否認危機的看法；另一派學者懷疑墓葬文字中的飢荒描寫只是套語。工人是奴隸的說法來自後世想像，墓葬與口糧資料顯示他們是有組織並得到供應的勞動者，但徵召有多少強制成分並不清楚。各年代系統可相差約一世紀。
+  V: Why it broke down is still argued over. Dmitry Proussakov holds that low floods and drought brought a social and ecological crisis and criticises recent attempts to deny one. Others suspect that famine in tomb texts was a stock theme. The idea that slaves built the pyramids comes from later imagination. Tombs and ration evidence point to organised workers who were fed and housed, though how far they were compelled is unclear. Chronologies differ by up to a century.
+
+- id: new-kingdom-egypt
+  src: [breasted-records-2, breasted-records-3, great-hymn-aten, berman-2017, budka-2024, smith-2024, kaniewski-2015]
+  b: 第二中間期，來自西亞的希克索斯人統治北部，南方則有庫施王國。底比斯的統治者約在西元前 1550 年擊敗希克索斯人，重新統一埃及。
+  B: In the Second Intermediate Period the Hyksos, of western Asian origin, ruled the north and the kingdom of Kush held the south. Rulers from Thebes defeated the Hyksos around 1550 BCE and reunited Egypt.
+  h: |-
+    - **邦特遠航**：女王哈特謝普蘇特派船隊前往邦特，神廟浮雕記錄他們帶回沒藥樹等物品。
+    - **米吉多之戰**：圖特摩斯三世的銘文說，敵軍逃進城時，城上的人抓著衣服把他們拉上城牆；埃及士兵忙著搶奪戰利品，錯過立刻奪城的機會。國王稱「攻下米吉多等於攻下一千座城」。
+    - **努比亞的黃金**：埃及在努比亞開採黃金。Julia Budka 強調當地人早有長久的金工傳統，不能只看成埃及帶來的技術。
+    - **日常的交流**：Stuart Tyson Smith 比較阿斯庫特與通博斯的飲食遺存，發現殖民者與當地居民互相影響。
+    - **宗教改革**：阿肯那頓獨尊阿頓神並遷都阿瑪納，圖坦卡門時恢復傳統信仰。
+    - **卡迭石與和約**：約西元前 1274 年拉美西斯二世與西臺交戰，沒有取得卡迭石，後來兩國締結和約。
+  H: |-
+    - **Voyage to Punt**: The female king Hatshepsut sent ships to Punt. Temple reliefs show them returning with myrrh trees and other goods.
+    - **Megiddo**: An inscription of Thutmose III says that fleeing enemies were hauled up the city wall by their clothing, while his soldiers stopped to plunder and missed the chance to take the city at once. The king declared that “the capture of Megiddo is the capture of a thousand cities”.
+    - **Nubian gold**: Egypt mined gold in Nubia. Julia Budka stresses the long goldworking tradition of Nubians themselves, which should not be read as a skill Egypt brought.
+    - **Everyday exchange**: Stuart Tyson Smith compares food remains from Askut and Tombos and finds that colonists and local people influenced each other.
+    - **Religious change**: Akhenaten gave sole honour to the Aten and moved the capital to Amarna. The old cults were restored under Tutankhamun.
+    - **Kadesh and peace**: Around 1274 BCE Ramesses II fought the Hittites and did not win Kadesh. The two states later made a treaty.
+  r: 卡納克、路克索、阿布辛貝與帝王谷留下最完整的古埃及王室建築與藝術。埃及的統治也使努比亞菁英採用埃及的神祇與文字，後來的庫施王國正以此自居為正統。
+  R: Karnak, Luxor, Abu Simbel and the Valley of the Kings preserve the fullest record of royal building and art. Egyptian rule also led Nubian elites to adopt Egyptian gods and writing, which the later kingdom of Kush used to claim legitimacy.
+  v: 戰爭記錄多刻在神廟牆上，目的是向神明與後世展示勝利。Joshua Berman 指出，拉美西斯二世並列三種互相矛盾的卡迭石記述，不能用現代戰報的標準來讀。王國末期的衰落與東地中海的動亂有關，David Kaniewski 等人回顧的古環境資料顯示約 3,200 年前出現長期乾旱，但乾旱、戰爭與內部問題各占多少仍待釐清。
+  V: Accounts of war were carved on temple walls to show victory to the gods and to posterity. Joshua Berman points out that Ramesses II set three conflicting accounts of Kadesh side by side, so they cannot be read like modern dispatches. The decline at the end belongs to wider upheaval in the eastern Mediterranean. The evidence reviewed by David Kaniewski and colleagues indicates a long drought about 3,200 years ago, but how much weight to give drought, war and internal trouble remains open.
+
+- id: ptolemaic-kingdom
+  src: [rosetta-stone, verhoogt-2012, fischer-bovet-2009, stagge-2025, plutarch-antony, schmaal-2024]
+  b: 西元前 323 年亞歷山大去世，部將瓜分帝國。托勒密取得埃及，前 305 年稱王，以亞歷山卓為都，建立由馬其頓家族統治的王國。
+  B: When Alexander died in 323 BCE his generals divided the empire. Ptolemy took Egypt, declared himself king in 305 and ruled from Alexandria, founding a kingdom under a Macedonian family.
+  h: |-
+    - **兩種傳統**：國王對希臘人是希臘化君主，對埃及人則以法老形象出現在神廟裡。行政多用希臘文，埃及文書則使用世俗體。
+    - **希臘移民有多少**：Christelle Fischer-Bovet 以四種方法估計，希臘人約占人口的 5%，低於常見的 10%。
+    - **學術中心**：王室資助亞歷山卓的博學院與圖書館，吸引希臘世界的學者。
+    - **羅塞塔石碑**：Arthur Verhoogt 說明，石碑刻的是西元前 196 年 3 月 27 日的祭司決議。內容列出托勒密五世減稅、釋放囚犯、資助神廟，也提到懲罰叛亂者。
+    - **南方起義**：底比斯地區多次反抗。James Stagge 等人以水文模型推算，那裡的洪水只要略低，就有許多農地無法灌溉，可能因此較常起事；這份研究目前是預印本。
+    - **末代女王**：克麗奧佩特拉七世先後與凱撒、安東尼結盟。前 31 年亞克興海戰失敗，隔年去世，埃及併入羅馬。
+  H: |-
+    - **Two traditions**: To Greeks the king was a Hellenistic monarch. In the temples he appeared to Egyptians as a pharaoh. Government mostly used Greek, while Egyptian documents were written in Demotic.
+    - **How many Greeks**: Using four different methods, Christelle Fischer-Bovet puts Greeks at about 5 per cent of the population, below the usual figure of 10.
+    - **A centre of learning**: The kings funded the Museum and Library at Alexandria and drew scholars from across the Greek world.
+    - **The Rosetta Stone**: Arthur Verhoogt explains that it carries a decree of priests dated 27 March 196 BCE. It lists tax relief, the release of prisoners and gifts to temples by Ptolemy V, and also the punishment of rebels.
+    - **Revolts in the south**: The Theban region rose repeatedly. A hydraulic model by James Stagge and colleagues suggests that even a slightly low flood left much of its farmland dry, which may help explain this. The study is still a preprint.
+    - **The last queen**: Cleopatra VII allied herself first with Caesar and then with Antony. After defeat at Actium in 31 BCE she died the next year and Egypt passed to Rome.
+  r: 亞歷山卓的數學、天文與醫學著作影響後世一千多年。石碑以三種書寫形式並列同一決議，十九世紀成為解讀象形文字的關鍵。
+  R: Alexandrian works on mathematics, astronomy and medicine were influential for well over a thousand years. The Rosetta Stone, with one decree in three scripts, became the key to reading hieroglyphs in the nineteenth century.
+  v: 克麗奧佩特拉的形象主要來自敵方與後世。普魯塔克在她死後一百多年才寫作，Maarten Schmaal 分析屋大維陣營如何把她和安東尼塑造成威脅。統治者與本地人的關係也不能簡化成隔離或融合，祭司決議雖然讚美國王，同時也是神廟爭取利益的文件。
+  V: The image of Cleopatra comes largely from enemies and later writers. Plutarch wrote more than a century after her death, and Maarten Schmaal analyses how Octavian's side cast her and Antony as a threat. Relations between rulers and Egyptians were neither simple separation nor simple fusion. The priests' decree praises the king, but it also records benefits the temples had secured.
+
+- id: classical-athens
+  src: [athenian-constitution, old-oligarch, thucydides, plutarch-pericles, plato-apology, lazar-2024, kamen-2013, ober-2004]
+  b: 西元前六世紀初，許多貧窮農民因欠債淪為奴隸。《雅典政制》記載，梭倫受雙方推舉調解，禁止以人身抵押借貸。前 508 年左右，克里斯提尼重新編組公民，使權力不再集中於少數家族。
+  B: In the early sixth century BCE many poor farmers were falling into slavery through debt. The Athenian Constitution says both sides chose Solon as mediator, and he banned loans secured on the person. Around 508 Cleisthenes regrouped the citizens so that power was no longer held by a few families.
+  h: |-
+    - **大量的公職**：《雅典政制》說，靠盟邦貢金與稅收維持生活的人超過兩萬，包括六千名陪審員、五百名議員與一千六百名弓箭手。參加公民大會後來也有津貼。
+    - **公民的界線**：伯里克利提出的法律規定，父母都是公民的人才算公民。男子十八歲登記。
+    - **沒有權利的人**：Deborah Kamen 說明，外邦居民（metic）包括自由移民與獲釋奴隸，必須守法並服兵役，卻沒有參政權。婦女與奴隸同樣被排除在外。
+    - **帝國**：對抗波斯的同盟逐漸變成雅典的帝國。Leah Lazar 發現貢金的徵收原本有協商空間，戰爭時越收越緊，前 413 年改徵統一的港口稅。
+    - **戰爭與瘟疫**：前 431 年與斯巴達開戰，隔年爆發瘟疫。修昔底德染病後倖存，留下症狀與社會失序的描述。前 404 年雅典投降。
+    - **審判蘇格拉底**：前 399 年陪審團判處蘇格拉底死刑，柏拉圖的《申辯》以他的口吻記下答辯。
+  H: |-
+    - **Many public posts**: The Athenian Constitution says more than 20,000 people were maintained by tribute and taxes, among them 6,000 jurors, 500 councillors and 1,600 bowmen. Attendance at the assembly was later paid as well.
+    - **Who was a citizen**: A law of Pericles limited citizenship to those whose parents were both citizens. Men were enrolled at eighteen.
+    - **Those without rights**: Deborah Kamen explains that metics included free immigrants and freed slaves. They had to obey the laws and serve in war but had no political rights. Women and slaves were excluded too.
+    - **Empire**: The alliance against Persia turned into an Athenian empire. Leah Lazar finds that tribute was at first open to negotiation, tightened under the pressure of war and was replaced in 413 BCE by a uniform harbour tax.
+    - **War and plague**: War with Sparta began in 431 BCE and plague struck the next year. Thucydides caught it, survived and described both the symptoms and the breakdown of order. Athens surrendered in 404.
+    - **The trial of Socrates**: A jury condemned Socrates to death in 399 BCE. Plato's Apology gives the defence in Socrates' voice.
+  r: 雅典留下悲劇、哲學、史學與建築的典範，也成為後世討論民主時最常引用的例子。它的民主由公民親自投票並以抽籤任官，與現代代議制差別很大。
+  R: Athens left lasting models of tragedy, philosophy, history writing and architecture, and it is the example most often cited in debates on democracy. Its citizens voted in person and filled most offices by lot, which is very different from modern representative government.
+  v: 留下文字的多半是富裕而對民主有所不滿的人。託名色諾芬的《雅典人的政制》抱怨在雅典不能隨意毆打奴隸與外邦人，這份敵意反而透露了當時社會的樣子。Josiah Ober 主張，不要只從制度條文理解雅典民主，也要研究它的文化與觀念。
+  V: Most surviving writers were wealthy men with complaints about democracy. The Polity of the Athenians, handed down under Xenophon's name, grumbles that slaves and metics could not be struck at will in Athens, and its hostility reveals something of daily life. Josiah Ober argues for studying Athenian democracy through its culture and ideology as well as its institutions.
+
+- id: macedonian-empire
+  src: [arrian-anabasis, plutarch-lives, bosworth-1993, gilley-2016, retief-2006, marr-2003]
+  b: 馬其頓原是希臘北方的王國。Dawn Gilley 指出，腓力二世（西元前 359–336 年在位）改革軍隊、運用外交並建立城市，使邊境安定、經濟穩固。前 338 年他擊敗希臘聯軍，兩年後遇刺，由兒子亞歷山大繼位。
+  B: Macedonia was a kingdom on the northern edge of Greece. Dawn Gilley credits Philip II (reigned 359–336 BCE) with army reform, diplomacy and new cities that made its borders and economy secure. He defeated a Greek coalition in 338 and was assassinated two years later. His son Alexander succeeded him.
+  h: |-
+    - **東征波斯**：前 334 年亞歷山大渡海到小亞細亞，先後在格拉尼庫斯、伊蘇斯與高加米拉取勝。阿里安的《遠征記》依據托勒密等參與者的記述寫成。
+    - **埃及**：他在前 332 年進入埃及，興建亞歷山卓，並前往錫瓦的阿蒙神諭所。
+    - **波斯波利斯**：前 330 年王宮焚毀。古代作者有的說是為希臘復仇，有的說是酒宴中一時衝動。
+    - **採用波斯禮儀**：他任用波斯官員、穿著部分波斯服飾，要求臣下行跪拜禮，引起馬其頓將領不滿。
+    - **到印度河為止**：前 326 年他越過印度河，士兵在希法西斯河拒絕繼續前進，大軍折返。
+    - **猝死與瓜分**：前 323 年他在巴比倫去世，沒有明確的繼承人。將領經過數十年戰爭，分別建立托勒密、塞琉古與安提柯王朝。
+  H: |-
+    - **War on Persia**: Alexander crossed into Asia Minor in 334 BCE and won at the Granicus, Issus and Gaugamela. Arrian's Anabasis draws on the accounts of participants such as Ptolemy.
+    - **Egypt**: He entered Egypt in 332, founded Alexandria and visited the oracle of Ammon at Siwa.
+    - **Persepolis**: The palaces burned in 330. Some ancient writers call it revenge for Greece, others an impulse at a drinking party.
+    - **Persian ways**: He appointed Persian officials, wore some Persian dress and asked his courtiers to bow to the ground, which angered his Macedonian commanders.
+    - **As far as the Indus lands**: In 326 he crossed the Indus. At the Hyphasis his soldiers refused to go on and the army turned back.
+    - **Sudden death and division**: He died at Babylon in 323 without a clear heir. After decades of war his generals' families ruled as the Ptolemies, Seleucids and Antigonids.
+  r: 希臘語成為東地中海到中亞的通用語言，各地新城出現希臘式的劇場與體育場。希臘與當地傳統互相影響，後來的羅馬與佛教藝術也受到波及。
+  R: Greek became a common language from the eastern Mediterranean to Central Asia, and new cities had Greek theatres and gymnasia. Greek and local traditions shaped each other, with effects that reached Roman culture and Buddhist art.
+  v: 現存的完整記述都寫於亞歷山大死後數百年，作者引用的原著大多已失傳。普魯塔克自己說寫的是傳記而不是歷史，重點在性格。Bosworth 除了戰役，也研究各地行政與統治者崇拜，提醒人注意征服的後果。死因也沒有定論，Retief 與 Cilliers、Marr 與 Calisher 分別從病徵推測過傷寒、西尼羅熱等疾病，都無法證實。
+  V: Every full account that survives was written centuries after Alexander's death from works now mostly lost. Plutarch says plainly that he was writing lives and not histories, and looks for character. Bosworth studies administration and ruler cult as well as campaigns and draws attention to what conquest did. The cause of death is unknown. Retief and Cilliers, and Marr and Calisher, have reasoned from the symptoms to illnesses such as typhoid or West Nile fever, but none can be proved.
+
+- id: roman-republic
+  src: [livy-1, polybius-6, polybius-3, polybius-15, plutarch-lives, north-2008, sauer-2021, belonick-2022]
+  b: 李維記載，羅馬人在西元前 509 年驅逐最後一位國王，改由每年選出的兩名執政官治理。Nikoline Sauer 整理考古材料，顯示羅馬在王政時代已逐步成為城市。
+  B: Livy says the Romans drove out their last king in 509 BCE and put two yearly consuls in his place. The archaeological evidence gathered by Nikoline Sauer shows Rome already becoming a city in the age of the kings.
+  h: |-
+    - **混合的政體**：前二世紀的波利比烏斯說，單看執政官像王政，單看元老院像貴族政治，單看人民的權力又像民主，連羅馬人自己也說不準是哪一種。
+    - **平民的爭取**：平民以集體離城等方式施壓，取得保民官與擔任高級官職的權利。
+    - **與迦太基作戰**：前 218 年漢尼拔越過阿爾卑斯山入侵義大利。前 202 年羅馬在扎馬獲勝，前 146 年摧毀迦太基。
+    - **土地問題**：普魯塔克記下提比略．格拉古的演說，大意是義大利的野獸尚有巢穴，為國作戰的人卻沒有一寸土地。他在前 133 年推動土地法時被殺。
+    - **內戰**：將領開始依靠效忠自己的軍隊，馬略與蘇拉、凱撒與龐培先後交戰。
+    - **共和的結束**：前 44 年凱撒成為終身獨裁官。John North 研究牧神節上獻冠的事件，那是他是否想稱王的關鍵場面。一個月後他遇刺，內戰最終由屋大維獲勝。
+  H: |-
+    - **A mixed constitution**: Polybius, in the second century BCE, says the consuls alone would make it look like a monarchy, the Senate an aristocracy and the people's powers a democracy. Even Romans could not say for certain which it was.
+    - **The plebeians' struggle**: By means such as leaving the city in a body, the plebeians won tribunes of their own and access to high office.
+    - **War with Carthage**: Hannibal crossed the Alps into Italy in 218 BCE. Rome won at Zama in 202 and destroyed Carthage in 146.
+    - **Land**: Plutarch reports a speech of Tiberius Gracchus. The wild beasts of Italy have their dens, it runs, while those who fight for the country have not a foot of ground. He was killed in 133 BCE over his land law.
+    - **Civil wars**: Commanders came to rely on armies loyal to themselves. Marius fought Sulla, then Caesar fought Pompey.
+    - **The end of the Republic**: Caesar became dictator for life in 44 BCE. John North studies the offer of a crown at the Lupercalia, the scene on which the question of his royal ambitions turns. A month later he was assassinated, and Octavian won the civil wars that followed.
+  r: 權力分立、任期與否決等概念，後來成為近代歐美制憲者反覆討論的範例。共和時期的擴張也為帝國打下版圖與行省制度的基礎。
+  R: Divided powers, fixed terms and the veto became examples that modern constitution makers in Europe and America returned to. The expansion of these centuries also gave the later empire its territory and provinces.
+  v: 早期的記述由數百年後的作者寫成，李維也承認古事難以查證。波利比烏斯是久居羅馬的希臘人，與羅馬權貴交好，他的政體分析帶有理論色彩。關於覆亡，古人歸咎於道德敗壞；Paul Belonick 則認為，講求自制的規範並沒有被拋棄，問題在於各方對規範的解釋互相衝突，又沒有公認的仲裁者。
+  V: The early centuries are known from authors writing hundreds of years later, and Livy admits that such old matters are hard to check. Polybius was a Greek who lived long in Rome among its leading families, and his analysis is shaped by theory. Ancient writers blamed the fall on moral decay. Paul Belonick argues that the norms of self-restraint were never abandoned. The trouble was that rivals read them in conflicting ways and no accepted judge remained.
+
+- id: roman-empire
+  src: [res-gestae, tacitus-annals-15, tacitus-agricola, edict-of-milan, mattingly-2013, temin-2012, scheidel-2009, watts-2021]
+  b: 長年內戰之後，屋大維在西元前 31 年擊敗安東尼與克麗奧佩特拉。前 27 年元老院授予他「奧古斯都」稱號，形式上共和制度仍在，實權則集中在他手上。
+  B: After years of civil war Octavian defeated Antony and Cleopatra in 31 BCE. In 27 the Senate gave him the name Augustus. The forms of the Republic remained, but real power lay with him.
+  h: |-
+    - **自述的功績**：奧古斯都在《功業錄》中強調自己把國家交還元老院與人民，並列出發放的錢糧、修建的神廟與舉辦的競技。
+    - **城市與道路**：軍團、道路、水道與城市把各地連起來。212 年卡拉卡拉把公民權授予帝國內絕大多數自由人。
+    - **尼祿與大火**：塔西佗記載 64 年羅馬大火後，尼祿把罪名推給基督徒並加以殘酷處死。
+    - **經濟**：Peter Temin 認為羅馬時期的義大利可與 1600 年的荷蘭相比，都市化程度高，金融也相當發達。
+    - **健康與瘟疫**：Walter Scheidel 根據人口與骨骼資料，指出一般人患病與死亡率都高；二世紀的安東尼瘟疫使人口減少，但規模不宜高估。
+    - **危機與轉變**：三世紀內戰頻繁。313 年君士坦丁與李錫尼公布寬容政策，允許各種信仰並歸還基督徒的財產。395 年後東西分治，476 年西部最後一位皇帝退位。
+  H: |-
+    - **His own account**: In the Res Gestae Augustus stresses that he handed the state back to the Senate and people, and lists the money and grain he gave out, the temples he built and the games he staged.
+    - **Cities and roads**: Legions, roads, aqueducts and cities tied the provinces together. In 212 Caracalla gave citizenship to almost all free people in the empire.
+    - **Nero and the fire**: Tacitus says that after the fire of Rome in 64 Nero shifted the blame to Christians and had them cruelly killed.
+    - **The economy**: Peter Temin considers Roman Italy comparable to the Netherlands of 1600, highly urban and with a sophisticated financial system.
+    - **Health and plague**: From demographic and skeletal evidence Walter Scheidel finds high rates of illness and death. The Antonine Plague of the second century reduced the population, but its scale should not be overrated.
+    - **Crisis and change**: The third century was full of civil war. In 313 Constantine and Licinius announced toleration of every faith and returned property to Christians. East and West were ruled separately after 395, and the last western emperor was deposed in 476.
+  r: 羅馬法、拉丁語、城市布局與基督教會長期影響歐洲。東部政權延續近千年，西方後來的查理曼與神聖羅馬帝國也都借用羅馬的名義。
+  R: Roman law, Latin, city plans and the Christian church shaped Europe for centuries. The eastern state lasted almost another thousand years, and Charlemagne and the Holy Roman Empire later claimed Rome's name in the West.
+  v: 「羅馬和平」對不同的人意義不同。塔西佗借不列顛首領卡爾加庫斯之口說，羅馬人「造成一片荒漠，卻稱之為和平」；這段話是作者的文學創作，卻說明羅馬人也意識到征服的代價。David Mattingly 反對把帝國看成文明的傳播者，主張從被統治者的處境研究權力。476 年也不是當時人一致認定的終點，Edward Watts 指出「西羅馬滅亡」的說法在查士丁尼時代帶有政治用途。
+  V: The Roman peace meant different things to different people. Tacitus has the British leader Calgacus say of the Romans that “where they make a desert, they call it peace”. The speech is Tacitus' own composition, but it shows that Romans too were aware of what conquest cost. David Mattingly rejects the picture of the empire as a bringer of civilisation and studies power from the position of the ruled. Nor did everyone at the time see 476 as the end. Edward Watts links talk of the fall of the West to political needs under Justinian.
+
+- id: byzantine-empire
+  src: [justinian-institutes, procopius-secret-history, ecloga, psellos-chronographia, barbaro-1453, kaldellis-2023, brubaker-2012, brubaker-2021, meier-2016, newfield-2022, nikolic-2016, harris-2022]
+  b: 330 年君士坦丁把新都設在博斯普魯斯海峽旁的拜占庭。西部政權瓦解後，東部仍有完整的稅收、軍隊與法律制度，居民繼續自稱羅馬人。
+  B: In 330 Constantine dedicated a new capital at Byzantium on the Bosporus. When the western government collapsed, the East still had its taxes, army and laws, and its people went on calling themselves Romans.
+  h: |-
+    - **查士丁尼的時代**：他在六世紀收復北非與義大利，並編成《法學階梯》等法典。普羅科匹厄斯公開寫戰史，私下的《秘史》卻把皇帝描寫成貪婪的惡魔。
+    - **鼠疫的爭論**：541 年起鼠疫流行。Mischa Meier 認為短期內必定造成災難，並推動文化與宗教轉變；Timothy Newfield 則認為，把它說成另一場奪去無數人命的黑死病，並沒有得到證明。
+    - **失地與重整**：七世紀阿拉伯軍隊取得敘利亞與埃及。八世紀的《法律選編》對某些性犯罪處以鞭打或割鼻，有的條文特別註明不論貧富。
+    - **聖像之爭**：Leslie Brubaker 指出，皇帝下令大規模毀壞聖像、文化停滯等常見說法並不正確。843 年聖像崇敬獲得確認。
+    - **再度強盛**：普塞洛斯說巴西爾二世累積了二十萬塔蘭特的財富，並為此擴建地下庫房。
+    - **1204 與 1453**：1204 年第四次十字軍洗劫首都，拜占庭在 1261 年收復，但已大為削弱。1453 年鄂圖曼軍隊攻陷君士坦丁堡，巴爾巴羅在城內記下圍城經過。
+  H: |-
+    - **The age of Justinian**: In the sixth century he recovered North Africa and Italy and issued the Institutes and other law books. Procopius published a history of his wars, while the private Secret History paints the emperor as a greedy demon.
+    - **Arguing over plague**: Plague spread from 541. Mischa Meier holds that the short-term effects must have been catastrophic and that they drove cultural and religious change. Timothy Newfield replies that the picture of another Black Death killing many millions has not been proved.
+    - **Loss and recovery**: Arab armies took Syria and Egypt in the seventh century. The eighth-century Ecloga punished some sexual offences with flogging or slitting the nose, and one clause states that it applies “whether rich or poor”.
+    - **The dispute over icons**: Leslie Brubaker shows that common beliefs are wrong, among them that emperors ordered widespread destruction and that culture stood still. Veneration of icons was confirmed in 843.
+    - **Strong again**: Psellos says Basil II amassed 200,000 talents and enlarged the underground vaults to hold them.
+    - **1204 and 1453**: The Fourth Crusade sacked the capital in 1204. The Byzantines regained it in 1261, much weakened. Ottoman forces took Constantinople in 1453, and Nicolò Barbaro recorded the siege from inside.
+  r: 東正教、斯拉夫地區的文字與藝術都受拜占庭影響，羅馬法也經由查士丁尼的法典傳到後來的歐洲。Jonathan Harris 研究 1453 年後的難民，發現他們靠跨國人脈在西方尋找出路。
+  R: Orthodox Christianity and the writing and art of the Slavic world owe much to Byzantium, and Roman law reached later Europe through Justinian's books. Jonathan Harris studies refugees after 1453 and finds them using international networks to make their way in the West.
+  v: 「拜占庭」是後人的稱呼，長期帶有陰謀與衰敗的貶義。Anthony Kaldellis 強調它是羅馬國家的延續，朝廷必須讓臣民相信政府為他們的利益服務，才能維持共同認同。首都陷落的意義也因人而異，Maja Nikolić 比較四位拜占庭史家，發現他們的描述各自反映了政治立場。
+  V: Byzantine is a label given by later writers and long carried a sense of intrigue and decay. Anthony Kaldellis stresses that this was the Roman state continuing, and that it held a common identity together by persuading subjects that it worked in their interest. The fall also meant different things to different people. Maja Nikolić compares four Byzantine historians and finds that each account reflects its author's politics.
+
+- id: carolingian-empire
+  src: [einhard-charlemagne, capitulare-de-villis, capitulary-802, mckitterick-2008, kaschke-2019, sarti-2024]
+  b: 法蘭克王國後期，實權落在宮相家族手中。751 年丕平得到教宗支持取代舊王，768 年由兩個兒子繼承。弟弟死後，查理曼獨自統治。
+  B: In the later Frankish kingdom real power lay with the mayors of the palace. In 751 Pippin replaced the old king with the pope's support. His two sons succeeded him in 768, and after the younger died Charlemagne ruled alone.
+  h: |-
+    - **長年征戰**：艾因哈德說，與薩克森人的戰爭斷續打了三十三年，最後把一萬人連同家屬遷到各地。他也擊敗倫巴底人與阿瓦爾人。
+    - **加冕**：800 年聖誕節，教宗在羅馬為他加冕。艾因哈德聲稱，查理曼說過若事先知道，那天就不會進教堂。
+    - **巡察使**：802 年的敕令派使者到各地調查冤屈，為教會、窮人、孤兒與寡婦主持正義，並要求十二歲以上的人向皇帝宣誓效忠。
+    - **管理莊園**：《莊園敕令》要求管家每年聖誕節分項報告收入，從耕牛、豬、磨坊到蜂蜜與雞蛋都要列明，食品還要保持清潔。
+    - **文化推動**：宮廷聚集各地學者，修道院大量抄寫古代典籍，並推廣清楚易讀的小寫字體。
+    - **分裂**：虔誠者路易死後，三個孫輩在 843 年的凡爾登條約瓜分領土，888 年後各地不再有共同的君主。
+  H: |-
+    - **Constant war**: Einhard says the fighting with the Saxons went on for thirty-three years and ended with ten thousand men and their families being resettled elsewhere. Charlemagne also defeated the Lombards and the Avars.
+    - **Coronation**: The pope crowned him in Rome at Christmas 800. Einhard claims Charlemagne said he would not have entered the church that day had he known.
+    - **Royal envoys**: A capitulary of 802 sent missi to look into wrongs and see justice done for churches, the poor, orphans and widows. Everyone aged twelve and over was to swear loyalty to him as emperor.
+    - **Running estates**: The Capitulare de Villis has stewards report income item by item each Christmas, from plough oxen, pigs and mills to honey and eggs, and insists that food be prepared cleanly.
+    - **Learning**: The court gathered scholars from many lands. Monasteries copied ancient texts in quantity and spread a clear, legible small script.
+    - **Division**: After Louis the Pious, his three surviving sons split the lands at Verdun in 843. From 888 there was no longer a common ruler.
+  r: 我們今天讀到的許多拉丁古典作品，最早的抄本就來自這個時期。843 年的劃分影響了後來法國與德意志地區的發展，但不能直接當成兩國的起點。
+  R: The oldest copies of many Latin classics we read today date from this period. The division of 843 influenced the later paths of France and the German lands, though it was not simply the birth of the two countries.
+  v: 艾因哈德曾在宮廷任職並受查理曼照顧，他的傳記讚美多於批評。Sören Kaschke 與 Britta Mischke 說明，敕令除了法律，也包括議程與會議筆記，而且只以各地抄錄的合集傳世，不能假定全國照章執行。關於稱帝，Laury Sarti 反對「仿造或僭越」的看法，認為法蘭克人想恢復中斷的西羅馬帝位，拜占庭也完整承認。McKitterick 則重新檢視當時文獻如何塑造查理曼的形象。
+  V: Einhard had served at court and owed much to Charlemagne, so the biography praises more than it criticises. Sören Kaschke and Britta Mischke explain that capitularies include agendas and notes as well as laws and survive only in locally made collections, so they do not prove uniform enforcement. On the imperial title Laury Sarti rejects the idea of imitation or usurpation. The Franks meant to revive the lapsed western emperorship, and Byzantium recognised it in full. Rosamond McKitterick re-examines how the texts of the time shaped the image of Charlemagne.
+
+- id: holy-roman-empire
+  src: [golden-bull-1356, westphalia-munster, lueck-2023, whaley-2018-intro, whaley-2018-early, whaley-2018-epilogue, wilson-2011, koo-2019]
+  b: 東法蘭克王國的貴族以推舉方式產生國王。962 年鄂圖一世在羅馬加冕為皇帝，德意志國王從此與帝位相連，領土包括德意志、北義大利與後來的波希米亞、勃艮第。
+  B: In the East Frankish kingdom the nobles chose their king. Otto I was crowned emperor in Rome in 962, and from then on the German kingship was tied to the imperial title. Its lands included Germany, northern Italy and later Bohemia and Burgundy.
+  h: |-
+    - **政教之爭**：1077 年亨利四世為主教任命權與教宗衝突，前往卡諾莎請求赦免。1122 年雙方妥協。
+    - **黃金詔書**：1356 年查理四世規定由七位選帝侯選舉國王。詔書要求他們在法蘭克福選出人選才能離開，三十天仍無結果就只供應麵包與水，過半數即視為一致同意。
+    - **多語的選帝侯**：詔書還規定，世俗選帝侯的兒子從七歲起要學義大利語與斯拉夫語，因為帝國有多種語言與民族。
+    - **宗教改革**：1517 年起新教傳播，1555 年《奧格斯堡和約》承認路德派諸侯。
+    - **三十年戰爭**：1618 年由波希米亞的反抗引發，Peter Wilson 把它放在帝國憲政秩序的爭執中理解。1648 年的和約確認諸侯權利與宗教安排。
+    - **解散**：1806 年在拿破崙壓力下，法蘭茲二世宣布放棄帝位。
+  H: |-
+    - **Emperor and pope**: In 1077 Henry IV, at odds with the pope over the appointment of bishops, went to Canossa to ask for absolution. The two sides reached a compromise in 1122.
+    - **The Golden Bull**: In 1356 Charles IV laid down that seven electors chose the king. They might not leave Frankfurt until they had done so. After thirty days they would get only bread and water, and a majority counted as unanimous.
+    - **Electors with languages**: The bull also says that from the age of seven the sons of the lay electors should learn Italian and Slavic, since the empire held many tongues and peoples.
+    - **The Reformation**: Protestantism spread from 1517. The Peace of Augsburg in 1555 recognised Lutheran princes.
+    - **The Thirty Years' War**: It began with the Bohemian revolt of 1618, and Peter Wilson sets it within a dispute over the empire's constitutional order. The peace of 1648 confirmed the rights of princes and a religious settlement.
+    - **Dissolution**: In 1806, under pressure from Napoleon, Francis II laid down the crown.
+  r: Heiner Lück 指出，黃金詔書的選舉規則大致沿用到帝國結束，避免了對立國王的出現。Joachim Whaley 認為，帝國的法律與權利傳統與其他歐洲國家的傳統一起，參與了近代歐洲的形成。
+  R: Heiner Lück notes that the election rules of the Golden Bull held in essence until the end and left no room for rival kings. Joachim Whaley sees the empire's traditions of law and rights, alongside those of other countries, as part of the making of modern Europe.
+  v: 舊史學常把它看成失敗的德意志民族國家。Whaley 則指出，它在近代早期擁有比其他歐洲君主國更完整的憲法文書。《西發里亞和約》開創主權國家體系的說法也受到批評，Sunyoung Koo 認為這是後來形成的神話。帝國起點可算在 800 年或 962 年，取決於是否把查理曼的帝國視為同一個政體。
+  V: Older histories often treated it as a failed German nation state. Whaley points out that in the early modern period it had a fuller body of constitutional law than any other European monarchy. The claim that Westphalia founded the system of sovereign states has been challenged too, and Sunyoung Koo calls it a myth. The empire may be dated from 800 or 962, depending on whether Charlemagne's realm is counted as the same polity.
+
+- id: portuguese-empire
+  src: [da-gama-journal, tordesillas-1494, albuquerque-commentaries-3, biedermann-2020, caldeira-2024, cheah-2012, jeronimo-2022, gomes-da-costa-2026]
+  b: 葡萄牙在 1415 年攻下北非的休達，此後王室與商人資助船隊沿非洲西岸南下，尋找黃金、奴隸與通往印度的海路。
+  B: Portugal took Ceuta in North Africa in 1415. Crown and merchants then paid for voyages down the west coast of Africa in search of gold, slaves and a sea route to India.
+  h: |-
+    - **奴隸貿易的開端**：Arlindo Caldeira 指出，1441 至 1444 年間航海者在茅利塔尼亞海岸擄走第一批非洲人，後來又在阿爾金灣建立據點，把數千人送往歐洲。
+    - **劃分海洋**：1494 年的《托德西利亞斯條約》以維德角群島以西 370 里格為界，把新發現的土地分給葡萄牙與西班牙。
+    - **抵達印度**：達伽馬船隊的航海日誌記錄 1498 年到達卡利卡特的經過。
+    - **亞洲的據點**：Zoltán Biedermann 說明，王室在 1505 年設立印度總督，先駐柯欽，後遷果亞。許多商館與堡壘是和當地統治者談判得來的，並非全靠征服。
+    - **麻六甲**：1511 年阿爾布克爾克攻下麻六甲。Cheah Boon Kheng 研究明朝對流亡蘇丹的支持，以及因此對葡萄牙人的敵意。
+    - **巴西與非洲**：巴西以甘蔗與黃金成為最重要的殖民地，仰賴大量非洲奴隸勞動，1822 年獨立。非洲殖民地經過長期戰爭，多在 1975 年前後獨立。
+  H: |-
+    - **The slave trade begins**: Arlindo Caldeira relates that navigators seized the first groups of Africans on the Mauritanian coast in 1441–1444. An outpost in the Bay of Arguin later sent several thousand people to Europe.
+    - **Dividing the ocean**: The Treaty of Tordesillas in 1494 drew a line 370 leagues west of the Cape Verde Islands and shared newly found lands between Portugal and Spain.
+    - **Reaching India**: The journal of Vasco da Gama's voyage records the arrival at Calicut in 1498.
+    - **Footholds in Asia**: Zoltán Biedermann explains that the Crown created a governorship for India in 1505, first at Cochin and later at Goa. Many trading posts and forts came from agreements with local rulers and not from conquest.
+    - **Melaka**: Afonso de Albuquerque took Melaka in 1511. Cheah Boon Kheng studies Ming support for its exiled sultan and the hostility to the Portuguese that followed.
+    - **Brazil and Africa**: Brazil, with its sugar and gold, became the most important colony and relied on the labour of vast numbers of enslaved Africans. It became independent in 1822. The African colonies mostly did so around 1975 after long wars.
+  r: 葡萄牙語今天在巴西、安哥拉、莫三比克等國使用。它開闢的航線把大西洋與印度洋的貿易連在一起，也使跨大西洋奴隸貿易成形。澳門在 1999 年移交中國。
+  R: Portuguese is now spoken in Brazil, Angola, Mozambique and elsewhere. The routes it opened joined the trade of the Atlantic and Indian Oceans and helped create the transatlantic slave trade. Macau was handed to China in 1999.
+  v: 巴西學者弗雷雷曾主張葡萄牙殖民比較不重種族界線，這種說法後來被官方用來替殖民統治辯護。Gustavo Gomes da Costa 與 Sonia Corrêa 反駁這個論點，指出「血統純正」是帝國秩序的核心。Miguel Bandeira Jerónimo 與 José Pedro Monteiro 則把晚期殖民放到各帝國瓦解的比較中，觀察擁護者與反殖民者如何爭奪正當性。
+  V: The Brazilian scholar Gilberto Freyre held that Portuguese colonialism was less concerned with race, a claim later used officially to defend colonial rule. Gustavo Gomes da Costa and Sonia Corrêa contest it and show that “purity of blood” was central to the imperial order. Miguel Bandeira Jerónimo and José Pedro Monteiro compare the empire's last decades with the end of other empires and follow how its defenders and opponents fought over legitimacy.
+
+- id: spanish-empire
+  src: [tordesillas-1494, las-casas-destruction, aztec-account, diaz-memoirs-2, restall-2003, restall-2012, nunn-qian-2010, iaccarino-2011, mejia-2021, mcclure-2024, polo-2025, mawson-2023]
+  b: 1492 年卡斯提爾與亞拉岡攻下格拉納達，同年資助哥倫布西航。兩年後，西班牙與葡萄牙以條約劃分海外新發現的土地。
+  B: In 1492 Castile and Aragon took Granada and in the same year backed Columbus's voyage west. Two years later Spain and Portugal divided newly found lands overseas by treaty.
+  h: |-
+    - **征服與盟友**：1521 年阿茲特克首都陷落，1530 年代征服印加。Matthew Restall 指出，西班牙人遠少於與他們並肩作戰的原住民盟軍，隊伍中也有非洲人。
+    - **人口崩落**：拉斯．卡薩斯控訴殖民者的暴行，說巴哈馬一帶原有五十萬居民，他只親眼見到十一人。Nathan Nunn 與錢楠筠整理研究，說明歐洲帶來的疾病是死亡的重要原因。
+    - **白銀**：波托西與墨西哥的礦山供應大量白銀，以輪派勞役等方式徵用原住民。
+    - **馬尼拉大帆船**：1571 年建立馬尼拉後，福建商船帶來絲綢，交換從美洲運來的銀元。Ubaldo Iaccarino 認為制度在二十年內成形；Javier Mejia 則指出，它雖整合了白銀市場，對世界多數地方影響不大。
+    - **流動的官員**：Adolfo Polo y La Borda 研究 1580 至 1700 年間在各洲輪調的中低階官員，認為他們把分散的領土連成一體。
+    - **瓦解**：1808 年拿破崙入侵西班牙，美洲各地趁勢自立，多數在 1820 年代獨立。1898 年又失去古巴與菲律賓。
+  H: |-
+    - **Conquest and allies**: The Aztec capital fell in 1521, and the Inca Empire was conquered in the 1530s. Matthew Restall shows that Spaniards were far outnumbered by the Indigenous allies fighting beside them and that Africans marched too.
+    - **Collapse of population**: Las Casas denounced the settlers' violence. He says the Lucayan islands had held five hundred thousand people and that he saw only eleven with his own eyes. Nathan Nunn and Nancy Qian review the research and show that diseases from Europe were a major cause of death.
+    - **Silver**: Mines at Potosí and in Mexico produced vast amounts of silver, partly with Indigenous labour drafted in rotation.
+    - **The Manila galleon**: After Manila was founded in 1571, junks from Fujian brought silk in exchange for American silver coin. Ubaldo Iaccarino sees the system in place within two decades. Javier Mejia finds that it integrated silver markets but mattered little to most of the world.
+    - **Officials on the move**: Adolfo Polo y La Borda follows lower-ranking officials posted from continent to continent in 1580–1700 and argues that they bound scattered lands into one empire.
+    - **Break-up**: Napoleon invaded Spain in 1808 and the American territories began to break away, most becoming independent by the 1820s. Cuba and the Philippines were lost in 1898.
+  r: 西班牙語與天主教成為拉丁美洲文化的重要部分。Julia McClure 指出，殖民者以「貧窮」為名把原住民與非裔歸類，這些觀念助長了後來的種族不平等，不過被歸類的人也利用同一套語言爭取權益。
+  R: Spanish and Catholicism became major parts of Latin American culture. Julia McClure shows how colonial rule classed Indigenous and Afro-descendant people as “the poor”, which fed later racial inequality, though those people also used the same language to claim rights.
+  v: 拉斯．卡薩斯寫作是為了說服國王改革，數字常有誇大；他的著作後來又被西班牙的敵國用來宣傳。征服者如貝爾納爾．迪亞斯的回憶錄則強調自身功勞，納瓦特爾語記述提供了另一方的聲音。統治也不如官方報告所說的完整，Stephanie Joy Mawson 發現十七世紀菲律賓許多地區仍以逃離、迴避與作戰抵抗。
+  V: Las Casas wrote to persuade the king to act, and his numbers are often inflated. Spain's enemies later used his book as propaganda. Conquistadors such as Bernal Díaz stressed their own merits, and accounts in Nahuatl give the other side a voice. Rule was also less complete than official reports claimed. Stephanie Joy Mawson finds many parts of the seventeenth-century Philippines still resisting through flight, evasion and war.
+
+- id: british-empire
+  src: [tench-1789, slavery-abolition-act, lin-zexu-letter, waitangi-english, victoria-1858, atlantic-charter, nkrumah-1957, ghana-act-1957, jeacle-2022, bennett-2012, mcintyre-1998]
+  b: 十六世紀末起，英格蘭商人與移民在北美、加勒比海與印度洋建立據點。特許公司、海軍與種植園經濟支撐了早期擴張。
+  B: From the late sixteenth century English merchants and settlers set up posts in North America, the Caribbean and the Indian Ocean. Chartered companies, the navy and plantation economies carried the early expansion.
+  h: |-
+    - **失去與轉向**：1783 年英國承認美國獨立。1788 年第一批囚犯船隊抵達澳洲，隨行軍官坦奇記錄了殖民初期與原住民的接觸。
+    - **廢奴與賠償**：1833 年的法案規定，隔年 8 月起奴隸獲釋，但六歲以上的人須先當「學徒勞工」。Ingrid Jeacle 研究賠償委員會如何替人估價；拿到補償的是奴隸主。
+    - **貿易與戰爭**：林則徐擬信要求英國君主禁止鴉片，1839 年後爆發鴉片戰爭，英國取得香港。
+    - **條約與統治**：1840 年《懷唐伊條約》的英文本說毛利人讓出主權。1858 年女王詔書宣布由王室統治印度，並承諾不干涉宗教。
+    - **鎮壓**：Huw Bennett 研究 1950 年代肯亞的茅茅起義，指出英軍一面設有約束，一面集體罰款、大量拘禁，並常容忍刑求與任意殺害。
+    - **去殖民**：1941 年《大西洋憲章》尊重各民族選擇政府的權利。1947 年印度與巴基斯坦獨立，1957 年迦納獨立，恩克魯瑪說若不與整個非洲的解放相連，迦納的獨立就沒有意義。
+  H: |-
+    - **Loss and new directions**: Britain recognised American independence in 1783. The first convict fleet reached Australia in 1788, and the officer Watkin Tench recorded early contacts with Aboriginal people.
+    - **Abolition and compensation**: The Act of 1833 freed enslaved people from August of the next year but made those aged six and over “apprenticed labourers” first. Ingrid Jeacle studies how the compensation commission priced human beings. The money went to slave owners.
+    - **Trade and war**: Lin Zexu drafted a letter asking the British monarch to ban opium. The Opium War followed from 1839 and Britain obtained Hong Kong.
+    - **Treaties and rule**: The English text of the Treaty of Waitangi (1840) has Māori cede sovereignty. The Queen's proclamation of 1858 put India under the Crown and promised not to interfere in religion.
+    - **Repression**: Huw Bennett studies the Mau Mau war in 1950s Kenya. The army had rules of restraint, yet it imposed collective fines and mass detention and often tolerated torture and indiscriminate killing.
+    - **Decolonisation**: The Atlantic Charter of 1941 respected the right of peoples to choose their government. India and Pakistan became independent in 1947 and Ghana in 1957, when Kwame Nkrumah called its independence meaningless unless linked to the liberation of all Africa.
+  r: 英語、議會制度、普通法與大規模移民留在許多國家，殖民時期劃定的邊界、土地分配與種族制度也同時留下爭端。大英國協至今仍在運作。
+  R: English, parliamentary government, common law and large migrant communities remain in many countries. So do disputes over borders, land and racial hierarchies that were set in colonial times. The Commonwealth still exists.
+  v: 帝國功過至今仍有激烈爭論，官方文件與受統治者的經驗往往差距很大。《懷唐伊條約》的毛利文本使用的字義與英文不同，就是明顯的例子。關於帝國為何結束，W. David McIntyre 認為自治雖有長期傳統，1945 年後殖民地民族主義高漲，使決策者被事態追著走，並不是按計畫交出權力。
+  V: The empire's record is fiercely debated, and official papers often differ widely from the experience of the ruled. The Māori text of Waitangi, whose words do not mean the same as the English, is a clear example. On why it ended, W. David McIntyre notes a long tradition of self-government but argues that after 1945 colonial nationalism left policy-makers overtaken by events, not following a plan.
+
+- id: first-french-empire
+  src: [code-civil-1804, haiti-declaration-1804, vienna-act-1815, wellington-waterloo, dwyer-2016, palacios-2019, dubois-2003, popkin-2026]
+  b: 革命戰爭使將領聲望提高。1799 年拿破崙發動政變成為第一執政，1804 年稱帝。Philip Dwyer 指出，他身邊的人推動了君主制，當時也有相當多的民眾支持，希望他帶來和平。
+  B: Years of revolutionary war had raised the standing of generals. Napoleon seized power as First Consul in 1799 and became emperor in 1804. Philip Dwyer notes that men around him pressed for monarchy and that many people backed it, hoping he would bring peace.
+  h: |-
+    - **民法典**：1804 年公布的《民法典》統一全國法律，保障財產權與男性公民的平等，但規定妻子應服從丈夫。
+    - **恢復奴隸制**：法國在 1794 年廢除奴隸制。Laurent Dubois 研究 1802 至 1803 年官員如何在瓜地洛普恢復它。聖多明哥的反抗者則擊敗法軍，1804 年宣布海地獨立。
+    - **稱霸歐洲**：1805 年在奧斯特里茨擊敗俄奧聯軍，後來扶植親屬擔任各國君主。Diego Palacios Cerezales 指出，法國以由上而下安排的請願書與公民投票，把擴張說成民意。
+    - **戰線過長**：大陸封鎖未能使英國屈服，西班牙長期抵抗，1812 年遠征俄國損失絕大部分軍隊。
+    - **兩次退位**：1814 年聯軍進入巴黎，他被送到厄爾巴島。隔年返回執政約百日，在滑鐵盧敗給威靈頓與普魯士軍隊。
+  H: |-
+    - **The Civil Code**: The code of 1804 gave France one body of law and protected property and the equality of male citizens, but it required a wife to obey her husband.
+    - **Slavery restored**: France had abolished slavery in 1794. Laurent Dubois studies how officials brought it back in Guadeloupe in 1802–1803. In Saint-Domingue the rebels beat the French army and declared Haiti independent in 1804.
+    - **Master of Europe**: Napoleon defeated Austria and Russia at Austerlitz in 1805 and later set relatives on foreign thrones. Diego Palacios Cerezales shows how petitions and plebiscites managed from above were used to present expansion as the will of the people.
+    - **Overreach**: The Continental System failed to bring Britain to terms, Spain kept up a long resistance and the Russian campaign of 1812 destroyed most of the army.
+    - **Two abdications**: The allies entered Paris in 1814 and sent him to Elba. He returned the next year, ruled for about a hundred days and lost at Waterloo to Wellington and the Prussians.
+  r: 《民法典》影響歐洲、拉丁美洲與其他地區的法律。維也納會議重劃邊界，德意志各邦由數百個減為約四十個，占領與抵抗也刺激了各地的民族主義。
+  R: The Civil Code influenced law in Europe, Latin America and beyond. The Congress of Vienna redrew borders, the German states fell from hundreds to about forty, and occupation and resistance stirred nationalism in many places.
+  v: 拿破崙常被說成革命成果的守護者，但他也結束代議政治，壓制言論，並恢復奴隸制。Jeremy Popkin 重新講述革命時期廢奴的歷史，使這段倒退更加明顯。Dwyer 認為帝國的失敗不在於政治上不可行，而在於他無法界定並節制對外目標。戰爭死亡人數的估計差異很大。
+  V: Napoleon is often called the guardian of the Revolution's gains, but he also ended representative politics, silenced critics and restored slavery. Jeremy Popkin's history of abolition in the Revolution makes that reversal stand out. Dwyer argues that the empire failed because he could not define and limit his aims abroad, not because it was politically unworkable. Estimates of the war dead vary widely.
+
+- id: russian-empire
+  src: [catherine-instructions, vienna-act-1815, portsmouth-1905, april-theses-1917, kolchin-2024, morrison-2020, krebs-2012, wade-2016]
+  b: 彼得一世仿效西歐改革軍隊與行政，興建聖彼得堡。1721 年大北方戰爭結束，俄羅斯取得波羅的海沿岸，彼得改稱皇帝。
+  B: Peter I reformed the army and government on western European lines and built St Petersburg. When the Great Northern War ended in 1721 Russia gained the Baltic coast and Peter took the title of emperor.
+  h: |-
+    - **開明與專制**：1767 年葉卡捷琳娜二世為立法委員會寫下《訓示》，主張國土遼闊，君主必須擁有絕對權力；她也說君主制的目的不是剝奪人的自由，並批評地主使村莊負擔過重。農奴制卻在她統治時繼續擴展。
+    - **瓜分波蘭**：俄羅斯與普魯士、奧地利三次瓜分波蘭。1815 年維也納會議又把波蘭王國交給沙皇。
+    - **征服中亞**：Alexander Morrison 指出，十九世紀的征服增加了 150 萬平方哩領土與至少 600 萬人口，多數是穆斯林。
+    - **解放農奴**：1861 年亞歷山大二世廢除農奴制，農民須分期支付土地款項。Peter Kolchin 比較俄國與美國南方，發現兩地都為自由的意義、土地與勞動長期相爭，力量逐漸又偏向舊主人。
+    - **戰敗與革命**：1905 年敗給日本，《樸資茅斯條約》讓出南庫頁島與旅順等權益。同年革命迫使沙皇設立國會。
+    - **覆亡**：第一次世界大戰的損失與糧食短缺引發 1917 年二月革命，尼古拉二世退位。
+  H: |-
+    - **Enlightened and absolute**: In 1767 Catherine II wrote an Instruction for her law-making commission. It argues that so vast a country needs absolute power, yet says that monarchy does not exist to take away liberty and criticises lords for overburdening their villages. Serfdom went on expanding in her reign.
+    - **Partition of Poland**: Russia, Prussia and Austria divided Poland in three stages. The Congress of Vienna in 1815 gave the tsar a Kingdom of Poland as well.
+    - **Conquest of Central Asia**: Alexander Morrison puts the gains of the nineteenth century at 1.5 million square miles and at least six million people, most of them Muslims.
+    - **Emancipation**: Alexander II abolished serfdom in 1861, and peasants had to pay for their land in instalments. Comparing Russia with the American South, Peter Kolchin finds long struggles in both over the meaning of freedom, land and labour, with the balance shifting back towards the former masters.
+    - **Defeat and revolution**: Russia lost to Japan in 1905 and by the Treaty of Portsmouth gave up southern Sakhalin and its rights at Port Arthur. Revolution the same year forced the tsar to create a parliament.
+    - **The fall**: Losses and food shortages in the First World War led to the February Revolution of 1917, and Nicholas II abdicated.
+  r: 普希金、托爾斯泰、柴可夫斯基等人的作品來自這個時代。帝國的疆域大多由後來的蘇聯繼承，中亞、高加索與烏克蘭的現代歷史也離不開它的擴張。
+  R: The works of Pushkin, Tolstoy and Tchaikovsky belong to this age. Most of the empire's lands passed to the Soviet Union, and the modern history of Central Asia, the Caucasus and Ukraine cannot be told without its expansion.
+  v: 葉卡捷琳娜的《訓示》文字開明，實際制度卻沒有跟上，不能把宣示當成施政成果。帝國是否注定崩潰也有爭論，Rex Wade 在革命百年之際回顧了研究重點的變化。日俄戰爭因投入的兵力與武器，有人稱為「第零次世界大戰」，Gerhard Krebs 討論過這個稱呼是否恰當。中亞的征服也不宜只看成英俄「大博弈」，當地政權與後勤條件同樣重要。
+  V: Catherine's Instruction speaks the language of enlightenment, but institutions did not follow and it should not be read as a record of what was done. Whether the empire was bound to fall is still argued, and Rex Wade reviewed how research had shifted by the centenary of the Revolution. The scale of the Russo-Japanese War has led some to call it “World War Zero”, a label Gerhard Krebs discusses. The conquest of Central Asia was also more than a Great Game with Britain, since local states and logistics mattered as much.
+
+- id: nazi-germany
+  src: [nuremberg-laws-regulation, secret-protocol-1939, nuremberg-1945-12-04, wannsee-protocol, evans-2007, caplan-2019-exclusion, caplan-2019-belonging, kay-2006, stone-2019]
+  b: 第一次世界大戰戰敗、經濟大蕭條與對議會政治的不滿，使納粹黨在 1932 年成為國會第一大黨。1933 年 1 月，保守派政治人物支持希特勒出任總理，以為能夠控制他。
+  B: Defeat in the First World War, the Great Depression and anger at parliamentary politics made the Nazis the largest party in the Reichstag in 1932. In January 1933 conservative politicians backed Hitler as chancellor, believing they could control him.
+  h: |-
+    - **建立獨裁**：國會縱火案後，政府停止基本權利並逮捕反對者。3 月的《授權法》讓內閣可以自行立法，其他政黨在數月內消失。
+    - **排除猶太人**：1935 年 11 月的帝國公民法施行令規定「猶太人不得成為帝國公民」，沒有投票權，也不得擔任公職，並以祖父母的身分界定誰是猶太人。
+    - **「民族共同體」**：Jane Caplan 說明，這個共同體的基礎，是以暴力排除依生物或種族標準被視為不合格的人。
+    - **發動戰爭**：1939 年 8 月德國與蘇聯簽訂秘密議定書，劃分東歐勢力範圍，9 月 1 日入侵波蘭。
+    - **飢餓計畫**：Alex Kay 研究 1941 年 5 月 2 日的次長會議，紀錄寫明若從當地取走德國所需的物資，將有數百萬人餓死。
+    - **大屠殺**：1942 年 1 月的萬湖會議協調各部門執行「最終解決」，紀錄列出歐洲約 1,100 萬名猶太人。約六百萬猶太人遇害，羅姆人、身心障礙者、波蘭人與蘇聯戰俘等也大量被殺。
+  H: |-
+    - **Building a dictatorship**: After the Reichstag fire the government suspended basic rights and arrested opponents. The Enabling Act of March let the cabinet make laws by itself, and within months other parties were gone.
+    - **Shutting out Jews**: A regulation of November 1935 under the Reich Citizenship Law stated that “a Jew cannot be a citizen of the Reich”, could not vote and could not hold public office. It defined who was a Jew by a person's grandparents.
+    - **The “people's community”**: Jane Caplan explains that this community rested on the violent exclusion of everyone judged unfit by biological or racial criteria.
+    - **Starting the war**: A secret protocol signed with the Soviet Union in August 1939 divided eastern Europe into spheres of influence. Germany invaded Poland on 1 September.
+    - **Planned hunger**: Alex Kay studies a meeting of state secretaries on 2 May 1941. Its minutes say that millions would starve if Germany took what it needed from the occupied land.
+    - **The Holocaust**: The Wannsee meeting of January 1942 coordinated ministries for the “final solution”, and its record lists some eleven million Jews in Europe. About six million were murdered. Roma, disabled people, Poles, Soviet prisoners of war and others were also killed in great numbers.
+  r: 1945 年德國投降，國家遭分區占領。紐倫堡審判確立個人須為侵略戰爭與危害人類罪負責，後來的《世界人權宣言》與《防止及懲治滅絕種族罪公約》也回應了這段經驗。
+  R: Germany surrendered in 1945 and was divided into occupation zones. The Nuremberg trials held individuals responsible for aggressive war and crimes against humanity. The Universal Declaration of Human Rights and the Genocide Convention also answered this experience.
+  v: 民眾究竟是被迫還是同意，長期有爭論。Richard Evans 在演講中檢視了「經由同意的獨裁」這種看法所依據的三個論點。Caplan 認為，只分成支持與反對並不足以說明一般人的處境。大屠殺有加害者的公文、受害者證詞與人口資料互相印證；Lewi Stone 的量化研究指出，其中約一百天的屠殺速度異常之高。否認大屠殺與這些證據不符。
+  V: How far Germans were coerced and how far they consented has long been debated. In a lecture Richard Evans examined the three claims on which the idea of a “dictatorship by consent” rests. Caplan finds that a simple choice between support and opposition does not capture ordinary experience. The Holocaust is attested by the perpetrators' own papers, by victims' testimony and by population data. A quantitative study by Lewi Stone finds an extreme rate of killing during one period of about a hundred days. Denial does not stand against this evidence.
+
+- id: soviet-union
+  src: [april-theses-1917, reed-1919, ussr-constitution-1936, khrushchev-1956, secret-protocol-1939, martin-2001, richter-2019, hardy-2017, kalashnikov-2012]
+  b: 1917 年 4 月，列寧在《四月提綱》中主張不支持臨時政府，把權力交給蘇維埃。美國記者里德親身記錄了十月奪權的經過。布爾什維克贏得內戰後，1922 年 12 月成立蘇聯。
+  B: In his April Theses of 1917 Lenin called for no support to the Provisional Government and for power to pass to the soviets. The American reporter John Reed described the October seizure of power as a witness. After winning the civil war the Bolsheviks formed the Soviet Union in December 1922.
+  h: |-
+    - **扶植民族**：Terry Martin 指出，早期政權有系統地培養少數民族幹部、制定文字並劃設數以萬計的民族領土，想藉此維持帝國原有的版圖。
+    - **集體化與饑荒**：強制集體化造成數百萬人死亡，烏克蘭與哈薩克受害尤其嚴重。
+    - **憲法與恐怖**：1936 年憲法保障言論與出版自由，並保留各共和國退出的權利。但赫魯雪夫後來透露，第十七次黨代表大會選出的 139 名中央委員與候補委員中，有 98 人遭逮捕並槍決。
+    - **第二次世界大戰**：1939 年與德國密約劃分東歐。1941 年遭德國入侵，最後擊敗德軍，付出約 2,700 萬人死亡的代價。
+    - **史達林之後**：1956 年赫魯雪夫批判個人崇拜。Jeffrey Hardy 認為，當時改革勞改營的努力是真誠的，也有部分成效，但後來又趨於嚴厲。
+    - **解體**：1985 年戈巴契夫推動改革。1991 年 8 月政變失敗，各共和國獨立，12 月蘇聯結束。
+  H: |-
+    - **Promoting nationalities**: Terry Martin shows that the early regime trained minority officials, created written languages and set up tens of thousands of national territories, hoping in this way to keep the old empire's lands together.
+    - **Collectivisation and famine**: Forced collectivisation killed millions, with Ukraine and Kazakhstan among the worst hit.
+    - **Constitution and terror**: The constitution of 1936 guaranteed freedom of speech and the press and kept each republic's right to secede. Khrushchev later revealed that of the 139 full and candidate members of the Central Committee elected at the Seventeenth Congress, 98 had been arrested and shot.
+    - **The Second World War**: In 1939 a secret agreement with Germany divided eastern Europe. Germany invaded in 1941 and was finally defeated, at a cost of about 27 million Soviet lives.
+    - **After Stalin**: Khrushchev attacked the cult of the individual in 1956. Jeffrey Hardy argues that the reform of the camps was sincere and partly effective, though harsher conditions later returned.
+    - **Dissolution**: Mikhail Gorbachev began reforms in 1985. A coup failed in August 1991, the republics became independent and the Union ended in December.
+  r: 蘇聯推動快速工業化、普及教育，1957 年發射第一顆人造衛星，1961 年送出第一位太空人。它的政治模式影響中國、東歐與許多新興國家，解體後的邊界與民族問題至今仍引發衝突。
+  R: The Soviet Union industrialised quickly, spread schooling, launched the first artificial satellite in 1957 and sent the first person into space in 1961. Its political model shaped China, eastern Europe and many new states. Borders and national questions left by its end still lead to conflict.
+  v: 赫魯雪夫的報告揭露黨內受害者，卻很少談到集體化中死去的農民，也沒有檢討自己的角色。James Richter 比較饑荒的記憶，烏克蘭多視為種族滅絕，哈薩克官方則避免這種說法，兩地差別與歷史條件和政治考量都有關。解體原因也沒有單一答案，Anthony Kalashnikov 發現，不同類型的著作往往偏重不同因素。
+  V: Khrushchev's speech exposed victims within the Party but said little of the peasants who died in collectivisation or of his own part. James Richter compares memories of the famine. In Ukraine it is mostly remembered as genocide, while officials in Kazakhstan avoid the word, a difference rooted in both history and politics. There is no single answer on the collapse either. Anthony Kalashnikov finds that different kinds of publication tend to stress different causes.
+
+- id: kingdom-of-kush
+  src: [piye-stela, herodotus-histories, humphris-2021, ayad-2012, beldados-2023, budka-2024]
+  b: 尼羅河中游早有克爾瑪等王國。新王國時期埃及統治當地數百年，撤離後，以納帕塔為中心的努比亞統治者重新建立政權，並奉祀阿蒙神。
+  B: The middle Nile had long had kingdoms such as Kerma. Egypt ruled the region for several centuries in the New Kingdom. After it withdrew, Nubian rulers based at Napata built a state of their own and honoured the god Amun.
+  h: |-
+    - **征服埃及**：Mariam Ayad 說明，當時埃及由塔尼斯、賽斯、赫爾莫波利斯等地的統治者分據，努比亞人則自稱是恢復秩序的人。
+    - **皮耶石碑**：皮耶的石碑（約西元前 725 年）說，他要士兵進入底比斯前先在河中淨身。攻下赫爾莫波利斯後，他最氣憤的是馬匹挨餓。下埃及的統治者前來投降時，吃魚的人因不潔而不能進入王宮。
+    - **第二十五王朝**：庫施國王統治全埃及，修建神廟，前七世紀被亞述軍隊逐回南方。希羅多德記載，衣索比亞王沙巴科斯不處死罪犯，而是罰他們替家鄉築堤。
+    - **麥羅埃**：政治中心後來移到更南的麥羅埃。當地使用自己的麥羅埃文字，並建造陡峭的小型金字塔。
+    - **女性統治者**：Alemseged Beldados 指出，紀錄中有五十七位國王與女王，女性在全盛時期握有政治影響力。
+    - **冶鐵**：Jane Humphris 說明，麥羅埃的冶鐵持續超過一千年，原料的使用大致穩定，熔爐設計則有變化。
+  H: |-
+    - **Conquest of Egypt**: Mariam Ayad explains that Egypt was then split among rulers at Tanis, Sais, Hermopolis and elsewhere. The Nubians presented themselves as restorers of order.
+    - **The stela of Piye**: Set up around 725 BCE, it says he told his soldiers to purify themselves in the river before entering Thebes. After taking Hermopolis he was angriest that the horses had been starved. When the rulers of Lower Egypt came to submit, those who ate fish were unclean and could not enter the palace.
+    - **The Twenty-Fifth Dynasty**: Kushite kings ruled all Egypt and built temples until Assyrian armies drove them south in the seventh century. Herodotus says the Ethiopian king Sabacos did not execute offenders but set them to raising embankments for their home towns.
+    - **Meroe**: The political centre later moved further south to Meroe, which had a script of its own and steep, small pyramids.
+    - **Women as rulers**: Alemseged Beldados notes that fifty-seven kings and queens are recorded and that women held political influence when Meroe was at its height.
+    - **Iron**: Jane Humphris reports that iron was made at Meroe for more than a thousand years. The raw materials stayed much the same while furnace design changed.
+  r: 庫施把埃及宗教、王權形象與非洲本地傳統結合，延續超過一千年。蘇丹的納帕塔與麥羅埃遺址今天都是世界遺產。
+  R: For over a thousand years Kush combined Egyptian religion and images of kingship with African traditions of its own. The sites of Napata and Meroe in Sudan are now World Heritage.
+  v: 早期學者常把庫施看成埃及文化的模仿者。Julia Budka 研究努比亞的黃金加工，強調當地傳統的延續，主張重寫這段被忽略的歷史。麥羅埃文字可以讀出發音，但多數內容仍無法理解，所以對後期的認識仍多依靠考古與外人記述。皮耶石碑是勝利者的宗教文字，也不能照單全收。
+  V: Early scholars often saw Kush as an imitation of Egypt. Julia Budka's work on Nubian gold stresses the continuity of local skill and calls for this neglected history to be rewritten. Meroitic script can be sounded out but mostly not understood, so the later period is known chiefly from archaeology and outsiders. The stela of Piye is a victor's religious text and cannot be taken at face value.
+
+- id: kingdom-of-aksum
+  src: [periplus-erythraean, cosmas-topography, phillips-2016, butts-2026, meresa-2024]
+  b: 阿克蘇姆位於今天衣索比亞北部與厄利垂亞的高地。Yemane Meresa 等人分析歐納阿迪遺址的植物遺存，顯示當地從西元前八世紀中葉起就同時種植非洲與西南亞來源的作物。
+  B: Aksum lay in the highlands of today's northern Ethiopia and Eritrea. Plant remains from the site of Ona Adi, studied by Yemane Meresa and colleagues, show crops of both African and south-west Asian origin there from the middle of the eighth century BCE.
+  h: |-
+    - **紅海港口**：一世紀的《厄立特里亞海航行記》說，阿杜利斯港是象牙集散地，由此往內陸走八天可到阿克蘇姆人的城市。書中形容國王佐斯卡勒斯吝嗇，但為人正直，而且通曉希臘文字。
+    - **四大帝國之一**：Jacke Phillips 指出，三世紀的摩尼把阿克蘇姆與波斯、羅馬等並列為四個大帝國。它曾控制紅海南端兩岸，也鑄造自己的錢幣。
+    - **國王改信基督教**：四世紀的埃扎納在錢幣與銘文上採用基督教。Aaron Michael Butts 認為，他對不同讀者呈現不同程度的信仰，帶有政治用意。
+    - **無聲的黃金貿易**：六世紀的科斯馬斯說，每隔一年有五百多名商人前往產金的薩蘇，把牛肉、鹽塊與鐵放在荊棘籬上，當地人放下金粒，雙方不必交談就完成交易。
+    - **干預南阿拉伯**：六世紀初國王卡萊布出兵葉門，推翻迫害基督徒的統治者。
+    - **衰落**：七世紀以後紅海貿易改變，王國逐漸衰退，政治中心南移。
+  H: |-
+    - **A Red Sea port**: The first-century Periplus of the Erythraean Sea calls Adulis a market for ivory, eight days' journey from the city of the Aksumites. It describes King Zoscales as miserly but upright and acquainted with Greek writing.
+    - **One of four great empires**: Jacke Phillips notes that Mani, in the third century, ranked Aksum with Persia and Rome among the world's four great empires. For a time it held both shores of the southern Red Sea, and it struck its own coins.
+    - **A king turns Christian**: Ezana adopted Christianity on his coins and inscriptions in the fourth century. Aaron Michael Butts argues that he presented his faith differently to different audiences, for political effect.
+    - **Silent trade in gold**: Cosmas, in the sixth century, says that every other year more than five hundred traders went to the gold land of Sasu. They laid beef, salt and iron on a thorn hedge, local people set down gold beside it, and the deal was made without speech.
+    - **War in South Arabia**: In the early sixth century King Kaleb invaded Yemen and overthrew a ruler who had persecuted Christians.
+    - **Decline**: After the seventh century Red Sea trade changed, the kingdom weakened and power moved south.
+  r: 衣索比亞的正教會、吉茲文字與王權傳統都上溯到阿克蘇姆。高聳的石柱如今是世界遺產，其中一座在 1937 年被義大利運走，2005 年歸還。
+  R: The Ethiopian Orthodox Church, the Ge'ez script and later ideas of kingship all look back to Aksum. Its tall stone stelae are a World Heritage site. One was carried off to Italy in 1937 and returned in 2005.
+  v: 傳統說法依教會史家魯菲努斯，認為基督教由王室向下推廣。Butts 根據當時的錢幣與銘文，主張它可能是由民間往上擴散。王國的最大範圍與結束時間都不確定；Phillips 提醒，現有認識多半來自考古、外國記載與國王自己的銘文。
+  V: The traditional story, from the church historian Rufinus, has Christianity spreading down from the court. Working from contemporary coins and inscriptions, Butts argues that it more likely spread from the bottom up. The kingdom's greatest extent and its end are both uncertain, and Phillips points out that most of what we know comes from archaeology, foreign writers and the kings' own inscriptions.
+
+- id: gupta-empire
+  src: [faxian-record, agrawal-2016, sanjeev-2024]
+  b: 三世紀貴霜帝國衰落後，北印度分裂成許多小國。Ashvini Agrawal 指出，笈多王朝的第三位統治者旃陀羅笈多一世娶了離車族公主，提高了家族地位。
+  B: After the Kushan Empire declined in the third century, northern India broke into many small states. Ashvini Agrawal notes that Chandragupta I, third of the Gupta line, raised his family's standing by marrying a Lichchhavi princess.
+  h: |-
+    - **征服**：兒子沙摩陀羅笈多四處征戰。安拉阿巴德石柱的頌詞列出他打敗或迫使臣服的君主，有些只需納貢便保留王位。
+    - **旅人的觀察**：法顯在五世紀初旅行印度。他說當地處罰多用罰款，不判死刑，累犯叛亂者也只砍去右手。
+    - **被隔離的人**：法顯也記下旃荼羅必須與他人分開居住，進城時敲擊木頭，使人知道要避開。
+    - **醫療救濟**：他說華氏城有富人設立的施藥所，窮人、孤兒與病人可以得到食物、藥物與醫師診治。
+    - **錢幣**：Kumar Sanjeev 研究金幣的圖像、銘文與重量，用來重建王朝史，並追蹤藝術風格的演變。
+    - **學術與衰亡**：499 年阿耶波多寫成天文與數學著作，十進位與零的概念在這幾百年間逐漸成熟。Agrawal 把衰落歸因於內部爭執、藩屬坐大與外敵入侵，約 550 年政權結束。
+  H: |-
+    - **Conquest**: His son Samudragupta fought widely. A eulogy on the Allahabad pillar lists the kings he defeated or made submit, some of whom kept their thrones in return for tribute.
+    - **A traveller's view**: Faxian travelled in India in the early fifth century. He says that punishment was mostly by fine, that no one was beheaded and that even repeated rebels only lost the right hand.
+    - **People set apart**: Faxian also notes that Chandalas had to live apart and strike a piece of wood on entering a town so that others could avoid them.
+    - **Medical relief**: He says that wealthy families in Pataliputra set up houses where the poor, orphans and the sick were given food, medicine and a doctor's attention.
+    - **Coins**: Kumar Sanjeev uses the images, legends and weights of the gold coins to rebuild dynastic history and to trace changes in artistic style.
+    - **Learning and decline**: Aryabhata completed his work on astronomy and mathematics in 499, and decimal place value and zero matured over these centuries. Agrawal blames the decline on internal quarrels, powerful feudatories and invasion. The state ended around 550.
+  r: 梵語詩人迦梨陀娑的作品、阿旃陀部分石窟的壁畫，以及早期印度教石造神廟，通常與這個時代相連。印度的數字記法後來經伊斯蘭世界傳到歐洲。
+  R: The Sanskrit poet Kalidasa, some of the painted caves at Ajanta and early Hindu stone temples are usually linked with this age. Indian numerals later reached Europe through the Islamic world.
+  v: 「黃金時代」是近代民族主義史學常用的說法，多半反映宮廷與都市菁英的成就。法顯對旃荼羅的記載顯示社會排斥已相當嚴格。不過他是來尋找佛教戒律的僧人，傾向把印度中部描寫成理想的國度，說沒有肉刑的同時又提到砍手，因此不能當成完整的司法紀錄。
+  V: “Golden age” is a phrase favoured by modern nationalist history and mostly reflects the achievements of courts and towns. Faxian's note on the Chandalas shows how severe exclusion already was. He was a monk in search of Buddhist rules, however, and inclined to see central India as an ideal land. He says there was no corporal punishment and in the same passage mentions cutting off hands, so his book is not a full record of justice.
+
+- id: mughal-empire
+  src: [baburnama, bernier-travels, clive-plassey, nath-2019, curley-2024]
+  b: 巴布爾是帖木兒的後代，在中亞失去撒馬爾罕後，以喀布爾為根據地。1526 年他在帕尼帕特以火器與騎兵擊敗德里蘇丹國。
+  B: Babur, a descendant of Timur, lost Samarkand in Central Asia and made Kabul his base. In 1526 he defeated the Delhi Sultanate at Panipat with firearms and cavalry.
+  h: |-
+    - **巴布爾的自述**：《巴布爾回憶錄》記錄戰事，也細寫花果、氣候與自己的失敗，並坦白批評印度的物產與風俗。
+    - **阿克巴的整合**：阿克巴（1556–1605 年在位）與拉傑普特家族結盟，建立按等級授予官職與軍額的制度，並取消對非穆斯林徵收的人頭稅。
+    - **戰爭與環境**：Pratyay Nath 研究征戰如何受氣候、地形與後勤影響，並強調大量非戰鬥人員的勞動。
+    - **沒有世襲的貴族**：法國醫師貝尼耶在 1656 至 1668 年間旅居印度。他說貴族的收入由皇帝賜予，死後財產歸皇帝，子孫往往窮困。
+    - **皇位之爭**：貝尼耶也目睹奧朗則布與兄弟爭位，並把父親沙賈汗軟禁。沙賈汗為亡妻興建的泰姬瑪哈陵，今天仍是這個時代的代表。
+    - **衰落**：奧朗則布 1707 年去世後，地方政權自立。1757 年英國東印度公司在普拉西獲勝，1857 年起義失敗後，末代皇帝遭流放。
+  H: |-
+    - **Babur in his own words**: The Baburnama records his wars and also fruit, flowers, weather and his own defeats, with frank complaints about the products and customs of India.
+    - **Akbar's settlement**: Akbar (reigned 1556–1605) allied with Rajput houses, ranked his officers by grade and troop quota, and ended the poll tax on non-Muslims.
+    - **War and environment**: Pratyay Nath studies how climate, terrain and supply shaped the campaigns and stresses the labour of a huge non-combatant workforce.
+    - **Nobles without estates**: The French physician François Bernier travelled in the empire in 1656–1668. He says nobles lived on income granted by the emperor, who inherited their property, so their descendants often fell into poverty.
+    - **Fighting for the throne**: Bernier was there when Aurangzeb fought his brothers and confined his father, Shah Jahan. The Taj Mahal, built by Shah Jahan for his wife, remains the emblem of the age.
+    - **Decline**: After Aurangzeb died in 1707 regional states went their own way. The East India Company won at Plassey in 1757. When the uprising of 1857 failed the last emperor was exiled.
+  r: 波斯語文化與印度傳統在建築、繪畫、音樂與飲食中融合，烏爾都語也在這個環境裡成長。英國殖民政府沿用了部分稅收與行政做法。
+  R: Persian culture and Indian traditions blended in architecture, painting, music and food, and Urdu grew up in this setting. The British administration took over parts of the Mughal system of taxation and government.
+  v: 貝尼耶說皇帝擁有全國土地，這個說法後來成為歐洲人想像「東方專制」的依據，但他忽略了地方上的各種地權。關於衰落，David Curley 整理說，二十世紀中葉的史家歸咎於重稅與農民反抗；後來的研究則指出，地方政權是在經濟活絡的情況下興起，孟加拉就是常用的例子，而這種樂觀看法也有人反駁。
+  V: Bernier claimed that the emperor owned all the land, which later fed European ideas of “oriental despotism”, but he overlooked the many local rights in land. On decline, David Curley explains that historians in the mid-twentieth century blamed heavy taxes and peasant revolt, while later work sees regional states rising amid lively economies, with Bengal the favourite example. That optimistic view has its critics too.
+
+- id: british-raj
+  src: [victoria-1858, sayyid-ahmad-causes, kaye-sepoy-2, naoroji-1871, nag-2024, denault-2024, mukherjee-2026, nehru-1947, hill-2008]
+  b: 1857 年，印度士兵的起義擴大為北印度的大規模反抗，隔年遭英軍鎮壓。英國國會取消東印度公司的統治權，改由王室直接治理。
+  B: In 1857 a rising of Indian soldiers grew into widespread revolt in northern India. British forces crushed it by the next year. Parliament ended the rule of the East India Company and placed India directly under the Crown.
+  h: |-
+    - **女王的承諾**：1858 年詔書保證尊重宗教與古老習俗，並說臣民不分種族信仰，都能依能力擔任公職。賽義德．艾哈邁德汗認為，起義的根源正是印度人在立法機構沒有發言權。
+    - **財富外流**：瑙羅吉在 1871 年同時列出英國統治的好處與代價，估計流向英國的財富至少有五億英鎊。
+    - **饑荒**：Anindita Nag 研究 1877 年的救濟營，指出官方只提供最低限度的救助，營地也成為控制與勞動的場所。
+    - **普查與種姓**：Leigh Denault 說明，1870 年代起的人口普查試圖把流動而多重的身分塞進單一類別，改變了國家與社會認識種姓的方式。
+    - **民族運動**：1885 年國大黨成立。1919 年阿姆利則屠殺激起憤怒，甘地領導不合作與公民不服從運動。
+    - **1943 年與獨立**：Janam Mukherjee 指出，孟加拉饑荒奪走數百萬人性命，倫敦的戰時內閣多次拒絕進口糧食的請求。1947 年 8 月印度與巴基斯坦分別獨立，尼赫魯在制憲會議發表〈與命運有約〉演說。
+  H: |-
+    - **The Queen's promises**: The proclamation of 1858 pledged respect for religion and ancient custom and said that subjects of any race or creed could hold office according to ability. Sayyid Ahmad Khan argued that the root of the revolt was that Indians had no voice in the legislature.
+    - **The drain of wealth**: In 1871 Dadabhai Naoroji listed both the benefits and the costs of British rule and put the wealth drained to Britain at more than £500 million.
+    - **Famine**: Anindita Nag studies the relief camps of 1877, where officials gave only the minimum and the camps became places of control and labour.
+    - **Census and caste**: Leigh Denault explains that the censuses begun in the 1870s tried to fit plural and shifting identities into single categories, which changed how state and society understood caste.
+    - **The national movement**: The Indian National Congress was founded in 1885. The Amritsar massacre of 1919 caused outrage, and Gandhi led campaigns of non-cooperation and civil disobedience.
+    - **1943 and independence**: Janam Mukherjee shows that the Bengal famine cost millions of lives and that the War Cabinet in London repeatedly refused requests for food imports. India and Pakistan became independent in August 1947, and Jawaharlal Nehru gave his “tryst with destiny” speech to the Constituent Assembly.
+  r: 鐵路、法院、大學與英語行政留給印度、巴基斯坦與孟加拉，分治的邊界與流離記憶也同樣留下。Kenneth Hill 等人估計，旁遮普因分治損失約 230 萬至 320 萬人，包括死亡與未記錄的遷移。
+  R: Railways, courts, universities and administration in English passed to India, Pakistan and Bangladesh. So did the borders of Partition and the memory of flight. Kenneth Hill and colleagues estimate that Punjab lost 2.3 to 3.2 million people to death or unrecorded migration.
+  v: 同時代的英國人多稱 1857 年為「兵變」，John Kaye 的著作即採用「士兵戰爭」為名，印度民族主義者則稱為第一次獨立戰爭。瑙羅吉使用的是當時的估算，今天的經濟史家對外流的規模仍有不同計算。英國直接統治的區域之外，還有數百個由當地君主治理的土邦，兩者情況不能混為一談。
+  V: British contemporaries mostly called 1857 a mutiny, and John Kaye titled his book a history of the Sepoy War, while Indian nationalists spoke of a first war of independence. Naoroji's figures were estimates of his own time, and economic historians still calculate the drain in different ways. Beyond the provinces under direct rule lay hundreds of princely states, and what was true of one was not always true of the other.
+
+- id: khmer-empire
+  src: [zhenla-fengtuji, jacobsen-2016, buckley-2010, penny-2018, klassen-2021]
+  b: Trude Jacobsen 把高棉帝國的時代定在九至十四世紀，全盛時統治東南亞大陸的大部分。九世紀初，闍耶跋摩二世統合柬埔寨各地勢力。碑銘記載他在 802 年舉行儀式，自稱世界之王。後來的國王在吳哥一帶興建都城與大型水利設施。
+  B: Trude Jacobsen dates the Khmer Empire from the ninth to the fourteenth century and notes that at its height it ruled most of mainland Southeast Asia. Early in the ninth century Jayavarman II united the powers of Cambodia. An inscription says that in 802 he held a ritual proclaiming himself universal ruler. Later kings built their capitals and great waterworks around Angkor.
+  h: |-
+    - **城市規模**：Sarah Klassen 等人估計，大吳哥地區在十三世紀約有 70 萬至 90 萬居民。
+    - **吳哥窟**：十二世紀前半，蘇利耶跋摩二世興建吳哥窟，奉祀毗濕奴，後來成為佛教聖地。
+    - **闍耶跋摩七世**：他在 1181 年即位，信奉大乘佛教，興建吳哥城與巴戎寺，並設立醫院與驛站。
+    - **元朝使者所見**：周達觀 1296 年抵達。他說城門外大橋兩旁共有五十四尊石神，拉著九頭蛇；狗與受過砍趾之刑的人不得進城。
+    - **市場與奴婢**：《真臘風土記》說買賣多由婦女經營，唐人到了當地會先娶一名當地婦人幫忙。一般人家多買山中的「野人」為奴，多的有一百多人。
+    - **見國王**：國王每天兩次上朝，百姓可以坐在地上等候晉見。
+  H: |-
+    - **Size of the city**: Sarah Klassen and colleagues estimate that Greater Angkor had about 700,000–900,000 inhabitants in the thirteenth century.
+    - **Angkor Wat**: Suryavarman II built it for Vishnu in the first half of the twelfth century, and it later became a Buddhist shrine.
+    - **Jayavarman VII**: He took the throne in 1181 and followed Mahayana Buddhism. He built Angkor Thom and the Bayon and founded hospitals and rest houses.
+    - **A Yuan envoy's account**: Zhou Daguan arrived in 1296. He describes bridges before the gates lined with fifty-four stone gods holding nine-headed serpents. Dogs and people whose toes had been cut off as punishment could not enter.
+    - **Markets and slaves**: Zhou says that women did the trading and that Chinese arrivals first married a local woman to help them. Most households bought “wild people” from the hills as slaves, the richest more than a hundred.
+    - **Seeing the king**: The king gave audience twice a day, and common people could sit on the ground and wait to be received.
+  r: 今天柬埔寨的國旗上有吳哥窟，高棉文字與上座部佛教也延續至今。它的藝術與宮廷傳統影響了鄰近的暹羅。
+  R: Angkor Wat appears on Cambodia's flag, and Khmer script and Theravada Buddhism continue today. Khmer art and court traditions also influenced neighbouring Siam.
+  v: 傳統說法把 1431 年暹羅攻陷吳哥當成終點，近年研究則強調長期變化。Brendan Buckley 等人用越南南部的樹木年輪重建氣候，發現十四、十五世紀有長達數十年的乾旱，中間又夾著強烈季風，並認為這只是原因之一。Dan Penny 等人說明，複雜的水利網也使城市容易受到衝擊。周達觀停留約一年，不滿與獵奇之處帶有外來者的偏見，例如他把奴隸和山地居民寫得十分輕蔑。
+  V: Tradition ends the story with the Siamese capture of Angkor in 1431, while recent work stresses longer change. From tree rings in southern Vietnam, Brendan Buckley and colleagues find droughts lasting decades, broken by intense monsoons, in the fourteenth and fifteenth centuries, and call them one factor among several. Dan Penny and colleagues explain that the complex water network also made the city vulnerable. Zhou stayed about a year and wrote with an outsider's prejudices, notably in his contempt for slaves and hill people.
+
+- id: timurid-empire
+  src: [clavijo-embassy, baburnama, kilic-schubel-2016, arbabzadah-2017]
+  b: 十四世紀中葉，察合台汗國西部陷入部族爭鬥。帖木兒出身突厥化的蒙古部落，1370 年取得河中地區，以撒馬爾罕為都。他沒有成吉思汗血統，因此立傀儡大汗，並娶成吉思汗家族的女子。
+  B: In the mid-fourteenth century the western Chagatai lands were torn by tribal rivalry. Timur, from a Turkicised Mongol tribe, took control of Transoxiana in 1370 and ruled from Samarkand. Lacking descent from Chinggis Khan, he set up puppet khans and married into the Chinggisid family.
+  h: |-
+    - **征戰與破壞**：他進攻伊朗、金帳汗國、德里與大馬士革，1402 年在安卡拉俘虜鄂圖曼蘇丹。許多城市遭到屠殺與劫掠。
+    - **使節眼中的首都**：卡斯提爾使節克拉維霍在 1404 年抵達，描寫貼滿藍色與金色瓷磚的宮殿。
+    - **強遷工匠**：克拉維霍說，帖木兒從大馬士革帶走織工、弓匠與製作玻璃、瓷器的人，又從土耳其帶來銃砲工匠，讓他們住在撒馬爾罕。
+    - **繼承者**：他在 1405 年出征中國途中去世。沙哈魯把中心移到赫拉特；兀魯伯在撒馬爾罕興建天文台，編成精密的星表。
+    - **女性贊助者**：Nushin Arbabzadah 指出，王后高哈爾．莎德打破女性不能興建清真寺的慣例，建了兩座主麻清真寺。
+    - **瓦解**：王族不斷爭位，十六世紀初烏茲別克人攻下撒馬爾罕與赫拉特。
+  H: |-
+    - **War and destruction**: He attacked Iran, the Golden Horde, Delhi and Damascus and captured the Ottoman sultan at Ankara in 1402. Many cities suffered massacre and plunder.
+    - **An envoy sees the capital**: The Castilian ambassador Ruy González de Clavijo arrived in 1404 and described palaces covered in blue and gold tile.
+    - **Craftsmen taken by force**: Clavijo says Timur carried off weavers, bow-makers and workers in glass and porcelain from Damascus, brought gunsmiths from Turkey and settled them in Samarkand.
+    - **His successors**: He died in 1405 on the way to attack China. Shah Rukh moved the centre to Herat, while Ulugh Beg built an observatory at Samarkand and compiled an accurate star catalogue.
+    - **A woman as patron**: Nushin Arbabzadah shows that Queen Gawhar Shad broke the taboo on women founding mosques and built two Friday mosques.
+    - **Collapse**: The family fought constantly over the succession, and the Uzbeks took Samarkand and Herat in the early sixteenth century.
+  r: Nurten Kilic-Schubel 說，十五世紀的文藝贊助常被稱為「帖木兒文藝復興」。這種宮廷文化影響薩法維與鄂圖曼，帖木兒的後代巴布爾更把它帶到印度，建立蒙兀兒帝國。
+  R: Nurten Kilic-Schubel notes that the patronage of the fifteenth century is often called the Timurid Renaissance. This court culture influenced the Safavids and Ottomans, and Timur's descendant Babur carried it to India, where he founded the Mughal Empire.
+  v: 帖木兒的形象兩極。被征服地區的史家寫他殘暴，宮廷史家則歌頌他的武功，今天的烏茲別克把他奉為民族英雄。各城死亡人數的記載往往誇大，無法核實。克拉維霍受到禮遇，看到的主要是宮廷與節慶；他提到工匠時稱讚城市繁榮，卻同時留下強制遷徙的證據。
+  V: Judgements of Timur are sharply divided. Historians in conquered lands wrote of his cruelty, court historians sang his victories, and today's Uzbekistan honours him as a national hero. Recorded death tolls are often inflated and cannot be checked. Clavijo was an honoured guest who saw mainly palaces and festivities. His praise of the city's wealth also preserves evidence of forced removal.
+
+- id: kievan-rus
+  src: [primary-chronicle, raffensperger-2025, hillerdal-2006]
+  b: 九世紀，來自北歐的商人與戰士沿東歐河流活動，與斯拉夫、芬蘭等族群貿易，並收取貢物。這條路線連接波羅的海、黑海與君士坦丁堡。
+  B: In the ninth century traders and warriors from Scandinavia moved along the rivers of eastern Europe, dealing with Slavic, Finnic and other peoples and taking tribute. The route joined the Baltic to the Black Sea and Constantinople.
+  h: |-
+    - **邀請外人統治**：《往年紀事》說，各部落爭鬥不休，於是請瓦良格人前來治理，留里克因此到來。後來奧列格在 882 年取得基輔。
+    - **與拜占庭往來**：編年史收錄了與拜占庭的條約，也敘述奧麗加前往君士坦丁堡受洗。
+    - **選擇信仰**：書中說弗拉基米爾派人考察各種宗教，使者看過君士坦丁堡的禮拜後，說不知自己身在天上還是人間。988 年他受洗，並令基輔居民到河中受洗。
+    - **雅羅斯拉夫**：他在十一世紀興建聖索菲亞大教堂、支持抄寫書籍，也與法國、挪威、匈牙利等王室聯姻。
+    - **分立**：王公家族成員各據一城，諾夫哥羅德、弗拉基米爾與加利西亞等地逐漸自成中心。
+    - **蒙古征服**：1237 年起拔都進攻羅斯各地，1240 年基輔陷落。
+  H: |-
+    - **Inviting outsiders to rule**: The Primary Chronicle says that quarrelling tribes asked the Varangians to come and govern them, and that Rurik answered. Oleg later took Kyiv in 882.
+    - **Dealings with Byzantium**: The chronicle includes treaties with Byzantium and tells of Olga's baptism in Constantinople.
+    - **Choosing a faith**: It says that Vladimir sent men to examine different religions. Those who saw the service at Constantinople reported that they did not know whether they were in heaven or on earth. He was baptised in 988 and had the people of Kyiv baptised in the river.
+    - **Yaroslav**: In the eleventh century he built the cathedral of St Sophia, supported the copying of books and married his family into the royal houses of France, Norway and Hungary.
+    - **Many centres**: Members of the princely family held different towns, and Novgorod, Vladimir and Galicia grew into centres of their own.
+    - **Mongol conquest**: Batu attacked the lands of Rus from 1237, and Kyiv fell in 1240.
+  r: 東斯拉夫地區的東正教、教會斯拉夫文與成文法律傳統都從這裡發展。烏克蘭、俄羅斯與白俄羅斯都把它視為自己歷史的重要起點。
+  R: Orthodoxy, the use of Church Slavonic and written law in the East Slavic lands developed from here. Ukraine, Russia and Belarus all regard it as a founding part of their history.
+  v: 《往年紀事》在十二世紀初編成，選擇信仰等故事帶有宗教目的。Charlotta Hillerdal 說明，瓦良格人扮演什麼角色的爭論，長期受到民族情緒與政治影響。Christian Raffensperger 則批評只把羅斯放在「拜占庭世界」裡的看法，認為它與中西歐往來密切，並指出這種框架被用來主張俄羅斯與歐洲分離。「基輔羅斯」是後代史家的名稱，當時只稱羅斯。
+  V: The Primary Chronicle was compiled in the early twelfth century, and tales such as the choice of a faith have a religious purpose. Charlotta Hillerdal explains that the quarrel over the role of the Varangians was long steered by national feeling and politics. Christian Raffensperger criticises placing Rus only in a “Byzantine Commonwealth”. Its ties with the rest of Europe were close, and the older framing has served those who wish to set Russia apart from Europe. The name Kievan Rus' was coined by later historians. People at the time said simply Rus.
+
+- id: kingdom-of-france
+  src: [rigord-philip, nantes-revocation-1685, code-noir-1687, rights-of-man-1789, campbell-2012, swann-felix-2013, gill-2023]
+  b: 987 年貴族推舉于格．卡佩為王，取代加洛林家族。早期國王能直接控制的只有巴黎與奧爾良一帶，各地公爵與伯爵往往比國王更有力量。
+  B: In 987 the nobles chose Hugh Capet as king in place of the Carolingians. The early kings directly controlled little beyond Paris and Orléans, and dukes and counts were often stronger than they were.
+  h: |-
+    - **腓力二世**：同時代的里戈爾為他寫傳。這部作品的譯本介紹指出，國王在 1181 年逮捕王室領地內的猶太人，隔年驅逐並沒收財產；他又從英格蘭國王手中奪回諾曼第等地。
+    - **百年戰爭**：1337 至 1453 年與英格蘭長期交戰，最後保住王位並收回大部分領土，常設稅收與軍隊也由此成形。
+    - **宗教戰爭**：十六世紀後期天主教與新教徒交戰，1598 年《南特敕令》給予新教徒有限的信仰權利。
+    - **撤銷寬容**：1685 年路易十四下令拆除新教教堂、禁止聚會，牧師若不改宗，須在兩週內離境。
+    - **奴隸法規**：《黑色法典》規定殖民地奴隸必須受洗；逃亡滿一個月者割耳並烙上百合花印記，第三次逃亡處死。
+    - **革命**：王室財政破產，1789 年召開三級會議。《人權宣言》宣布人生而自由、權利平等。1792 年 9 月廢除王權。
+  H: |-
+    - **Philip II**: His contemporary Rigord wrote his deeds. The introduction to the modern translation notes that the king arrested the Jews of the royal domain in 1181, expelled them the next year and took their property. He also won Normandy and other lands from the kings of England.
+    - **The Hundred Years' War**: From 1337 to 1453 France fought England, kept its crown and recovered most of its territory. Regular taxes and a standing army took shape in the process.
+    - **Wars of religion**: Catholics and Protestants fought in the later sixteenth century. The Edict of Nantes in 1598 gave Protestants limited rights of worship.
+    - **Toleration withdrawn**: In 1685 Louis XIV ordered Protestant churches demolished and meetings banned. Ministers who would not convert had two weeks to leave.
+    - **A law for slavery**: The Code Noir required enslaved people in the colonies to be baptised. A person who fled for a month was to lose the ears and be branded with a fleur-de-lis, and a third escape meant death.
+    - **Revolution**: The Crown ran out of money and called the Estates General in 1789. The Declaration of the Rights of Man proclaimed people born free and equal in rights. The monarchy was abolished in September 1792.
+  r: 巴黎為中心的行政、法語的地位與許多宮殿教堂都源自王國時期。法國的宮廷禮儀、藝術與外交在十七、十八世紀成為歐洲各國仿效的對象。
+  R: Administration centred on Paris, the standing of the French language and many palaces and churches go back to the kingdom. In the seventeenth and eighteenth centuries its court manners, art and diplomacy were imitated across Europe.
+  v: 路易十四常被當成絕對君主的典型。Peter Campbell 認為，這種權力貫徹意志的能力多少是一種錯覺，地方菁英與特權團體保有很大的自主空間，後來也成為反對王權的力量。2013 年的論文集《絕對君主制的危機》主張，研究革命時應重新重視王國如何走入危機。Graeme Gill 則著重民眾集會與菁英政治的互動。
+  V: Louis XIV is the usual model of an absolute monarch. Peter Campbell argues that the Crown's power to enforce its will was somewhat illusory. Local elites and privileged bodies kept much autonomy, and later supplied opposition to royal power. The 2013 volume The Crisis of the Absolute Monarchy calls for renewed attention to how the kingdom fell into crisis. Graeme Gill looks instead at how popular meetings interacted with elite politics.
+
+- id: united-states
+  src: [us-declaration-1776, us-constitution, indian-removal-act, ross-letter-1836, mississippi-secession, emancipation-proclamation, fourteenth-amendment, brown-v-board, perdue-1989, gilhooley-2020, ruef-2014, barcelo-2024, sleeper-smith-2018, calloway-2016]
+  b: 七年戰爭後，英國向北美殖民地加徵稅收，引起「無代表不納稅」的抗議。1776 年十三個殖民地宣布獨立，1783 年英國承認。
+  B: After the Seven Years' War Britain taxed its North American colonies more heavily, and they protested against taxation without representation. Thirteen colonies declared independence in 1776 and Britain recognised it in 1783.
+  h: |-
+    - **憲法的妥協**：《獨立宣言》說人人生而平等。1787 年的憲法以「我們人民」開頭，計算各州人口時，卻把奴隸以五分之三計入。
+    - **奪取原住民土地**：1830 年《印第安人遷移法》授權總統以西部土地交換。切羅基酋長羅斯在 1836 年向國會抗議，說締約者是冒充的代表團。Theda Perdue 指出，切羅基人為保住家園而吸收白人文化，仍未能避免 1838 至 1839 年的強制遷徙。
+    - **內戰**：密西西比州的脫離聯邦宣言明言立場與奴隸制緊密相連。Joan Barceló 等人依普查估計，內戰約 698,000 人死亡。
+    - **自由與限制**：《解放宣言》與 1868 年第十四條修正案擴大自由與公民權。Martin Ruef 研究戰後南方，發現獲釋者在工資、職業與租佃上都面對極大的不確定。
+    - **工業與世界大戰**：大量移民與工業使美國成為最大經濟體。兩次世界大戰後，它與蘇聯長期對峙。
+    - **民權**：1954 年最高法院在布朗案判決，公立學校的種族隔離「本質上就不平等」。1964 與 1965 年通過民權法與投票權法。
+  H: |-
+    - **A constitution of compromise**: The Declaration said that all men are created equal. The Constitution of 1787 opens with “We the People” but counted enslaved people as three fifths when setting each state's population.
+    - **Taking Native land**: The Indian Removal Act of 1830 let the president exchange lands in the west. In 1836 the Cherokee chief John Ross protested to Congress that a spurious delegation had signed the treaty. Theda Perdue shows that the Cherokee had adopted much of white culture to keep their homeland and were still driven out in 1838–1839.
+    - **Civil War**: Mississippi's declaration of secession says outright that its position was bound up with slavery. Using census records, Joan Barceló and colleagues put the war dead at about 698,000.
+    - **Freedom and its limits**: The Emancipation Proclamation and the Fourteenth Amendment of 1868 widened freedom and citizenship. Martin Ruef finds that freed people in the postwar South faced deep uncertainty over wages, work and tenancy.
+    - **Industry and world wars**: Mass immigration and industry made the country the largest economy. After two world wars it faced the Soviet Union in a long rivalry.
+    - **Civil rights**: In the Brown case of 1954 the Supreme Court held that separate schools are “inherently unequal”. The Civil Rights Act and the Voting Rights Act followed in 1964 and 1965.
+  r: 成文憲法、權利法案與聯邦制度為許多國家參考。它的科技、大學、電影與音樂影響全球，軍事與金融力量也使它在 1945 年後的國際秩序中居於核心。
+  R: Its written constitution, Bill of Rights and federal system have been studied by many countries. American technology, universities, film and music reach the whole world, and military and financial power put it at the centre of the international order after 1945.
+  v: 「向荒野拓殖」的舊敘事忽略了原住民。Susan Sleeper-Smith 描寫俄亥俄河谷的農業村落與貿易網，Colin Calloway 則說明條約常被用來奪地，卻也是主權之間的契約，部族至今仍據以主張權利。憲法的解讀同樣有歷史，Simon Gilhooley 認為，以制憲時代的精神約束後人的做法，部分源自內戰前為奴隸制辯護的爭論。
+  V: The old tale of settling a wilderness leaves out the people already there. Susan Sleeper-Smith describes the farming villages and trade networks of the Ohio Valley. Colin Calloway shows that treaties were often used to take land but were also contracts between sovereigns, which tribes still invoke. How the Constitution is read has a history too. Simon Gilhooley argues that binding later generations to the spirit of the founding owes something to pre-war arguments in defence of slavery.

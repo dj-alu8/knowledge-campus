@@ -47,7 +47,7 @@ describe('內建資料產生器遇到錯誤的內容', () => {
     }
     const good = loadHistory(site(files))
     expect(good.errors).toEqual([])
-    expect(good.entries[0].book.references.map((r) => [r.title, r.source, r.verified])).toEqual([['史書', '某館', true], ['Paper', 'Journal（摘要 abstract）', true], ['A', 'Wikipedia (CC BY-SA 4.0)', false]])
+    expect(good.entries[0].book.references.map((r) => [r.title, r.source, r.verified])).toEqual([['史書', '某館', true], ['Paper', 'Journal (abstract)', true], ['A', 'Wikipedia (CC BY-SA 4.0)', false]])
     expect(said(loadHistory(site({ ...files, 'history/details.yaml': '- { id: a, src: [book, none] }\n' })).errors)).toBe('history/details.yaml#a｜sources.yaml 沒有這份文獻：none\nhistory/sources.yaml#paper｜沒有任何條目引用這份文獻')
   })
   it('交通資料引用不存在的來源時回報並略過，其他資料照常產生', () => {

@@ -55,7 +55,7 @@ export function References({ book }: { book: KnowledgeBook }) {
         {book.references.map((r, i) => (
           <li key={i}>
             {r.authors && `${r.authors}. `}{r.url ? <a href={r.url} target="_blank" rel="noreferrer noopener" className="font-medium underline underline-offset-4"><span lang={language === 'en' && isChinese(r.title) ? 'zh-Hant' : undefined}>{r.title}</span><ExternalLink size={13} className="ml-1 inline" aria-label={tr('（另開視窗）', ' (opens in a new window)')} /></a> : <span className="font-medium">{r.title}</span>}
-            {(r.source || r.year) && <span className="text-ink-2">. {[r.source, r.year ?? (r.verified && tr('原始頁面未標示年份', 'no date given'))].filter(Boolean).join(', ')}</span>}
+            {(r.source || r.year) && <span className="text-ink-2">. {[r.source?.replace(/ \(abstract\)$/, tr('（摘要）', ' (abstract)')), r.year ?? (r.verified && tr('原始頁面未標示年份', 'no date given'))].filter(Boolean).join(', ')}</span>}
             {!r.verified && <span className="chip ml-2 bg-brass-soft text-brass-ink" title={tr('這筆書目資料尚未查證', 'This citation has not been verified yet')}>{tr('待確認', 'Unverified')}</span>}
           </li>
         ))}
