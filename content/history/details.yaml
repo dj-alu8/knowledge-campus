@@ -7014,3 +7014,601 @@
   R: The Union has grown far beyond the original six, and people can live, work and trade across many borders. Robert Bideleux points out that integration has also helped small nations and languages, and the rebuilding of states in eastern Europe after communism. Migration, energy, defence and the rule of law keep testing how far members are willing to go together.
   v: 整合究竟是超越民族國家，還是拯救了民族國家？Alan Milward 主張後者，Bideleux 大致依循這個思路並加以延伸。Laurent Warlouzet 認為，史學已走出 Milward 與聯邦派的對立，轉而研究全球化、制度與經濟模式，也不再把整合視為必然的進程。《舒曼宣言》還提到要發展非洲，透露出當時歐洲仍擁有殖民地，這一面在慶祝性的敘述中常被略過。
   V: Did integration go beyond the nation-state or rescue it? Alan Milward argued the second, and Bideleux largely follows and extends the argument. Laurent Warlouzet holds that the field has moved past the contest between Milward and the federalists. It now asks about globalisation, institutions and economic models and does not treat integration as a fixed path. The Schuman Declaration also speaks of developing Africa, a reminder that Europe still held colonies, which celebratory accounts often leave out.
+
+- id: greek-dark-ages
+  src: [hesiod-works, homer-iliad, kramer-hajos-2016, finne-2017, pollard-crete-2023, murray-iron-2026, kroll-2008, arrington-2015]
+  b: 西元前 1200 年前後，邁錫尼的宮殿接連被毀，記錄宮殿帳目的線形文字 B 也不再使用。Martin Finné 等人以洞穴石筍研究皮洛斯「涅斯托爾宮」毀滅前後的氣候，可見原因仍在探索。此後約四百年沒有當時人留下的文字，只能靠墓葬、聚落與器物來認識。
+  B: Around 1200 BCE the Mycenaean palaces were destroyed one after another, and Linear B, the script of their accounts, fell out of use. Martin Finné and colleagues have used a cave stalagmite to study the climate around the fall of the Palace of Nestor at Pylos, a sign that the causes are still being explored. For some four centuries afterwards no contemporary writing survives, so we depend on graves, settlements and objects.
+  h: |-
+    - **並非處處衰落**：Margaretha Kramer-Hajos 研究希臘中部的優比亞灣一帶，認為這裡在分散的海上網絡中興盛，被納入高度集中的宮殿網絡時反而衰退；宮殿倒塌後它又繁榮起來。
+    - **搬到高處**：Dominic Pollard 整理克里特島的聚落，指出西元前十二世紀前後，居民多移往較高、較內陸而易守的地點，也有一些低地舊址繼續有人居住。
+    - **鐵器的到來**：這個時代常被稱為早期鐵器時代。Sarah Murray 檢討鐵器取代青銅的標準說法與年代，認為許多長久以來的定論需要重新思考。
+    - **戰士兼商人**：John Kroll 討論墓中隨葬的砝碼，認為最晚在西元前九世紀初，優比亞島的人已經參與地中海東岸的貿易。
+    - **小小的護身符**：Nathan Arrington 研究萊夫坎迪墓葬中來自東方的小飾物，認為它們可能是給孩子的護身物，不只是炫耀財富。
+    - **詩人的記憶**：赫西俄德把自己的時代稱為鐵的種族，人們白天勞苦不停、夜裡也不得安寧。
+  H: |-
+    - **Not decline everywhere**: Margaretha Kramer-Hajos studies the Euboean Gulf in central Greece and argues that it throve in a loose maritime network and declined when drawn into the centralised palace system, so it flourished again once the palaces had gone.
+    - **Moving uphill**: Dominic Pollard reviews settlement on Crete. Around the turn of the twelfth century people moved to higher, more inland and defensible places, though some lowland sites stayed occupied.
+    - **The coming of iron**: This is often called the Early Iron Age. Sarah Murray re-examines the standard account of how and when iron replaced bronze and finds that many old certainties need rethinking.
+    - **Warriors who traded**: John Kroll discusses balance weights placed in graves and argues that Euboeans were taking part in Levantine trade by the early ninth century.
+    - **Small charms**: Nathan Arrington looks at eastern trinkets in the graves of Lefkandi. He suggests that they protected children and were not only a show of wealth.
+    - **A poet's memory**: Hesiod called his own age a race of iron, in which people never rest from labour by day or from trouble by night.
+  r: 荷馬史詩在這段時期的口頭傳統中逐漸成形，記憶裡混合了邁錫尼的器物與較晚的社會。西元前八世紀，聚落增多，希臘人借用腓尼基字母來書寫自己的語言，城邦的時代隨之展開。
+  R: The Homeric epics took shape in the oral tradition of these centuries, mixing memories of Mycenaean objects with the society of later times. In the eighth century BCE settlements multiplied, Greeks adapted the Phoenician alphabet to their own language, and the age of the city-states began.
+  v: 「黑暗」指的是我們所知不多，不一定是當時人過得黯淡。優比亞的墓葬顯示，與東方的往來並未完全中斷；因此許多研究者改用「早期鐵器時代」這個較中性的名稱。《伊利亞德》描寫的社會究竟反映哪個世紀，仍有爭論，不宜直接當成這段時期的紀錄。各地的陶器分期與絕對年代也還在修正。
+  V: “Dark” describes how little we know, not necessarily how people lived. The Euboean graves show that contact with the east was never wholly lost, and many scholars prefer the neutral name Early Iron Age. Which century the society of the Iliad reflects is still disputed, so the poem should not be read as a record of this period. Pottery phases and absolute dates are also being revised.
+
+- id: archaic-greece
+  src: [hesiod-works, athenian-constitution, herodotus-histories, richey-2019, demetriou-2012, moller-2000, lewis-archaic-2018, kagan-viggiano-2013, viggiano-2013, teegarden-2013, ober-weingast-2018]
+  b: 西元前八世紀起，人口與聚落增加，許多地方形成以城市和周圍農地為範圍的城邦。赫西俄德住在鄉間，他抱怨「吞食賄賂的領主」審判不公，可以看到貴族掌握司法、農民心懷不滿的情形。
+  B: From the eighth century BCE population and settlements grew, and in many places a town and its farmland formed a city-state, the polis. Hesiod, writing from the countryside, complained of the “bribe-swallowing lords” who gave crooked judgements. He gives a glimpse of nobles in control of justice and of farmers who resented them.
+  h: |-
+    - **字母**：希臘人改造腓尼基字母來書寫。Madadh Richey 提醒，不應認為字母天生比其他文字簡單或更民主。
+    - **到海外去**：希臘人在西西里、南義、黑海與北非建立聚落。Denise Demetriou 研究多族群往來的貿易口岸，認為希臘人在與他人相處時，也在界定自己的身分。
+    - **埃及的瑙克拉提斯**：希羅多德說，這裡曾是埃及唯一開放通商的地方。Astrid Möller 指出，它並不是希臘人可以自治的殖民地，而是受法老與官員嚴格控制。
+    - **重裝步兵之爭**：Donald Kagan 與 Gregory Viggiano 整理了一場長期爭論：公民以密集方陣作戰，是否促成了城邦與平等觀念。Viggiano 自己維護傳統看法，認為兩者確有關聯。
+    - **梭倫的改革**：《雅典政制》記載，梭倫取消債務，並禁止以人身作為借貸的抵押。David M. Lewis 則指出，到西元前 700 年，奴隸勞動已是菁英地位的基礎。
+    - **僭主與斯巴達**：不少城市出現憑武力掌權的僭主，後來有些城市立法獎勵誅殺僭主者，David Teegarden 認為這類法律幫助民主存續。Josiah Ober 與 Barry Weingast 則以菁英按實力分享利益，來解釋斯巴達的穩定。
+  H: |-
+    - **The alphabet**: Greeks adapted Phoenician letters for their own language. Madadh Richey warns against assuming that alphabets are by nature simpler or more democratic than other scripts.
+    - **Going overseas**: Greeks founded settlements in Sicily, southern Italy, the Black Sea and North Africa. Denise Demetriou studies trading ports where many peoples met and argues that Greeks defined themselves through such contact.
+    - **Naukratis in Egypt**: Herodotus says that this was once the only open trading place in Egypt. Astrid Möller shows that it was no self-governing Greek colony but was strictly controlled by the pharaoh and his officials.
+    - **The hoplite debate**: Donald Kagan and Gregory Viggiano survey a long argument over whether citizens fighting in close ranks helped to create the polis and its ideas of equality. Viggiano himself defends the traditional view that it did.
+    - **Solon's reforms**: The Athenian Constitution says that Solon cancelled debts and forbade loans secured on the person. David M. Lewis argues that slave labour already underpinned elite status by 700 BCE.
+    - **Tyrants and Sparta**: In several cities a tyrant seized power. Some later passed laws rewarding tyrant-killers, which David Teegarden thinks helped democracy to survive. Josiah Ober and Barry Weingast explain Spartan stability by an elite sharing gains according to strength.
+  r: 西元前 508 年前後，克里斯提尼重劃雅典的部落與選區，為民主政治打下基礎。波斯擴張到愛琴海東岸後，城邦第一次面對共同的大敵，西元前 480 年的入侵通常被視為古典時期的開端。
+  R: Around 508 BCE Cleisthenes redrew the tribes and districts of Athens and laid the ground for democracy. As Persia expanded to the eastern Aegean the city-states faced a common great enemy for the first time, and the invasion of 480 BCE is usually taken as the start of the classical period.
+  v: 「古風」原是藝術史用語，暗示它只是古典時期的前奏，今日研究者多把它當作有自身特色的時代。許多故事來自希羅多德與更晚的作者，相隔數十年到數百年，早期立法者與僭主的事蹟尤其難以核實。「殖民」一詞也容易讓人聯想到近代帝國，當時的移居大多不受母邦長期統治。
+  V: “Archaic” was a term of art history and suggests a mere prelude to the classical age. Scholars now treat the period on its own terms. Many of its stories come from Herodotus and later writers, decades or centuries afterwards, and those about early lawgivers and tyrants are especially hard to check. “Colonisation” can also mislead by recalling modern empires, since most of these settlements were not ruled by their mother cities for long.
+
+- id: classical-greece
+  src: [herodotus-8, thucydides, old-oligarch, aristotle-politics, zerefos-2020, lazar-2024, robinson-2017, azoulay-2014-decline, kamen-status-2013, johnstone-2003, backler-2026, lewis-helots-2018]
+  b: 西元前 480 年，波斯王薛西斯率軍入侵，希臘數十個城邦聯合抵抗，在薩拉米斯海戰與次年的普拉蒂亞戰役獲勝。戰後雅典帶領愛琴海的城邦組成提洛同盟，斯巴達則領導伯羅奔尼撒同盟，形成兩大勢力。
+  B: In 480 BCE the Persian king Xerxes invaded. A few dozen city-states joined to resist him and won at sea at Salamis and, the next year, on land at Plataea. Athens then led the Aegean cities in the Delian League while Sparta headed the Peloponnesian League, and Greece was divided between two powers.
+  h: |-
+    - **海峽的風**：希羅多德詳述薩拉米斯之戰。Christos Zerefos 等人用現代氣象資料分析海峽的風，並與古代記載對照。
+    - **同盟變成帝國**：雅典向盟邦收取貢金。Leah Lazar 研究刻在石上的貢金紀錄，認為制度原本留有協商餘地，伯羅奔尼撒戰爭的財政壓力使彈性逐漸縮小。
+    - **戰爭的原因**：修昔底德認為真正原因是雅典壯大使斯巴達恐懼。Eric Robinson 指出，許多學者並不接受這個說法，還常用修昔底德自己的敘述來歸責其中一方。
+    - **誰算公民**：Deborah Kamen 區分雅典社會中的十種身分，從動產奴隸到公民，界線比「自由人與奴隸」複雜得多。
+    - **女性的世界**：Steven Johnstone 認為，女性難以掌控財產，是因為被排除在男性公民的公共監督制度之外。Katherine Backler 從女性所立的獻辭與墓碑，讀出她們自己的關係與情感。
+    - **斯巴達的黑勞士**：David M. Lewis 認為黑勞士是由個別公民私人擁有的奴隸，與「國有農奴」的通行說法不同。
+  H: |-
+    - **Wind in the strait**: Herodotus describes Salamis in detail. Christos Zerefos and colleagues analyse the winds of the strait with modern weather data and compare them with the ancient accounts.
+    - **From league to empire**: Athens collected tribute from its allies. Leah Lazar reads the records cut in stone and finds a system with room for negotiation, until the costs of the Peloponnesian War narrowed it.
+    - **Causes of the war**: Thucydides held that Spartan fear of growing Athenian power was the real cause. Eric Robinson notes that many scholars disagree and often use his own narrative to blame one side.
+    - **Who was a citizen**: Deborah Kamen distinguishes ten statuses in Athens, from chattel slaves to full citizens. The lines were far more complex than free and slave.
+    - **Women's worlds**: Steven Johnstone argues that women struggled to control property because they were shut out of the public systems by which male citizens watched one another. Katherine Backler reads women's own dedications and tombstones for their ties and feelings.
+    - **Sparta's helots**: David M. Lewis argues that helots were slaves owned privately by citizens, against the common view of them as serfs of the state.
+  r: 悲劇、喜劇、史學、哲學與寫實雕塑都在這一百五十年間成熟。亞里斯多德在《政治學》中比較各種政體，說明城邦的經驗已成為思考的對象。長年內戰削弱了各邦，西元前 338 年馬其頓的腓力二世取得支配，亞歷山大再把戰爭帶向波斯。
+  R: Tragedy, comedy, history, philosophy and lifelike sculpture all matured in these hundred and fifty years. Aristotle compared constitutions in his Politics, turning the experience of the polis into a subject of thought. Long wars wore the cities down. Philip II of Macedon gained control in 338 BCE, and Alexander carried war into Persia.
+  v: 現存文獻大多由雅典的菁英男性寫成，容易讓人把雅典當成整個希臘。被稱為「老寡頭」的作者就一面厭惡民主，一面承認它對平民有利。Vincent Azoulay 也質疑伯里克里斯死後雅典便由煽動者帶向衰敗的說法，這種觀點主要來自修昔底德。民主與藝術的成就，與奴隸制、帝國貢金和女性的排除並存。
+  V: Most surviving texts were written by elite Athenian men, which makes it easy to mistake Athens for Greece. The writer known as the Old Oligarch disliked democracy yet admitted that it served the common people. Vincent Azoulay questions the idea that demagogues led Athens into decline once Pericles died, a view that rests mainly on Thucydides. Democracy and art stood alongside slavery, imperial tribute and the exclusion of women.
+
+- id: hellenistic-period
+  src: [rosetta-stone, polybius-3, fischer-bovet-2009, fischer-bovet-2021, pfeiffer-2016, canevaro-gray-2018, thomas-j-2021, stagge-2025]
+  b: 亞歷山大在西元前 323 年去世，沒有能夠掌權的繼承人。他的將領彼此交戰數十年，最後形成埃及的托勒密、西亞的塞琉古與馬其頓的安提柯等王國，希臘語成為從地中海東岸到中亞的通用語。
+  B: Alexander died in 323 BCE without an heir able to rule. His generals fought one another for decades until the kingdoms of the Ptolemies in Egypt, the Seleucids in western Asia and the Antigonids in Macedon emerged. Greek became the common language from the eastern Mediterranean to Central Asia.
+  h: |-
+    - **三種文字的詔令**：羅塞塔石碑刻有西元前 196 年祭司會議頌揚托勒密五世的決議，以聖書體、世俗體與希臘文並列，並規定在神廟中設立國王的像。
+    - **移民的人數**：過去常估計埃及人口約一成是希臘人。Christelle Fischer-Bovet 以四種方法重新計算，認為 5% 較合理。
+    - **王國的韌性**：Fischer-Bovet 在另一篇研究中比較托勒密與塞琉古，認為它們能從危機中恢復，與地方菁英的合作很有關係。
+    - **兩種王權**：Stefan Pfeiffer 以托勒密三世為例，說明國王同時以希臘式國王與埃及法老的形象出現。
+    - **民主的餘響**：Mirko Canevaro 與 Benjamin Gray 主編的論文集探討希臘化時代的人如何看待古典雅典的民主，城邦的政治思考並未隨亞歷山大結束。
+    - **珍禽異獸**：Joshua Thomas 研究亞歷山卓與帕加馬王室訂製的動物馬賽克，認為自然世界成了表現權力與特權的視覺語言。
+  H: |-
+    - **A decree in three scripts**: The Rosetta Stone carries a decree of 196 BCE in which a council of priests honours Ptolemy V, in hieroglyphs, demotic and Greek. It orders images of the king to be set up in the temples.
+    - **How many settlers**: Greeks were often put at a tenth of Egypt's population. Christelle Fischer-Bovet recalculates in four ways and finds 5 percent more likely.
+    - **Resilient kingdoms**: In another study Fischer-Bovet compares the Ptolemies and Seleucids and links their recovery from crises to cooperation with local elites.
+    - **Two kinds of kingship**: Stefan Pfeiffer takes Ptolemy III as a model of a ruler who appeared both as a Greek king and as an Egyptian pharaoh.
+    - **Echoes of democracy**: A volume edited by Mirko Canevaro and Benjamin Gray asks how people of this age looked back on the democracy of classical Athens. Civic thought did not end with Alexander.
+    - **Rare beasts**: Joshua Thomas studies animal mosaics made for the kings of Alexandria and Pergamon. The natural world, on this reading, offered a language for expressing power and privilege.
+  r: 羅馬在西元前二世紀擊敗馬其頓與塞琉古，波利比烏斯正是要說明羅馬如何在短時間內取得支配。西元前 31 年亞克興海戰後，托勒密埃及也被併入。希臘語文化則繼續作為羅馬帝國東部的基礎，早期基督教的經典也用希臘文寫成。
+  R: Rome defeated Macedon and the Seleucids in the second century BCE, and Polybius wrote to explain how it won supremacy so quickly. Ptolemaic Egypt followed after the battle of Actium in 31 BCE. Greek culture remained the foundation of the eastern Roman Empire, and the first Christian scriptures were written in Greek.
+  v: 「希臘化」一詞是十九世紀的用法，容易讓人以為文化只從希臘流向東方。近年研究更重視埃及人、巴比倫人與伊朗人在其中的作用。James Stagge 等人以水文模型重建尼羅河的洪水，認為水量不足與托勒密時期的動亂有關；這篇研究讀的是預印本摘要，氣候能解釋多少仍待討論。
+  V: “Hellenistic” is a nineteenth-century usage and can suggest that culture flowed only from Greece to the east. Recent work gives more weight to Egyptians, Babylonians and Iranians. James Stagge and colleagues reconstruct Nile floods with a hydraulic model and link poor ones to revolts under the Ptolemies. That study was read here as a preprint abstract, and how much climate explains is still open.
+
+- id: roman-greece
+  src: [pausanias-2, polybius-3, res-gestae, karambinis-2018, girdvainyte-2020, heller-2024, blanco-perez-2022, alonso-2020]
+  b: 羅馬在西元前二世紀多次介入希臘的戰爭。西元前 146 年，亞該亞同盟戰敗，將軍穆米烏斯摧毀科林斯。此後羅馬的內戰又有幾場在希臘土地上決戰，奧古斯都時設立亞該亞行省。
+  B: Rome intervened again and again in the wars of Greece in the second century BCE. In 146 BCE the Achaean League was beaten and the general Mummius destroyed Corinth. Several battles of Rome's own civil wars were later fought on Greek soil, and under Augustus the land became the province of Achaia.
+  h: |-
+    - **毀滅與重建**：保薩尼亞斯在二世紀寫下旅行見聞，說科林斯已沒有原來的居民，住的是羅馬人派來的移民；這座城由凱撒重建。
+    - **廢墟的印象**：古代作家常描寫希臘人口減少、城市荒廢。Michalis Karambinis 用城市網絡的考古資料檢驗這種說法，並追問奧古斯都以後的措施是否真的使城市恢復。
+    - **兩種公民身分**：Lina Girdvainyte 研究亞該亞的法律，看到羅馬公民權逐漸擴散，地方的公民身分卻仍然重要。
+    - **表揚恩人**：Anna Heller 分析城市頒授的榮譽碑文，發現語言越來越強調個人與家族的卓越，但對社群的奉獻仍是首要美德，由人民決定表揚的原則也一再出現。
+    - **取一個羅馬名字**：Aitor Blanco-Pérez 指出，新公民採用羅馬式姓名，是因應場合調整的文化作法，不能只當作身分的指標。
+    - **212 年以後**：José Luis Alonso 說明，卡拉卡拉把公民權給予帝國幾乎所有自由民後，東部居民在私人契約上仍長期沿用自己的法律傳統。
+  H: |-
+    - **Destroyed and refounded**: Pausanias, travelling in the second century, reports that none of the old Corinthians lived at Corinth, only settlers sent by the Romans. Caesar had refounded the city.
+    - **An image of ruin**: Ancient writers often describe an empty and decaying Greece. Michalis Karambinis tests this against the archaeology of urban networks and asks whether the measures of Augustus and his successors really revived the cities.
+    - **Two citizenships**: Lina Girdvainyte studies law in Achaia. Roman citizenship spread, yet local citizenship went on mattering.
+    - **Honouring benefactors**: Anna Heller finds that civic inscriptions came to stress personal and family excellence. Service to the community was still the first virtue, and the people's right to decide on honours was repeated again and again.
+    - **Taking a Roman name**: Aitor Blanco-Pérez treats the Roman names of new citizens as a cultural practice fitted to different settings, not simply an index of status.
+    - **After 212**: Caracalla gave citizenship to nearly all free people of the empire. José Luis Alonso shows that easterners long kept to their own legal traditions in private dealings.
+  r: 雅典成為羅馬上層子弟求學的地方，希臘的雕刻、哲學與修辭深刻影響羅馬。330 年君士坦丁堡成為新都，帝國重心東移，希臘地區此後屬於延續千年的東羅馬帝國。
+  R: Athens became a place of study for the Roman upper class, and Greek sculpture, philosophy and rhetoric left a deep mark on Rome. When Constantinople became the new capital in 330 the empire's centre moved east, and Greece belonged to the eastern empire that lasted another thousand years.
+  v: 從波利比烏斯到保薩尼亞斯，作者常以昔日的光榮對照眼前的處境，因此「衰落」有一部分是寫作的角度。羅馬統治初期的戰爭與掠奪確實沉重，後來的城市生活則各地不同。羅馬詩人說被征服的希臘反過來征服了羅馬，這句名言也容易掩蓋征服的暴力。
+  V: From Polybius to Pausanias, writers measured their own day against past glory, so “decline” is partly a matter of viewpoint. The wars and plunder of the first Roman generations were real and heavy, while later city life differed from place to place. The famous line that conquered Greece in turn conquered Rome can also hide the violence of the conquest.
+
+- id: ottoman-greece
+  src: [barbaro-1453, roudometof-1998, stavrides-2025, evstafyev-2024, bouquet-2022, beaton-2018, ozkan-pantazis-2023]
+  b: 鄂圖曼軍隊在十四世紀後期進入希臘北部，1453 年攻下君士坦丁堡，不久又取得雅典與伯羅奔尼撒。克里特到 1669 年才被征服，愛奧尼亞群島則大致由威尼斯統治，因此各地經歷並不相同。
+  B: Ottoman armies entered northern Greece in the later fourteenth century, took Constantinople in 1453 and soon afterwards Athens and the Peloponnese. Crete fell only in 1669, and the Ionian Islands stayed largely Venetian, so experiences differed from region to region.
+  h: |-
+    - **圍城日記**：威尼斯醫生巴爾巴羅逐日記下 1453 年的圍城。對後來的希臘人而言，這座城的陷落是歷史記憶的轉折點。
+    - **以宗教歸類**：帝國大致按宗教管理臣民，東正教徒由君士坦丁堡的牧首代表。Victor Roudometof 指出，在 1820 年代以前，農民與城市菁英都可以因信奉東正教而被稱為「希臘人」。
+    - **徵召男孩**：十六世紀的基督徒作者記述「德夫希爾梅」，也就是強徵基督徒男孩、使其改信並為蘇丹服務的制度。Nikita Evstafyev 比較了殉道者傳記與西方旅人的說法。
+    - **兩個帝國之間**：Theoharis Stavrides 研究十八世紀住在賽普勒斯拉納卡的贊特島人。他們是信東正教的威尼斯臣民，介於鄂圖曼臣民與受外國保護者之間。
+    - **新的身分**：Roudometof 認為，1750 年以後啟蒙思想削弱了教會的世界觀，知識分子開始提出世俗的「希臘」民族認同。
+    - **里加斯的憲法**：Roderick Beaton 說明，里加斯在 1797 年於維也納出版希臘共和國憲法，仿照法國 1793 年憲法，不分族群宗教；作者次年被鄂圖曼處死。
+  H: |-
+    - **A siege diary**: Nicolò Barbaro, a Venetian physician, recorded the siege of 1453 day by day. For later Greeks the fall of the city became a turning point in memory.
+    - **Sorted by religion**: The empire dealt with its subjects broadly by faith, and the patriarch in Constantinople spoke for the Orthodox. Victor Roudometof shows that before the 1820s peasants and urban elites alike could be called “Greek” in the sense of Orthodox.
+    - **The levy of boys**: Christian authors of the sixteenth century described the devshirme, in which Christian boys were taken, converted and trained to serve the sultan. Nikita Evstafyev compares martyrs' lives with the notes of western travellers.
+    - **Between two empires**: Theoharis Stavrides studies people from Zante living at Larnaca in Cyprus in the eighteenth century. They were Orthodox subjects of Venice, somewhere between Ottoman subjects and foreign protégés.
+    - **A new identity**: Roudometof argues that after 1750 the Enlightenment weakened the world view of the Church, and intellectuals proposed a secular “Hellenic” nation.
+    - **Rigas's constitution**: Roderick Beaton explains that Rigas published a constitution for a Hellenic Republic in Vienna in 1797. It followed the French one of 1793 and included all peoples. The Ottomans executed its author the next year.
+  r: 1821 年革命爆發。Dilek Özkan Pantazis 指出，伯羅奔尼撒的要塞是鄂圖曼軍隊的據點，也是逃難者的避難所與談判的地點，直到 1828 年法軍迫使他們撤離。北部與許多島嶼則仍屬帝國，有些直到 1912 至 1913 年才併入希臘。
+  R: Revolution broke out in 1821. Dilek Özkan Pantazis shows that the fortresses of the Peloponnese served as Ottoman strongpoints, as refuges and as places to negotiate, until French troops forced the evacuation of 1828. The north and many islands stayed in the empire, some of them until 1912 and 1913.
+  v: 希臘民族史學常稱這四百年為「土耳其統治」，描寫成黑暗與等待解放的時代；鄂圖曼研究則重視地方社群、商業與跨宗教的日常。Olivier Bouquet 回顧學界如何批評「衰落論」，並提醒取而代之的「轉型」說法也需要檢視。賦稅與法律上的不平等、強徵男孩確實存在，社群自治與商人的興起同樣是事實。
+  V: Greek national history often calls these four centuries “Turkish rule” and paints them as a dark wait for freedom. Ottoman studies stress local communities, trade and everyday life across faiths. Olivier Bouquet reviews how scholars attacked the old idea of Ottoman decline and warns that the newer story of “transformation” needs scrutiny too. Unequal taxes and laws and the taking of boys were real; so were communal self-rule and the rise of Greek merchants.
+
+- id: modern-greece
+  src: [greece-constitution, hatzis-2025, katsikas-2021, filippidou-2019, angelis-2016, chandrinos-2024, kaloudis-2023, nafpliotis-2014]
+  b: 1821 年爆發的革命，得力於海外商人、祕密結社與啟蒙思想，也靠英、法、俄三國在 1827 年的納瓦里諾海戰擊敗鄂圖曼與埃及艦隊。1832 年各國承認希臘王國，由巴伐利亞的奧托擔任國王，當時多數希臘人仍住在國境之外。
+  B: The revolution of 1821 drew on overseas merchants, secret societies and the Enlightenment. It also depended on Britain, France and Russia, whose fleets beat the Ottomans and Egyptians at Navarino in 1827. In 1832 the powers recognised a Kingdom of Greece under Otto of Bavaria, while most Greeks still lived beyond its borders.
+  h: |-
+    - **不只是獨立戰爭**：Aristides Hatzis 認為，這場革命採用美國與法國革命啟發的憲政架構，帶來制度創新，過程中也有內部衝突與內戰。
+    - **穆斯林的命運**：Stefanos Katsikas 指出，東正教信仰是動員的力量，穆斯林社群則被當成敵人，遭到驅逐或被迫改宗。
+    - **1923 年的人口交換**：希臘在小亞細亞戰敗後，與土耳其約定以宗教為準強制交換人口，超過一百萬人離開家鄉。Anastasia Filippidou 檢討這種由上而下追求單一民族的作法對化解衝突的影響。
+    - **占領與內戰**：George Kaloudis 把 1941 至 1974 年視為一段外國占領、內戰、右派主導與獨裁相連的時期。Iason Chandrinos 稱 1946 至 1949 年的內戰為希臘現代史上最血腥的衝突。
+    - **兩次獨裁**：Vangelis Angelis 比較 1936 年的梅塔克薩斯政權與 1967 年的軍政府，認為必須把中間的年代一起看，才能理解兩者。
+    - **上校與盟國**：Alexandros Nafpliotis 利用英國與希臘的檔案說明，軍政府重視與英國的關係，主要是為了聲望。
+  H: |-
+    - **More than a war of independence**: Aristides Hatzis argues that the revolutionaries adopted constitutional models inspired by America and France. The struggle brought new institutions as well as civil conflict among the Greeks.
+    - **The fate of Muslims**: Stefanos Katsikas shows that Orthodox Christianity rallied the rebels, while Muslim communities were treated as enemies and driven out or converted.
+    - **The exchange of 1923**: After defeat in Asia Minor, Greece and Turkey agreed on a compulsory exchange by religion, and more than a million people left their homes. Anastasia Filippidou examines what such homogeneity imposed from above did to the resolution of conflict.
+    - **Occupation and civil war**: George Kaloudis sees 1941 to 1974 as one stretch of occupation, civil war, right-wing dominance and dictatorship. Iason Chandrinos calls the civil war of 1946–1949 the bloodiest conflict in the history of the modern state.
+    - **Two dictatorships**: Vangelis Angelis compares the Metaxas regime of 1936 with the Colonels of 1967 and argues that neither makes sense without the years between them.
+    - **The Colonels and an ally**: Alexandros Nafpliotis uses British and Greek documents to show that the junta sought good relations with Britain mainly for prestige.
+  r: 1974 年賽普勒斯危機後軍政府垮台，公民投票廢除君主制。1975 年的憲法宣告希臘為議會制共和國，一切權力來自人民。希臘在 1981 年加入歐洲共同體，2009 年後陷入嚴重的債務危機。
+  R: The junta fell in 1974 after the crisis over Cyprus, and a referendum ended the monarchy. The constitution of 1975 declares a parliamentary republic in which all powers derive from the people. Greece joined the European Community in 1981 and fell into a severe debt crisis after 2009.
+  v: 內戰的記憶隨政局改變：戰後由勝利的一方主導敘述，1974 年後左派的抵抗才逐漸得到公開承認，Chandrinos 追溯了這個過程。外國干預的程度、債務危機應由誰負責，在希臘國內外仍是政治議題。這裡引用的研究多半只讀過摘要，經濟與社會史的部分較為簡略。
+  V: Memory of the civil war has shifted with politics. The victors shaped the story at first, and the left-wing resistance won public recognition only after 1974, a process that Chandrinos traces. How far foreign powers interfered, and who was to blame for the debt crisis, remain political questions inside and outside Greece. Most studies cited here were read only as abstracts, and economic and social history are treated briefly.
+
+- id: roman-kingdom
+  src: [livy-1, miano-2018, bittarello-2009, fox-1996]
+  b: 台伯河下游有一處便於渡河的淺灘，旁邊幾座山丘在西元前一千年前後已有人居住。這裡位於北方的伊特拉斯坎城市與南方的拉丁、希臘聚落之間，商人與手藝人往來頻繁，零散的村落逐漸結成一座城市。
+  B: Several hills beside an easy crossing of the lower Tiber were inhabited by around 1000 BCE. The place lay between the Etruscan cities to the north and the Latin and Greek settlements to the south. Traders and craftsmen passed through, and the scattered villages slowly grew into a city.
+  h: |-
+    - **李維的保留態度**：李維在《羅馬史》開頭說，建城以前與建城時的故事比較像詩歌，他既不打算肯定，也不打算反駁。
+    - **七位國王**：傳統說法從羅慕路斯開始，到「高傲者」塔克文為止。每位國王各有特色，例如努瑪制定宗教禮儀，塞爾維烏斯・圖利烏斯依財產劃分公民。
+    - **避難所**：李維寫道，羅慕路斯為了增加人口，在山丘間設立避難所，鄰近各族的人不分自由人或奴隸都來投奔。羅馬人把自己描寫成混合的人群。
+    - **國王與命運女神**：Daniele Miano 考察塞爾維烏斯與命運女神福爾圖娜的關聯，認為這可能是文學傳統後來才加上的。
+    - **鄰居的形象**：Maria Beatrice Bittarello 分析拉丁文學，發現羅馬作者常把伊特拉斯坎人寫成「他者」，強調其文化與羅馬不同；傳說中的最後幾位國王正出自這個背景。
+    - **詩人筆下的王政**：Matthew Fox 研究普羅佩提烏斯的第四卷詩，說明奧古斯都時代的詩人如何用王政時期來思索羅馬的過去。
+  H: |-
+    - **Livy's caution**: At the start of his history Livy says that the stories from before and around the founding are more like poetry. He means neither to affirm nor to refute them.
+    - **Seven kings**: Tradition runs from Romulus to Tarquin the Proud. Each has a role: Numa sets up religious rites, and Servius Tullius sorts citizens by property.
+    - **A place of refuge**: Livy writes that Romulus opened an asylum between two hills to raise the population, and people came from the neighbouring nations, free or slave alike. Romans pictured themselves as a mixed people.
+    - **A king and Fortuna**: Daniele Miano examines the link between Servius Tullius and the goddess Fortuna and thinks that it may be a late development in the literary tradition.
+    - **Images of neighbours**: Maria Beatrice Bittarello finds that Latin authors tended to portray the Etruscans as “others” with a very different culture. The last kings of legend came from that background.
+    - **Kings in poetry**: Matthew Fox studies the fourth book of Propertius and shows how a poet of the Augustan age used the regal period to think about Rome's past.
+  r: 傳統說法認為，西元前 509 年塔克文家族因暴行被逐，羅馬改由每年選出的兩位執政官領導。「國王」從此成為政治上的惡名，凱撒與奧古斯都都必須避開這個稱號。元老院、公民大會與許多祭司職位則被認為源自王政時代。
+  R: Tradition says that the Tarquins were expelled in 509 BCE after an outrage, and that two consuls elected each year then led Rome. “King” became a term of abuse in politics, and Caesar and Augustus both had to avoid it. The Senate, the assemblies and many priesthoods were thought to go back to the kings.
+  v: 現存的敘述寫於數百年之後，早期紀錄據說又在高盧人攻陷羅馬時多有散失。七位國王要填滿約二百四十年，平均在位時間過長，也令人懷疑。考古可以證實聚落、城牆與神廟的成長，卻無法證明個別國王做過什麼；因此這裡把人物故事當成羅馬人對自身起源的想像。
+  V: The surviving accounts were written centuries later, and early records were said to have been lost when the Gauls took Rome. Seven kings must fill about 240 years, an unlikely average. Archaeology can confirm the growth of houses, walls and temples but not what any one king did. The stories are therefore treated here as the way Romans imagined their own origins.
+
+- id: principate
+  src: [res-gestae, tacitus-annals-1, pliny-trajan, edwards-2024, mattingly-2013, temin-2012, scheidel-2009, alonso-2020]
+  b: 長年內戰後，屋大維在西元前 31 年成為唯一的勝利者。西元前 27 年他宣布把國家交還元老院與人民，接受「奧古斯都」的稱號，同時保留軍隊與最重要行省的指揮權。這種形式上的共和、實際上的一人統治，稱為元首制。
+  B: After long civil wars Octavian was the sole victor in 31 BCE. In 27 BCE he announced that he was handing the state back to the Senate and people and took the name Augustus, while keeping command of the armies and the key provinces. This rule by one man in republican dress is called the Principate.
+  h: |-
+    - **自述功業**：奧古斯都在《功業錄》中說，自己的影響力勝過所有人，但官職的權力並不比同僚更大。
+    - **塔西佗的冷眼**：《編年史》說，奧古斯都用賞賜收服軍人，用廉價糧食收服民眾，用安寧的甜美收服所有人，再把元老院、官員與法律的職能集於一身。
+    - **接班的關鍵**：Rebecca Edwards 認為，提比略尊奉奧古斯都並延續其政策，使創建者的個人魅力轉化為制度。
+    - **皇帝與總督的通信**：小普林尼向圖拉真請示如何處理基督徒，皇帝回覆不必主動搜捕，匿名告發也應一律不理。
+    - **繁榮的程度**：Peter Temin 認為羅馬時期的義大利可與 1600 年的尼德蘭相比。Walter Scheidel 則依人口與骨骼資料，指出疾病與死亡率都很高，不宜過度樂觀。
+    - **被統治者的經驗**：David Mattingly 反對把帝國說成單純的文明傳播，主張觀察各地不同人群如何經歷羅馬的權力。
+  H: |-
+    - **In his own words**: In his Res Gestae Augustus says that he excelled all in influence but had no more official power than his colleagues.
+    - **Tacitus looks coldly on**: The Annals say that Augustus won over soldiers with gifts, the people with cheap corn and everyone with the sweets of repose. He then gathered the functions of Senate, magistrates and laws into himself.
+    - **The key succession**: Rebecca Edwards argues that Tiberius, by revering Augustus and keeping his policies, turned a founder's charisma into a lasting system.
+    - **An emperor's mail**: Pliny the Younger asked Trajan how to deal with Christians. The emperor answered that they were not to be hunted out and that anonymous accusations must be ignored.
+    - **How prosperous**: Peter Temin compares Roman Italy with the Netherlands of 1600. Walter Scheidel points to skeletal and demographic evidence of high disease and mortality and warns against optimism.
+    - **The view of the ruled**: David Mattingly rejects the picture of an empire simply spreading civilisation. He asks how different peoples lived under Roman power.
+  r: 帝國疆域在二世紀初達到最大，道路、城市與法律連結了地中海世界。212 年卡拉卡拉將公民權給予幾乎所有自由民，José Luis Alonso 指出東部的民眾仍長期使用自己的法律習慣。三世紀中葉的內戰、外敵與貨幣貶值，使這個體制難以維持。
+  R: The empire reached its greatest extent early in the second century, and roads, cities and law tied the Mediterranean world together. In 212 Caracalla gave citizenship to nearly all free people, though José Luis Alonso shows that easterners long kept their own legal customs. Civil war, invasion and a debased coinage broke the system in the mid third century.
+  v: 「元首制」是現代史家的分期，當時人並未宣布改制。塔西佗與蘇埃托尼烏斯多代表元老階層的觀點，對皇帝的評價不一定反映行省居民的感受。所謂「羅馬和平」也包含征服、鎮壓起義與大規模奴役。經濟規模的估計依賴少量數字與假設，不同學者的結論差距很大。
+  V: “Principate” is a label of modern historians, and no one at the time announced a new constitution. Tacitus and Suetonius largely speak for the senatorial class, so their verdicts on emperors need not match the feelings of provincials. The Roman peace also included conquest, crushed revolts and mass enslavement. Estimates of the economy rest on few figures and many assumptions, and scholars differ widely.
+
+- id: dominate
+  src: [diocletian-prices, lactantius-persecutors, edict-of-milan, eusebius-constantine, waldron-2022, borm-2015, lee-armies-2016, watts-2021]
+  b: 235 年以後的五十年間，軍隊不斷擁立又殺害皇帝，邊境同時受到壓力。284 年戴克里先被士兵推舉為皇帝。他把權力分給共同統治者，增加行省與官員，改革賦稅與貨幣，並採用更隆重的宮廷儀式。
+  B: For fifty years after 235 the armies kept making and killing emperors while the frontiers were under pressure. In 284 soldiers acclaimed Diocletian. He shared power with co-rulers, multiplied provinces and officials, reformed taxes and coinage, and surrounded himself with grander ceremony.
+  h: |-
+    - **四帝共治**：Byron Waldron 認為，293 年任命兩位副帝，起因是不列顛一帶的篡位者卡勞修斯；各地都有皇帝坐鎮，也能防止軍隊另立新主。
+    - **限制物價**：301 年的詔令痛斥商人貪得無厭，連豐收都視為損失，並規定最高價格。相關譯本的編者認為，這些規定看來並未奏效。
+    - **綁在土地上**：君士坦丁的一道法令規定，收留別人佃農的人必須把佃農送回原籍並補繳人頭稅，企圖逃走的佃農可以上鎖鏈。
+    - **從迫害到寬容**：拉克坦提烏斯記述 303 年開始的大迫害與迫害者的下場；313 年的《米蘭敕令》則准許基督徒與其他人自由信奉各自的宗教。
+    - **血統的正當性**：Henning Börm 指出，君士坦丁 306 年由軍隊擁立時地位有爭議，他的成功使「皇帝的親屬有權統治」成為公開的原則。
+    - **改組軍隊**：A. D. Lee 說明，精銳的機動部隊與邊防部隊分開，四世紀又發展為數支區域軍團，軍隊規模與開支都增加。
+  H: |-
+    - **Rule by four**: Byron Waldron argues that the two junior emperors of 293 were appointed because of Carausius, a usurper in the north-west. Having a ruler close to each army also discouraged new rebellions.
+    - **Fixing prices**: An edict of 301 attacks merchants so greedy that they count a good harvest as a loss, and it set maximum prices. The editor of the translation used here notes that the rules do not seem to have worked.
+    - **Tied to the land**: A law of Constantine orders anyone who harbours another's tenant to send the tenant home and pay the tax due. Tenants who plan to flee may be put in chains.
+    - **From persecution to toleration**: Lactantius describes the great persecution that began in 303 and the ends of the persecutors. The Edict of Milan of 313 allowed Christians and all others to follow the religion they chose.
+    - **Born to rule**: Henning Börm shows that Constantine's claim was doubtful when troops acclaimed him in 306. His success made kinship with an emperor an open ground for ruling.
+    - **A new army**: A. D. Lee explains how elite mobile troops were separated from frontier forces and in the fourth century became several regional armies. Numbers and costs grew.
+  r: 330 年君士坦丁堡落成，帝國重心東移，基督教在四世紀末成為國教。395 年後東西兩部各有皇帝。西部在內戰、財政困難與外族軍隊的壓力下瓦解，476 年末代皇帝被廢；Edward Watts 指出，義大利在奧多亞塞與狄奧多里克治下反而有所恢復，兩人都自認延續羅馬。
+  R: Constantinople was dedicated in 330, the centre moved east, and Christianity became the state religion by the end of the century. After 395 east and west had separate emperors. The west broke up under civil war, lack of money and foreign armies, and its last emperor was deposed in 476. Edward Watts notes that Italy recovered under Odoacer and Theoderic, who both presented their rule as a continuation of Rome.
+  v: 「君主制」（Dominate）來自「主人」一詞，暗示自由的元首制變成專制，今日史家多改稱「晚期羅馬帝國」，因為皇權的加強其實是長期過程。拉克坦提烏斯與優西比烏都是基督徒，對戴克里先與君士坦丁的褒貶立場鮮明。Lee 也反對只用「衰落」來理解晚期軍隊。
+  V: “Dominate” comes from the word for master and implies that a free Principate turned into despotism. Historians now tend to say later Roman empire, since imperial power had been growing for a long time. Lactantius and Eusebius were both Christians, and their blame of Diocletian and praise of Constantine are partisan. Lee likewise argues against seeing the late army only in terms of decline.
+
+- id: ostrogothic-italy
+  src: [cassiodorus-letters, valesianus-2, cristini-2024, ferrari-2022, brodka-2023, croke-2023]
+  b: 476 年奧多亞塞廢黜西羅馬末代皇帝，自己統治義大利。東羅馬皇帝芝諾派東哥德王狄奧多里克西進，他圍攻拉芬納三年，493 年殺死奧多亞塞，從此以拉芬納為中心統治義大利三十多年。
+  B: In 476 Odoacer deposed the last western emperor and ruled Italy himself. The eastern emperor Zeno sent the Ostrogothic king Theoderic west. After a three-year siege of Ravenna Theoderic killed Odoacer in 493 and ruled Italy from there for more than thirty years.
+  h: |-
+    - **替國王寫信的人**：羅馬貴族卡西奧多魯斯負責起草公文，保存下來的書信是了解這個王國的主要史料。
+    - **兩個民族的分工**：國王告訴羅馬人，哥德人在和平時增加你們的人口，在戰時保衛國家；兩族的訴訟由哥德官員會同羅馬法律顧問審理。
+    - **分配土地**：一封信稱讚官員利貝里烏斯分配土地時，讓哥德人與羅馬人成為和睦的鄰居。這是官方的說法，失去土地的人怎麼想並沒有留下紀錄。
+    - **信仰不能強迫**：猶太社群請求修復會堂，國王准許修屋頂但不准擴建，並說：我們不能命令人信教，因為沒有人能被迫違心相信。
+    - **邊境的意義**：Marco Cristini 指出，書信中的阿爾卑斯邊界不只是防線，也用來區分「羅馬化」的哥德人與山外的「野蠻」部族。
+    - **帝王的形象**：Carlo Ferrari 追溯一座羅馬皇帝騎馬像，認為很可能是狄奧多里克把它從羅馬運到拉芬納，後來人們以為那是他本人。
+  H: |-
+    - **The king's letter-writer**: The Roman noble Cassiodorus drafted official papers, and his surviving letters are the main source for the kingdom.
+    - **Two peoples, two tasks**: The king tells the Romans that the Goths swell their numbers in peace and defend the state in war. A Gothic judge with a Roman adviser heard disputes between the two.
+    - **Sharing out land**: One letter praises the official Liberius for making Goths and Romans good neighbours when he divided the estates. That is the government's view, and we do not have the words of those who lost land.
+    - **Faith cannot be forced**: When Jews asked to repair a synagogue the king let them roof it but not enlarge it. “We cannot order a religion,” he wrote, for no one can be made to believe against his will.
+    - **What borders meant**: Marco Cristini shows that the Alpine frontier in the letters was more than a defence. It marked off “Romanized” Goths from the “savage” tribes beyond.
+    - **An imperial image**: Carlo Ferrari follows an equestrian statue of a Roman emperor that Theoderic most likely moved from Rome to Ravenna. People later believed that it showed the king himself.
+  r: 狄奧多里克晚年處死哲學家波愛修斯，與元老院關係惡化，526 年去世。女兒阿瑪拉遜莎攝政後遇害，查士丁尼以此為由在 535 年出兵。戰爭持續近二十年，羅馬城數度易手，義大利殘破不堪，不久又有倫巴底人南下。
+  R: In his last years Theoderic had the philosopher Boethius executed and fell out with the Senate. He died in 526. His daughter Amalasuintha governed after him and was murdered, which gave Justinian his pretext for invading in 535. The war lasted nearly twenty years, Rome changed hands several times and Italy was ruined. The Lombards soon followed.
+  v: 戰爭的經過幾乎完全依賴普羅科匹烏斯。Dariusz Brodka 認為，指控皇后狄奧多拉與使者彼得參與謀害阿瑪拉遜莎，並沒有穩固的根據；Brian Croke 主張普羅科匹烏斯的「戰爭年」是仿照修昔底德從春天算起，通行的戰事年代因此需要修正。卡西奧多魯斯的書信經過本人選編，呈現的是王國希望留下的形象。
+  V: For the war we depend almost wholly on Procopius. Dariusz Brodka finds no firm basis for the charge that the empress Theodora and the envoy Peter shared in Amalasuintha's murder. Brian Croke argues that Procopius began each war year in spring, after the model of Thucydides, so the usual dates need revising. Cassiodorus selected his own letters for publication, and they show the kingdom as it wished to be seen.
+
+- id: italian-city-states
+  src: [machiavelli-prince, gasparri-gelichi-2026, raccagni-2010, harris-commenda-2009, hyde-1991, sexton-2026, rubinstein-1997, stevens-crawshaw-2023, franceschi-2004]
+  b: 十一世紀前後，義大利北部與中部的主教與領主權力減弱，城市居民選出執政者，組成自治公社。皇帝遠在阿爾卑斯山以北，教宗又常與皇帝對立，城市因此有空間自行制定法律、徵稅與作戰。
+  B: Around the eleventh century the power of bishops and lords weakened in northern and central Italy, and townspeople chose their own officials and formed communes. The emperor lived beyond the Alps and was often at odds with the pope. That left cities room to make laws, raise taxes and wage war.
+  h: |-
+    - **早期的威尼斯**：Stefano Gasparri 與 Sauro Gelichi 指出，威尼斯貿易在九世紀前半首次起飛，商人販運奴隸、絲綢與香料，也從亞歷山卓取走聖馬可的遺骨。
+    - **倫巴底同盟**：1167 年起，北方城市結盟對抗皇帝腓特烈一世。Gianluca Raccagni 強調，它不只是軍事同盟，也用來共同處理區域問題。
+    - **合夥出海**：一方出資、一方出海的「康曼達」契約分散了風險。Ron Harris 認為這種制度源自阿拉伯，再傳到西歐與中國。
+    - **大學與公共空間**：J. K. Hyde 從城市社會的背景討論早期大學的興起。Kim Sexton 則研究廣場旁的敞廊，認為它們讓城市的新規範得到眾人見證與認可。
+    - **不露痕跡的統治**：Nicolai Rubinstein 說明，麥第奇家族雖是佛羅倫斯的實際統治者，卻在共和國的憲政架構內運作，沒有正式的特權。
+    - **清潔的城市**：Jane Stevens Crawshaw 利用熱那亞與威尼斯的檔案，描寫 1400 至 1600 年間整治港口、街道與水道的計畫。
+  H: |-
+    - **Early Venice**: Stefano Gasparri and Sauro Gelichi place the first take-off of Venetian trade in the early ninth century. Merchants carried slaves, silk and spices and took the relics of St Mark from Alexandria.
+    - **The Lombard League**: From 1167 northern cities joined against the emperor Frederick I. Gianluca Raccagni stresses that the League was more than a military alliance and also dealt with shared regional problems.
+    - **Partners at sea**: In a commenda one partner supplied money and the other sailed, which spread the risk. Ron Harris holds that it began in Arabia and spread to western Europe and China.
+    - **Universities and public space**: J. K. Hyde looks at the rise of the early universities against the background of urban society. Kim Sexton studies the open loggias on city squares and argues that they let people witness and approve changing customs.
+    - **Discreet rule**: Nicolai Rubinstein shows that the Medici, though in fact rulers of Florence, worked within its republican constitution and had no formal privileges.
+    - **Clean cities**: Jane Stevens Crawshaw uses the archives of Genoa and Venice to describe schemes for ports, streets and waterways between 1400 and 1600.
+  r: 十四、十五世紀，多數公社落入單一家族之手，大城吞併小城，形成米蘭、威尼斯、佛羅倫斯、教宗國與那不勒斯五強。1494 年法國入侵後，義大利成為列強的戰場；1530 年佛羅倫斯共和國覆亡，通常視為這個時代的結束。
+  R: In the fourteenth and fifteenth centuries most communes fell to single families, and large cities swallowed small ones. Milan, Venice, Florence, the Papal States and Naples became the five main powers. After the French invasion of 1494 Italy was a battlefield for foreign states, and the fall of the Florentine Republic in 1530 is often taken as the end of the age.
+  v: 馬基維利把義大利的失敗歸咎於依賴傭兵，稱他們平時無用、危險而不忠；這是流亡政治人物的判斷，不是中立的紀錄。Raccagni 指出，十九世紀的統一運動把倫巴底同盟美化為民族獨立的先聲。公社的「自由」也有限，窮人、女性與鄉村居民大多不能參政。Franco Franceschi 則說明，經濟與文化繁榮之間的關係仍不清楚。
+  V: Machiavelli blamed Italy's defeat on mercenaries, calling them useless, dangerous and disloyal. That is the judgement of a politician out of office, not a neutral record. Raccagni notes that nineteenth-century patriots glorified the Lombard League as a forerunner of national independence. Communal “liberty” had limits, since the poor, women and country people mostly had no say. Franco Franceschi shows that the link between economic and cultural flowering remains unclear.
+
+- id: kingdom-of-italy
+  src: [mussolini-fascism, lecce-2017, luebbert-1991, kallis-2015, corner-2017, trento-2012, morgan-2007, forlenza-2018]
+  b: 薩丁尼亞－皮埃蒙特王國在首相加富爾主導下，藉外交與戰爭合併義大利各邦，加里波底率志願軍攻下南部。1861 年議會宣布成立義大利王國，威尼托與羅馬分別在 1866 與 1870 年併入。
+  B: Under its minister Cavour the kingdom of Sardinia-Piedmont absorbed the other Italian states through diplomacy and war, while Garibaldi's volunteers took the south. Parliament proclaimed the Kingdom of Italy in 1861. Venetia joined in 1866 and Rome in 1870.
+  h: |-
+    - **南方的反抗**：新政府把皮埃蒙特的制度搬到南方，引發被稱為「匪亂」的武裝抗爭。Giampaolo Lecce 等人比較各市鎮，發現與皮埃蒙特文化距離越遠，反抗越激烈。
+    - **法西斯為何得勢**：Gregory Luebbert 比較西歐各國，認為走向民主、社會民主或法西斯，取決於各國社會階級之間的結盟。
+    - **國家至上**：墨索里尼在論法西斯主義的文章中說，國家是絕對的，個人與團體只是相對的，只能在與國家的關係中理解。
+    - **影響右派**：Aristotle Kallis 指出，義大利的「成功」使其他國家的保守派願意學習與選擇性地採用法西斯的作法。
+    - **殖民與家庭**：義大利在 1935 至 1941 年占領衣索比亞。Giovanna Trento 研究殖民者與當地女性的同居關係及其後代，說明這段歷史仍影響今日的家庭。
+    - **後方的崩潰**：Philip Morgan 認為，盟軍轟炸與糧食短缺使許多人不再信任政權，雖不足以說是墨索里尼下台的直接原因。
+  H: |-
+    - **Resistance in the south**: The new state imposed Piedmontese institutions on the south, and armed risings labelled brigandage followed. Giampaolo Lecce and colleagues compare towns and find resistance fiercer where cultural distance from Piedmont was greater.
+    - **Why Fascism won**: Gregory Luebbert compares western Europe and argues that alliances between classes decided whether a country turned to liberal democracy, social democracy or fascism.
+    - **The state above all**: In his essay on Fascism Mussolini calls the state an absolute. Individuals and groups are relative and can be conceived only in relation to it.
+    - **A model for the right**: Aristotle Kallis shows how the apparent success of Italian Fascism made conservatives elsewhere willing to learn from it and adopt parts of it.
+    - **Colony and family**: Italy occupied Ethiopia from 1935–1936 to 1941. Giovanna Trento studies colonial concubinage and the children born of it, whose families still live with that history.
+    - **The home front collapses**: Philip Morgan argues that Allied bombing and food shortages cost the regime the trust of many Italians, though it would go too far to call bombing the cause of Mussolini's fall.
+  r: 1943 年國王罷免墨索里尼並與盟軍停戰，德軍占領北部，義大利陷入占領與內戰。Rosario Forlenza 指出，國王在停戰後逃離羅馬，動搖了各地對王室的忠誠。1946 年 6 月的公民投票以約 54% 對 46% 選擇共和國，女性首次參加全國性投票。
+  R: In 1943 the king dismissed Mussolini and signed an armistice with the Allies. German troops occupied the north, and Italy fell into occupation and civil war. Rosario Forlenza shows that the king's flight from Rome after the armistice undermined loyalty to the crown. In June 1946 a referendum chose a republic by about 54 to 46 percent, with women voting nationally for the first time.
+  v: 民眾究竟支持還是屈從法西斯政權，長期爭論。Paul Corner 主張放棄「同意或強制」的二分，因為恐懼、利益、習慣與熱情往往並存。統一運動過去被寫成全民的解放，南方的經驗則讓許多史家改稱它為由上而下的合併；「匪亂」一詞本身也帶有政府的立場。
+  V: Whether people supported or merely endured Fascism has long been debated. Paul Corner urges historians to drop the simple choice between consent and coercion, since popular attitudes were ambiguous. Unification was once told as the liberation of a whole people. Southern experience has led many to describe it as a union from above, and the word “brigandage” itself carries the government's view.
+
+- id: italian-republic
+  src: [italian-constitution, forlenza-2018, cossu-2011, cullen-2019, bosi-2022, bartali-2007, scalia-2023]
+  b: 1946 年 6 月 2 日，義大利人以公民投票廢除君主制，同時選出制憲會議。Rosario Forlenza 說明，對許多人而言，「共和國」原本意味著混亂與革命；戰爭、國王出逃與社會的變動改變了這個印象。
+  B: On 2 June 1946 Italians voted to abolish the monarchy and elected an assembly to write a constitution. Rosario Forlenza explains that to many people “republic” had meant chaos and revolution. The war, the king's flight and social upheaval changed that.
+  h: |-
+    - **憲法的開場**：1948 年生效的憲法規定，義大利是以勞動為基礎的民主共和國，主權屬於人民，並拒絕以戰爭侵犯其他民族的自由。
+    - **反法西斯的底線**：憲法附則禁止以任何形式重建已解散的法西斯黨。
+    - **抵抗運動的記憶**：Andrea Cossu 研究義大利共產黨在 1943 至 1948 年間如何紀念抵抗運動，指出這段記憶受到黨內的政治文化與紀念儀式的形式所限制。
+    - **經濟奇蹟**：1950 與 1960 年代，數百萬人從鄉村移居城市。Niamh Cullen 閱讀近一百五十份未出版的日記與回憶錄，發現戀愛、婚姻與家庭的觀念也隨之改變。
+    - **鉛色年代**：Lorenzo Bosi 說明，赤軍旅 1970 年成立，是規模最大、存在最久的左翼武裝團體，宣稱犯下 145 起殺人。極右派也製造了多起爆炸案。
+    - **淨手調查**：1992 年爆發的貪腐案使舊政黨瓦解。Vincenzo Scalia 認為，它推動了政治與經濟的改組，後來卻沒有制定真正有力的反貪法律。
+  H: |-
+    - **How the constitution opens**: In force from 1948, it calls Italy a democratic republic founded on labour, in which sovereignty belongs to the people. It rejects war as a means of attacking the freedom of other peoples.
+    - **An anti-Fascist line**: A final provision forbids the dissolved Fascist party to be reorganised in any form.
+    - **Remembering the Resistance**: Andrea Cossu studies how the Italian Communist Party commemorated the Resistance from 1943 to 1948. Party culture and the forms of ceremony limited what could be remembered.
+    - **The economic miracle**: Millions moved from the country to the cities in the 1950s and 1960s. Niamh Cullen reads almost 150 unpublished diaries and memoirs and finds that ideas of love, marriage and family changed too.
+    - **The years of lead**: Lorenzo Bosi describes the Red Brigades, formed in 1970, as the largest and longest-lived of the armed left-wing groups. They claimed 145 killings. The far right also carried out bombings.
+    - **Clean Hands**: A corruption scandal broke in 1992 and destroyed the old parties. Vincenzo Scalia argues that it reshaped politics and the economy, yet no meaningful anti-corruption law followed.
+  r: 義大利是北約與歐洲共同體的創始成員，從農業國變成重要的工業國。基督教民主黨在 1948 至 1992 年間幾乎始終主導政府，內閣卻平均不到一年便更換。1990 年代以後，新政黨、移民、公共債務與南北差距成為主要議題。
+  R: Italy was a founder of NATO and of the European Communities and turned from a farming country into a major industrial one. The Christian Democrats led almost every government from 1948 to 1992, though cabinets lasted less than a year on average. Since the 1990s new parties, immigration, public debt and the gap between north and south have dominated politics.
+  v: 近代恐怖活動的責任仍有爭議。Roberto Bartali 把赤軍旅早期的歷史放在冷戰與祕密行動的背景下解讀，強調外國情報活動的作用；這種看法並非定論，許多研究更重視國內的社會衝突。1990 年代以後的歷史距今較近，檔案與評價都還在變動。
+  V: Responsibility for the terrorism of these years is still disputed. Roberto Bartali reads the early Red Brigades against the background of the Cold War and stresses covert foreign operations. That view is not settled, and many studies give more weight to social conflict inside Italy. The decades since the 1990s are recent, and both archives and judgements are still changing.
+
+- id: early-dynastic-egypt
+  src: [breasted-records-1, gorsdorf-1997, imhausen-2016, wengrow-2001, lloyd-kingship-2014, mayoral-2024]
+  b: 西元前四千年紀後期，尼羅河沿岸出現貧富分明的墓葬與幾個地方強權。上埃及的統治者逐步取得整條河谷與三角洲，後世把統一歸功於美尼斯，考古學者常把他與那爾邁或阿哈相比對。
+  B: Late in the fourth millennium BCE graves along the Nile show growing gaps in wealth, and several local powers appear. Rulers of Upper Egypt gradually won the whole valley and the Delta. Later tradition credited the union to Menes, whom archaeologists often compare with Narmer or Aha.
+  h: |-
+    - **以事件紀年**：巴勒莫石碑是後來刻成的王室年表，每一年以祭典、造像、戰事或清點財產來稱呼，格子下方記錄尼羅河水位的高度。
+    - **王陵的年代**：Jochen Görsdorf 等人測定阿拜多斯王陵的木材與蓆子，結果與墓葬的先後順序相符，但比當時通行的歷史年表早 100 至 150 年。
+    - **數字的用途**：Annette Imhausen 指出，早期的數字多見於墓葬與神廟，既用來管理物資，也有儀式意義，那爾邁權標頭便是例子。
+    - **那爾邁石板**：David Wengrow 認為，石板的形制與圖像承襲了尼羅河谷新石器時代牧牛社會的身體裝飾與儀式，不只是後來王權圖像的開端。
+    - **神聖的國王**：Alan Lloyd 把王權視為埃及史前文化最重要的制度創造，並討論「國王是神」的觀念與實際生活之間的距離。
+    - **河谷與沙漠**：Laura Mayoral 與 Ola Olsson 主張，當河谷與周圍土地的生產力差距越大，人民越難離開，國家就越穩定、越能徵稅。
+  H: |-
+    - **Years named by events**: The Palermo Stone, a royal chronicle carved later, names each year by a festival, a statue, a war or a count of property. Below each entry stands the height of the Nile.
+    - **Dating royal tombs**: Jochen Görsdorf and colleagues dated wood and matting from the royal cemetery at Abydos. The results fit the order of the tombs but came out 100 to 150 years earlier than the historical chronology then in use.
+    - **What numbers were for**: Annette Imhausen notes that early numbers come mostly from tombs and temples. They managed goods but also had ritual meaning, as on the Narmer macehead.
+    - **The Narmer Palette**: David Wengrow argues that its form and images drew on the body ornament and ritual of Neolithic cattle-keepers in the Nile Valley. It was not only the first of the later royal images.
+    - **A divine king**: Alan Lloyd calls kingship the most important institution created by prehistoric Egypt. He weighs the idea of a divine king against its effect on real people.
+    - **Valley and desert**: Laura Mayoral and Ola Olsson propose that the state was most stable, and could tax most, when the valley was far more productive than the land around it and people could not easily leave.
+  r: 第一、二王朝建立了以孟斐斯一帶為中心的行政、書記與王室祭儀，王陵越來越大。第三王朝的左塞爾以石材建造階梯金字塔，開啟了古王國。
+  R: The first two dynasties built up an administration centred on the area of Memphis, with scribes and a royal cult, and the royal tombs grew larger. Djoser of the Third Dynasty then built a step pyramid in stone and opened the Old Kingdom.
+  v: 統一究竟是一次征服還是漫長的融合，仍無定論；石板上國王擊打敵人的場面可能是儀式性的表現，而非某場戰役的紀錄。巴勒莫石碑刻於數百年後且已殘破，早期國王的名字與順序有不少空缺。放射性碳定年近年持續修正，這裡的年代只能當作概數。
+  V: Whether the union was one conquest or a slow merging is unsettled, and the king striking an enemy on the palette may be ritual display and not a record of a battle. The Palermo Stone was carved centuries later and is broken, so names and order of early kings have gaps. Radiocarbon work keeps refining the dates, which are only approximate here.
+
+- id: middle-kingdom-egypt
+  src: [breasted-records-1, sabbahy-2020, grajetzki-2023, kraemer-liszka-2016, flammini-2008, troche-2021]
+  b: 古王國瓦解後，埃及分裂了一百多年。約西元前 2055 年，底比斯的孟圖霍特普二世擊敗北方的赫拉克雷奧波利斯，重新統一全國。第十二王朝隨後把都城遷到北方，靠近法尤姆的地方。
+  B: After the Old Kingdom broke down Egypt was divided for more than a century. Around 2055 BCE Mentuhotep II of Thebes defeated the northern rulers at Herakleopolis and reunited the country. The Twelfth Dynasty then moved the capital north, near the Fayum.
+  h: |-
+    - **古典時代**：Wolfram Grajetzki 指出，後來的埃及人把中王國當成典範，文學與藝術成為模仿對象，它的語言一直用到羅馬時代最後的聖書體銘文。
+    - **重建王權**：Lisa Sabbahy 探討國王如何強調自己與太陽神拉及女神哈托爾的親子關係，以及這套觀念在中王國初期怎樣重新成形。
+    - **地方首長的自誇**：羚羊州首長阿梅尼的墓誌銘說，他治理時境內沒有人挨餓，荒年也耕遍全州田地來養活百姓。
+    - **南方的界碑**：辛努塞爾特三世在塞姆納立碑，不准努比亞人從水路或陸路越界，前來貿易的人除外。
+    - **邊境的報告**：Bryan Kraemer 與 Kate Liszka 重新整理「塞姆納公文」，發現它們主要用來協調監視工作，而且寫於當地要塞，並非底比斯。
+    - **成神的凡人**：Julia Troche 研究赫卡伊布等人死後受到崇拜，指出這種情形出現在地方，通常發生在他們去世好幾代之後。
+  H: |-
+    - **A classical age**: Wolfram Grajetzki notes that later Egyptians took the Middle Kingdom as a model for literature and art. Its language was still used in the last hieroglyphic inscriptions of Roman times.
+    - **Rebuilding kingship**: Lisa Sabbahy explores how kings stressed their descent from the sun god Ra and the goddess Hathor, and how this idea was re-formed early in the Middle Kingdom.
+    - **A governor's boast**: The tomb of Ameni, governor of the Oryx nome, claims that none went hungry in his time and that in years of famine he had every field ploughed to keep his people alive.
+    - **A southern boundary**: Senusret III set up a stela at Semna. No Nubian might pass it by water or by land unless coming to trade.
+    - **Reports from the frontier**: Bryan Kraemer and Kate Liszka re-edit the Semna Dispatches. They served mainly to coordinate surveillance and were written at the fort itself, not in Thebes.
+    - **People who became gods**: Julia Troche studies Heqaib and others who were worshipped after death. It happened in the provinces, usually many generations later.
+  r: 第十二王朝在法尤姆開墾土地，與黎凡特貿易，並以一連串要塞控制下努比亞。Roxana Flammini 以「核心與邊陲」的架構分析這種關係。第十三王朝的國王更替頻繁，三角洲的西亞移民漸多，王權轉弱，進入第二中間期。
+  R: The Twelfth Dynasty opened up land in the Fayum, traded with the Levant and held Lower Nubia with a chain of forts. Roxana Flammini analyses that relationship as one of core and periphery. Kings of the Thirteenth Dynasty changed often, more people from western Asia settled in the Delta, and the weakened state slid into the Second Intermediate Period.
+  v: 墓誌銘的目的是讓死者顯得正直，不能直接當成施政紀錄。界碑所用的譯本出版於 1906 年，稱努比亞人的用詞帶有當時的偏見，這裡已改用中性的說法。「中間期黑暗、王國光明」的分法，也沿用了埃及王室自己的宣傳。
+  V: Tomb inscriptions were meant to show the dead as righteous and are not plain records of government. The translation of the boundary stela used here dates from 1906, and its word for Nubians carries the prejudice of that time, so neutral terms are used instead. The contrast between dark intermediate periods and bright kingdoms also repeats the propaganda of Egyptian kings.
+
+- id: second-intermediate-egypt
+  src: [breasted-records-2, candelora-2024, bietak-2022, bruins-2025]
+  b: 中王國後期，來自黎凡特的居民陸續定居尼羅河三角洲東部，王權則日漸衰弱。到西元前十七世紀，埃及同時存在幾個政權，北方由被稱為「西克索」（意為外國的統治者）的國王控制。
+  B: In the later Middle Kingdom people from the Levant settled in the eastern Delta while royal power weakened. By the seventeenth century BCE several governments existed side by side in Egypt. Kings known as the Hyksos, “rulers of foreign lands”, held the north.
+  h: |-
+    - **分裂的國土**：西克索人的第十五王朝以三角洲的阿瓦里斯為都，底比斯的第十七王朝統治南方，更南的努比亞則由庫施王國掌握。
+    - **阿瓦里斯**：這座都城位於今日的泰勒達巴。Manfred Bietak 綜述了它的歷史與考古，出土的房屋與墓葬顯示濃厚的黎凡特色彩。
+    - **移民的貢獻**：Danielle Candelora 反對只用衰落與危機來描述這個時代，認為它有前所未見的創新與地方特色，移民在其中影響很大。
+    - **新的技術**：馬匹、戰車與複合弓在這個時代前後傳入埃及，後來成為新王國軍隊的重要裝備。
+    - **士兵的自傳**：艾巴納之子雅赫摩斯在墓中記述，自己參加圍攻並攻下阿瓦里斯，俘虜一男三女，國王把他們賞給他當奴隸。
+    - **追擊到迦南**：同一篇自傳說，埃及軍隊接著圍攻沙魯亨，長達六年才攻下。
+  H: |-
+    - **A divided land**: The Hyksos Fifteenth Dynasty ruled from Avaris in the Delta. The Seventeenth Dynasty at Thebes held the south, and beyond it the kingdom of Kush controlled Nubia.
+    - **Avaris**: The capital lay at modern Tell el-Dab'a. Manfred Bietak surveys its history and archaeology, where houses and graves have a strongly Levantine character.
+    - **What migrants brought**: Danielle Candelora rejects a story of mere crisis and decline. She sees unprecedented innovation and regional variety, owed not least to immigrants.
+    - **New techniques**: The horse, the chariot and the composite bow reached Egypt around this time and later became important to the armies of the New Kingdom.
+    - **A soldier's life story**: Ahmose, son of Ebana, records in his tomb that he fought at the siege and capture of Avaris. He took one man and three women captive, and the king gave them to him as slaves.
+    - **Pursuit into Canaan**: The same text says that the army then besieged Sharuhen for six years before taking it.
+  r: 約西元前 1550 年，底比斯的雅赫摩斯一世統一埃及，開創新王國。與西克索人和庫施作戰的經驗，促使後來的國王向黎凡特與努比亞兩個方向擴張，以求控制邊境之外的土地。
+  R: Around 1550 BCE Ahmose I of Thebes reunited Egypt and began the New Kingdom. The wars against the Hyksos and Kush encouraged later kings to expand into both the Levant and Nubia and to control the land beyond their borders.
+  v: 「西克索入侵」的故事來自底比斯的勝利宣傳與一千多年後的馬涅托，考古則較支持長期移居後掌權的過程。年代也還有爭議：Hendrik Bruins 與 Johannes van der Plicht 對第十七與第十八王朝初期的文物做放射性碳定年，認為錫拉火山爆發早於雅赫摩斯在位。
+  V: The tale of a Hyksos invasion comes from Theban victory propaganda and from Manetho, more than a thousand years later. Archaeology fits better with long settlement followed by a rise to power. Dates are also debated. Hendrik Bruins and Johannes van der Plicht radiocarbon-dated objects of the Seventeenth and early Eighteenth Dynasties and conclude that the Thera eruption came before the reign of Ahmose.
+
+- id: third-intermediate-egypt
+  src: [piye-stela, dodson-2022, taylor-2000, wilson-shoshenq-2020, ayad-2012, morkot-2007]
+  b: 新王國末期，國庫空虛，利比亞裔群體在三角洲定居並掌握軍事力量，底比斯的阿蒙大祭司則控制南方。西元前 1077 年前後拉美西斯十一世去世，埃及實際上分成南北兩個權力中心。
+  B: At the end of the New Kingdom the treasury was empty. Groups of Libyan origin had settled in the Delta and gained military power, while the high priests of Amun at Thebes controlled the south. When Ramesses XI died around 1077 BCE Egypt in effect had two centres of power.
+  h: |-
+    - **多位國王並立**：Aidan Dodson 說明，這時有時由一位國王得到全國承認、南方仍由祭司兼將軍統治，有時則有好幾位正式的國王各據一方。
+    - **利比亞裔的王朝**：西元前十世紀起，利比亞裔人士登上王位。舍順克一世出兵巴勒斯坦，埃及與《聖經》的記載都提到，Kevin Wilson 以專書檢討這些史料。
+    - **庫施王北上**：皮耶的石碑說，西方首領特夫納赫特結合三角洲各地君長圍攻赫拉克雷奧波利斯，皮耶因此派兵沿河北上。
+    - **潔淨的規矩**：同一石碑記載，投降的君長來見皮耶時，多數因為未受割禮又吃魚而不得入宮，只有納姆洛特王可以進去。
+    - **恢復秩序的說法**：Mariam Ayad 指出，努比亞的征服者把自己描寫成重建秩序的人，與之前鬆散的分治形成對比。
+    - **底比斯的延續**：Robert Morkot 從人物與官職的材料看到，儘管政權更迭，底比斯地區的行政仍有明顯的連續性。
+  H: |-
+    - **Several kings at once**: Aidan Dodson explains that at times one king was recognised everywhere while priest-generals ran the south. At other times several full kings ruled different regions.
+    - **Libyan dynasties**: From the tenth century men of Libyan descent took the throne. Shoshenq I campaigned in Palestine, which both Egyptian and biblical texts mention. Kevin Wilson devotes a book to that evidence.
+    - **A king of Kush goes north**: The stela of Piye says that Tefnakht, chief of the west, joined the rulers of the Delta and besieged Herakleopolis. Piye sent his army down the river.
+    - **Rules of purity**: The stela adds that most of the defeated rulers could not enter the palace, since they were uncircumcised and ate fish. Only King Namlot was allowed in.
+    - **Restorers of order**: Mariam Ayad notes that the Nubian conquerors presented themselves as rulers who restored order to a divided land.
+    - **Continuity at Thebes**: Robert Morkot finds in the records of people and offices that administration around Thebes continued remarkably steadily through the upheavals.
+  r: 庫施王朝（第二十五王朝）統治從努比亞到三角洲的廣大地區，並恢復古老的藝術風格。西元前七世紀，亞述軍隊多次入侵，攻下孟斐斯並劫掠底比斯。賽斯的普薩美提克一世趁勢統一埃及，開始後期王朝。
+  R: The Kushite Twenty-fifth Dynasty ruled from Nubia to the Delta and revived old styles of art. In the seventh century Assyrian armies invaded several times, took Memphis and sacked Thebes. Psamtik I of Sais used the moment to reunite Egypt and open the Late Period.
+  v: 「中間期」的名稱暗示這是正常時代之間的空檔。John Taylor 反對這種理解，認為這四百年大致安定，改變了人口、社會與喪葬習俗，自成一個階段。各王朝的重疊與年代仍有爭議。皮耶石碑是勝利者的紀念文字，對敵方的描寫自然帶有貶意。
+  V: The name suggests a gap between normal times. John Taylor rejects this and sees four mostly stable centuries that changed population, society and burial customs and form a phase of their own. How the dynasties overlapped and their exact dates are still disputed. Piye's stela is a victor's monument, and its picture of his enemies is naturally unflattering.
+
+- id: late-period-egypt
+  src: [herodotus-histories, moller-saite-2000, moller-2000, wilson-saite-2012, bassir-2016, colburn-2019, colburn-memory-2019]
+  b: 亞述撤退後，賽斯的普薩美提克一世在西元前七世紀中葉統一埃及，建立第二十六王朝。Penelope Wilson 說明，這個時期因國王以三角洲西部的故鄉賽斯為根據地而得名。
+  B: As the Assyrians withdrew, Psamtik I of Sais reunited Egypt in the mid seventh century BCE and founded the Twenty-sixth Dynasty. Penelope Wilson explains that the Saite period takes its name from the kings' home town in the western Delta.
+  h: |-
+    - **青銅人**：希羅多德說，有神諭預告將有青銅人從海上來為普薩美提克復仇；後來穿著青銅盔甲的愛奧尼亞人與卡里亞人登陸，成為他的傭兵。
+    - **平民出身的國王**：希羅多德記載，阿瑪西斯推翻阿普里斯後，因出身平凡而受輕視，便以機智贏得埃及人的尊重。
+    - **通商口岸**：Astrid Möller 認為，應先了解賽斯時代的埃及社會，才能看出瑙克拉提斯是法老控制下的口岸，而不是一般的希臘殖民地。
+    - **邊境的兵變**：Hussein Bassir 研究官員內肖爾的雕像銘文，其中提到他在象島處理傭兵反叛國王阿普里斯的事件。
+    - **波斯統治的痕跡**：西元前 526 年前後波斯征服埃及。Henry Colburn 收集神廟、墓葬、灌溉工程與雕像，反駁波斯統治短暫薄弱或一味殘暴的看法。
+    - **動物崇拜**：希羅多德寫道，家中的貓死去時，全家人會剃掉眉毛，並把貓送到布巴斯提斯製成木乃伊安葬。
+  H: |-
+    - **Men of bronze**: Herodotus says that an oracle promised Psamtik revenge through bronze men from the sea. Ionians and Carians in bronze armour then landed, and he hired them.
+    - **A king from the people**: According to Herodotus, Amasis overthrew Apries and was at first despised for his humble birth. He won respect by cleverness.
+    - **A port of trade**: Astrid Möller argues that one must first understand Saite society. Naukratis then appears as a port under the pharaoh's control, not an ordinary Greek colony.
+    - **Mutiny on the border**: Hussein Bassir studies the statue inscription of the official Neshor, which tells of his part at Elephantine when mercenaries revolted against King Apries.
+    - **Traces of Persian rule**: Persia conquered Egypt around 526 BCE. Henry Colburn gathers temples, tombs, irrigation works and statues and disputes the view that its rule was either weak or simply harsh.
+    - **Sacred animals**: Herodotus writes that when a cat died a household shaved its eyebrows and took the animal to Bubastis to be embalmed and buried.
+  r: 埃及在西元前 404 年前後擺脫波斯，又有三個本土王朝相繼統治，直到西元前 343 年前後再被征服。亞歷山大在西元前 332 年進入埃及，此後由托勒密王朝統治。這時期興盛的神廟建築與動物崇拜，在希臘人統治下繼續發展。
+  R: Egypt broke free of Persia around 404 BCE, and three more native dynasties ruled until a second conquest around 343. Alexander entered Egypt in 332, and the Ptolemies followed. The temple building and animal cults that flourished in this period went on growing under Greek rule.
+  v: 希羅多德在波斯統治時期到訪，敘述生動，但多依賴祭司與居民轉述，早期部分尤其不可靠。Colburn 指出，托勒密王朝的宣傳把波斯時代塑造成負面記憶，影響了後來所有的記載。「後期」一詞也帶有衰落的意味，其實藝術家有意取法古代，展現高度的歷史意識。
+  V: Herodotus visited under Persian rule. The account is vivid but relies on what priests and locals told him, and the earlier parts are especially unreliable. Colburn argues that Ptolemaic propaganda turned the Persian period into a bad memory that coloured all later accounts. “Late” also hints at decline, yet artists chose to imitate ancient models and showed a keen sense of history.
+
+- id: roman-egypt
+  src: [strabo-egypt, bagnall-frier-1994, scheidel-egypt-2002, mascellari-2020, kruse-2020, goehring-2017, alonso-2020]
+  b: 西元前 30 年克麗奧佩脫拉七世去世，屋大維把埃及併入羅馬。這裡土地肥沃、稅收豐厚，由皇帝任命的騎士階級長官治理，元老未經許可不得進入。
+  B: Cleopatra VII died in 30 BCE and Octavian annexed Egypt to Rome. The land was fertile and its taxes rich. A prefect of equestrian rank appointed by the emperor governed it, and senators could not enter without permission.
+  h: |-
+    - **斯特拉波的描述**：這位地理學家說，總督的地位有如國王，境內駐有三個軍團，另有專門官員清查無主而應歸皇帝的財產。
+    - **普查與家庭**：Roger Bagnall 與 Bruce Frier 分析約三百份保存在紙草上的普查申報，重建當時的死亡、婚姻、生育與遷移情形。
+    - **瘟疫之後**：Walter Scheidel 提出模型，認為二世紀後期的瘟疫使人口大減，地租收益下降，工人的實質工資則上升。作者強調這是以推論為主的模型。
+    - **村裡的警察**：Roberto Mascellari 從請願書看到，村莊官員負責案件的初步調查，並影響受害者後來採取的法律程序。
+    - **國有土地的農民**：Thomas Kruse 說明，耕種公有地的農民多以世襲方式承租，把土地看成自己的產業，也參與村莊的管理。
+    - **修道的起源**：埃及沙漠是基督教隱修生活的發源地之一。James Goehring 研究帕科米烏斯的修院如何從上埃及擴展到亞歷山卓一帶。
+  H: |-
+    - **Strabo's description**: The geographer says that the governor had the rank of a king and that three legions were stationed there. A special official looked for ownerless property that should fall to the emperor.
+    - **Census and household**: Roger Bagnall and Bruce Frier analyse some three hundred census returns on papyrus to reconstruct patterns of death, marriage, birth and migration.
+    - **After the plague**: Walter Scheidel's model holds that epidemic deaths in the late second century lowered returns on land and raised real wages. The author stresses that the model is largely deductive.
+    - **Police in the village**: Roberto Mascellari shows from petitions that village officials made the first enquiries into crimes and influenced which legal steps the victims took.
+    - **Farmers of state land**: Thomas Kruse explains that those who worked public land usually held it by hereditary lease. They saw the plots as their own and helped to run the village.
+    - **Beginnings of monasticism**: The Egyptian desert was one of the birthplaces of Christian monastic life. James Goehring follows the monasteries of Pachomius from Upper Egypt to the area of Alexandria.
+  r: 埃及的穀物先供應羅馬，330 年後改送君士坦丁堡。451 年迦克墩公會議後，多數埃及基督徒拒絕官方教義，形成科普特教會。波斯在 619 至 629 年間占領埃及，不久後阿拉伯軍隊於 640 年代初取得這塊土地。
+  R: Egyptian grain fed Rome and, after 330, Constantinople. After the Council of Chalcedon in 451 most Egyptian Christians rejected the official doctrine, and the Coptic Church took shape. Persia occupied Egypt from about 619 to 629, and Arab armies won the land in the early 640s.
+  v: 乾燥的氣候保存了大量紙草，使埃及成為羅馬帝國日常生活資料最豐富的地方，但它是否能代表其他行省仍有爭議。紙草多出自法尤姆與中埃及的村鎮，亞歷山卓與三角洲則很少。José Luis Alonso 也指出，212 年以後居民仍沿用自己的法律習慣，羅馬化的程度不宜高估。
+  V: The dry climate preserved so many papyri that Egypt gives the fullest picture of daily life in the empire, though how typical it was is debated. Most papyri come from towns and villages in the Fayum and Middle Egypt, and few from Alexandria or the Delta. José Luis Alonso also shows that people kept to their own legal customs after 212, so the degree of romanisation should not be overstated.
+
+- id: medieval-islamic-egypt
+  src: [conquest-of-egypt, mikhail-2014, baker-2018, schiffman-2020, zinger-2026, hofer-2015, omar-fancy-2025, vansteenbergen-2016a, elmerheb-2022]
+  b: 639 年底，阿穆爾率阿拉伯軍隊從巴勒斯坦進入埃及，圍攻巴比倫要塞，接著取得亞歷山卓。新的首府福斯塔特建在今日開羅南邊。當時的埃及在宗教上與君士坦丁堡對立，稅賦也沉重。
+  B: Late in 639 Amr ibn al-As led an Arab army from Palestine into Egypt, besieged the fortress of Babylon and then took Alexandria. The new capital, Fustat, rose south of modern Cairo. Egypt at the time was at odds with Constantinople over religion and heavily taxed.
+  h: |-
+    - **兩種征服故事**：穆斯林史家白拉祖里說，亞歷山卓的科普特人願意議和，其他人主張作戰。科普特教會的史書則寫道，與穆斯林立約、繳納土地稅的城市可以免遭掠奪。
+    - **緩慢的轉變**：Maged Mikhail 強調，阿拉伯語與伊斯蘭教逐步影響這個農業社會，科普特教會也在過程中重新塑造自己的身分。
+    - **法蒂瑪王朝與開羅**：Christine Baker 說明，信奉伊斯瑪儀派的法蒂瑪王朝在 969 年建立開羅，連結北非、地中海與印度洋的貿易。
+    - **猶太會堂的儲藏室**：Lawrence Schiffman 介紹福斯塔特會堂保存的大量文書。Oded Zinger 研究其中兩百四十多封女性書信，並找出兩封由女性親筆寫成的信。
+    - **蘇非主義的普及**：Nathan Hofer 探討阿尤布與馬木路克時期，國家出資的道堂、各地導師與教團怎樣使蘇非主義深入民間。
+    - **黑死病的文學**：Muhammed Omar 與 Nahyan Fancy 指出，伊本・瓦爾迪描寫瘟疫的名篇屬於一種文學體裁，不能當成疾病傳播路線的目擊紀錄。
+  H: |-
+    - **Two stories of conquest**: The Muslim historian al-Baladhuri says that the Copts of Alexandria favoured peace while others insisted on fighting. The history of the Coptic patriarchs says that cities which made a treaty and paid the land tax were spared.
+    - **A slow change**: Maged Mikhail stresses how Arabic and Islam gradually reshaped a farming society, while the Coptic Church built a new identity of its own.
+    - **The Fatimids and Cairo**: Christine Baker explains that the Fatimids, who were Isma'ili Shi'is, founded Cairo in 969 and linked North Africa and the Mediterranean with Indian Ocean trade.
+    - **A synagogue's storeroom**: Lawrence Schiffman describes the mass of documents kept in the synagogue of Fustat. Oded Zinger studies more than 240 women's letters among them and identifies two physically written by women.
+    - **Sufism for the many**: Nathan Hofer asks how state-funded hospices, local masters and brotherhoods made Sufism popular under the Ayyubids and Mamluks.
+    - **Literature of the plague**: Muhammed Omar and Nahyan Fancy show that Ibn al-Wardi's famous piece on the Black Death belongs to a literary genre and is no eyewitness account of the route it took.
+  r: 1250 年軍事奴隸出身的馬木路克掌權，十年後在艾因賈魯擊退蒙古軍，並在開羅重立阿拔斯哈里發。1517 年鄂圖曼蘇丹塞利姆一世擊敗末代蘇丹，埃及成為帝國的一省。
+  R: In 1250 the Mamluks, soldiers of slave origin, took power. Ten years later they beat a Mongol army at Ayn Jalut and set up an Abbasid caliph in Cairo. In 1517 the Ottoman sultan Selim I defeated the last Mamluk sultan, and Egypt became a province.
+  v: 征服的主要敘述寫於兩個世紀以後，立場各異。馬木路克史書也不是中立的紀錄：Mohamad El-Merheb 說明，蘇布基等學者藉軼事表達學者應約束統治者的主張。Jo Van Steenbergen 等人則主張以「國家形成」重新理解十五世紀，不再只看成衰敗。埃及何時以穆斯林為多數，學界也沒有定論。
+  V: The main accounts of the conquest were written some two centuries later and take different sides. Mamluk histories are not neutral either. Mohamad El-Merheb shows how scholars such as al-Subki used anecdotes to argue that scholars should restrain rulers. Jo Van Steenbergen and colleagues read the fifteenth century as state formation and not simply decay. When Muslims became the majority in Egypt is also unsettled.
+
+- id: ottoman-egypt
+  src: [hess-1973, hathaway-1996, mikhail-2011, mikhail-2008, baldwin-2017, smirnov-2023, parry-2022, marsot-1984, mestyan-2017]
+  b: 1516 至 1517 年，塞利姆一世先後在敘利亞與埃及擊敗馬木路克。Andrew Hess 指出，西方史學重視葡萄牙人進入印度洋，卻常忽略這場幾乎同時發生的征服；它使鄂圖曼成為伊斯蘭世界的領導者，也帶來擴張所需的財源。
+  B: In 1516 and 1517 Selim I defeated the Mamluks in Syria and then in Egypt. Andrew Hess points out that western historians watched the Portuguese enter the Indian Ocean but often missed this conquest of the same years. It made the Ottomans leaders of the Muslim world and gave them the resources to expand.
+  h: |-
+    - **誰掌權**：帝國派來總督，地方軍政集團仍有很大勢力。Jane Hathaway 認為，他們不是馬木路克制度的復活，而是以「家戶」為單位的恩庇網絡，與帝國其他地方相似。
+    - **農民與灌溉**：Alan Mikhail 利用村鎮法庭紀錄與帝國命令，說明埃及農民憑著對水利的熟悉，能影響遙遠的伊斯坦堡。
+    - **瘟疫是常態**：Mikhail 研究 1791 年的瘟疫，把它放在饑荒、洪水、乾旱、物價與動亂的循環中，認為當時人視之為生活中預期會發生的事。
+    - **開羅的面貌**：James Baldwin 概述鄂圖曼時代開羅的人口、經濟、學術與宗教，並說明法律如何支撐城市生活。
+    - **宗教學者的分量**：Valery Smirnov 利用賈巴爾蒂的編年史研究一位埃米爾遇害的始末，顯示掌權者若冒犯宗教學者，也會付出代價。
+    - **法軍登陸**：1798 年拿破崙率軍抵達。Jonathan Parry 估計有三萬一千名士兵與一百六十七名學者同行，並強調英國擔心的是通往印度的道路。
+  H: |-
+    - **Who held power**: The empire sent governors, but local military groups stayed strong. Jane Hathaway argues that they were no revival of the Mamluk system. They were households, webs of patrons and clients like those elsewhere in the empire.
+    - **Peasants and water**: Alan Mikhail uses local records and imperial orders to show that Egyptian peasants, who knew their canals, could force the hand of distant Istanbul.
+    - **Plague as routine**: Mikhail sets the plague of 1791 in a cycle of famine, flood, drought, high prices and revolt, and argues that it was a regular and expected part of life.
+    - **Portrait of Cairo**: James Baldwin sketches the population, economy, scholarship and religion of Ottoman Cairo and explains how law underpinned city life.
+    - **The weight of scholars**: Valery Smirnov uses the chronicle of al-Jabarti to study the killing of a leading emir. Those in power had to respect the religious scholars.
+    - **The French land**: Napoleon arrived in 1798. Jonathan Parry counts 31,000 men and 167 scholars and stresses that Britain feared for the way to India.
+  r: 法軍在 1801 年撤離，軍官穆罕默德・阿里於 1805 年掌權。Afaf Lutfi Al-Sayyid Marsot 認為，他擴大出口、興辦工業並向外征服，為民族國家奠下基礎，也因此與蘇丹和英國衝突。蘇伊士運河在 1869 年開通，沉重的外債則招來歐洲的干預。
+  R: The French left in 1801, and the officer Muhammad Ali took power in 1805. Afaf Lutfi Al-Sayyid Marsot argues that he promoted exports, founded industries and conquered neighbouring lands. This laid the beginnings of a nation state and brought conflict with the sultan and Britain. The Suez Canal opened in 1869, and heavy foreign debt led to European interference.
+  v: 過去的敘述常把這三百年寫成停滯，等待拿破崙帶來「現代」。近年研究利用法庭與帝國檔案，描繪出商業活躍、與帝國緊密相連的社會。Adam Mestyan 也指出，阿拉伯的愛國思想有其鄂圖曼根源，不只是歐洲思想的移植。穆罕默德・阿里的改革以徵兵、勞役與專賣為代價，評價至今不一。
+  V: Older accounts treated these three centuries as stagnation waiting for Napoleon to bring modernity. Research in court and imperial archives now shows a society active in trade and closely tied to the empire. Adam Mestyan also finds Ottoman origins for Arab patriotism, which was not simply imported from Europe. Muhammad Ali's reforms rested on conscription, forced labour and monopolies, and verdicts still differ.
+
+- id: modern-egypt
+  src: [nasser-suez-speech, camp-david-accords, egypt-constitution, marsot-1999, halvorson-2010, heshmat-2020, ben-hammou-2025, el-bernoussi-2014, brams-togman-1996, said-2023]
+  b: 埃及因修運河與現代化而負債，1870 年代起財政受英法監督。軍官烏拉比領導的運動要求限制外國勢力與統治者的權力。1882 年英軍轟擊亞歷山卓、擊敗埃及軍隊，此後實際控制這個名義上仍屬鄂圖曼的國家。
+  B: Egypt borrowed heavily for its canal and modernisation, and from the 1870s Britain and France supervised its finances. A movement led by the officer Urabi demanded limits on foreigners and on the ruler. In 1882 British forces bombarded Alexandria and beat the Egyptian army. Britain then controlled a country still Ottoman in name.
+  h: |-
+    - **英國為何占領**：Dan Halvorson 認為，主要動機是維護英國在東方的威望，保護運河與投資反而是次要的，這與常見的解釋不同。
+    - **說好的暫時**：Afaf Lutfi Al-Sayyid Marsot 指出，英國宣稱很快就會撤離，實際上沒有明確的政策；統治方式和過去的赫迪夫同樣專斷。
+    - **1919 年革命**：各階層群起要求獨立，1922 年英國承認名義上的獨立。Dina Heshmat 研究文學與電影如何塑造這場革命的記憶，並找回被遺忘的聲音。
+    - **1952 年**：自由軍官推翻王室。Salah Ben Hammou 與 Jonathan Powell 指出，這次政變影響整個中東，既鼓舞有意仿效的軍官，也使受威脅的政權加強防範。
+    - **運河國有化**：納瑟 1956 年的演說強調，運河公司本來就是埃及公司，並把國有化與西方撤回高壩貸款連在一起，訴求主權與尊嚴。
+    - **從蘇伊士到塔利爾**：Zaynab El Bernoussi 以「尊嚴」連結 1956 年與 2011 年。Atef Said 則說明，塔利爾廣場如何在衝突、營地與社群媒體中成為革命的象徵。
+  H: |-
+    - **Why Britain came**: Dan Halvorson argues that the main motive was to uphold British prestige in the East. Protecting the canal and investments was secondary, against the usual explanations.
+    - **Temporary, in theory**: Afaf Lutfi Al-Sayyid Marsot notes that Britain promised to leave soon but had no clear policy. Its rule was as authoritarian as that of the khedives.
+    - **The revolution of 1919**: People of many classes demanded independence, and Britain conceded it in name in 1922. Dina Heshmat studies how novels and films shaped its memory and recovers forgotten voices.
+    - **1952**: The Free Officers overthrew the monarchy. Salah Ben Hammou and Jonathan Powell show how the coup affected the whole region, encouraging would-be plotters and putting threatened regimes on guard.
+    - **Nationalising the canal**: In a speech of 1956 Nasser insisted that the canal company had always been Egyptian. He linked its nationalisation to the withdrawn offer of money for the High Dam and spoke of sovereignty and dignity.
+    - **From Suez to Tahrir**: Zaynab El Bernoussi connects 1956 and 2011 through the idea of dignity. Atef Said explains how Tahrir Square became the symbol of revolution through clashes, a camp and social media.
+  r: 埃及在 1967 年戰敗，失去西奈；1973 年再戰後，1978 年的《大衛營協議》規定以軍撤出西奈，換取和平。Steven Brams 與 Jeffrey Togman 以公平分配的方法檢驗這份協議，認為結果大致合理。2011 年穆巴拉克下台，2013 年軍方推翻民選總統穆爾西。
+  R: Egypt lost Sinai in the war of 1967. After another war in 1973, the Camp David Accords of 1978 provided for Israeli withdrawal from Sinai in return for peace. Steven Brams and Jeffrey Togman test the agreement by a method of fair division and find it broadly balanced. Mubarak fell in 2011, and in 2013 the army removed the elected president, Morsi.
+  v: 2013 年的事件是革命還是政變，至今對立：現行憲法的序言把 1 月 25 日與 6 月 30 日並稱為革命，許多國外學者與反對者則稱後者為政變。納瑟時代有土地改革與國家尊嚴，也有一黨統治與政治監禁。演說與憲法代表官方的自我說明，應與其他史料對讀。
+  V: Whether 2013 was a revolution or a coup still divides people. The preamble of the present constitution joins 25 January and 30 June as a revolution, while many foreign scholars and opponents call the latter a coup. The Nasser years brought land reform and national pride as well as one-party rule and political prisoners. Speeches and constitutions are official self-portraits and need to be read against other evidence.
+
+- id: mandate-middle-east
+  src: [sykes-picot-text, balfour-text, palestine-mandate, white-paper-1922, un-resolution-181, sinanoglou-2016, ben-bassat-zachs-2014, neep-2012, ouahes-2020, abrahamyan-2026, hughes-2015, bali-2016, schofield-2018]
+  b: 第一次世界大戰期間，英國向阿拉伯領袖承諾獨立，1916 年又與法國祕密劃分勢力範圍，1917 年再表示贊成在巴勒斯坦建立「猶太民族之家」。戰後，這些互相矛盾的承諾都要面對當地居民自己的要求。
+  B: During the First World War Britain promised Arab leaders independence, secretly agreed zones with France in 1916 and in 1917 declared itself in favour of a “national home for the Jewish people” in Palestine. After the war these conflicting promises met the demands of the people who lived there.
+  h: |-
+    - **委任的概念**：Penny Sinanoglou 說明，1919 年的巴黎和會決定，戰勝國不直接併吞占領地，而是在國際聯盟監督下管理；各國是勉強接受的。
+    - **居民怎麼說**：1919 年美國的金－克萊恩調查團到當地徵詢意見。Yuval Ben-Bassat 與 Fruma Zachs 分析請願書，看到傳統的陳情轉變為近代的政治語言。
+    - **敘利亞與黎巴嫩**：Daniel Neep 指出，武裝反抗不只招來法國的鎮壓，也改變了殖民政府組織社會與空間的方式。Idir Ouahes 則研究農業與生態方面的措施。
+    - **難民**：Victoria Abrahamyan 研究定居敘利亞東北部的亞美尼亞難民，他們在法國、敘利亞民族主義者與蘇聯亞美尼亞的競爭之間尋找出路。
+    - **巴勒斯坦**：委任統治書要求促成猶太民族之家，也要保障所有居民的權利。1922 年的白皮書說，英國無意使巴勒斯坦「像英格蘭屬於英格蘭人那樣」完全猶太化，移民不得超過經濟容納能力。
+    - **1936 年的起義**：阿拉伯人反抗英國統治與猶太移民。Matthew Hughes 指出，英國曾協助組織反對起義者的巴勒斯坦「和平隊」。
+  H: |-
+    - **The idea of a mandate**: Penny Sinanoglou explains that the Paris conference of 1919 decided against outright annexation. The victors would administer the conquered lands under League supervision, which they accepted with some reluctance.
+    - **What people wanted**: In 1919 the American King-Crane Commission came to ask. Yuval Ben-Bassat and Fruma Zachs read the petitions and see an old form of appeal turning into modern political language.
+    - **Syria and Lebanon**: Daniel Neep shows that armed revolt brought repression and also changed how the French state organised society and space. Idir Ouahes studies its farming and ecological schemes.
+    - **Refugees**: Victoria Abrahamyan follows Armenian refugees in north-eastern Syria, caught between France, Syrian nationalists and Soviet Armenia.
+    - **Palestine**: The mandate required Britain to help establish a Jewish national home and to protect the rights of all inhabitants. The White Paper of 1922 denied any aim to make Palestine “as Jewish as England is English” and limited immigration to what the economy could absorb.
+    - **The revolt from 1936**: Arabs rose against British rule and Jewish settlement. Matthew Hughes shows that Britain helped to raise Palestinian “peace bands” to fight the rebels.
+  r: 伊拉克在 1932 年獨立，黎巴嫩、敘利亞與約旦在 1943 至 1946 年間獨立。聯合國大會 1947 年通過第 181 號決議，建議把巴勒斯坦分為阿拉伯國與猶太國，耶路撒冷由國際管理。阿拉伯方面拒絕，內戰隨即爆發，英國在 1948 年 5 月撤離。
+  R: Iraq became independent in 1932, and Lebanon, Syria and Jordan between 1943 and 1946. In 1947 the UN General Assembly recommended in Resolution 181 that Palestine be divided into an Arab and a Jewish state, with Jerusalem under international rule. The Arab side rejected it, fighting broke out and Britain left in May 1948.
+  v: 人們常說今日中東的問題都來自《賽克斯－皮科協定》畫下的線。協定實際上談的是勢力範圍，最後的國界由後來的條約與談判決定。Richard Schofield 認為它的重要性被誇大，英國在戰前的劃界也應受到重視；Aslı Bâli 則檢討「人造國家」這個說法。委任統治名為輔導自治，實際上多少延續了殖民。
+  V: Today's troubles are often blamed on the lines of the Sykes-Picot agreement. It dealt with zones of influence, and later treaties and bargains fixed the actual borders. Richard Schofield thinks that its importance has been overplayed and points to earlier British boundary-making. Aslı Bâli examines the talk of “artificial” states. The mandates promised preparation for self-rule but in practice continued colonial rule in many ways.
+
+- id: islamic-golden-age
+  src: [yakut-baghdad, el-hibri-1999, van-berkel-2014, ighbariah-2020, aly-2023, ayash-2017, ragab-2015, tekin-2022, abdalla-2026, gilli-elewy-2011, hassan-2017]
+  b: 750 年阿拔斯家族取代伍麥亞王朝，十多年後在底格里斯河畔建立巴格達。帝國橫跨伊朗、伊拉克、敘利亞與北非，阿拉伯語成為不同宗教與民族的學者共用的語言，造紙術的傳入也使書籍更容易流通。
+  B: In 750 the Abbasids replaced the Umayyads, and a little over a decade later they founded Baghdad on the Tigris. Their empire joined Iran, Iraq, Syria and North Africa. Arabic became the shared language of scholars of many faiths and peoples, and the arrival of papermaking made books easier to produce.
+  h: |-
+    - **傳說中的巴格達**：雅古特描寫城中宮殿、市集、清潔的街道與夜間的燈火，還有許多學校、醫院與收容精神病人的機構；不過他說人口超過兩百萬，應是誇大。
+    - **文書的國家**：Maaike van Berkel 從史書中的線索重建巴格達中央政府的檔案制度，原始文件幾乎都已失傳。
+    - **翻譯開始得很早**：Ahmad Ighbariah 整理伊本・穆格法翻譯的邏輯學著作。那是翻譯還沒有成為專門職業的時候，譯文因此不易讀懂。
+    - **翻譯就是創造**：El-Hussein Aly 認為，譯者並非只求對應原文，還把自己的知識與經驗融入其中，並視阿拉伯語與希臘語地位平等。
+    - **多種來源的天文學**：Nasser Ayash 說明，早期阿拔斯天文學融合了希臘星座與阿拉伯人的月宿等傳統。
+    - **醫院**：Ahmed Ragab 指出，到十二世紀，幾乎每座伊斯蘭城市都有照顧病人與窮人的醫院，與慈善網絡和贊助者的政治目的相連。
+  H: |-
+    - **A fabled Baghdad**: Yaqut describes palaces, markets, clean streets and lamps at night, with many colleges, hospitals and asylums. His figure of more than two million people is surely exaggerated.
+    - **A state of paperwork**: Maaike van Berkel pieces together the archives of the central government from hints in the chronicles. Almost none of the original documents survive.
+    - **Translation began early**: Ahmad Ighbariah edits a work of logic translated by Ibn al-Muqaffa'. It dates from before translation was an established profession, which made such texts hard to follow.
+    - **Translating as creating**: El-Hussein Aly argues that translators did not just look for equivalents. They added their own knowledge and treated Arabic as the equal of Greek.
+    - **An astronomy of many roots**: Nasser Ayash shows how early Abbasid astronomy blended Greek constellations with Arab traditions such as the lunar mansions.
+    - **Hospitals**: Ahmed Ragab notes that by the twelfth century nearly every Islamic city had a hospital for the sick and poor, tied to charity and to the political aims of its patrons.
+  r: 花拉子米的代數、伊本・海什木的光學與伊本・西那的醫學後來譯成拉丁文，影響歐洲的大學。1258 年蒙古軍攻陷巴格達，處死哈里發。Hend Gilli-Elewy 翻譯了一部伊拉克當地的編年史，為這場劫難提供其他史書沒有的細節。
+  R: The algebra of al-Khwarizmi, the optics of Ibn al-Haytham and the medicine of Ibn Sina were later translated into Latin and shaped the universities of Europe. In 1258 the Mongols took Baghdad and killed the caliph. Hend Gilli-Elewy has translated a local Iraqi chronicle with details found nowhere else.
+  v: 「黃金時代」暗示此後便是衰落。Mohamad Abdalla 檢討十一世紀後科學全面衰退的說法，指出伊本・赫勒敦早已看到學術在某些地區減弱、在別處興盛；Kenan Tekin 對十三至十五世紀科學理論的研究也顯示討論仍在延續。Tayeb El-Hibri 提醒，哈倫・拉希德等哈里發的故事常帶有文學與政治用意。Mona Hassan 則說明，對失落的巴格達的懷念本身就塑造了後人的歷史記憶。
+  V: “Golden age” implies decline afterwards. Mohamad Abdalla examines the claim that science faded everywhere after the eleventh century and notes that Ibn Khaldun already saw learning weaken in some regions and flourish in others. Kenan Tekin's study of theories of science from the thirteenth to the fifteenth century shows the debate continuing. Tayeb El-Hibri warns that stories of caliphs such as Harun al-Rashid had literary and political purposes. Mona Hassan shows how longing for a lost Baghdad itself shaped later memory.
+
+- id: modern-middle-east
+  src: [israel-declaration, un-resolution-181, un-resolution-242, camp-david-accords, oslo-accords, kashani-sabet-2024, nets-zehngut-2015, helfont-2018, volpi-2017, hess-2015, al-rasheed-2016, bachleitner-2021]
+  b: 第二次世界大戰後，英國與法國逐步退出，敘利亞、黎巴嫩、約旦等國獨立，阿拉伯國家聯盟在 1945 年成立。美國與蘇聯在冷戰中爭取盟友，波斯灣的石油成為全球經濟的命脈。
+  B: After the Second World War Britain and France gradually withdrew, Syria, Lebanon and Jordan became independent, and the Arab League was founded in 1945. The United States and the Soviet Union competed for allies in the Cold War, and the oil of the Gulf became vital to the world economy.
+  h: |-
+    - **1948 年**：聯合國提出分治後，以色列宣告建國，隨即與鄰國開戰，約七十萬巴勒斯坦人流離失所。巴勒斯坦人稱之為「浩劫」。
+    - **出走的記憶**：Rafi Nets-Zehngut 檢視以色列軍方 1949 至 2004 年的出版品，發現大多採用「自願離開」的說法，很少提到驅逐。
+    - **石油與女性參政**：伊朗在 1951 年把石油收歸國有。Firoozeh Kashani-Sabet 提醒，同時還有一場爭取女性投票權的抗爭，常被石油問題掩蓋。
+    - **戰爭與和約**：1967 年戰後，安理會第 242 號決議要求以軍撤出占領的領土，並承認各國有權和平生存。1978 年的《大衛營協議》促成埃以和平，1993 年的《奧斯陸協議》則設立巴勒斯坦過渡自治政府。
+    - **2003 年的伊拉克**：Samuel Helfont 指出，美國低估了海珊政權對宗教界的控制，錯誤的判斷與政策替宗教武裝的興起鋪路。
+    - **2011 年的起義**：Frédéric Volpi 分析起義之前威權統治如何日常運作。Steve Hess 比較各國，認為資源財富與君主制使政權較能承受抗議；Madawi Al-Rasheed 則以國內外因素解釋沙烏地阿拉伯的穩定。
+  H: |-
+    - **1948**: After the UN proposed partition Israel declared independence and war with its neighbours followed. Some 700,000 Palestinians were displaced, which Palestinians call the Nakba, the catastrophe.
+    - **Remembering the exodus**: Rafi Nets-Zehngut examines publications of the Israeli army from 1949 to 2004. Most said that Palestinians had left willingly and seldom mentioned expulsion.
+    - **Oil and women's votes**: Iran nationalised its oil in 1951. Firoozeh Kashani-Sabet recalls another struggle of the same years, for women's suffrage, which the oil crisis overshadowed.
+    - **Wars and accords**: After the war of 1967 Security Council Resolution 242 called for Israeli withdrawal from occupied territories and for every state's right to live in peace. The Camp David Accords of 1978 led to peace between Egypt and Israel. The Oslo Accords of 1993 set up interim Palestinian self-government.
+    - **Iraq in 2003**: Samuel Helfont argues that American planners underrated the regime's control of religious life. Their mistakes opened the way for religious insurgents.
+    - **The uprisings of 2011**: Frédéric Volpi analyses how authoritarian rule had worked from day to day before them. Steve Hess finds that resource wealth and monarchy helped regimes to survive protest, and Madawi Al-Rasheed explains Saudi stability by domestic and regional factors.
+  r: 敘利亞、葉門與利比亞的抗爭演變成內戰，造成大量難民。Kathrin Bachleitner 在線上訪問一百名敘利亞居民與一百名難民，發現多數人仍以公民身分、而不是族群或教派來想像國家的未來。以色列與巴勒斯坦的衝突在 2023 年 10 月以後再度升高，至本文撰寫時仍未解決。
+  R: Protest in Syria, Yemen and Libya turned into civil war and drove huge numbers from their homes. Kathrin Bachleitner interviewed a hundred Syrians and a hundred refugees online. Most imagined their country's future in terms of citizenship and not of ethnicity or sect. The Israeli-Palestinian conflict escalated again from October 2023 and is unresolved at the time of writing.
+  v: 各方對同一事件的稱呼就不相同，例如 1948 年的「獨立戰爭」與「浩劫」。第 242 號決議的英文沒有說明是否撤出「所有」領土，因此長期有不同解釋。以宗派仇恨或外國陰謀解釋一切，都會忽略國家政策與社會經濟因素。這段歷史仍在進行，許多檔案尚未公開，本條目只勾勒大要。
+  V: The sides give even the same event different names, such as the War of Independence and the Nakba for 1948. The English text of Resolution 242 does not say withdrawal from “all” territories, and its meaning has been argued over ever since. Explaining everything by sectarian hatred or by foreign plots leaves out state policy and social and economic causes. This history is still unfolding and many archives are closed, so this entry gives only an outline.
