@@ -10100,3 +10100,532 @@
   R: The last Silla king submitted to Goryeo in 935. The city was renamed Gyeongju and stayed an important provincial centre. The nine-storey wooden pagoda of Hwangnyong-sa burned during the Mongol invasion of 1238. Bulguksa and Seokguram became World Heritage in 1995 and the Gyeongju Historic Areas in 2000.
   v: 《三國遺事》由十三世紀僧人一然編寫，距離新羅滅亡已三百多年，內容結合史事、寺院傳說與神異故事。「沒有一間草屋」說明後人如何記憶盛世，不能直接推算財富。有關新羅早期國王與建城年份的傳統，也比考古證據早得多。Park 對銀的看法是一種新解釋，墓主身分與未出金冠的原因仍未確定。不少遺跡在二十世紀經過重建，參觀時須留意新舊部分。
   V: The monk Iryeon compiled the Samguk Yusa in the thirteenth century, more than three hundred years after Silla fell, and mixed events with temple legends and wonders. The line about thatched roofs shows how a golden age was remembered and is no measure of wealth. Traditional dates for the first kings and the foundation are far earlier than the archaeology supports. Park's reading of silver is a new interpretation, and neither the identity of the dead nor the reason for the missing crown is settled. Many monuments were rebuilt in the twentieth century, so old and new parts need to be told apart.
+
+- id: fort-zeelandia-place
+  src: [campbell-formosa, taiwan-tongshi-16, zandvliet-1998, andrade-2006, van-veen-1996]
+  b: 熱蘭遮城位於今日台南安平。十七世紀時，這裡是台江內海外側的沙洲，稱為一鯤身或大員，船隻可以在附近的水道停泊。荷蘭東印度公司看中的是與中國帆船交易的位置，而不是土地本身。
+  B: Fort Zeelandia stands in Anping, Tainan. In the seventeenth century this was a sandbar called Tayouan, on the seaward side of a lagoon, with a channel where ships could anchor. The Dutch East India Company wanted a place to trade with Chinese junks more than it wanted land.
+  h: |-
+    - **為貨物選址**：甘為霖英譯的荷蘭文獻說，城堡建在便於裝卸貨物的位置，來自中國的帆船可以就近交易。
+    - **沒有好水**：同一批文獻提到，城內井水帶鹹味，飲用水要從對岸的台灣本島運來，這成為防守上的弱點。
+    - **兩層城壁**：連橫《臺灣通史》記載，城基周長二百七十六丈六尺，高三丈餘，分為兩層，四角安置大砲。
+    - **城外的市鎮**：城堡東側有大員市街，住著商人與工匠；附近高處另築烏特勒支堡作為外圍防禦。
+    - **地圖隨需要改變**：Kees Zandvliet 整理荷蘭地圖，發現測繪先是尋找港口，再為軍事占領與移居服務，最後因內陸農業而需要地籍圖。
+    - **改作王城**：《臺灣通史》說，鄭成功入住後改建內部，百姓稱為王城；官署與市集則設在對岸，也就是後來的台南市區。
+  H: |-
+    - **Sited for cargo**: Dutch records translated by William Campbell say the place was chosen because goods could be loaded and landed there and junks from China could come to trade.
+    - **No good water**: The same records note that the wells inside were brackish. Drinking water had to be brought across from the main island, which was a weakness in any siege.
+    - **Two tiers of wall**: Lien Heng's General History of Taiwan gives the base a circuit of about 276 zhang and a height of over three zhang, in two tiers with cannon at the four corners.
+    - **The town outside**: Merchants and craftsmen lived in the town of Tayouan, east of the castle. A separate redoubt called Utrecht guarded the high ground nearby.
+    - **Maps that followed policy**: Kees Zandvliet shows that Dutch mapping began with the search for a harbour, moved on to occupation and settlement, and then turned to land surveys as farming spread inland.
+    - **A royal residence**: According to Lien Heng, Zheng Chenggong moved in and altered the interior, so people called it the King's Fort. Offices and markets were set up across the water, in what became Tainan.
+  r: 大員使台灣進入東亞與歐洲之間的貿易網，也帶來漢人移民、稅制與土地測量。鄭氏與清朝都把府治設在台江對岸，今日台南的歷史街區即由此發展。安平後來泥沙淤積，內海大多消失，城堡也離開了海岸。現存地面上的建築多為後來重修，荷蘭時期的遺構以殘存磚牆最明顯。
+  R: Tayouan drew Taiwan into the trade between East Asia and Europe and brought Chinese settlers, new taxes and land surveys. The Zheng and Qing governments placed their offices across the lagoon, where old Tainan grew. The lagoon later silted up and left the fort inland. Most of what stands on the site is later work, and the clearest Dutch remains are stretches of brick wall.
+  v: Tonio Andrade 利用荷蘭、西班牙、葡萄牙與中文資料，認為殖民地的興衰都和國家支持有關，鄭成功也得到自己政權的支持，所以能逐出荷蘭人。Ernst van Veen 則提醒，殖民地究竟賺錢還是虧損，學界仍有爭論。以上文獻多由殖民者或後來的漢人史家寫成，原住民的觀點很少直接留下。連橫的著作完成於二十世紀，記述城堡尺寸時屬於後人的轉錄。
+  V: Using Dutch, Spanish, Portuguese and Chinese sources, Tonio Andrade links the colony's rise and fall to state support, which Zheng Chenggong could also draw on when he drove the Dutch out. Ernst van Veen points out that the profits and losses of former colonies are still debated. The written sources come mostly from colonisers or later Chinese historians, and Indigenous views were rarely recorded directly. Lien Heng wrote in the twentieth century, so his measurements are second-hand.
+
+- id: venice-city
+  src: [cassiodorus-letters, coryat-crudities, romano-2024, gerber-2020, stevens-crawshaw-2023, weddle-2023]
+  b: 威尼斯建在亞得里亞海北端的潟湖島嶼上。潟湖擋住海浪，也使陸上軍隊難以接近，但島上缺少農地與淡水。居民靠漁撈、製鹽與航運維生，再以貿易換取糧食和木材。
+  B: Venice was built on islands in a lagoon at the head of the Adriatic. The lagoon broke the force of the sea and kept armies at a distance, but the islands lacked farmland and fresh water. People lived by fishing, salt-making and shipping, and traded for grain and timber.
+  h: |-
+    - **水鳥般的住家**：六世紀的卡西奧多羅斯在信中說，潟湖居民的房屋像水鳥的巢散布水面，用枝條編護泥土，船隻像家畜一樣繫在牆邊。
+    - **魚與鹽**：同一封信說，貧富都以魚為食，住屋也相似；當地人靠製鹽換取其他物品。
+    - **總督的聖徒**：Dennis Romano 指出，828 至 829 年聖馬可遺骨從亞歷山大運抵後，總督沒有交給主教，而是另建教堂安放，使聖徒與政府相連。
+    - **猶太隔離區**：Jane Gerber 說明，猶太人依可續約且須付費的特許狀居住；這裡既是限制，也成為塞法迪猶太人的避難地。
+    - **玻璃島**：英國旅人 Thomas Coryat 在十七世紀初乘船到約一哩外的穆拉諾，看工匠吹製玻璃，也親手做了一件。
+    - **維持水道**：Jane Stevens Crawshaw 研究 1400 至 1600 年的清潔工程，參與者包括建築師與挖掘運河的工人。Saundra Weddle 則從性工作者與貢多拉船夫的合作，看見夜間城市的水陸網絡。
+  H: |-
+    - **Homes like nests**: In a sixth-century letter Cassiodorus compares the lagoon houses to the nests of water-birds. Woven osiers held the earth in place, and boats were tied to the walls like animals.
+    - **Fish and salt**: The same letter says that rich and poor ate fish and lived in similar houses. Salt was what they had to exchange.
+    - **The doge's saint**: Dennis Romano notes that when the relics of Saint Mark arrived from Alexandria in 828–9, the doge put them in a new church instead of giving them to the bishop. The saint became tied to the government.
+    - **The Ghetto**: Jane Gerber explains that Jews lived there under charters that had to be paid for and renewed. It was a restriction and also a refuge for Sephardi Jews.
+    - **The glass island**: In the early seventeenth century the English traveller Thomas Coryat took a boat to Murano, about a mile away, watched the glass-makers and made a glass himself.
+    - **Keeping the water open**: Jane Stevens Crawshaw studies cleaning schemes between 1400 and 1600 that involved architects and canal diggers. Saundra Weddle traces another side of the city through sex workers who relied on gondoliers at night.
+  r: 威尼斯的商船與殖民據點把黎凡特、君士坦丁堡與西歐市場連在一起，造船、印刷與玻璃業也享有盛名。共和國在 1797 年被拿破崙終結。1987 年，威尼斯及其潟湖列入世界遺產。如今地層下陷、海面上升、觀光壓力與居民外移，都影響城市的未來。
+  R: Venetian ships and overseas bases linked the Levant and Constantinople with western Europe, and the city was famous for shipbuilding, printing and glass. Napoleon ended the republic in 1797. Venice and its lagoon became a World Heritage site in 1987. Subsidence, rising seas, tourism and the loss of residents now shape its future.
+  v: 居民為躲避蠻族而突然遷入空蕩潟湖的故事過於簡單。卡西奧多羅斯的信顯示六世紀已有慣於航行的社群，但信件帶有官方修辭，不能當作普查。Romano 也強調，早期總督權力之爭充滿暴力，與後來「最平靜的共和國」形象不同。Coryat 是短期旅人，所見偏重新奇事物；清潔與夜間生活的研究則依靠檔案，補上勞動者與邊緣人的經驗。
+  V: The story that refugees from barbarians suddenly settled an empty lagoon is too simple. Cassiodorus shows a community already used to boats in the sixth century, though the letter is official rhetoric and no census. Romano stresses the violent rivalry for the dogeship in the early centuries, far from the later image of a "most serene" republic. Coryat was a short-term visitor drawn to novelties. Archive-based work on cleaning and night life brings in labourers and people on the margins.
+
+- id: nanjing-city
+  src: [banqiao-zaji-1, banqiao-zaji-3, jin-2026, luo-2010]
+  b: 南京位於長江南岸，東有鍾山，西北面臨大江，秦淮河流經城南。江面是防線，也是運送糧食與商品的通道，因此多個政權在此建都。舊名包括建業、建康、金陵與應天。
+  B: Nanjing lies on the south bank of the Yangzi, with Mount Zhong to the east and the Qinhuai River running through its southern quarters. The great river was both a line of defence and a route for grain and goods, which is why several states made it their capital. Older names include Jianye, Jiankang, Jinling and Yingtian.
+  h: |-
+    - **磚上的名字**：Lianyu Jin 研究明初城牆磚文，發現上面記下地方官、鄉村督辦人、窯匠與役夫的姓名，品質責任因此可以追查。
+    - **分散製磚**：同一研究指出，朝廷沒有另設新機構，而是利用既有的糧長與均工夫制度，向各地徵集磚料。
+    - **軍人也做買賣**：羅曉翔研究晚明衛所人口，說明士兵從事多種行業，住處不再限於軍營。他們的糧倉補充市場，暴力事件也威脅治安。
+    - **河房與燈船**：余懷《板橋雜記》描寫秦淮兩岸的河房，設有欄杆與簾幕；夏夜燈船往來聚寶門與通濟門水關之間，歌樂直到天明。
+    - **舊院**：書中的名妓區靠近武定橋與鈔庫街，隔河可望貢院。文人、應考士子與樂工在這裡往來，樂籍則由教坊司管理。
+    - **戰後的瓦礫**：余懷在清初重訪，看見昔日歌館化為廢墟，也寫到明朝勳貴後代徐青君家產散盡的遭遇。
+  H: |-
+    - **Names in the bricks**: Lianyu Jin studies inscriptions on the bricks of the early Ming wall. They record local officials, rural supervisors, kiln masters and labourers, so work could be traced to those responsible.
+    - **Bricks from many places**: The same study shows that the court created no new bureaucracy. It used existing tax captains and labour service to collect bricks from the countryside.
+    - **Soldiers in business**: Xiaoxiang Luo finds that garrison families in the late Ming worked in many trades and lived outside their camps. Their granaries helped supply the market, while violent incidents troubled public order.
+    - **River houses and lantern boats**: Yu Huai's Banqiao zaji describes houses along the Qinhuai with railings and curtains. On summer nights lantern boats moved between the water gates with music until dawn.
+    - **The old pleasure quarter**: The courtesans' district lay near Wuding Bridge, across the river from the examination halls. Writers, candidates and musicians met there, and a state office kept the register of performers.
+    - **Rubble after the war**: Returning in the early Qing, Yu found the song houses in ruins. The book also tells how Xu Qingjun, heir of a great Ming family, lost everything.
+  r: 南京留下六朝石刻、明孝陵與大段明代城牆，也是近代政治史的重要舞台。1842 年《南京條約》在此簽訂，1853 年太平天國改稱天京，1927 年後國民政府定都於此。1937 年日軍占領後的大屠殺，成為城市記憶與國際紀念的重要部分。明孝陵在 2003 年納入世界遺產「明清皇家陵寢」。
+  R: Nanjing keeps Six Dynasties stone carvings, the Ming Xiaoling tomb and long stretches of the Ming wall. The Treaty of Nanjing was signed here in 1842, the Taiping made it their Heavenly Capital in 1853, and the Nationalist government settled here after 1927. The massacre that followed the Japanese capture in 1937 is central to the city's memory. Ming Xiaoling joined the World Heritage listing of Ming and Qing imperial tombs in 2003.
+  v: 《板橋雜記》是明亡後的追憶，把個人青春與王朝覆滅寫在一起。書中名妓的才情由男性文人記述，她們受樂籍與買賣束縛的一面容易被美化。磚文與衛所研究則讓工匠、役夫與士兵重新出現。Jin 的研究說明中央工程依賴地方協作，不能只歸功於皇帝；不過磚上的名字主要用於追究責任，也不等於工人的自述。
+  V: Banqiao zaji is a memoir written after the Ming fell, and it blends lost youth with a lost dynasty. Its talented courtesans are described by a male writer, and the constraints of registration and sale are easily softened. Studies of bricks and garrisons bring craftsmen, conscripts and soldiers back into view. Jin shows that a central project depended on local cooperation. Even so, names on bricks were there to fix liability and are not the workers' own testimony.
+
+- id: hangzhou-city
+  src: [wulin-jiushi-6, marco-polo-yule-2, duan-2007, haw-2020]
+  b: 杭州位於錢塘江北岸，西臨西湖，北接大運河。運河帶來江南稻米與北方貨物，西湖提供水源與景觀。1138 年南宋以此為行在，稱臨安，名義上仍不放棄收復開封。
+  B: Hangzhou stands north of the Qiantang River, with West Lake to its west and the Grand Canal reaching it from the north. The canal brought rice and northern goods, and the lake gave water and scenery. In 1138 the Southern Song made it their "temporary residence" under the name Lin'an, without formally giving up Kaifeng.
+  h: |-
+    - **分門別類的市場**：周密《武林舊事》列出藥市、花市、珠子市、米市、魚行與書坊，各有慣常地點，顯示城市消費已高度分工。
+    - **瓦子勾欄**：書中記錄二十多處瓦子，北瓦一處就有十三座勾欄。沒有固定場地的藝人在街頭表演，書中稱為「打野河」。
+    - **酒樓**：官營與民營酒樓使用銀製器皿。客人可以各點不同菜色，伙計能記住數十樣，歌聲有時延續到官員清晨上朝。
+    - **重建開封的神**：段玉明研究從開封遷來的道觀，認為它們多與皇室有關，用來表現政權延續，也安撫流亡的朝廷。
+    - **馬可・波羅的行在**：書中稱行在有大量石橋、鋪石街道、排水溝與公共浴場，每週三天的市集吸引數萬人。
+    - **胡椒從海上來**：Stephen Haw 重新核對馬可・波羅的路線，並提出更多證據，說明宋元時期輸入中國的胡椒數量很大。
+  H: |-
+    - **A market for everything**: Zhou Mi's Wulin jiushi lists regular places for medicine, flowers, pearls, rice, fish and books. City shopping was already highly specialised.
+    - **Theatre districts**: Zhou names more than twenty entertainment quarters. The North Quarter alone had thirteen playhouses, while performers without a stage worked in the open street.
+    - **Wine-houses**: Government and private houses served from silver vessels. Each guest could order something different, waiters carried dozens of dishes in their heads, and singing might last until officials left for the dawn audience.
+    - **Kaifeng's gods, rehoused**: Duan Yuming studies Daoist temples re-established from Kaifeng. Most were close to the imperial house and expressed the dynasty's continuity and safety.
+    - **Marco Polo's Kinsay**: The book describes huge numbers of stone bridges, paved streets with drains, public baths, and markets held three days a week for tens of thousands of people.
+    - **Pepper by sea**: Stephen Haw rechecks Polo's route and adds evidence that very large amounts of pepper reached China in the Song and Yuan periods.
+  r: 臨安時期的戲曲、說話、印刷與飲食，成為後世想像宋代城市的重要材料。元明以後杭州仍以絲綢、茶與西湖文化著稱。2011 年西湖文化景觀列入世界遺產，2014 年大運河列入，2019 年近郊的良渚古城遺址也列入，後者把當地大型聚落的歷史推到約五千年前。
+  R: The theatre, storytelling, printing and food of Lin'an shaped later pictures of Song city life. Hangzhou stayed famous for silk, tea and the culture of West Lake. The lake became a World Heritage site in 2011, followed by the Grand Canal in 2014. The nearby Liangzhu ruins joined in 2019 and take large settlement in the area back some five thousand years.
+  v: 《武林舊事》寫於南宋滅亡之後，懷舊使繁華更顯完整，城中貧困與火災則較少著墨。馬可・波羅文本中的「一萬二千座橋」與「周長一百哩」顯然不能照字面理解，抄本差異也很大；但市場、浴場與水道等描述，可以和中文資料互相對照。Haw 的研究即採取逐項核對的方式，而不是全盤相信或否定。
+  V: Wulin jiushi was written after the Southern Song fell. Nostalgia makes the splendour look complete and leaves less room for poverty and fires. The "12,000 bridges" and the circuit of "100 miles" in Marco Polo cannot be taken literally, and the manuscripts differ. The markets, baths and canals can still be compared with Chinese sources. Haw works in this way, checking one claim at a time instead of accepting or rejecting the whole book.
+
+- id: guangzhou-city
+  src: [pingzhou-ketan-2, hunter-fankwae, fong-2015, schopp-2021, vialle-2013]
+  b: 廣州位於珠江三角洲北部，西江、北江與東江在附近匯集，內河貨物可以轉往海船。冬季北風送船南下，夏季南風帶船返航，季風因此決定港口的年度節奏。
+  B: Guangzhou lies at the north of the Pearl River Delta, where the West, North and East rivers draw together and inland cargo can be moved to sea-going ships. Northerly winds carried ships out in winter and southerly winds brought them home in summer, so the monsoon set the port's calendar.
+  h: |-
+    - **唐代的邊境港**：Adam Fong 認為，唐代廣州既是帝國南方邊境，也是海上貿易中心；不同人群的往來不只有衝突。
+    - **市舶司抽稅**：北宋朱彧《萍洲可談》說，船隻到港後受官兵看守，細貨抽一成、粗貨抽三成，官府再收購部分商品。
+    - **蕃坊**：外國居民住在蕃坊，由穿中國官服的蕃長管理。輕罪在坊內處理，重罪則交地方官府。
+    - **季風時刻表**：朱彧記載，船隻多在農曆十一、十二月乘北風離港，五、六月乘南風返回。未能回航的人會在當地過冬，稱為住唐。
+    - **十三行商館**：William Hunter 回憶 1820 至 1840 年代的江邊商館，外國人不得帶女性或武器，出遊也限定日期；買賣則依靠行商信用與洋涇浜英語。
+    - **商館裡的工作**：Susan Schopp 研究法國商館的日常，指出中國雇員支撐營運，卻很少在紀錄中留下姓名。
+  H: |-
+    - **A Tang frontier port**: Adam Fong treats Tang Guangzhou as both the empire's southern frontier and a centre of sea trade, where contact between peoples went well beyond violence.
+    - **Taxing the cargo**: Zhu Yu's Pingzhou ketan, from the Northern Song, says arriving ships were guarded. Officials took a tenth of fine goods and three tenths of coarse goods, then bought part of the rest.
+    - **The foreign quarter**: Foreign residents had their own quarter under a headman in Chinese official dress. It dealt with minor offences, while serious ones went to the prefecture.
+    - **A calendar of winds**: Zhu writes that ships left with the north wind in the eleventh and twelfth months and returned with the south wind in the fifth and sixth. Some traders stayed over the winter.
+    - **The Thirteen Factories**: William Hunter recalls the riverside trading houses of the 1820s to 1840s. Women and weapons were banned and outings were limited to set days, but business ran on the credit of the hong merchants and on Pidgin English.
+    - **Work inside**: Susan Schopp studies daily work in the French trading house. Chinese staff kept it going, yet the records seldom do them justice.
+  r: 1757 年後，清廷大致把西方海路貿易限制在廣州，直到 1842 年開放五口通商。鴉片貿易、林則徐禁煙與鴉片戰爭都與這座港口相關。廣東移民也由珠江三角洲走向東南亞與美洲。二十世紀的廣州是革命運動中心，1957 年起舉辦中國進出口商品交易會。
+  R: From 1757 the Qing largely confined western sea trade to Guangzhou, until five ports were opened in 1842. The opium trade, Lin Zexu's campaign against it and the Opium War were all tied to the port. Migrants from the delta went to Southeast Asia and the Americas. In the twentieth century the city was a base for revolution, and since 1957 it has hosted China's main trade fair.
+  v: 朱彧隨父親任官而熟悉廣州，記述具體，但對外國人與被奴役者的描寫帶有時代偏見。Hunter 是參與貿易的美國商人，晚年憶舊，把與行商的互信寫得十分美好，鴉片造成的傷害則容易退到背景。Cynthia Viallé 比較荷蘭公司在廣州與長崎的日記，說明逐日紀錄能補充這類回憶。把清代貿易簡化為全面「閉關」，也會忽略廣州持續而龐大的交易。
+  V: Zhu Yu knew Guangzhou through a father who served there. The details are concrete, but the remarks on foreigners and enslaved people carry the prejudices of the time. Hunter was an American trader looking back in old age, warm about trust between merchants and less alert to the harm done by opium. Cynthia Viallé compares Dutch company diaries from Canton and Nagasaki and shows how daily entries can fill out such memories. Calling Qing trade simply "closed" also overlooks the large and steady business done at Guangzhou.
+
+- id: taipei-city
+  src: [davidson-1903, taiwan-tongshi-16, alsford-2019, lee-yang-2023]
+  b: 台北位於淡水河、基隆河與新店溪匯流的盆地。這裡原有凱達格蘭人的聚落，漢人移民在十八世紀後逐漸增加。河港把內陸的茶與樟腦送往淡水出海，艋舺與大稻埕因此先於官府城池興起。
+  B: Taipei lies in a basin where the Tamsui, Keelung and Xindian rivers meet. It was home to Ketagalan communities before Han settlers grew in number from the eighteenth century. River ports sent tea and camphor down to Tamsui, so Bangka and Dadaocheng flourished before there was any walled government city.
+  h: |-
+    - **河邊的艋舺**：James Davidson 說，1860 年代的艋舺是北部最重要的城市，對外貿易也在這裡進行。
+    - **稻田上的新城**：同書記載，艋舺旁的城址原是農地。1879 年出售建地後，城內不得再種稻，以促使居民蓋屋。
+    - **五座城門**：連橫《臺灣通史》說，石城周長一千五百零六丈，有五門；東門與北門另有外郭，題字「巖疆鎖鑰」。
+    - **地方出資**：知府陳星聚與士紳籌得二十多萬兩，工程從光緒五年進行到八年。城市並非只靠中央經費建成。
+    - **大稻埕的菁英**：Niki Alsford 比較大稻埕與倫敦的德特福德，認為地方富裕家庭透過教育、事業與家庭生活，自行界定何謂現代。
+    - **拆去城牆**：Kilhun Lee 與 Seungwoo Yang 比較東京、台北、首爾與北京，討論日本規劃如何改造原有城牆的都市。台北城牆在日治時期多被拆除，改成林蔭大道。
+  H: |-
+    - **Bangka by the river**: James Davidson says Bangka was the most important city of the north in the 1860s and the place where foreign trade was done.
+    - **A city on rice fields**: The site beside Bangka was farmland. Davidson reports that lots were sold in 1879 and rice planting inside was then forbidden, to push people to build.
+    - **Five gates**: Lien Heng's General History of Taiwan gives the stone wall a circuit of 1,506 zhang and five gates. The east and north gates had outer enclosures as well.
+    - **Local money**: Prefect Chen Xingju and the gentry raised more than 200,000 taels, and work ran from about 1879 to 1882. The city was not built by the central government alone.
+    - **The elite of Dadaocheng**: Niki Alsford compares Dadaocheng with Deptford in London. Well-to-do families defined modern life for themselves through schooling, business and the home.
+    - **Losing the wall**: Kilhun Lee and Seungwoo Yang compare Tokyo, Taipei, Seoul and Beijing and ask how Japanese planning reworked walled cities. In Taipei most of the wall came down under Japanese rule and gave way to broad avenues.
+  r: 台北在 1890 年代成為台灣省會，1895 年後又是日本總督府所在地，1949 年起成為中華民國中央政府駐地。清代城門、日治官署、大稻埕商街與戰後移民聚落並存。1980 年代以來的民主化運動，也在總統府前與中正紀念堂等空間留下重要記憶。
+  R: Taipei became the provincial capital in the 1890s, the seat of the Japanese governor-general after 1895 and the seat of the Republic of China government in 1949. Qing gates, Japanese offices, the shops of Dadaocheng and post-war migrant quarters stand side by side. From the 1980s the democracy movement also left its mark on the squares around the Presidential Office and the Chiang Kai-shek Memorial Hall.
+  v: 從「城內」講起，容易把台北說成清朝或日本官府建立的城市，卻忽略更早的原住民族聚落與河港商人。Alsford 正是把大稻埕視為「城中之城」。Davidson 是美國記者與領事官員，資料豐富，但以外國貿易與政府建設為中心。連橫則採漢人史觀，對原住民族著墨有限。各方記錄都需要和考古、地圖與族群口述互相參照。
+  V: Starting the story inside the walls makes Taipei look like a creation of the Qing or Japanese state and leaves out Indigenous settlements and river merchants. Alsford treats Dadaocheng as a "city within the city" for this reason. Davidson, an American journalist and consul, is rich in detail but centred on foreign trade and government works. Lien Heng writes from a Han Chinese viewpoint and says little about Indigenous people. These records need to be read with archaeology, maps and community memory.
+
+- id: nagasaki-city
+  src: [kaempfer-japan-2, vialle-2013, matsukata-2013, sakoku-edicts-watts, diehl-2018]
+  b: 長崎位於九州西部，狹長深港受山地保護，距離中國與朝鮮比江戶更近。1571 年葡萄牙船開始到此貿易，漁村迅速發展成港市，也成為日本天主教的重要中心。
+  B: Nagasaki lies in western Kyushu on a long, deep harbour sheltered by hills, closer to China and Korea than to Edo. Portuguese ships began to trade here in 1571. A small settlement soon became a port town and a centre of Catholicism in Japan.
+  h: |-
+    - **沒有城牆的港市**：十七世紀末的肯普弗說，長崎沒有城堡與城牆，街道彎曲，隨山坡起伏，三條河流穿過市區。
+    - **扇形小島**：出島原為管理葡萄牙人而建，後來安置荷蘭人。肯普弗量得寬 82 步、長 236 步，由橋與市區相連並設守衛，稱這裡如同監獄。
+    - **鎖國令的現場**：1630 年代的命令禁止日本人私自出海與回國，並懸賞舉報傳教士，直接發給長崎的官員執行。
+    - **踏繪**：肯普弗記載，官員在新年期間逐戶攜帶基督與馬利亞像，要居民踩踏，以查出基督徒。
+    - **每日的紀錄**：Cynthia Viallé 利用荷蘭商館日記，從天氣、犯罪、醫學與西方技術，重建商館人員和日本人的日常往來。
+    - **火災之城**：Fuyuko Matsukata 透過荷蘭人的見聞研究 1663 年長崎寬文大火，說明冬季季風使城市火災更易擴大。
+  H: |-
+    - **A port without walls**: Engelbert Kaempfer, writing at the end of the seventeenth century, found no castle or city wall. Crooked streets climbed the slopes, and three rivers ran through the town.
+    - **The small island**: Dejima was built to control the Portuguese and later housed the Dutch. Kaempfer paced it at 82 by 236, noted the bridge and guards, and called it a kind of prison.
+    - **Where the edicts applied**: Orders of the 1630s forbade Japanese to go abroad or come back without permission and offered rewards for reporting priests. They were addressed to the officials at Nagasaki.
+    - **Treading on images**: Kaempfer reports that at New Year officials took images of Christ and Mary from house to house and made people step on them, to find hidden Christians.
+    - **Day by day**: Cynthia Viallé uses the Dutch trading post's diaries, with their notes on weather, crime, medicine and technology, to follow everyday dealings with the Japanese.
+    - **A city of fires**: Fuyuko Matsukata studies the great fire of 1663 through Dutch witnesses and explains how steady winter winds helped fires spread.
+  r: 江戶時代的荷蘭書籍與醫學經長崎傳入，形成蘭學的重要來源，中國商人與僧侶也留下唐寺和節慶。1859 年開港後，造船與煤礦業興起。1945 年 8 月 9 日，美軍在此投下第二枚用於戰爭的原子彈。城市後來成為反核與和平運動的重要地點；潛伏基督徒相關遺產在 2018 年列入世界遺產。
+  R: In the Edo period Dutch books and medicine came in through Nagasaki and fed the field called Dutch learning, while Chinese merchants and monks left temples and festivals. After the port opened in 1859, shipbuilding and coal grew. On 9 August 1945 the United States dropped the second atomic bomb used in war here. The city became a centre of campaigns for peace and against nuclear weapons. Sites linked to hidden Christians joined the World Heritage List in 2018.
+  v: 把江戶日本說成完全封閉並不準確。長崎有荷蘭與中國貿易，對馬、薩摩與松前也各有對外管道。肯普弗的「監獄」反映荷蘭人的處境，不代表城市居民的看法。關於原爆記憶，Chad Diehl 指出，天主教醫師永井隆的著作曾成為全市最響亮的聲音，並把原爆解釋為宗教上的犧牲；這種敘述與其他倖存者的經驗不能畫上等號。
+  V: Edo Japan was not completely closed. Nagasaki had Dutch and Chinese trade, and Tsushima, Satsuma and Matsumae kept their own links abroad. Kaempfer's "prison" describes the position of the Dutch and says little about how townspeople saw things. On the memory of the bomb, Chad Diehl shows how the writings of the Catholic doctor Nagai Takashi came to speak for the whole city and gave the bombing a religious meaning. That account cannot stand for every survivor.
+
+- id: kaesong-city
+  src: [gaoli-tujing-3, goryeosa-2, bird-korea, im-jiwon-2024, hahn-2016]
+  b: 開城位於今日朝鮮南部，群山環繞，離禮成江口不遠，海船可由江口轉運貨物。王建出身當地豪族，建立高麗後在 919 年定都於此。城市又稱開京、松都或松嶽。
+  B: Kaesong lies in the south of today's North Korea, ringed by hills and not far from the mouth of the Yesong River, where sea cargo could be moved inland. Wang Kon came from a powerful local family and made it the capital of Goryeo in 919. It was also known as Gaegyeong, Songdo and Songak.
+  h: |-
+    - **山勢中的王都**：1123 年到訪的宋朝使者徐兢，以龍虎等風水語言描寫城市，說它背靠崧山，宮殿位於城中西南。
+    - **沿山而築**：《宣和奉使高麗圖經》記載，外城周長六十里，隨山勢起伏，有十二座外門，沒有護城河。
+    - **長廊遮住民居**：徐兢說，大街兩旁有數百間長廊，遮掩後方低矮房屋。民居多為茅草頂，用瓦的十家中不過一兩家。
+    - **白天的市集**：書中說城內少有固定店鋪，人們在白天聚集交易，以布、米或銀瓶計價。
+    - **滿月臺**：Ji Won Im 研究王宮遺址，說明宮殿在紅巾軍入侵後毀壞；2007 至 2015 年間，南北韓曾共同發掘。
+    - **人參與商會**：十九世紀末，Isabella Bird 看到約六萬人的城市，仍有十哩城牆，穀物、油紙與人參貿易興盛，商人組成行會。
+  H: |-
+    - **A capital in the hills**: Xu Jing, a Song envoy who came in 1123, describes the site in the language of geomancy. Mount Song stood behind the city and the palace lay in its south-west.
+    - **Walls along the ridges**: Xu's illustrated account gives the outer wall a circuit of sixty li, rising and falling with the hills. It had twelve outer gates and no moat.
+    - **Galleries and thatch**: Long galleries of several hundred bays lined the main street and hid low houses behind them. Xu says only one or two homes in ten had tiled roofs.
+    - **The daytime market**: He found few regular shops. People gathered by day and paid in cloth, rice or silver jars.
+    - **Manwoldae**: Ji Won Im studies the palace site, ruined after the Red Turban invasions. Teams from North and South Korea dug it together between 2007 and 2015.
+    - **Ginseng and guilds**: In the 1890s Isabella Bird saw a city of about 60,000 with a ten-mile wall. Grain, oiled paper and ginseng were traded, and merchants had their guilds.
+  r: 高麗在此扶持佛教、青瓷與印刷文化，也透過禮成江接待宋朝與更遠地區的商人。朝鮮遷都漢陽後，開城轉為重要商業城市，松商與人參聞名全國。滿月臺、城牆與高麗太祖陵等遺址在 2013 年列入世界遺產。2004 年啟用的開城工業園區，後來因南北韓關係惡化而停擺。
+  R: Goryeo supported Buddhism, celadon and printing here and received merchants from Song China and beyond through the Yesong River. After the Joseon court moved to Hanyang, Kaesong lived on as a trading city known for its merchants and ginseng. Its walls, palace site and royal tombs became World Heritage in 2013. The industrial park opened nearby in 2004 later closed as relations between the two Koreas worsened.
+  v: 徐兢只停留約一個月，行動又受接待安排限制，因此把貧窮民居或市場看得過於簡單，也常以宋朝制度作標準。《高麗史》由取代高麗的朝鮮王朝編成，同樣帶有評判。Lee Kang Hahn 強調高麗對外開放、貿易興盛，並形容它比半島其他王朝更開放；這是總體評價，不能直接推論每位開城居民都受益。共同發掘能提供新資料，但進度受政治影響。
+  V: Xu Jing stayed only about a month under official escort. The picture of poor houses and simple markets is limited, and Song practice is the constant yardstick. The Goryeosa was compiled by the Joseon dynasty that replaced Goryeo and passes judgement too. Lee Kang Hahn calls Goryeo more open to the outside than any other dynasty on the peninsula, with flourishing trade. That is a general verdict and does not mean everyone in Kaesong gained. Joint digs can add evidence, but politics decides when they happen.
+
+- id: hanyang-city
+  src: [taejo-sillok-5, taejo-sillok-3, bird-korea, grunow-2016, lee-kanggeun-2023, karlsson-2016]
+  b: 漢陽位於漢江北岸，四周有白岳、南山等山地，清溪川由城中流過。漢江連接半島中部與西海岸，便於運送稅糧。朝鮮太祖在 1394 年由開城遷都，後來稱為漢城或首爾。
+  B: Hanyang stood north of the Han River among hills such as Baegak and Namsan, with the Cheonggyecheon stream flowing through the middle. The river linked central Korea with the west coast and carried tax grain. King Taejo moved the capital here from Kaesong in 1394. It was later called Hanseong and then Seoul.
+  h: |-
+    - **遷都的爭論**：《太祖實錄》1394 年的記錄顯示，大臣衡量風水、漕運與各地距離。鄭道傳則主張治亂在人，不應依賴術數。
+    - **十一萬人築城**：同書記載，1396 年初徵發十一萬八千多名民丁，把五萬九千五百尺城牆分成九十七段，以千字文編號施工。
+    - **八座城門**：秋季完工時設四大門與四小門，包括南面的崇禮門與東面的興仁門。因天氣寒冷，國王曾禁止夜間施工。
+    - **宮苑也是考場**：Kanggeun Lee 研究高宗時期，指出王宮園林不只供遊賞，也用於科舉與儀式。
+    - **十九世紀的街巷**：Isabella Bird 說，城牆長約十四哩，沿山而上；城內巷道狹窄，露天水溝堆積垃圾，春季由牛隻運走。
+    - **被改造的道路**：Tristan Grunow 說明，日本規劃者把由西方引進、在東京調整過的街道改良方式帶到首爾，用以塑造殖民首都。
+  H: |-
+    - **Arguing over the site**: The Annals of King Taejo for 1394 show ministers weighing geomancy, grain transport and distance from the provinces. Jeong Dojeon insisted that good rule depends on people and not on omens.
+    - **118,000 workers**: The Annals say that in early 1396 more than 118,000 men were called up. The 59,500-foot line was cut into 97 sections, labelled by the characters of the Thousand Character Classic.
+    - **Eight gates**: The wall was finished that autumn with four main gates and four smaller ones, among them Sungnyemun in the south and Heunginmun in the east. The king had banned night work because of the cold.
+    - **Gardens for examinations**: Kanggeun Lee shows that under King Gojong the palace gardens were used for state examinations and ceremonies as well as leisure.
+    - **Streets in the 1890s**: Isabella Bird describes a wall fourteen miles round climbing the hills. Alleys were narrow, and refuse in the open ditches was carried away by bulls in spring.
+    - **Roads remade**: Tristan Grunow follows street improvement from the West to Tokyo and on to Seoul, where Japanese planners used it to shape a colonial capital.
+  r: 漢陽的宮殿、宗廟、城門與王陵構成今日首爾的歷史核心。昌德宮與宗廟分別在 1997 與 1995 年列入世界遺產。日本統治時期，部分宮殿與城牆遭拆除，朝鮮總督府也建在景福宮前。1945 年後，城市經歷分裂、韓戰與高速成長，近年則復原宮殿並重新打開清溪川。
+  R: The palaces, royal shrine, gates and tombs of Hanyang are the historic core of modern Seoul. Jongmyo became World Heritage in 1995 and Changdeokgung in 1997. Under Japanese rule parts of the palaces and wall were removed, and the Government-General building went up in front of Gyeongbokgung. After 1945 the city went through division, war and very fast growth. In recent decades palaces have been restored and the Cheonggyecheon stream uncovered.
+  v: 常見說法把選址完全歸於風水，但實錄中的爭論還包括漕運、道路、民力與舊都勢力。實錄本身由朝鮮史官編成，會突顯君臣討論的正當性。Bird 的描述具體，也夾雜帝國時代外國人的優越感。Anders Karlsson 提醒，朝鮮雖向明清朝貢，仍自視為文明中心，1897 年更改稱帝國；不能只以「落後而封閉」概括首都。
+  V: Geomancy is often given as the whole reason for the site. The debate in the Annals also covers river transport, roads, the burden on the people and the pull of the old capital. The Annals were compiled by Joseon historians and present the discussion as proper government. Bird is concrete but shares the sense of superiority common among foreigners of the imperial age. Anders Karlsson notes that Joseon paid tribute to the Ming and Qing yet saw itself as a centre of civilisation and became an empire in 1897. "Backward and closed" is a poor summary of its capital.
+
+- id: london-city
+  src: [stow-survey, evelyn-diary-2, rogers-2011-london, coffman-2022, harding-2016]
+  b: 倫敦由羅馬人在一世紀中葉建立，位於泰晤士河可以架橋、海船又能到達的位置。羅馬城牆內的範圍後來成為倫敦市；上游的西敏則發展為王室與議會所在地。
+  B: The Romans founded London in the middle of the first century, at a point on the Thames that could be bridged and that sea-going ships could still reach. The walled Roman area became the City of London. Westminster, upstream, grew into the seat of the crown and Parliament.
+  h: |-
+    - **羅馬港口**：Adam Rogers 研究倫敦濱水遺址，主張碼頭不只是貿易設施，填築河岸與接觸河水也可能具有宗教意義。
+    - **河邊熟食店**：John Stow 收錄十二世紀 FitzStephen 的描述，說河邊有公共食堂，不論何時都能買到烤、煎或燉煮的食物。
+    - **冰上的青年**：同一段文字說，北側沼澤結冰時，年輕人把獸骨綁在腳上滑行，也互相撞擊比賽。
+    - **橋與水道**：Stow 在十六世紀末逐區走訪，記下木橋改為石橋的經過，以及把水引入城中的管道。
+    - **大火目擊**：John Evelyn 在 1666 年 9 月寫道，聖保祿大教堂的石塊如榴彈飛散，熔化的鉛流過街道，人們炸毀房屋阻火。
+    - **借錢重建**：D'Maris Coffman、Judy Stephenson 與 Nathan Sussman 發現，倫敦市以低於過去估計的利率借款，並以煤稅擔保；多數重建不到十年完成，市府卻在 1683 年違約。
+  H: |-
+    - **The Roman port**: Adam Rogers argues that the waterfront was more than a place for trade. Building out into the river and dealing with water may also have had religious meaning.
+    - **Hot food by the river**: John Stow includes William FitzStephen's twelfth-century description of a public cookshop on the bank, where roast, fried or boiled food could be had at any hour.
+    - **Skating on bones**: The same text says that when the northern marsh froze, young people tied animal bones to their feet, slid across the ice and charged at one another.
+    - **Bridge and conduits**: Walking the city ward by ward at the end of the sixteenth century, Stow records how a timber bridge gave way to stone and how pipes brought in water.
+    - **Watching the fire**: In September 1666 John Evelyn wrote that the stones of St Paul's flew like grenades and melted lead ran down the streets. Houses were blown up to stop the flames.
+    - **Rebuilding on credit**: D'Maris Coffman, Judy Stephenson and Nathan Sussman find that the City borrowed more cheaply than was thought, partly against a coal tax. Most work was done within ten years, but the City defaulted in 1683.
+  r: 倫敦在十七世紀後成為全球航運、保險與金融中心，也是大英帝國的首都，財富包括殖民與奴隸貿易的收益。十九世紀的霍亂與惡臭推動下水道建設，1863 年通車的地鐵則是世界最早。倫敦塔、西敏宮與西敏寺、格林威治海事建築都列入世界遺產。戰後來自加勒比、南亞與非洲的移民再次改變城市。
+  R: From the seventeenth century London grew into a world centre of shipping, insurance and finance and the capital of the British Empire. Part of its wealth came from colonies and the slave trade. Cholera and stench drove the building of sewers in the nineteenth century, and the underground line opened in 1863 was the first in the world. The Tower, Westminster and maritime Greenwich are World Heritage sites. After 1945 migrants from the Caribbean, South Asia and Africa changed the city again.
+  v: FitzStephen 為家鄉作頌，描述生動卻偏向讚美；Stow 懷念舊城，也不滿快速擴張。Evelyn 是有地位的目擊者，更容易看見重要建築，較少記錄貧民損失。Vanessa Harding 從家戶、遷徙與死亡率研究早期近代倫敦，使人口本身成為主題。羅馬以前此處是否有較大聚落，證據仍有限，中世紀流傳的特洛伊人建城故事則不是歷史。
+  V: FitzStephen was praising a home town, vividly but selectively. Stow missed the old city and disliked its rapid spread. Evelyn was a well-placed witness who noticed great buildings more than the losses of the poor. Vanessa Harding looks at households, migration and mortality and puts the population itself at the centre. There is little evidence for a large settlement before the Romans, and the medieval tale of Trojan founders is legend.
+
+- id: paris-city
+  src: [arthur-young-france, paccoud-2023, ferruolo-1991, blonce-2012]
+  b: 巴黎位於塞納河中游，西堤島提供渡河地點，周圍平原供應穀物與石材。羅馬人稱這裡為盧泰西亞，名稱中的巴黎來自高盧部族巴黎西人。河運使它能取得木材、葡萄酒與糧食。
+  B: Paris lies on the middle Seine, where the Île de la Cité made crossing easier and the plains around supplied grain and stone. The Romans called it Lutetia. The modern name comes from the Parisii, a Gaulish people. River traffic brought timber, wine and food.
+  h: |-
+    - **盧泰西亞**：Caroline Blonce 介紹羅馬時期的盧泰西亞。今日左岸仍可見浴場與圓形競技場的遺跡，說明古城重心並不只在西堤島。
+    - **學校與首都**：Stephen Ferruolo 指出，十二世紀初到十三世紀前期，巴黎同時成為北歐最大城市、王國首都、商業中心與大學所在地。
+    - **沒有人行道**：1780 年代的英國人 Arthur Young 抱怨街道骯髒狹窄，馬車快速通過，步行者既危險又辛苦。
+    - **談論革命**：Young 也記下革命前夕的談話，許多人預期三級會議會帶來變局；劇院與社交則讓這位旅人讚賞。
+    - **大道的目的**：Antoine Paccoud 重新檢視 1853 至 1870 年的改造，認為工程確實摧毀工人街區，但清除貧民窟可能不是主要動機。
+    - **不平均的改變**：同一研究強調，各區受影響程度不同，奧斯曼也想讓規劃擺脫地主的左右。
+  H: |-
+    - **Lutetia**: Caroline Blonce surveys the Roman town. Baths and an amphitheatre can still be seen on the Left Bank, so its centre was not limited to the island.
+    - **Schools and capital**: Stephen Ferruolo observes that between the early twelfth and early thirteenth centuries Paris became the largest city of northern Europe, a royal capital, a trading centre and the home of a university, all at once.
+    - **No pavements**: In the 1780s the English traveller Arthur Young complained of dirty, narrow streets where fast carriages made walking dangerous and tiring.
+    - **Talk of revolution**: Young also recorded conversations on the eve of 1789, when many expected great change from the Estates-General. The theatres and the company won more praise.
+    - **What the boulevards were for**: Antoine Paccoud re-examines the works of 1853 to 1870. They did destroy working-class districts, but slum clearance was probably not the main aim.
+    - **Uneven change**: The same study stresses that some areas were hit far harder than others and that Haussmann wanted planning free of the influence of property owners.
+  r: 巴黎的大學、沙龍、出版業與博物館，使它長期成為歐洲知識和藝術中心。1789 年、1830 年、1848 年與 1871 年的革命都改變城市空間，也影響其他國家。奧斯曼時期的林蔭道、公園與下水道常被各國城市仿效。塞納河畔在 1991 年列入世界遺產；戰後郊區的住宅與移民社群，則是今日大巴黎的重要部分。
+  R: Its university, salons, publishers and museums kept Paris at the centre of European learning and art. Revolutions in 1789, 1830, 1848 and 1871 changed its streets and inspired others abroad. Cities around the world copied Haussmann's boulevards, parks and sewers. The banks of the Seine became World Heritage in 1991. Post-war suburbs with their housing estates and migrant communities are now a large part of Greater Paris.
+  v: 「奧斯曼為了鎮壓革命而拓寬道路」是常見說法，軍事便利確實受到討論，但 Paccoud 的分析顯示，交通、市政權力與對人口的想像同樣重要。Young 關注農業與經濟，又以倫敦作比較，因此街道批評帶有立場。只看紀念建築也會漏掉被遷走的工人與郊區居民。前羅馬時期主要聚落的位置仍有爭論，不宜斷定就在西堤島。
+  V: The claim that Haussmann widened streets simply to crush revolts is popular. Military use was discussed, but Paccoud's account gives weight to planning power and to ideas about the city's population. Young cared most about farming and economics and measured Paris against London, so the complaints have a point of view. Looking only at monuments also hides displaced workers and suburban residents. Where the main settlement stood before the Romans is still debated, and the island should not be taken for granted.
+
+- id: cordoba-city
+  src: [maqqari-gayangos-2, calvo-capilla-2018, vaquerizo-2016, cardoso-2023, manzano-2023]
+  b: 哥多華位於瓜達幾維河中游，橋梁控制南北道路，平原種植穀物與橄欖，北面山區供應礦物。它先是羅馬貝提卡行省首府，八世紀成為安達魯斯的政治中心。
+  B: Córdoba stands on the middle Guadalquivir, where a bridge controlled the road between north and south. The plain gave grain and olives and the northern hills gave metals. It was the capital of Roman Baetica and in the eighth century became the political centre of al-Andalus.
+  h: |-
+    - **逐代擴建的清真寺**：大清真寺始建於八世紀後期，歷任統治者向外擴建，以雙層馬蹄形拱支撐屋頂，形成連續柱林。
+    - **牆上的經文**：Susana Calvo Capilla 解讀哈卡姆二世擴建部分的銘文，認為經文不只讚美真主，也回應十世紀哥多華的宗教與政治局勢。
+    - **城牆外的城市**：Desiderio Vaquerizo 與 Juan Murillo 指出，郊區透過道路和城內相連，自羅馬時代起就是城市運作的一部分。
+    - **宮廷日誌**：Eduardo Manzano Moreno 利用官員伊薩・拉齊 971 至 975 年的記錄，重建哈卡姆二世宮廷每天發生的事件與儀式。
+    - **哈里發的稱號**：Elsa Cardoso 研究統治者稱號，說明哥多華的伍麥亞家族如何以大馬士革哈里發的繼承者自居。
+    - **聖地牙哥的鐘**：馬卡里收錄的記述說，曼蘇爾攻下聖地牙哥後，命基督徒俘虜把教堂的鐘運到哥多華，掛在清真寺作燈具。
+  H: |-
+    - **A mosque built in stages**: The Great Mosque was begun in the late eighth century and enlarged by later rulers. Double tiers of arches carry the roof over a continuous forest of columns.
+    - **Words on the walls**: Susana Calvo Capilla reads the inscriptions in al-Hakam II's extension. The Quranic verses praised God and also spoke to the religious and political situation of tenth-century Córdoba.
+    - **The city beyond the wall**: Desiderio Vaquerizo and Juan Murillo show that suburbs, tied to the centre by roads, were part of how the city worked from its foundation.
+    - **A court diary**: Eduardo Manzano Moreno uses the annals of the official Isa al-Razi, covering 971 to 975, to rebuild the daily events and ceremonies of al-Hakam II's court.
+    - **Titles of a caliph**: Elsa Cardoso studies royal titles and how the Umayyads of Córdoba presented themselves as heirs of the caliphs of Damascus.
+    - **The bells of Santiago**: Reports collected by al-Maqqari say that after al-Mansur took Santiago, Christian captives carried its bells to Córdoba, where they hung as lamps in the mosque.
+  r: 哥多華培養伊本・魯世德與邁蒙尼德等學者，阿拉伯文學、醫學與哲學也經安達魯斯影響拉丁歐洲。1236 年卡斯提爾征服後，清真寺改為主教座堂，十六世紀又在中央加建大型教堂。歷史中心在 1984 年列入世界遺產，近郊的哈里發宮城扎赫拉則在 2018 年列入。
+  R: Córdoba was the birthplace of Ibn Rushd and Maimonides, and Arabic learning in medicine and philosophy passed through al-Andalus to Latin Europe. After the Castilian conquest of 1236 the mosque became a cathedral, and a large church was inserted in the middle in the sixteenth century. The historic centre became World Heritage in 1984. The nearby caliphal city of Madinat al-Zahra followed in 2018.
+  v: 十世紀人口常見從十萬到數十萬的不同估計，沒有可靠普查可以定案。馬卡里生活在十七世紀，編集早已散失的安達魯斯著作，資料珍貴卻帶有強烈懷舊；本條只查閱 Gayangos 譯本第二冊的部分內容。三種宗教「和諧共存」的說法也過於簡化，當時既有合作與學術交流，也有法律上的不平等與暴力。
+  V: Estimates of the tenth-century population run from about 100,000 to several hundred thousand, and no census can settle the matter. Al-Maqqari worked in the seventeenth century and gathered passages from lost Andalusi books. The material is precious and strongly nostalgic, and only parts of the second volume of Gayangos's translation were consulted here. The idea of three faiths in simple harmony is also too neat. Cooperation and shared learning existed beside legal inequality and violence.
+
+- id: lisbon-city
+  src: [lisbon-earthquake-account, lisbon-letter-1755, santos-2019, antunes-2023]
+  b: 里斯本位於太加斯河寬闊河口的北岸，丘陵與河谷交錯，海船可以在河口內避開大西洋風浪。腓尼基、羅馬與伊斯蘭時期都有人在此定居。1147 年，葡萄牙國王在十字軍協助下取得城市。
+  B: Lisbon stands among hills and small valleys on the north bank of the wide Tagus estuary, where ships could shelter from the Atlantic. People lived here in Phoenician, Roman and Islamic times. In 1147 the king of Portugal took the city with help from crusaders.
+  h: |-
+    - **山谷中的市中心**：一位 1755 年的居民寫道，市區位在兩座山丘之間的谷地，有每日開市的羅西奧廣場，河邊則是王宮廣場。
+    - **晴朗的早晨**：一篇目擊記述說，11 月 1 日天空晴朗，上午九點五十七分傳來像馬車滾動的巨響，教堂與房屋接著倒塌。
+    - **退去又湧回的河水**：同一記述稱，太加斯河上漲二、三十呎後退去，反覆數次；一座碼頭連同避難者與貨物沉沒。
+    - **真正的破壞者**：Angela Santos 等人重建市中心災情，認為多數地方受地震破壞較輕，隨後的大火才造成最大損失。
+    - **市區的人口**：同一研究估計，災前市中心約有 5,500 棟建築與 26,200 人，災後居民只剩約 6,000 至 8,800 人；研究範圍內約一千人死亡。
+    - **工人的院落**：Gonçalo Antunes 以地理資訊系統分析十九世紀的「庭院住宅」與「工人村」，呈現人口快速增加時最貧困者住在哪裡。
+  H: |-
+    - **A centre between hills**: A resident writing in 1755 places the heart of the city in a valley between two hills, with a daily market in the Rossio and the palace square by the river.
+    - **A clear morning**: One eyewitness says the sky was clear on 1 November. At 9.57 there was a noise like rolling coaches, and then churches and houses fell.
+    - **The river came and went**: The same account says the Tagus rose twenty or thirty feet, drew back and returned several times. A quay sank with the people and goods on it.
+    - **What did the damage**: Angela Santos and colleagues reconstruct the disaster downtown. They find that the shaking did less harm in most of the area than is often said, and that the fire did the most.
+    - **People of the centre**: The same study estimates about 5,500 buildings and 26,200 residents before the disaster and 6,000 to 8,800 residents after it, with about 1,000 deaths in the area studied.
+    - **Homes for workers**: Gonçalo Antunes maps the courtyards and workers' terraces of the nineteenth century and shows where the poorest lived as the population soared.
+  r: 十五、十六世紀的航海使里斯本成為印度香料、巴西物產與非洲奴隸貿易的中心，財富與暴力由此相連。1755 年後，龐巴爾侯爵主持以規則街道與抗震木架重建下城。貝倫塔與熱羅尼莫斯修道院在 1983 年列入世界遺產。1974 年康乃馨革命也在這裡終結長期獨裁。
+  R: Voyages of the fifteenth and sixteenth centuries made Lisbon a centre for Indian spices, Brazilian goods and the trade in enslaved Africans, so wealth and violence were joined. After 1755 the future Marquis of Pombal had the lower town rebuilt on a regular grid with timber frames meant to resist earthquakes. The Belém Tower and the Jerónimos Monastery became World Heritage in 1983. The Carnation Revolution of 1974 ended a long dictatorship here.
+  v: 倖存者的書信記下恐懼與時間感，但浪高、死亡人數與震動次數常出於估計，也經英國出版市場編輯。全城死亡數的說法相差很大，不能和 Santos 等人只計算市中心的數字混用。該研究以史料、實地調查及海嘯模型互相比對，認為海嘯約在地震後一小時到達。把整場災難都歸於地震，會忽略火災與海水的不同作用。
+  V: Survivors' letters preserve fear and a sense of time, but wave heights, deaths and the number of shocks were often guesses, and London publishers edited the texts. Totals for the whole city vary widely and should not be mixed with the downtown figure of Santos and colleagues. That study compares documents, fieldwork and tsunami models and puts the arrival of the wave about an hour after the shock. Blaming everything on the earthquake hides the separate roles of fire and water.
+
+- id: vienna-city
+  src: [montagu-letters, roche-2025, kadi-suitner-2019, korbel-2020]
+  b: 維也納位於阿爾卑斯山東緣與多瑙河平原之間，東西水路與南北陸路在附近交會。羅馬人曾在此設文多波納軍營，十五世紀以後，它逐漸成為哈布斯堡王朝最重要的駐地。
+  B: Vienna lies between the eastern edge of the Alps and the Danube plain, near the crossing of the river route and roads running north and south. The Romans had a camp here called Vindobona. From the fifteenth century it grew into the main seat of the Habsburgs.
+  h: |-
+    - **基督教世界的堡壘**：Clarisse Roche 指出，1529 年鄂圖曼圍城失敗後，維也納不只增築防禦，也在印刷品中被比作受神保護的耶路撒冷。
+    - **向上生長的城市**：1716 年，Mary Wortley Montagu 發現市區比想像中小，街道狹窄，房屋卻有五、六層。
+    - **貴族與裁縫為鄰**：Montagu 說，一棟樓住五、六戶人家，豪華公寓隔壁可能就是裁縫；共用石階則又暗又髒。
+    - **花園歌劇**：同一批信件描述法沃里塔宮花園的露天歌劇，舞台橫跨水道，有船隻表演海戰，花費據說達三萬英鎊。
+    - **床位也要分租**：Susanne Korbel 研究 1900 至 1930 年的住房短缺，指出多達兩成人口與他人合住，甚至輪用床位，猶太人與非猶太人因此日常相處。
+    - **紅色維也納**：Justin Kadi 與 Johannes Suitner 說明，1919 至 1934 年市政府推動住宅、福利、醫療和教育改革，影響延續至今。
+  H: |-
+    - **Bulwark of Christendom**: Clarisse Roche shows that after the Ottoman siege of 1529 failed, Vienna gained new defences and was also compared in print to Jerusalem, saved by God.
+    - **A city that grew upwards**: In 1716 Lady Mary Wortley Montagu found the town smaller than expected, with narrow streets and houses of five or six storeys.
+    - **Nobles and tailors**: Montagu writes that five or six families shared a house, so a grand apartment might have a tailor next door. The common stone stairs were dark and dirty.
+    - **Opera in a garden**: The same letters describe an open-air opera at the Favorita palace. The stage was built over a canal, boats fought a sea battle, and the cost was said to be £30,000.
+    - **Sharing a bed**: Susanne Korbel studies the housing shortage of 1900 to 1930. Up to a fifth of the people shared homes or even beds, which brought Jews and non-Jews together in daily life.
+    - **Red Vienna**: Justin Kadi and Johannes Suitner describe how the city reformed housing, welfare, health care and education between 1919 and 1934, with effects that last today.
+  r: 維也納是 1814 至 1815 年重整歐洲秩序的會議所在地，也是海頓、莫札特、貝多芬與後來現代主義者活動的城市。1857 年起拆除城牆，改建環城大道。1938 年德國併吞奧地利後，猶太社群遭驅逐與屠殺。1945 至 1955 年城市由四國占領。歷史中心在 2001 年列入世界遺產，2017 年因高樓計畫列入瀕危名單。
+  R: The congress of 1814–15 that reordered Europe met in Vienna. Haydn, Mozart and Beethoven worked here, and later the modernists. From 1857 the walls came down and the Ringstrasse took their place. After Germany annexed Austria in 1938, the Jewish community was driven out and murdered. Four powers occupied the city from 1945 to 1955. The historic centre became World Heritage in 2001 and was placed on the danger list in 2017 because of high-rise plans.
+  v: Montagu 是外交官的妻子，能進入宮廷與貴族住宅，對平民只看見樓梯與鄰居。信件後來經過整理，也帶有寫作技巧。「音樂之都」與「世紀末維也納」容易突出菁英文化，Korbel 的研究則把寄宿者、家務工與性工作者放進畫面。紅色維也納被許多規劃者視為典範，但它在 1934 年因內戰與威權政府而中斷，成就不能脫離當時激烈的政治衝突。
+  V: Montagu was a diplomat's wife with access to court and noble homes, and saw ordinary people mainly as neighbours on the stairs. The letters were later revised and are crafted writing. "City of music" and "Vienna 1900" favour elite culture, while Korbel puts lodgers, domestic servants and sex workers into the picture. Planners often treat Red Vienna as a model. It was cut short by civil war and authoritarian rule in 1934, and its achievements belong to a time of fierce political conflict.
+
+- id: berlin-city
+  src: [twain-german-chicago, bernet-2004, kappner-2024, peplow-2010]
+  b: 柏林位於北德平原的施普雷河畔，周圍多湖泊與沙地。它最初是渡河貿易的雙子城柏林與科恩，後來成為布蘭登堡選侯、普魯士國王與德國政府的駐地。運河和鐵路使這座內陸城市快速工業化。
+  B: Berlin lies on the Spree in the north German plain, among lakes and sandy soil. It began as the twin trading towns of Berlin and Cölln at a river crossing. Later it was the seat of the electors of Brandenburg, the kings of Prussia and the German government. Canals and railways helped this inland city industrialise quickly.
+  h: |-
+    - **歐洲最新的城市**：Mark Twain 在 1890 年代初稱柏林為「德國的芝加哥」，覺得它看不出古老痕跡，街道筆直寬廣，煤氣燈與電燈明亮。
+    - **凡事有規定**：Twain 半開玩笑地說，柏林是世界上受管理最多、也管理得最好的城市，生活中的大小事都有規則。
+    - **一份長期的藍圖**：Claus Bernet 研究 1862 年霍布雷希特計畫，說明街道與街廓如何成為城市擴張的框架。
+    - **出租兵營**：同一研究回顧「出租兵營」式公寓的評價，計畫曾被指責造成惡劣居住環境，後來又因保存舊街區而受到肯定。
+    - **霍亂與自來水**：Kalle Kappner 檢視十九世紀討論，認為改善供水與排水更常出於美觀和工業需求，霍亂的影響其實較弱。
+    - **空中補給**：1948 至 1949 年蘇聯封鎖西柏林時，西方以飛機運送糧煤。Emma Peplow 指出，英國官員決心守城，卻不像美國人那樣確信空運會成功。
+  H: |-
+    - **The newest city in Europe**: In the early 1890s Mark Twain called Berlin the "German Chicago". It showed little sign of age, with broad straight streets bright with gas and electric light.
+    - **A rule for everything**: Twain joked that it was the most governed city in the world and also the best governed, with regulations for every small matter.
+    - **A plan that lasted**: Claus Bernet studies the Hobrecht Plan of 1862, whose streets and blocks became the framework for the city's growth.
+    - **Rental barracks**: The same study follows opinions of the tenement blocks. The plan was long blamed for bad housing and was later valued as old districts were renewed and conserved.
+    - **Cholera and tap water**: Kalle Kappner examines nineteenth-century debates and finds that beauty and industry did more to drive water reform than cholera did.
+    - **Supplied from the air**: During the Soviet blockade of 1948–9, western aircraft carried food and coal into West Berlin. Emma Peplow finds that British officials were determined to stay but less sure than the Americans that it would work.
+  r: 柏林在威瑪時期是電影、戲劇、科學與性少數文化的重要城市，1933 年後成為納粹政權的權力中心。戰後的占領區、1961 年柏林圍牆與 1989 年圍牆開放，使它成為冷戰象徵。1990 年德國統一後，政府陸續遷回。博物館島在 1999 年、現代主義住宅區在 2008 年列入世界遺產。
+  R: In the Weimar years Berlin was a centre of film, theatre, science and queer life. After 1933 it was the seat of Nazi power. The occupation zones, the Wall of 1961 and its opening in 1989 made the city a symbol of the Cold War. After reunification in 1990 the government moved back. Museum Island became World Heritage in 1999 and the modernist housing estates in 2008.
+  v: Twain 以幽默比較城市，看到的多是新建大街，較少進入擁擠的後院住宅，所以不能把讚美當成全面調查。Bernet 顯示，對同一項城市計畫的評價會隨住房與保存觀念改變。Kappner 也反對「疫病自然推動進步」的直線故事。本條談到圍牆與納粹時期時只交代基本脈絡，沒有引用專門研究，讀者可由相關事件條目繼續閱讀。
+  V: Twain compared cities for comic effect and saw mostly new avenues, seldom the crowded rear courtyards. The praise is no survey. Bernet shows how judgements of one plan shift with ideas about housing and conservation. Kappner likewise rejects a straight story in which disease brings progress. This entry gives only basic context for the Wall and the Nazi years and cites no specialised study of them; the related event entries go further.
+
+- id: kyiv-city
+  src: [primary-chronicle, kozak-2019, taranenko-2017, bobrovskyi-2026, veselov-2026, maiorov-kyiv-2026, raffensperger-2025]
+  b: 基輔位於聶伯河中游高岸，下方的波季爾低地適合船隻與工匠聚集。河流把波羅的海方向的水路與黑海、君士坦丁堡相連，南方則接近草原民族的活動地帶。
+  B: Kyiv stands on the high bank of the middle Dnipro. Below lies Podil, low ground that suited boats and craftsmen. The river linked routes from the Baltic with the Black Sea and Constantinople, and the steppe began not far to the south.
+  h: |-
+    - **上城與下城**：王公、主教座堂與防禦工事集中在高地，商人、工匠與碼頭多在波季爾。兩者以坡道相連。
+    - **推倒舊神**：《往年紀事》說，弗拉基米爾受洗後，命人把雷神佩倫的木像拖下山坡，投入聶伯河，居民也到河中受洗。
+    - **木造浴室**：Serhiy Taranenko 重新解釋波季爾出土的木構建築，主張其中一些可能是浴室，而過去的證據多來自上城。
+    - **孩子的骨骼**：O. D. Kozak 檢查十一至十二世紀波季爾七座兒童墓，看到壞血病、佝僂病、貧血與結核等痕跡。
+    - **牆上的留言**：T. A. Bobrovskyi 研究聖索菲亞主教座堂庭院出土的二十一件銘文，其中有 1036 或 1037 年等日期，也有石匠的簽名。
+    - **最後的據點**：編年史說，1240 年蒙古攻城時居民擠進什一教堂。Fedor Veselov 重讀文字，認為原文所說倒塌的不是牆，而是教堂的另一結構「卡馬拉」。
+  H: |-
+    - **Upper and lower town**: Princes, the cathedral and the fortifications stood on the heights. Merchants, craftsmen and landing places gathered in Podil, joined to the hill by steep roads.
+    - **The old gods thrown down**: The Primary Chronicle says that after baptism Vladimir had the wooden image of Perun dragged downhill and thrown into the Dnipro. The people were then baptised in the river.
+    - **Wooden bath-houses**: Serhiy Taranenko reinterprets timber buildings excavated in Podil and argues that some may have been baths. Earlier evidence came only from the upper town.
+    - **Children's bones**: O. D. Kozak examined seven eleventh- and twelfth-century child burials at Podil and found signs of scurvy, rickets, anaemia and tuberculosis.
+    - **Messages on stone**: T. A. Bobrovskyi studies 21 inscriptions found in the courtyard of St Sophia. Dates include 1036/37, and one is the signature of a mason.
+    - **The last refuge**: A chronicle says people crowded into the Church of the Tithes during the Mongol assault of 1240. Fedor Veselov rereads the text and argues that what fell was not the walls but a part called the "kamara".
+  r: 基輔洞窟修道院與聖索菲亞主教座堂長期是東正教世界的重要中心，1990 年列入世界遺產。1632 年創立的學院使它成為東歐教育重鎮。1941 年，納粹在娘子谷屠殺大量猶太人。1991 年烏克蘭獨立後，這裡成為首都；2004 年與 2013 至 2014 年的大型抗議都發生在獨立廣場。2022 年起，城市又遭俄羅斯全面入侵與空襲。
+  R: The Monastery of the Caves and St Sophia were long centres of the Orthodox world and became World Heritage in 1990. The academy that grew from a school of 1632 made Kyiv a centre of learning in eastern Europe. In 1941 the Nazis murdered great numbers of Jews at Babyn Yar. Kyiv became the capital of independent Ukraine in 1991, and the mass protests of 2004 and 2013–14 took place on its Independence Square. Since 2022 it has been attacked in Russia's full-scale invasion.
+  v: 《往年紀事》成書於十二世紀初，對更早事件的年代與對話未必可靠，也以基督教立場描寫異教。Christian Raffensperger 批評只從拜占庭角度理解羅斯，主張重視它與歐洲其他王國的關係。Alexander Maiorov 則指出，十三世紀中葉的蒙古行政由不同族群與信仰的人組成，基輔並非只剩廢墟。中世紀羅斯也不能直接等同於任何一個現代國家。
+  V: The Primary Chronicle was compiled in the early twelfth century. Its dates and dialogues for older events may not be reliable, and it views pagans through Christian eyes. Christian Raffensperger objects to seeing Rus only as part of a Byzantine world and stresses ties with other European kingdoms. Alexander Maiorov shows that Mongol administration in the mid-thirteenth century included people of different origins and faiths, so Kyiv was more than a ruin. Medieval Rus also cannot be equated with any one modern state.
+
+- id: moscow-city
+  src: [hakluyt-muscovy, aleshin-2025, alexander-2002]
+  b: 莫斯科位於奧卡河支流莫斯科河畔，森林提供建材，河流與陸路通往伏爾加河及其他羅斯城鎮。1147 年首次見於編年史，十四世紀後成為莫斯科大公國的中心。
+  B: Moscow lies on the Moskva, a tributary of the Oka. Forests gave it timber, and rivers and roads led to the Volga and the other towns of Rus. It first appears in a chronicle under 1147 and from the fourteenth century was the centre of the Grand Duchy of Moscow.
+  h: |-
+    - **和倫敦一樣大**：1553 年到訪的英國人 Richard Chancellor 說，連同郊區計算，莫斯科與倫敦一樣大，但房屋排列缺乏秩序。
+    - **木造城市**：同一記述說，民房以木材建造，屋頂鋪木板，道路沒有鋪石。木屋容易取得，也容易失火。
+    - **磚牆內的王城**：Chancellor 描述克里姆林有厚達十八呎的磚牆，一側是乾壕，另一側臨河，牆內有九座教堂；他誤把河稱作伏爾加河。
+    - **義大利工匠**：P. A. Aleshin 研究伊凡三世時期的城牆，認為其形式更接近阿爾伯蒂與菲拉雷特等較早理論，而不是同時代的火砲要塞新思想。
+    - **環狀城市**：克里姆林外逐漸增加中國城、白城與土城等防線。城牆拆除後，部分路線變成今日的環狀道路。
+    - **瘟疫暴動**：John Alexander 指出，1771 年 9 月瘟疫高峰時，居民急於逃離，地方官員難以控制局勢，恐慌最後演變為暴動。
+  H: |-
+    - **As large as London**: Richard Chancellor, an Englishman who came in 1553, judged Moscow with its suburbs to be as big as London but built without order.
+    - **A city of wood**: The same account describes timber houses with shingle roofs and unpaved streets. Such homes were easy to build and easy to burn.
+    - **Behind brick walls**: Chancellor gives the Kremlin brick walls eighteen feet thick, a dry ditch on one side, the river on the other and nine churches inside. The river is wrongly called the Volga.
+    - **Italian masters**: P. A. Aleshin studies the walls built under Ivan III. They fit the earlier theories of Alberti and Filarete better than the newer ideas about forts for the age of cannon.
+    - **Ring after ring**: Kitay-gorod, the White City and an earthen wall were added outside the Kremlin. After they were removed, parts of their lines became ring roads.
+    - **The plague riot**: John Alexander describes September 1771, when plague peaked, people rushed to escape and local officials lost control. Panic ended in riot.
+  r: 彼得一世把首都遷往聖彼得堡後，莫斯科仍是沙皇加冕、商業與宗教中心。1812 年拿破崙占領時的大火使城市必須重建。1918 年蘇維埃政府遷回，地下鐵、高樓與集體住宅成為新時代的象徵。克里姆林與紅場在 1990 年列入世界遺產。
+  R: After Peter the Great moved the capital to Saint Petersburg, Moscow remained the place of coronations and a centre of trade and religion. The fire during Napoleon's occupation in 1812 forced large-scale rebuilding. The Soviet government moved back in 1918, and the metro, high-rise towers and mass housing came to stand for a new age. The Kremlin and Red Square became World Heritage in 1990.
+  v: Chancellor 的旅程由英國商人推動，觀察重視市場、軍力與宮廷，又常以倫敦作標準；文字後來經 Hakluyt 編輯出版。克里姆林被視為俄羅斯傳統象徵，Aleshin 的研究卻顯示它也是義大利文藝復興知識流動的產物。Alexander 把瘟疫暴動放回疫情與官員決策之中，避免只歸因於迷信。蘇聯時期的城市生活，本條沒有引用專門研究。
+  V: English merchants backed Chancellor's voyage. The account cares most about markets, armies and the court, measures them against London, and was later edited by Hakluyt. The Kremlin is seen as a symbol of Russian tradition, yet Aleshin shows it was also a product of Italian Renaissance knowledge on the move. Alexander sets the plague riot within the epidemic and official decisions and does not reduce it to superstition. No specialised study of Soviet city life is cited here.
+
+- id: saint-petersburg-city
+  src: [custine-czar-1, dills-2013, kraikovski-2022, pawletko-2020]
+  b: 聖彼得堡位於涅瓦河流入芬蘭灣的三角洲。1703 年，彼得一世在大北方戰爭期間由瑞典手中取得此地並建立要塞。河口便於通往波羅的海，但地勢低濕，冬季漫長，經常遭遇洪水。
+  B: Saint Petersburg stands on the delta where the Neva enters the Gulf of Finland. Peter the Great founded a fortress here in 1703 on land taken from Sweden in the Great Northern War. The mouth of the river opened the way to the Baltic, but the ground was low and wet, winters were long and floods were common.
+  h: |-
+    - **沼澤中的帝都**：1839 年到訪的 Custine 由海路接近，形容平坦沼澤與涅瓦河岸十分憂鬱，城市像在和水爭奪土地。
+    - **北方的希臘神殿**：Custine 批評許多希臘式柱廊以灰泥模仿，不適合多霧寒冷的氣候。這種看法也透露法國訪客的標準。
+    - **一年重建冬宮**：Custine 見到冬宮在大火後約一年內重建，並由此思考專制權力能調動多少人力，又付出多少代價。
+    - **花崗岩擋不住水**：Randall Dills 研究 1824 年洪水，指出河岸花崗岩象徵征服自然，卻沒有擋住水，暴露專制政府能力的界限。
+    - **小船的網絡**：Alexei Kraikovski 說明，十八世紀的沿岸小船把城市與龐大水運網相連，商人藉此與外國同行競爭。
+    - **兩次飢餓**：Beata Pawletko 比較 Dmitry Likhachev 對內戰時期與列寧格勒圍城的回憶，看到相似的飢餓行為，也看到童年與成年視角的差別。
+  H: |-
+    - **An imperial capital in a marsh**: The Marquis de Custine came by sea in 1839 and found the flat, swampy approach deeply melancholy. The city seemed to dispute its ground with the water.
+    - **Greek temples in the north**: Custine thought that classical colonnades copied in plaster did not suit a cold and foggy climate. The remark also reveals a French visitor's standards.
+    - **A palace in a year**: The Winter Palace had been rebuilt within about a year of a great fire. For Custine this showed how many people an autocrat could command, and at what cost.
+    - **Granite and water**: Randall Dills studies the flood of 1824. The granite embankments stood for the conquest of nature but did not keep the river out, which exposed the limits of autocracy.
+    - **A web of small ships**: Alexei Kraikovski shows how coastal boats of the eighteenth century tied the city to a vast network of water transport and helped local merchants compete with foreigners.
+    - **Two famines**: Beata Pawletko compares Dmitry Likhachev's memories of hunger in the civil war and in the siege of Leningrad. Behaviour was alike, but one was seen by a child and the other by an adult.
+  r: 這座城市推動俄羅斯與西歐在科學、建築與軍事上的交流，也是普希金、杜斯妥也夫斯基與芭蕾文化的重要場景。1905 年與 1917 年革命在此爆發。它曾改稱彼得格勒與列寧格勒，1941 至 1944 年的圍城造成大量平民餓死。歷史中心與相關建築群在 1990 年列入世界遺產，翌年恢復原名。
+  R: The city carried exchange with western Europe in science, building and warfare. It is the setting for Pushkin, Dostoevsky and Russian ballet. The revolutions of 1905 and 1917 broke out here. It was renamed Petrograd and then Leningrad, and huge numbers of civilians starved in the siege of 1941–4. The historic centre became World Heritage in 1990, and the old name returned the next year.
+  v: Custine 的著作在西歐成為批評俄國專制的名著，觀察敏銳，卻也把俄國寫成歐洲的對立面。說城市「由彼得一人從沼澤中創造」，會忽略早先的居民、瑞典城鎮和大量被徵調的工人；死亡人數則沒有可靠定論。Dills 與 Kraikovski 從洪水和小船切入，使自然環境與地方商人不再只是帝國首都的背景。
+  V: Custine's book became famous in western Europe as an attack on Russian autocracy. It is sharp, and it also casts Russia as Europe's opposite. To say that Peter alone raised the city from a swamp leaves out earlier inhabitants, a Swedish town and great numbers of conscripted workers, whose death toll has never been settled. Through floods and small boats, Dills and Kraikovski make the environment and local merchants more than a backdrop.
+
+- id: nineveh-city
+  src: [layard-discoveries, jeffers-2011, schnitzlein-taylor-2024, taylor-jean-2026, radner-2015]
+  b: 尼尼微位於底格里斯河東岸，與今日伊拉克摩蘇爾隔河相望。科斯爾河穿過城區，附近平原可以種植穀物。這裡很早便有人居住，並以伊什塔爾女神的神廟聞名，後來才成為亞述帝國首都。
+  B: Nineveh lay on the east bank of the Tigris, opposite the old city of Mosul in Iraq. The Khosr stream crossed it, and grain grew on the plain around. People had lived here since very early times, and its temple of Ishtar was famous long before it became the capital of the Assyrian empire.
+  h: |-
+    - **兩座土丘**：遺址中的庫雲吉克與內比尤努斯是宮殿和神廟所在的高丘，外圍城牆長約十二公里。
+    - **無可匹敵的宮殿**：辛那赫里布把新宮稱為「無可匹敵之宮」。Joshua Jeffers 重新辨認浮雕，認為部分房間描繪他的第五次出征，而非只限前三次。
+    - **搬運神獸**：Austen Henry Layard 在 1840 至 1850 年代發掘時，看到描繪眾人拖運人首翼牛巨像的浮雕，從中了解古代運輸方法。
+    - **一呎深的泥板**：Layard 記載，宮中房間堆滿約一呎厚的楔形文字泥板，多數已破碎，大的約九吋長，小的不到一吋見方。
+    - **像打字一樣整齊**：Babette Schnitzlein 與 Jon Taylor 研究亞述巴尼拔圖書館的泥板形制，指出其文本與字體高度標準化。
+    - **書目說明**：Jon Taylor 與 Mathilde Jean 分析最常見的一種題記，認為帶有它的泥板原先並非為這座圖書館抄寫，反映收藏逐步形成。
+  H: |-
+    - **Two mounds**: Palaces and temples stood on the mounds of Kuyunjik and Nebi Yunus. The city wall around them ran for about twelve kilometres.
+    - **The Palace without Rival**: That was Sennacherib's name for a new residence. Joshua Jeffers re-examines its reliefs and argues that some rooms show the king's fifth campaign and not only the first three.
+    - **Moving the colossi**: Austen Henry Layard, digging in the 1840s and 1850s, found reliefs of crowds hauling human-headed winged bulls and learned from them how such weights were moved.
+    - **Tablets a foot deep**: Layard describes palace rooms filled to about a foot with clay tablets, mostly broken. Large ones measured some nine inches, and small ones about an inch.
+    - **As neat as type**: Babette Schnitzlein and Jon Taylor study the kinds of tablet in Ashurbanipal's library, whose texts and script were highly standardised.
+    - **Notes for a library**: Jon Taylor and Mathilde Jean analyse its most common scribal note. The tablets that carry it were not first written for this library, so the collection grew in stages.
+  r: 亞述巴尼拔圖書館保存《吉爾伽美什》、天文、醫學與占卜等文本，是重建美索不達米亞文化的關鍵。《聖經》的約拿與那鴻書，也使尼尼微成為悔改與毀滅的象徵。遺址文物今日分散於伊拉克與歐洲。2014 至 2017 年伊斯蘭國占領摩蘇爾期間，城牆、城門與宗教遺址遭破壞，之後展開搶救與修復。
+  R: Ashurbanipal's library preserved Gilgamesh and works on stars, medicine and omens, and it is central to our knowledge of Mesopotamia. The biblical books of Jonah and Nahum made Nineveh a symbol of repentance and ruin. Its finds are now divided between Iraq and Europe. When the group Islamic State held Mosul in 2014–17, walls, gates and shrines were damaged. Rescue and repair followed.
+  v: Layard 用隧道沿著牆面發掘，記錄雖生動，許多泥板的精確位置卻沒有留下，今日研究因此困難。發掘也發生在歐洲博物館競逐文物的背景下。稱亞述巴尼拔的收藏為「第一座圖書館」並不準確，Karen Radner 就提到亞述國王從公元前十四世紀起已累積王室藏書。宮殿浮雕則是國王的宣傳，不能單獨用來描述被征服者的經驗。
+  V: Layard dug tunnels along the walls. The descriptions are lively, but the exact findspots of many tablets were not kept, which hampers research now, and the work took place while European museums competed for antiquities. "The first library" is not quite right for Ashurbanipal's collection. Karen Radner notes that Assyrian kings had been building a royal library since the fourteenth century BCE. The reliefs are royal propaganda and cannot by themselves tell us what the conquered went through.
+
+- id: damascus-city
+  src: [ibn-battuta-fordham, grehan-2003, fuccaro-2003, petersen-2009]
+  b: 大馬士革位於敘利亞沙漠西緣，巴拉達河由山地流下，滋養稱為古塔的綠洲。商隊由此通往地中海、兩河流域與阿拉伯半島。水渠把河水分送田園、清真寺、浴場與住宅。
+  B: Damascus lies on the western edge of the Syrian desert, where the Barada flows down from the mountains and waters the oasis called the Ghouta. Caravans left for the Mediterranean, Mesopotamia and Arabia. Channels carried water to orchards, mosques, baths and homes.
+  h: |-
+    - **勝過諸城的美**：伊本・巴圖塔在 1326 年抵達，稱大馬士革的美勝過其他城市。
+    - **教堂與清真寺**：伊本・巴圖塔說，哈里發瓦利德一世在教堂所在地興建伍麥亞清真寺，並從君士坦丁堡找來工匠。
+    - **賈倫門的攤商**：清真寺東側門廊有布商、珠寶商、書商與玻璃匠，證人和公證人也在附近替人辦理文書。
+    - **宮殿成為市場**：同一遊記說，穆阿維葉的綠宮舊址後來變成市集，說明早期王權遺跡已融入商業區。
+    - **街頭群眾**：James Grehan 研究約 1500 至 1800 年的街頭暴力，提醒讀者群眾聚散迅速，參與者身分與動機往往難以查明。
+    - **庫德人街區**：Nelida Fuccaro 追蹤十八世紀至 1946 年的庫德人街區，認為它不是封閉的族群飛地，而是逐漸融入城市政治。
+  H: |-
+    - **Beauty above all cities**: Ibn Battuta arrived in 1326 and wrote that Damascus surpassed every other city in beauty.
+    - **Church and mosque**: Ibn Battuta says that Caliph al-Walid I built the Umayyad Mosque on the site of a church and brought craftsmen from Constantinople.
+    - **Shops at the Jayrun gate**: The galleries by the eastern door held cloth merchants, jewellers, booksellers and glass-makers. Notaries and witnesses drew up documents nearby.
+    - **From palace to bazaar**: According to the same traveller, a market stood where Mu'awiya's Green Palace had been. The remains of early rule had become part of the business quarter.
+    - **Crowds in the street**: James Grehan studies street violence between about 1500 and 1800 and warns that crowds formed and vanished quickly, so it is hard to say who joined and why.
+    - **The Kurdish quarter**: Nelida Fuccaro follows this district from the eighteenth century to 1946. It was no closed ethnic enclave and became part of the city's politics.
+  r: 作為伍麥亞哈里發國首都，大馬士革一度管理從中亞到西班牙的帝國。鄂圖曼時代，它是敘利亞朝覲隊伍的集結地；Andrew Petersen 說明官方沿路修築堡壘。古城在 1979 年列入世界遺產，2013 年因敘利亞戰爭列入瀕危名單。二十世紀的阿拉伯民族主義與反殖民運動，也在此留下深刻痕跡。
+  R: As capital of the Umayyad caliphate, Damascus once governed lands from Central Asia to Spain. Under the Ottomans the Syrian pilgrimage caravan gathered here, and Andrew Petersen describes the forts built along its road. The old city became World Heritage in 1979 and was put on the danger list in 2013 because of the war in Syria. Arab nationalism and the struggle against colonial rule also left deep marks.
+  v: 「世界最古老而持續有人居住的城市」是常見稱號，但舊城底下很少能大規模發掘，最早聚落與後來城市是否連續仍難確認。伊本・巴圖塔後來才口述遊記，某些描述可能借用前人著作，讚美也合乎旅行文學的慣例。Grehan 和 Fuccaro 則從街頭與社區觀察鄂圖曼時代的城市，避免只寫統治者與大型清真寺。
+  V: Damascus is often called the oldest continuously inhabited city in the world. Large digs under the old town are seldom possible, so continuity from the first settlement is hard to prove. Ibn Battuta dictated the book years later, may have borrowed from earlier writers, and praises cities as travel literature expects. Grehan and Fuccaro look at streets and neighbourhoods in Ottoman times and move the story beyond rulers and great mosques.
+
+- id: mecca-city
+  src: [burckhardt-arabia, petersen-2009, low-2008, hassner-2025, shah-2024, little-2022]
+  b: 麥加位於阿拉伯半島西部漢志山地的乾燥谷地，當地難以種植大量糧食，居民依賴滲滲泉、外地補給與往來信徒。伊斯蘭傳統認為，克爾白由亞伯拉罕與以實瑪利建立，穆罕默德也在此出生。
+  B: Mecca lies in a dry valley of the Hijaz in western Arabia. Little food can be grown nearby, so people relied on the well of Zamzam, supplies from outside and visiting pilgrims. Islamic tradition says that Abraham and Ishmael built the Kaaba, and Muhammad was born here.
+  h: |-
+    - **聖寺與克爾白**：禁寺圍繞方形的克爾白。朝覲者繞行七圈，再依儀式往來薩法與麥爾瓦兩丘之間。
+    - **為人群而寬的街道**：1814 年到訪的 John Lewis Burckhardt 說，街道比其他東方城市寬闊，因為要容納朝覲人潮。
+    - **租屋維生**：Burckhardt 描述石造樓房可達三層，臨街多窗，許多居民把房間租給朝覲者。
+    - **帶走泉水**：Burckhardt 看見商店出售錫瓶，供人裝滲滲泉水返鄉；繞行克爾白後，信徒也會飲用泉水。
+    - **朝覲道路**：Andrew Petersen 研究鄂圖曼時代的敘利亞路線，說明政府如何以堡壘保護通往漢志的商隊與信徒。
+    - **管理人潮**：Omer Shah 討論當代麥加的物流與群眾科學；沙烏地「2030 願景」希望把每年朝覲人數由八百萬增加到三千萬。
+  H: |-
+    - **The mosque and the Kaaba**: The Sacred Mosque surrounds the cube-shaped Kaaba. Pilgrims walk round it seven times and then pass between the hills of Safa and Marwa.
+    - **Streets for crowds**: John Lewis Burckhardt, who came in 1814, found the streets broader than in other eastern cities, since they had to hold the pilgrims.
+    - **Living from lodgers**: Burckhardt describes stone houses of up to three storeys with many windows on the street. Residents let rooms to visitors.
+    - **Water to take home**: Shops sold tin bottles for carrying Zamzam water. Burckhardt also notes that pilgrims drank from the well after walking round the Kaaba.
+    - **The pilgrim road**: Andrew Petersen studies the Syrian route in Ottoman times and the forts that protected travellers on the way to the Hijaz.
+    - **Managing crowds**: Omer Shah examines logistics and crowd science in Mecca today. Saudi Arabia's Vision 2030 aims to raise the number of pilgrims from eight million a year to thirty million.
+  r: 全球穆斯林每日禮拜朝向麥加，有能力者一生應朝覲一次。Michael Christopher Low 指出，蒸汽船與蘇伊士運河使海路朝覲人數大增，霍亂與政治思想的傳播也讓英國和鄂圖曼政府加強監管。1979 年武裝分子占領禁寺，Ron Hassner 說明沙烏地政府在取得宗教學者許可後才動用武力。非穆斯林今日不得進入市內聖區。
+  R: Muslims everywhere pray towards Mecca, and those who are able should make the pilgrimage once in their lives. Michael Christopher Low shows how steamships and the Suez Canal swelled the number coming by sea, and how fear of cholera and of political networks led the British and Ottoman empires to tighten control. In 1979 armed militants seized the Sacred Mosque. Ron Hassner explains that the Saudi state used force only after religious scholars allowed it. Non-Muslims may not enter the holy area today.
+  v: 伊斯蘭以前的麥加很少有同時代文字記載，貿易規模與宗教情況多由後世文獻重建。Joshua Little 整理 Patricia Crone 的觀點，說明早期伊斯蘭史料可分為可靠程度不同的傳統，其中以國家統治者與官員年表較可信。宗教信仰與史學證據回答的是不同問題。Burckhardt 隱藏歐洲背景進入聖城，留下詳細觀察，但也帶有十九世紀旅行者的評價。
+  V: Few contemporary texts mention Mecca before Islam, so its trade and religion are reconstructed mostly from later works. Joshua Little sets out Patricia Crone's view that early Islamic sources contain traditions of unequal reliability, with chronologies of rulers and officials the most trustworthy. Faith and historical evidence answer different questions. Burckhardt entered the holy city with a European background concealed, and left detailed notes along with the judgements of a nineteenth-century traveller.
+
+- id: isfahan-city
+  src: [bruyn-travels-1, don-juan-persia, emami-2016, falahat-shirazi-2014, baghdiantz-2005, kiyanrad-2017]
+  b: 伊斯法罕位於伊朗高原中部，札因德河由札格羅斯山流來，使乾燥地帶出現農田與花園。塞爾柱時代已是重要都城，十六世紀末阿拔斯一世把薩法維朝廷遷來，在舊城南方興建新區。
+  B: Isfahan lies in the middle of the Iranian plateau, where the Zayandeh River comes down from the Zagros and makes fields and gardens possible in dry country. It was already a major capital under the Seljuks. At the end of the sixteenth century Shah Abbas I moved the Safavid court here and laid out new districts south of the old town.
+  h: |-
+    - **一座廣場的尺寸**：十八世紀初的荷蘭畫家 Cornelis de Bruyn 量得王家廣場長 710 步、寬 210 步，稱它是城市最美的裝飾之一。
+    - **清真寺、宮門與市集**：De Bruyn 看到王家清真寺、有圓頂的盧特法拉清真寺、阿里卡普宮門與通往市集的大門圍繞廣場；基督徒不得進入清真寺。
+    - **攤棚與表演者**：廣場白天擠滿帳棚、貨物與說故事的人，夜間由守衛帶狗巡邏；中央高柱用於騎馬射箭比賽。
+    - **咖啡館**：Farshid Emami 重建廣場與四花園大道的咖啡館，認為它們創造新的公共生活方式。
+    - **新朱爾法**：亞美尼亞絲綢商人由邊境朱爾法被遷來。Ina Baghdiantz-MacCabe 指出，對岸的新區主要供富商居住，不能視為全部亞美尼亞人的區域。
+    - **雨天能進市集嗎**：Sarah Kiyanrad 比較什葉派法學規定與基督徒、猶太人和瑣羅亞斯德教徒的實際經商情況，探討禁令與社會現實的距離。
+  H: |-
+    - **Measuring the square**: The Dutch artist Cornelis de Bruyn, writing of the early 1700s, paced the royal square at 710 by 210 and called it one of the chief ornaments of the city.
+    - **Mosques, palace and bazaar**: Around it De Bruyn saw the royal mosque, the domed Lotfollah mosque, the Ali Qapu gate and the great entrance to the bazaars. Christians were not allowed inside the mosques.
+    - **Stalls and storytellers**: By day the square was full of tents, goods and entertainers, and by night watchmen patrolled with dogs. Riders shot at a prize on a tall pole in the centre.
+    - **Coffeehouses**: Farshid Emami reconstructs those on the square and the Chaharbagh avenue and argues that they opened a new kind of public life.
+    - **New Julfa**: Armenian silk merchants were moved here from Julfa on the frontier. Ina Baghdiantz-MacCabe finds that the suburb across the river was for wealthy merchants and not for all Armenians.
+    - **Rainy days in the bazaar**: Sarah Kiyanrad compares Shi'i legal rules with the actual business of Christians, Jews and Zoroastrians, and asks how far prohibitions matched real life.
+  r: 薩法維建築、地毯、細密畫與瓷磚使伊斯法罕成為伊朗藝術的代表，新朱爾法商人則把貿易網延伸到印度與歐洲。1722 年阿富汗軍隊圍城後，城市失去首都地位。王家廣場在 1979 年列入世界遺產，聚禮清真寺在 2012 年列入。近年札因德河經常乾涸，也使水資源成為重要議題。
+  R: Safavid buildings, carpets, miniatures and tiles made Isfahan a byword for Iranian art, while the merchants of New Julfa traded as far as India and Europe. After the Afghan siege of 1722 it ceased to be the capital. The royal square became World Heritage in 1979 and the Friday Mosque in 2012. The Zayandeh now often runs dry, and water has become a pressing issue.
+  v: 「伊斯法罕是半個世界」的名言，常使人只看見阿拔斯的完美規劃。Somaiyeh Falahat 與 M. Reza Shirazi 則主張，薩法維新區和舊城在空間結構上有明顯斷裂。De Bruyn 的步測與繪圖很有價值，但看不到清真寺內部，部分尺寸來自他人轉告。改宗者胡安的書也描述伊斯法罕，卻是在西班牙協助下寫成，數字和讚美需要小心使用。
+  V: The saying that Isfahan is "half the world" encourages a picture of one perfect plan by Shah Abbas. Somaiyeh Falahat and M. Reza Shirazi argue that there was a clear break in layout between the old town and the Safavid extension. De Bruyn's pacing and drawings are valuable, but the mosques could not be entered and some measurements came from others. The convert known as Don Juan of Persia also describes Isfahan. That book was written with Spanish help, so its figures and praise need care.
+
+- id: cairo-city
+  src: [ibn-battuta-fordham, conquest-of-egypt, mcgregor-2013, hofer-2015, schiffman-2020, zinger-2026, baldwin-2017]
+  b: 開羅位於尼羅河谷進入三角洲的地方，控制上下埃及的水陸往來。641 年征服後，阿拉伯軍隊在羅馬要塞旁建立福斯塔特；969 年法提瑪王朝又在東北方建造宮城開羅。後來各區逐漸相連。
+  B: Cairo lies where the Nile valley opens into the delta, controlling movement between Upper and Lower Egypt. After the conquest of 641 the Arab army settled at Fustat beside a Roman fortress. In 969 the Fatimids laid out the palace city of al-Qahira to the north-east. In time the districts grew together.
+  h: |-
+    - **由軍營開始**：伊本・阿卜杜・哈卡姆收錄的征服傳說提到，軍隊在稱為巴比倫的要塞旁搭起帳篷準備作戰，福斯塔特的名稱便與這裡相連。
+    - **諸城之母**：伊本・巴圖塔在十四世紀稱開羅為諸城之母，並說城中有一萬二千名用駱駝運水的人、三萬名出租驢騾的人與三萬六千艘尼羅河船。
+    - **為蘇丹張燈結綵**：伊本・巴圖塔看見市集商人為慶祝蘇丹手部骨折痊癒，以絲綢和飾物裝點店鋪數日。
+    - **蘇菲遊行**：Richard McGregor 研究瓦法教團的街頭行列，認為它雖像軍隊遊行，卻是蘇菲信徒展現自身力量的方式。
+    - **藏在會堂的文書**：Lawrence Schiffman 介紹福斯塔特猶太會堂的藏經庫，除宗教抄本外，也保留世俗文件和社群紀錄。
+    - **女性的書信**：Oded Zinger 分析其中二百四十多封女性信件，指出多由男性代筆，但仍能研究她們如何表達自己。
+  H: |-
+    - **It began as a camp**: Traditions collected by Ibn Abd al-Hakam tell of an army pitching its tents by the fortress of Babylon to prepare for battle. The name of Fustat is tied to that place.
+    - **Mother of cities**: So Ibn Battuta called Cairo in the fourteenth century. The traveller counted 12,000 water-carriers with camels, 30,000 people hiring out mules and donkeys, and 36,000 boats on the Nile.
+    - **Dressed for the sultan**: Ibn Battuta saw merchants decorate the bazaars with silks and ornaments for days to celebrate the sultan's recovery from a fractured hand.
+    - **Sufis on parade**: Richard McGregor studies the processions of the Wafa'iyya order. They looked like military parades but were the Sufis' own display of power.
+    - **Papers in a synagogue**: Lawrence Schiffman describes the storeroom, or geniza, of the synagogue in Fustat. It held religious manuscripts and also secular documents and community records.
+    - **Women's letters**: Oded Zinger analyses more than 240 letters by women from the geniza. Men wrote most of them down, yet they still show how women expressed themselves.
+  r: 愛資哈爾清真寺及其學校使開羅成為伊斯蘭學術中心。馬木路克時期，香料貿易與宗教捐獻支持大量學校、醫院和陵墓；鄂圖曼時代，它仍是帝國大城。1979 年伊斯蘭開羅列入世界遺產。二十世紀的電影、廣播與出版影響整個阿拉伯世界，2011 年解放廣場也成為埃及革命的中心。
+  R: The mosque and school of al-Azhar made Cairo a centre of Islamic learning. Under the Mamluks the spice trade and religious endowments paid for schools, hospitals and tombs, and it remained one of the great cities of the Ottoman Empire. Islamic Cairo became World Heritage in 1979. In the twentieth century its films, radio and books reached the whole Arab world, and in 2011 Tahrir Square was the centre of the Egyptian revolution.
+  v: 伊本・巴圖塔的大數字用來表現城市規模，不宜當成統計。征服故事則是約兩百年後整理的口傳材料，常為後來的土地與稅務權利提供先例。Nathan Hofer 說明，蘇菲主義普及既有國家資助，也靠地方導師與教團推動，不能只看統治者。James Baldwin 的鄂圖曼開羅概述則提醒，1517 年失去蘇丹國首都地位後，城市並未停止發展。
+  V: Ibn Battuta's round numbers express size and should not be read as statistics. The conquest stories were written down about two centuries later and often supplied precedents for claims to land and tax. Nathan Hofer shows that Sufism spread through state funding and also through local masters and brotherhoods, so rulers alone do not explain it. James Baldwin's portrait of Ottoman Cairo is a reminder that the city did not stop developing when it ceased to be a sultan's capital in 1517.
