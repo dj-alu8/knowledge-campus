@@ -9592,3 +9592,511 @@
   R: About 18,000 people were killed or went missing, and thousands more died later from the strain of evacuation. Coastal towns moved to higher ground and rebuilt sea walls. For a time Japan shut down all its nuclear plants, and it set up a new regulator. Evacuation orders in parts of Fukushima were lifted only gradually over many years.
   v: 災後研究特別重視避難行為。Nam Yi Yun 與 Masanori Hamada 分析一千多名目擊者的資料，指出開始避難的時間、地點、年齡與職業都影響生存。Fumiyasu Makinoshima 等人在氣仙沼發現約一半的人開車避難，其中不少並非必要，距離是最主要因素。Seiji Yasumura 說明福島的長期健康調查，發現仍住在縣外的人心理狀況較返鄉者差。美國地質調查局頁面上的傷亡數字是較早統計，與後來的日本官方數字不同。
   V: Later studies paid special attention to evacuation. From more than a thousand witness accounts, Nam Yi Yun and Masanori Hamada find that the time and place of evacuation, age and occupation all affected survival. In Kesennuma, Fumiyasu Makinoshima and colleagues found that about half had fled by car, often without need, and that distance mattered most. Seiji Yasumura describes the long-term health survey in Fukushima, in which people still living outside the prefecture showed poorer mental health than those who had returned. The casualty figures on the USGS page are early counts and differ from later Japanese totals.
+
+# —— 城市與遺址（依文獻撰寫） ——
+
+- id: uruk
+  src: [gilgamish-thompson, nissen-2016, englund-2012, jimenez-2025, sandowicz-2014, ledoare-2023]
+  b: 烏魯克位於今日伊拉克南部，古代靠近幼發拉底河的河道與沼澤，農田、漁獵與水運支持大量人口。阿卡德語稱 Uruk，《聖經》寫作以力。河道後來東移，遺址今天已在乾燥平原中。
+  B: Uruk lies in southern Iraq. In antiquity it stood near a branch of the Euphrates and its marshes, where farming, fishing and boats supported a large population. The Bible calls it Erech. The river later moved away, and the site now stands on a dry plain.
+  h: |-
+    - **兩大聖區**：城中有供奉伊南娜（伊什塔爾）的埃安納，以及與天神安努有關的神廟區，建築多次拆除重建。
+    - **管理人口**：Hans-Jörg Nissen 認為，公元前四千紀大量人口集中，使中央經濟機構需要新的監督與記錄方法，滾筒印章因此普及。
+    - **帳目變成文字**：早期泥板多為行政記錄。Robert Englund 以穀物檔案說明，原始楔形文字使用多套數字與度量制度，分成基本帳與彙總帳。
+    - **史詩中的城牆**：《吉爾伽美什》湯普森英譯本說，國王修築「高牆的以力」，又重建埃安納的基礎。
+    - **城市的比例**：史詩結尾邀請船夫走上城牆，查看基礎與窯燒磚，並說城市由城區、園地與伊什塔爾神廟等部分組成。
+    - **神廟也有竊案**：Małgorzata Sandowicz 研究新巴比倫時期的文件，發現神廟調查一個竊盜集團，國王那波尼德也介入司法。
+  H: |-
+    - **Two sacred precincts**: Eanna belonged to Inanna, or Ishtar, and another temple area was linked with the sky god Anu. Both were rebuilt many times.
+    - **Managing people**: Hans-Jörg Nissen argues that dense settlement in the fourth millennium BCE forced central offices to find new ways to supervise and record. Cylinder seals spread as a result.
+    - **From accounts to writing**: Most early tablets are administrative. Using grain archives, Robert Englund shows that proto-cuneiform had several systems of numbers and measures and kept primary and secondary accounts.
+    - **Walls in the epic**: In R. Campbell Thompson's translation of Gilgamesh, the king builds the ramparts of "high-wall'd" Erech and strengthens the base of Eanna.
+    - **The parts of the city**: At the end the boatman is invited to walk the walls and look at the base and the kiln-fired bricks. The text divides the place into city, gardens and the temple of Ishtar.
+    - **Theft from the temple**: Małgorzata Sandowicz studies Neo-Babylonian documents about a gang of thieves. Temple officials investigated, and King Nabonidus took a hand in the case.
+  r: 烏魯克常被視為大型城市與文字形成的重要例子，學者也用它命名公元前四千紀的「烏魯克時期」。同樣形式的器物遠及敘利亞與安納托利亞。遺址與附近烏爾、埃利都等地在 2016 年列入世界遺產。
+  R: Uruk is a key case for the rise of large cities and of writing, and scholars name the Uruk period of the fourth millennium BCE after it. Objects of the same style reached Syria and Anatolia. In 2016 the site was listed as World Heritage with Ur, Eridu and the southern marshes.
+  v: 吉爾伽美什是否真有其人，無法確定。Enrique Jiménez 指出，傳統把這位國王放在公元前三千紀前半，但到三千紀中葉已被當作神；流傳最廣的版本則完成於前一千紀。因此，史詩可以說明後人如何記憶這座城，不能直接證明城牆由誰興建。Maureen Le Doaré 等人以遙測辨認烏魯克與拉爾薩之間的古河道和運河，提醒我們，今日的沙漠不能代表古代環境。早期城市的人口估計也相差很大。
+  V: Whether Gilgamesh really lived cannot be settled. Enrique Jiménez notes that tradition places the king in the first half of the third millennium BCE, that worship as a god had begun by its middle, and that the best-known version dates from the first millennium. The epic shows how the city was remembered and not who built its walls. Using remote sensing, Maureen Le Doaré and colleagues trace old channels and canals between Uruk and Larsa, a reminder that today's desert was once well watered. Estimates of the early population vary widely.
+
+- id: babylon-city
+  src: [herodotus-histories, jursa-2023, dichiara-2024, dalley-2003, haubold-2010]
+  b: 巴比倫位於今日巴格達以南約九十公里，古代幼發拉底河穿城而過。這裡的農業依靠灌溉運河，河運又連接上游與波斯灣。主神馬爾杜克的神廟使它在失去政治獨立後仍有崇高地位。
+  B: Babylon stood about 90 kilometres south of modern Baghdad, with the Euphrates running through it. Farming depended on canals, and the river linked the upper valley with the Gulf. The temple of its chief god Marduk kept the city's standing high even when it lost political independence.
+  h: |-
+    - **帝國的收入**：Michael Jursa 說明，新巴比倫從征服地取得大量財富，巴比倫各城因此進行大規模王室建設，黎凡特則承受破壞與流放。
+    - **伊什塔爾門**：城門以彩釉磚裝飾公牛與龍形神獸，連接節慶遊行的大道。尼布甲尼撒二世在磚上留下名字。
+    - **磁場定年**：Anita Di Chiara 等人測量城門燒磚中保留的古地磁，推測它建於巴比倫攻占耶路撒冷之後，三個階段之間沒有很長的中斷。
+    - **希羅多德的方城**：希羅多德說，城市每邊長一百二十斯塔德，外有深壕與高牆，城內有三、四層房屋與筆直街道。
+    - **階梯高塔**：他描寫貝爾神廟的高塔共有八層，外側階梯環繞而上，頂端房間只有床與金桌，沒有神像。
+    - **瀝青與磚**：書中說，築城者把壕溝挖出的土燒成磚，以熱瀝青黏合，每隔三十層鋪蘆葦席。
+  H: |-
+    - **Income of empire**: Michael Jursa explains that Neo-Babylonian conquests brought great wealth, which paid for royal building in Babylonian cities, while the Levant suffered destruction and exile.
+    - **The Ishtar Gate**: Glazed bricks showed bulls and dragons beside the road used for festival processions. Nebuchadnezzar II had the royal name stamped on bricks.
+    - **Dated by magnetism**: Anita Di Chiara and colleagues measured the ancient magnetic field kept in the gate's fired bricks. They suggest that it was begun after the conquest of Jerusalem and that its three phases followed without long gaps.
+    - **Herodotus's square city**: Herodotus gives each side a length of 120 stades and describes a moat, high walls, houses of three or four storeys and straight streets.
+    - **The stepped tower**: The tower in the temple of Bel had eight stages with a stair around the outside. The room at the top held a couch and a golden table but no statue.
+    - **Bitumen and brick**: Builders fired bricks from the earth of the moat, set them in hot bitumen and laid reed mats every thirty courses.
+  r: 亞歷山大在公元前 323 年死於巴比倫。塞琉西亞興起後，城市逐漸縮小。巴比倫留下的天文記錄、數學與文學影響深遠；「巴別塔」與「巴比倫之囚」也使它在猶太教與基督教傳統中成為驕傲和流亡的象徵。遺址在 2019 年列入世界遺產。
+  R: Alexander died at Babylon in 323 BCE, and the city shrank after the rise of Seleucia. Its astronomical records, mathematics and literature had a long influence. The Tower of Babel and the Babylonian Exile made it a symbol of pride and exile in Jewish and Christian tradition. The site became World Heritage in 2019.
+  v: 希羅多德所說的城牆長度遠超過考古範圍，他是否親自到過也有爭論。Stephanie Dalley 主張以近代亞述學成果重新檢查，不宜一概相信或急著更正。著名的「空中花園」沒有出現在希羅多德書中，也沒有楔形文字記載或可確認的遺跡。Johannes Haubold 認為，無論花園是否存在，它的故事都符合希臘化初期巴比倫的混合文化，巴比倫祭司貝羅索斯是目前所知最早提到它的作者。
+  V: The walls in Herodotus are far longer than those found by archaeologists, and it is disputed whether Herodotus ever went there. Stephanie Dalley argues for testing each detail against modern Assyriology and against hasty correction. The famous Hanging Gardens are missing from Herodotus, from cuneiform texts and from the ruins identified so far. Johannes Haubold suggests that, whatever they were, the idea suited the mixed culture of early Hellenistic Babylon. The Babylonian priest Berossos is the first known author to mention them.
+
+- id: memphis-egypt
+  src: [strabo-17, smith-jeffreys-1986, colburn-memphis-2019, conquest-of-egypt]
+  b: 孟菲斯位於尼羅河谷與三角洲交會處，便於控制上下埃及的交通。傳說中的首位國王美尼斯建立此城。主要遺址在今日米特拉希納村，西邊高地則有薩卡拉、吉薩與達赫舒爾等墓地。
+  B: Memphis stood where the Nile valley meets the delta and could control traffic between Upper and Lower Egypt. Tradition credits Menes, the first king, with its foundation. The main ruins lie at the village of Mit Rahina, and the cemeteries of Saqqara, Giza and Dahshur stand on the desert edge to the west.
+  h: |-
+    - **普塔神的城市**：主神普塔是工匠與創造之神。神廟經歷代國王擴建，今日仍可見拉美西斯二世的巨像。
+    - **神牛阿匹斯**：斯特拉波說，阿匹斯被養在聖所，身體大多黑色，額頭等處有白斑。人們可以透過小窗觀看，也會放到庭院活動。
+    - **被沙掩埋的神廟**：書中描寫塞拉比斯神廟位於沙地，有些人面獅身像只露出頭部，遊客遇上沙暴會有危險。
+    - **僅次於亞歷山卓**：羅馬初期的孟菲斯仍然人口眾多，居民來源混雜，但高地上的宮殿已經荒廢。
+    - **波斯總督駐地**：Henry Colburn 說，波斯總督使用阿普里斯宮。出土的封泥與雙語標籤，以及同一家庭中的不同語言姓名，顯示多種文化一起生活。
+    - **王陵持續使用**：在波斯統治下，阿匹斯崇拜沒有中斷，貴族仍在古王國金字塔之間修建豎井墓。
+  H: |-
+    - **The city of Ptah**: The chief god was the patron of craftsmen and creation. Kings enlarged the temple for centuries, and a colossus of Ramesses II can still be seen.
+    - **The Apis bull**: Strabo says that the sacred bull was mostly black with white marks on the forehead and elsewhere. Visitors could watch it through a door or when it was let into a court.
+    - **A temple in the sand**: The Serapeum stood in drifting sand. Some sphinxes showed only their heads, and a sandstorm could endanger visitors.
+    - **Second to Alexandria**: In early Roman times Memphis was still large, with people of mixed origins, but the palaces on the high ground lay deserted.
+    - **Seat of the satrap**: Henry Colburn explains that Persian governors used the Palace of Apries. Sealings, bilingual tags and families with names in different languages show several cultures living together.
+    - **Burials go on**: Under Persian rule the cult of Apis continued, and nobles built shaft tombs among the Old Kingdom pyramids.
+  r: 亞歷山卓興起後，孟菲斯失去商業與政治優勢。641 年阿拉伯軍征服埃及，在北方建立福斯塔特，許多石材被運去建造新城，也就是後來開羅地區的起點。孟菲斯與吉薩至達赫舒爾的金字塔群在 1979 年列入世界遺產。
+  R: Memphis lost its commercial and political lead when Alexandria rose. After the Arab conquest in 641 a new city, Fustat, was founded to the north, and much stone was carried off to build what became the Cairo area. Memphis and the pyramid fields from Giza to Dahshur were listed as World Heritage in 1979.
+  v: H. S. Smith 與 D. G. Jeffreys 在 1986 年指出，缺少孟菲斯的埃及史，就像沒有羅馬的義大利史，但這座首都長期未受足夠研究。他們的調查還要面對耕地、村落擴張與地下水上升。大部分泥磚住宅因此難以保存，我們對神廟與墓地的了解遠多於一般街區。有關美尼斯建城與改道河流的故事，主要來自很晚的傳統，不能當作建城當時的記錄。《埃及的伊斯蘭征服》選讀也由事後的史書編成。
+  V: H. S. Smith and D. G. Jeffreys wrote in 1986 that a history of Egypt without Memphis would be like one of Italy without Rome, yet the capital had been neglected. Their survey had to deal with farming, growing villages and rising groundwater. Few mud-brick houses survive, so temples and tombs are known far better than ordinary streets. Stories that Menes founded the city and moved the river come from much later tradition. The extracts on the Islamic conquest of Egypt also come from histories written after the events.
+
+- id: thebes-egypt
+  src: [strabo-17, pennington-2025, bunbury-2008, gobeil-2015, carter-tomb]
+  b: 底比斯位於今日盧克索，埃及人稱瓦塞特。東岸有城市、卡納克與盧克索神廟，西岸則有王室祭廟、墓地與工匠村。原本是地方城鎮，因第十一王朝與第十八王朝的君主由此興起而變得重要。
+  B: Thebes is modern Luxor, called Waset by the Egyptians. The town and the temples of Karnak and Luxor stood on the east bank, with royal mortuary temples, tombs and a workmen's village on the west. A provincial town at first, it rose when the kings of the Eleventh and Eighteenth Dynasties came from there.
+  h: |-
+    - **河中的島**：Benjamin Pennington 等人的地質調查指出，卡納克建在被河道圍繞的高地上，地形可能讓人想起創世神話中浮出水面的土丘。
+    - **尼羅河改道**：Judith Bunbury 等人取出五到十公尺深的沉積物，配合陶片定年，提出中王國以後河道往西北移動的過程。
+    - **阿蒙神廟**：歷代國王在卡納克增建塔門、方尖碑與多柱廳。歐佩特節時，神像由卡納克前往盧克索。
+    - **會發聲的巨像**：斯特拉波說，梅農巨像有一座上半部因地震倒塌，清晨會發出聲響。他親耳聽到，卻懷疑是旁人故意製造。
+    - **工匠村**：西岸的德爾麥迪納住著開鑿王陵的工匠。Cédric Gobeil 回顧法國考古隊二十世紀的發掘，這裡為日常生活留下大量資料。
+    - **帝王谷**：新王國君主把墓藏在西岸山谷。1922 年發現的圖坦卡門墓，雖曾遭盜墓，仍保存大部分陪葬品。
+  H: |-
+    - **An island in the river**: A geological survey by Benjamin Pennington and colleagues shows that Karnak was built on high ground ringed by channels. The setting may have recalled the mound that rose from the waters in creation myths.
+    - **The Nile moves**: Judith Bunbury and colleagues took cores five to ten metres deep and dated them with potsherds. They propose that the river shifted north-west from the Middle Kingdom onwards.
+    - **The temple of Amun**: Kings added pylons, obelisks and columned halls at Karnak. At the Opet festival the god's image travelled to Luxor.
+    - **The sounding statue**: Strabo says that an earthquake had broken one of the two colossi and that it made a noise at dawn. Strabo heard it but suspected that bystanders had produced it.
+    - **The workmen's village**: The people who cut the royal tombs lived at Deir el-Medina. Cédric Gobeil reviews the French excavations, which recovered rich evidence of daily life.
+    - **The Valley of the Kings**: New Kingdom rulers hid their tombs in the western hills. Tutankhamun's, found in 1922, had been robbed but still held most of its goods.
+  r: 新王國以後政治中心移往北方，底比斯仍由阿蒙祭司掌握很大權力。前 663 年亞述軍攻掠此城，托勒密時期的反抗也造成破壞。斯特拉波看到時，古城已分散成村落。今日遺址群在 1979 年列入世界遺產。
+  R: After the New Kingdom the centre of politics moved north, though the priests of Amun kept great power at Thebes. Assyrian troops sacked it in 663 BCE, and revolts under the Ptolemies brought more damage. When Strabo visited, the old city had broken up into villages. The monuments became World Heritage in 1979.
+  v: 「百門底比斯」來自荷馬史詩，不是城門的實際統計；斯特拉波也把荷馬與當地祭司的說法混在一起。古代住宅多已埋在現代盧克索與農田下，因此神廟和墓葬支配了我們對城市的印象。卡納克的歷史也正在修正：Pennington 團隊認為，當地到公元前 2520 年左右才適合長期居住，但誤差可達四百二十年，不能說成精確的建城年份。卡特的著作則是發掘者自己的說法。
+  V: The name "hundred-gated Thebes" is Homer's phrase and not a count of real gates. Strabo mixes Homer with what local priests said. Ancient houses mostly lie under modern Luxor and its fields, so temples and tombs dominate our picture. The story of Karnak is also being revised. Pennington's team finds that lasting settlement became possible around 2520 BCE, but with a margin of 420 years, so this is no exact founding date. Howard Carter's book gives the excavator's own version.
+
+- id: knossos
+  src: [evans-minos-3, macdonald-2012, strasser-1997, richards-2022, letesson-2017, chadwick-1953]
+  b: 克諾索斯位於克里特島北岸內陸約五公里，今日鄰近伊拉克利翁。新石器時代已有人定居，層層住居堆積成丘。後來宮殿就建在這處古老聚落上，港口則連接愛琴海、埃及與東地中海。
+  B: Knossos lies about five kilometres inland from the north coast of Crete, near modern Heraklion. People settled there in the Neolithic, and layers of houses built up a mound. The palace later rose on this old settlement, with harbours that linked it to the Aegean, Egypt and the eastern Mediterranean.
+  h: |-
+    - **長久的聖地**：Colin MacDonald 認為，宮殿既紀念此地古老的宗教儀式，也表現新權力，影響範圍後來可能擴及全島。
+    - **中央庭院**：建築圍繞長方形庭院，有儲藏室、工坊、儀式空間與多層樓梯，並以天井引進光線。
+    - **彩繪與公牛**：伊文斯描寫壁畫中的跳牛表演、盛裝女性與密集觀眾，認為大量人群會來宮殿觀看宗教活動。
+    - **石坑之謎**：西庭有三個石砌圓坑。伊文斯視為垃圾坑，後人多稱穀倉；Thomas Strasser 認為此處的坑其實不適合儲糧。
+    - **兩種文字**：米諾斯人使用尚未解讀的線形文字 A。後期的線形文字 B 則記錄希臘語，John Chadwick 在解讀初期即分析這些宮廷帳目。
+    - **城市不只宮殿**：Quentin Letesson 與 Carl Knappett 指出，研究長期偏重宮殿和豪宅，對普通街區與城鎮整體了解仍有限。
+  H: |-
+    - **An old sacred place**: Colin MacDonald sees the palace as a monument to ancient ceremonies on the spot and also as a sign of new authority, which may later have reached across the island.
+    - **The central court**: Storerooms, workshops, ritual rooms and tall stairways surrounded a long court, and light wells brought in daylight.
+    - **Paintings and bulls**: Arthur Evans describes bull-leaping, richly dressed women and dense crowds in the frescoes and imagines the public gathering there for religious shows.
+    - **The puzzle of the pits**: Three round stone-lined pits lie in the West Court. Evans thought them rubbish pits, and others called them granaries. Thomas Strasser argues that these were not suited to storing grain.
+    - **Two scripts**: The Minoans used Linear A, which is still unread. The later Linear B records Greek, and John Chadwick analysed these palace accounts soon after its decipherment.
+    - **More than a palace**: Quentin Letesson and Carl Knappett note that research has favoured palaces and fine houses, so ordinary streets and the town as a whole are less well understood.
+  r: 宮殿在公元前十四世紀前後最後焚毀，但克諾索斯沒有就此消失，希臘與羅馬時期仍是克里特的重要城市。迷宮、米諾斯王與牛頭怪的神話，使遺址在近代重新出名。六座米諾斯宮殿中心在 2025 年列入世界遺產。
+  R: The palace burned for the last time around the fourteenth century BCE, but Knossos did not vanish and was still a leading Cretan city in Greek and Roman times. The myths of King Minos, the labyrinth and the Minotaur brought it modern fame. Six Minoan palatial centres became World Heritage in 2025.
+  v: 遊客看到的紅柱、樓層與彩畫，有許多是伊文斯的重建。他在書中說明，鋼筋混凝土能支撐樓上結構並防止崩壞，但這也把發掘者的推測固定成實物。「宮殿」「王座廳」等名稱同樣包含解釋，不能當作已證明的用途。米諾斯政權後期是否由希臘大陸移民統治，也有不同意見；Michael Richards 等人測量人骨同位素，發現樣本中大多數是本地人，沒有大規模遷入的證據。
+  V: Many of the red columns, upper floors and paintings that visitors see are Evans's reconstructions. Evans explains that reinforced concrete held up the upper storeys and prevented collapse, but it also turned an excavator's guesses into solid fact. Names such as "palace" and "throne room" contain interpretations too. Scholars differ on whether people from mainland Greece took over in the last phase. Isotopes measured by Michael Richards and colleagues show that most of the people sampled were local, with no evidence of large-scale migration.
+
+- id: athens-city
+  src: [pausanias-1, plutarch-pericles, kamen-status-2013, lazar-2024, old-oligarch]
+  b: 雅典位於阿提卡平原，衛城的石灰岩山丘易守難攻，附近的比雷埃夫斯提供天然港口。青銅時代已有城寨；公元前六世紀以後，城市與周圍村鎮組成同一個城邦。
+  B: Athens lies in the plain of Attica. The limestone hill of the Acropolis was easy to defend, and Piraeus nearby offered natural harbours. There was a stronghold in the Bronze Age, and by the sixth century BCE the city and the surrounding villages formed one city-state.
+  h: |-
+    - **衛城工程**：普魯塔克說，伯里克里斯推動帕德嫩神廟等工程，由菲狄亞斯統籌。木匠、石匠、金工與水手都因此得到工作。
+    - **反對者的批評**：書中記載，政敵指責雅典挪用盟邦防禦波斯的錢來裝飾自己。伯里克里斯回答，只要提供保護，就不必交代用途。
+    - **貢金制度**：Leah Lazar 分析石刻貢金表，認為徵收原本包含許多協商，戰時財政吃緊後才變得較不靈活。
+    - **港口與海軍**：被稱為「老寡頭」的作者不喜歡民主，卻承認划槳的平民使城市強大，因此享有較多權利。
+    - **不同身分**：Deborah Kamen 指出，居民不能簡單分成公民、外邦居民與奴隸，實際上有約十種法律與社會地位。
+    - **二世紀的旅人**：保薩尼亞斯由港口進城，記下柱廊、雕像與祭壇。他看到帕德嫩內手持勝利女神的黃金象牙雅典娜像。
+  H: |-
+    - **Work on the Acropolis**: Plutarch says that Pericles promoted the Parthenon and other projects, with Phidias in charge. Carpenters, masons, goldsmiths and sailors all found employment.
+    - **The critics**: Opponents complained that Athens was adorning itself with money given for defence against Persia. Pericles replied that it owed no account as long as it protected its allies.
+    - **Tribute**: From the inscribed tribute lists Leah Lazar argues that collection involved much negotiation and became more rigid when war strained the finances.
+    - **Port and navy**: The author known as the Old Oligarch disliked democracy but admitted that the poor who rowed the ships made the city strong and so enjoyed more rights.
+    - **Many kinds of status**: Deborah Kamen shows that people did not fall neatly into citizens, resident foreigners and slaves. There were about ten legal and social positions.
+    - **A visitor in the second century**: Pausanias came up from the harbour noting porticoes, statues and altars. In the Parthenon stood the gold and ivory Athena with a Victory in one hand.
+  r: 希臘化與羅馬時期，雅典失去強權地位，卻成為學生與哲學家聚集的城市。帕德嫩後來改為教堂，再改為清真寺；1687 年威尼斯軍砲擊時，內部火藥爆炸。1834 年雅典成為現代希臘首都，1896 年舉辦第一屆現代奧運會。
+  R: In Hellenistic and Roman times Athens was no longer a great power but drew students and philosophers. The Parthenon became a church and then a mosque, and gunpowder stored inside exploded under Venetian fire in 1687. Athens became the capital of modern Greece in 1834 and held the first modern Olympic Games in 1896.
+  v: 後人常把雅典想成白色大理石與自由討論的城市，但神廟原有色彩，女性、外邦居民與奴隸也沒有參政權。普魯塔克比伯里克里斯晚約五百年，他引述的演說不能視為逐字記錄；「老寡頭」則有明確政治立場。保薩尼亞斯偏好古老宗教與藝術，對自己時代的日常生活記得較少。十九世紀整理衛城時，又拆除許多中世紀與鄂圖曼建築，使今日景觀偏向古典時代。
+  V: Athens is often imagined as a city of white marble and free debate, but its temples were painted, and women, resident foreigners and slaves had no political rights. Plutarch wrote some five centuries after Pericles, so the speeches are not a transcript, and the Old Oligarch had a clear political view. Pausanias preferred old cults and art and says less about daily life at the time. Nineteenth-century work on the Acropolis removed many medieval and Ottoman buildings, which has made today's view look more classical.
+
+- id: rome-city
+  src: [strabo-5, vladu-2017, scheidel-2009-rome, moreno-2021, livy-1]
+  b: 羅馬位於台伯河下游的渡口附近，山丘可供防守，河道連接內陸與海岸。早期聚落逐漸合併，低窪地排水後成為廣場。帝國極盛時，城市人口可能接近百萬，糧食須由埃及與北非等地運入。
+  B: Rome grew near a crossing of the lower Tiber, with hills to defend and a river that joined the interior to the coast. Early settlements merged, and drained low ground became the Forum. At the height of the empire its population may have approached a million, fed with grain from Egypt and North Africa.
+  h: |-
+    - **建城傳說**：李維記下羅慕路斯與雷穆斯的故事，也在序言說，建城以前的傳說較像詩，不想證實或否認。
+    - **先做實用工程**：斯特拉波稱讚羅馬人鋪路、引水與排水。有些下水道大到能讓裝滿乾草的車通過，幾乎每戶都有水管。
+    - **樓房限高**：書中說，奧古斯都組織自由民消防隊，並規定臨街新建築不得超過七十羅馬尺，以減少火災與倒塌。
+    - **偷水問題**：一世紀末，水道總監弗朗提努斯記錄供水情況。Adrian-Marius Vladu 分析他如何對付私接水管與官員舞弊。
+    - **河港系統**：Maria del Carmen Moreno Escobar 以地理模型重建台伯河下游，說明河道變化影響船隻運量與各港分工。
+    - **戰神廣場**：斯特拉波說，草地、劇場、樹林與神廟在此相連，奧古斯都陵墓也在河邊。再看舊廣場與卡比托利歐，會忘記前面的一切。
+  H: |-
+    - **The founding legend**: Livy tells the story of Romulus and Remus but says in the preface that tales from before the foundation are closer to poetry. Livy will neither confirm nor deny them.
+    - **Useful works first**: Strabo praises paved roads, aqueducts and sewers. Some drains could take a wagon of hay, and almost every house had pipes.
+    - **Lower buildings**: Augustus formed a fire brigade of freedmen and limited new buildings on public streets to seventy Roman feet, to reduce fires and collapses.
+    - **Stolen water**: Frontinus was put in charge of the aqueducts at the end of the first century. Adrian-Marius Vladu examines the fight against illegal pipes and corrupt officials.
+    - **River ports**: With geographical modelling Maria del Carmen Moreno Escobar reconstructs the lower Tiber and shows how changes in its course affected transport and the work of each port.
+    - **The Campus Martius**: Strabo describes lawns, theatres, groves and temples side by side, with the mausoleum of Augustus by the river. Then the old Forum and the Capitol make one forget all that came before.
+  r: 西元四世紀起，皇帝多半不再住在羅馬；410 年與 455 年城市遭到劫掠，水道損壞後人口大減。教宗與朝聖者維持它的重要性，文藝復興又在古代遺跡間重建。1871 年羅馬成為統一後義大利的首都，梵蒂岡則在 1929 年成為主權國家。
+  R: From the fourth century emperors mostly lived elsewhere. The city was sacked in 410 and 455, and its population fell sharply as the aqueducts failed. Popes and pilgrims kept it important, and Renaissance builders worked among the ruins. Rome became the capital of united Italy in 1871, and Vatican City a sovereign state in 1929.
+  v: 公元前 753 年是古代學者推算的建城年，考古則顯示聚落形成是漫長過程。斯特拉波急於讚美奧古斯都時代，沒有充分描寫擁擠與貧困。Walter Scheidel 根據墓誌的死亡季節與其他材料，強調疾病對羅馬人口影響很大；他也提醒，墓碑上的年齡不能直接當作平均壽命。人口「一百萬」主要由糧食分配與都市面積推估，不是古代戶籍總數。
+  V: The year 753 BCE was calculated by ancient scholars, while archaeology shows that settlement formed over a long time. Strabo was eager to praise the age of Augustus and says little about crowding and poverty. From the seasons of death on epitaphs and other evidence, Walter Scheidel stresses the weight of disease in Rome and warns that ages on tombstones do not give average life expectancy. The figure of a million is estimated mainly from grain distributions and urban area, not from a full census of residents.
+
+- id: carthage-city
+  src: [appian-punic-91, appian-punic-131, lewis-2018-carthage, smith-2013-tophet, xella-2013, hobson-2019, rives-1995]
+  b: 迦太基位於今日突尼斯附近的半島，兩側有海與潟湖，面對西西里海峽。傳統說法由推羅的移民在公元前九世紀末建立。它起初是腓尼基人的貿易據點，後來發展為西地中海的強權。
+  B: Carthage stood on a peninsula near modern Tunis, between the sea and a lagoon and facing the straits of Sicily. Tradition says that settlers from Tyre founded it in the late ninth century BCE. It began as a Phoenician trading post and became a power of the western Mediterranean.
+  h: |-
+    - **三重城牆**：阿庇安說，面向內陸的城牆高約十五公尺，內部有三百頭戰象與四千匹馬的欄舍，並能駐紮兩萬名步兵。
+    - **弱點**：臨海一面只有單層牆，靠近港口的轉角又低又薄，長期受到忽略。羅馬軍後來就由這一帶尋找突破口。
+    - **農業與奴隸**：David Lewis 認為，奴隸勞動在迦太基相當重要，尤其用於城外的大莊園。羅馬人也學習迦太基人的農學著作。
+    - **嬰兒墓地**：托非特出土許多火化嬰兒的骨灰甕。Patricia Smith 等人依年齡分布主張這是獻祭，並批評另一組人員的年齡判定。
+    - **城市毀滅**：前 146 年巷戰數日後，羅馬軍攻下城市並放火。阿庇安說，西庇阿看著火焰流淚，想到羅馬也可能滅亡。
+    - **羅馬新城**：奧古斯都時代重建為殖民城。J. B. Rives 研究當地菁英如何同時自認為羅馬人與阿非利加人。
+  H: |-
+    - **Triple walls**: Appian says that the landward wall was about fifteen metres high. Inside it were stalls for 300 elephants and 4,000 horses and barracks for 20,000 foot soldiers.
+    - **A weak corner**: The sea side had a single wall, and the angle near the harbour was low and neglected. The Romans later tried to break in there.
+    - **Farms and slaves**: David Lewis argues that slave labour mattered greatly, above all on large estates around the city. Romans also learned from Carthaginian writers on farming.
+    - **The infants' cemetery**: The tophet held many urns with cremated babies. Patricia Smith and colleagues read the ages as evidence of sacrifice and criticise the ages given by another team.
+    - **Destruction**: In 146 BCE the Romans took the city after days of street fighting and burned it. Appian says that Scipio wept at the flames and thought that Rome might one day fall too.
+    - **A Roman city**: It was rebuilt as a colony under Augustus. J. B. Rives studies a local elite that saw itself as both Roman and African.
+  r: 羅馬迦太基成為帝國西部的大城，也是拉丁基督教的重要中心，特土良與居普良都在這裡活動。它後來先後由汪達爾人與東羅馬統治，698 年被阿拉伯軍攻下，政治中心轉到突尼斯。遺址在 1979 年列入世界遺產。
+  R: Roman Carthage was one of the great cities of the western empire and a centre of Latin Christianity, home to Tertullian and Cyprian. Vandals and then the eastern Romans ruled it, until Arab forces took it in 698 and Tunis became the main city. The ruins were listed as World Heritage in 1979.
+  v: 迦太基自己的歷史著作沒有留存，城市形象大多來自敵對的希臘與羅馬作者。托非特至今仍無共識：Paolo Xella 等人在同一組討論中提醒，我們所知的腓尼基人形象多由外人描繪，容易流於刻板印象。Matthew Hobson 指出，城市在前 146 年被毀，並不代表布匿文化結束；語言、市政制度與宗教習慣在北非延續很久。常見的「羅馬人撒鹽」故事不見於古代文獻，屬於後世說法。
+  V: No Carthaginian history of the city survives, so its image comes mostly from hostile Greek and Roman writers. The tophet remains disputed. In the same debate Paolo Xella and colleagues warn that portraits of the Phoenicians were mostly drawn by outsiders and tend towards stereotype. Matthew Hobson points out that Punic culture did not end in 146 BCE and that its language, town offices and religious customs lasted long in North Africa. The popular tale that the Romans ploughed salt into the ground is not in ancient sources and is of later origin.
+
+- id: alexandria-city
+  src: [strabo-17, mavrojannis-2018, savvopoulos-2020, rohmann-2022]
+  b: 亞歷山大在公元前 331 年選擇尼羅河三角洲西側的狹長地帶建城，北臨地中海，南接馬雷奧提斯湖。當地原有漁村拉科提斯與近海的法羅斯島。運河又把城市連到尼羅河。
+  B: In 331 BCE Alexander chose a strip of land west of the Nile delta, between the Mediterranean and Lake Mareotis. A village called Rhacotis already stood there, and the island of Pharos lay offshore. Canals joined the city to the Nile.
+  h: |-
+    - **麵粉畫線**：斯特拉波說，規劃者用白粉標出城牆與街道，白粉用完後改用工人的麵粉，被視為繁榮的預兆。
+    - **兩座海港**：長堤連接島嶼與陸地，把海灣分成兩港。索斯特拉托斯建造的白色燈塔，幫助船隻避開礁石和低平海岸。
+    - **湖港更富**：尼羅河貨物經運河進入湖邊港口，數量比海港進口更多。斯特拉波稱此城為世界最大的市場。
+    - **宮殿與學宮**：王宮占全城四分之一到三分之一。學宮成員共同擁有財產，在大廳一起用餐，由國王任命的祭司主持。
+    - **尋找市中心**：Theodoros Mavrojannis 認為，學宮與王陵的位置仍須依靠斯特拉波等人的描寫，再與遺跡比對。
+    - **多重信仰**：Kyriakos Savvopoulos 整理銘文，說明托勒密王室支持希臘與埃及兩種宗教傳統，使君主同時具有兩種形象。
+  H: |-
+    - **Lines of flour**: Strabo says that the planners marked the walls and streets with chalk. When it ran out they used the workmen's flour, which was taken as a sign of future plenty.
+    - **Two sea harbours**: A causeway to the island divided the bay. The white lighthouse of Sostratus guided ships past reefs and a low coast.
+    - **The richer lake port**: Goods came down the Nile and through canals to the lake, more than arrived by sea. Strabo calls the city the greatest market in the world.
+    - **Palaces and Museum**: The royal quarter filled a quarter to a third of the city. Members of the Museum held property in common and dined together under a priest appointed by the king.
+    - **Finding the centre**: Theodoros Mavrojannis argues that the sites of the Museum and royal tombs must still be sought through Strabo and other writers, compared with the remains.
+    - **Several religions**: Kyriakos Savvopoulos uses inscriptions to show how the Ptolemies supported Greek and Egyptian cults and so presented a double image of kingship.
+  r: 亞歷山卓的學者在數學、天文、醫學與文獻校勘上影響深遠，城市也是猶太人與早期基督教的重要中心。641 年阿拉伯軍征服埃及後，首都移往內陸。中世紀燈塔毀於地震；十九世紀港口與棉花貿易，又使城市重新成長。
+  R: Its scholars had a lasting influence on mathematics, astronomy, medicine and the editing of texts, and it was a major centre for Jews and early Christians. After the Arab conquest in 641 the capital moved inland. Earthquakes destroyed the lighthouse in the Middle Ages, and the harbour and cotton trade brought new growth in the nineteenth century.
+  v: 「亞歷山卓圖書館一夕焚毀」不符合現有史料。凱撒的戰爭、三世紀的動亂與經費減少都可能造成損失。Dirk Rohmann 研究 391 年前後塞拉比斯神廟的毀壞，認為基督徒群眾也毀掉其中的藏書，但各家對當時仍有多少書看法不同。阿拉伯征服者燒書的故事出現很晚，通常不被採信。斯特拉波則在公元前一世紀末居住於此，記述可貴，但主要關注王宮與紀念建築。
+  V: The idea that the Library burned in a single night does not fit the evidence. Caesar's war, unrest in the third century and falling funds may all have caused losses. Dirk Rohmann studies the end of the Serapeum around 391 and argues that the Christian crowd also destroyed its library, though scholars disagree about how many books were left. The tale that Arab conquerors burned the books appeared very late and is generally rejected. Strabo lived there in the late first century BCE and is a precious witness, but looks mostly at palaces and monuments.
+
+- id: jerusalem-city
+  src: [josephus-war-5, fulcher-1099, dome-of-the-rock, deming-2025, prag-2018, patrich-2024]
+  b: 耶路撒冷位於猶大山地，基訓泉使早期居民能在陡峭山脊上生活。《聖經》說大衛以此為都，所羅門建造聖殿。它不在主要海港或大河旁，地位主要來自政治、朝聖與宗教記憶。
+  B: Jerusalem stands in the Judean hills, where the Gihon spring allowed early settlement on a steep ridge. The Bible says that David made it a capital and Solomon built the Temple. It lies on no great river or port and owes its standing above all to politics, pilgrimage and religious memory.
+  h: |-
+    - **供水工程**：David Deming 說，泉水不足以供應人口與朝聖者，居民因此修建水池與蓄水窖，第二聖殿晚期又有四條水道引水入城。
+    - **兩山之城**：約瑟夫斯描寫上城與下城隔著山谷，沒有天險的地方築有三道牆。
+    - **雪山般的聖殿**：書中說，聖殿正面鋪金，日出時光芒刺眼；沒有鍍金的白石，遠看像覆雪山峰。羅馬軍在 70 年將它焚毀。
+    - **圓頂清真寺**：691 至 692 年完成。內部銘文宣告真主唯一、尊敬穆罕默德，並直接呼籲「有經書的人」不要說「三」。
+    - **1099 年攻城**：編年史家沙特爾的富爾徹記述十字軍屠殺城內居民，連逃到聖殿區屋頂的人也沒有倖免。
+    - **馬木路克時代**：Kay Prag 比較三處遺址，發現朝聖、義大利與敘利亞陶器及可能的絲綢貿易帶來活力，但不少居民仍很貧窮。
+  H: |-
+    - **Water**: David Deming explains that the spring could not serve a growing city and its pilgrims. People built pools and cisterns, and four aqueducts were added in the late Second Temple period.
+    - **City of two hills**: Josephus describes an upper and a lower city with a valley between them. Three walls guarded the sides without steep slopes.
+    - **A temple like snow**: Its gold front blinded onlookers at sunrise, and from afar its white stone looked like a snowy mountain. The Romans burned it in 70.
+    - **The Dome of the Rock**: It was completed in 691 to 692. The inscriptions inside proclaim one God, honour Muhammad and call on the "People of the Book" not to say "three".
+    - **The assault of 1099**: The chronicler Fulcher of Chartres tells how the crusaders massacred the inhabitants, even those who had fled to the roof in the temple area.
+    - **Under the Mamluks**: Comparing three sites, Kay Prag finds pilgrimage, pottery from Italy and Syria and perhaps silk trade, but also widespread poverty.
+  r: 猶太教紀念聖殿，基督教把這裡視為耶穌受難與復活之地，伊斯蘭教則以遠寺和夜行登霄尊崇它。鄂圖曼蘇丹蘇萊曼在十六世紀修築今日城牆。舊城在 1981 年列入世界遺產，1982 年又列為瀕危遺產。
+  R: Jews remember the Temple here, Christians the death and resurrection of Jesus, and Muslims the Prophet's night journey and the Aqsa Mosque. The present walls were built by the Ottoman sultan Suleiman in the sixteenth century. The Old City became World Heritage in 1981 and was placed on the danger list in 1982.
+  v: 大衛與所羅門時期的城市有多大，考古學者長期爭論，聖殿山也無法全面發掘。Joseph Patrich 把文獻與遺跡結合，重建聖殿與平台的發展，不過部分結論仍靠推測。約瑟夫斯曾參戰又投靠羅馬，數字與描寫有誇大；富爾徹則站在十字軍一方。各宗教與民族對同一地點使用不同名稱，本文描述其歷史，不代表支持任何一方的主權主張。
+  V: How large the city was under David and Solomon is much debated, and the Temple Mount cannot be fully excavated. Joseph Patrich combines texts and remains to trace the Temple and its platform, though some reconstructions remain uncertain. Josephus fought in the war and then joined the Romans, and the figures and descriptions are exaggerated. Fulcher wrote as a crusader. Religions and peoples use different names for the same places. This entry describes their history and supports no claim to sovereignty.
+
+- id: constantinople-city
+  src: [procopius-buildings, clavijo-markham, crow-2008, ward-2017, matthews-2025, whiting-2025]
+  b: 君士坦丁堡位於博斯普魯斯海峽旁，三面臨水，金角灣提供深水港。希臘人先建立拜占庭城，君士坦丁大帝在 330 年啟用新都。控制這裡，就能影響黑海與愛琴海之間的航運。
+  B: Constantinople stands beside the Bosporus, with water on three sides and a deep harbour in the Golden Horn. Greeks had founded Byzantium there, and Constantine inaugurated a new capital in 330. Whoever held it could influence shipping between the Black Sea and the Aegean.
+  h: |-
+    - **改造地形**：James Crow 指出，城市以大型平台整理坡地，五世紀的狄奧多西城牆則展現新的防禦設計。
+    - **四世紀的普查**：John Matthews 利用一份分區清單，估計住宅、浴場、麵包坊與消防人員的分布，但人口總數仍屬推測。
+    - **地下蓄水**：K. A. Ward 等人整理出至少二百一十一座拜占庭蓄水設施。多數很小，大部分容量集中在三座露天水池。
+    - **聖索菲亞**：普羅科匹厄斯說，教堂高聳如海上的船。圓頂好像用金鏈從天上懸下，而不是由牆支撐。
+    - **1403 年的來客**：西班牙使者克拉維霍說，城牆周長約十八哩，城內卻有許多田地與果園，不少大教堂已成廢墟。
+    - **港口兩岸**：熱鬧地區靠近海邊。熱那亞人控制的佩拉與舊城只隔一條水道，大船能直接靠近城牆。
+  H: |-
+    - **Reshaping the ground**: James Crow shows that great terraces tamed the slopes and that the fifth-century Theodosian walls used a new kind of defence.
+    - **An early list**: John Matthews uses a register of the city's regions to study houses, baths, bakeries and fire crews. The total population can only be estimated.
+    - **Water underground**: K. A. Ward and colleagues count at least 211 Byzantine cisterns. Most were small, and three open-air reservoirs held most of the water.
+    - **Hagia Sophia**: Procopius says that the church rose above the city like a ship at sea and that its dome seemed to hang from heaven on a golden chain and not to rest on masonry.
+    - **A visitor in 1403**: The Castilian envoy Clavijo gives the walls a circuit of eighteen miles but found grain fields and orchards inside and many great churches in ruins.
+    - **Two sides of the harbour**: The busy quarters lay near the sea. Genoese Pera stood just across the water, and large ships could come right up to the walls.
+  r: 1453 年鄂圖曼人攻下城市後，穆罕默德二世遷入各地居民並興建清真寺、市場與宮殿，使它再度成為大都會。1923 年土耳其以安卡拉為首都，1930 年起國際上普遍使用伊斯坦堡之名。歷史區在 1985 年列入世界遺產。
+  R: After the Ottoman conquest of 1453 Mehmed II moved people in from many places and built mosques, markets and palaces, and it became a great city again. Turkey made Ankara its capital in 1923, and from 1930 the name Istanbul became standard abroad. The historic areas were listed as World Heritage in 1985.
+  v: 普羅科匹厄斯為讚美查士丁尼而寫。Marlena Whiting 與 Marco Weppelmann-Akyildiz 比較其他文獻與考古材料，發現不能直接把書中列出的所有工程都歸給皇帝。克拉維霍以外國使者的眼光看城市，也轉述不少聖物傳說。1453 年常被說成城市文化的終點，但鄂圖曼時期重新成長，並保留希臘人、亞美尼亞人與猶太人等社群；十九、二十世紀的戰爭、交換人口與暴力才大幅改變組成。
+  V: Procopius wrote to praise Justinian. Comparing other texts and archaeology, Marlena Whiting and Marco Weppelmann-Akyildiz show that not every project in the book can simply be credited to the emperor. Clavijo saw the city as a foreign envoy and repeats many stories about relics. The year 1453 is often called the end of its culture, but it grew again under the Ottomans with Greek, Armenian, Jewish and other communities. Wars, population exchange and violence in the nineteenth and twentieth centuries changed its makeup far more.
+
+- id: baghdad-city
+  src: [yakut-baghdad, van-berkel-2014, ayash-2017, tholib-2018, hassan-2017, rebillard-2025]
+  b: 巴格達位於底格里斯河中游，靠近幼發拉底河，運河可以連接兩河，灌溉農田並運送糧食。阿拔斯哈里發曼蘇爾在 762 年選擇此地建都。附近原有村落，也靠近波斯薩珊王朝的舊都泰西封。
+  B: Baghdad stands on the middle Tigris where the Euphrates runs close by. Canals joined the two rivers, watered the fields and carried grain. The Abbasid caliph al-Mansur chose the site for a capital in 762. There were already villages here, and the old Sasanian capital of Ctesiphon lay nearby.
+  h: |-
+    - **為何遷都**：Udjang Tholib 整理第一任哈里發多次遷居的經過，說明新王朝一直在尋找合適又可靠的都城。
+    - **圓形之城**：最初的城牆呈圓形，宮殿與大清真寺位於中央，市場後來移到城外的卡爾赫區。
+    - **兩岸街區**：地理學者雅古特描寫，城市在底格里斯河兩岸各成一個半圓，各區有監督者，負責清潔與居民福利。
+    - **水與船**：同一段記述提到水道供水、寬闊街道，以及停泊在碼頭的大小船隻，其中也有中國船。
+    - **街上的警察**：Eugénie Rébillard 利用九世紀末的行政手冊，重建基層警員、守衛與書記的工作，而不只看長官。
+    - **辦公室的文件**：Maaike van Berkel 指出，十世紀初的中央檔案大量使用文書，但原件幾乎全數散失。
+  H: |-
+    - **Why move the capital**: Udjang Tholib traces the repeated moves of the first Abbasid caliph, which show a new dynasty looking for a suitable and reliable seat.
+    - **The Round City**: The first walls formed a circle with the palace and great mosque at the centre. The markets were later moved outside to Karkh.
+    - **Quarters on both banks**: The geographer Yaqut describes a half circle on each side of the Tigris. Every quarter had overseers who looked after cleanliness and the comfort of residents.
+    - **Water and boats**: The same account mentions aqueducts, wide streets and vessels of every size at the wharves, Chinese ships among them.
+    - **Police on the street**: From an administrative manual of the late ninth century, Eugénie Rébillard reconstructs the work of ordinary policemen, guards and clerks, and not only of their commanders.
+    - **Papers in the offices**: Maaike van Berkel shows that the central archives of the early tenth century used documents in quantity, though almost no originals survive.
+  r: 巴格達是阿拔斯時期翻譯、天文、醫學與文學的重要中心。Nasser Ayash 說明，阿拉伯天文學的發展與翻譯活動密切相關。1258 年蒙古軍攻陷城市並處死哈里發。Mona Hassan 研究各地的詩文與史書，指出穆斯林世界長期懷念這座哈里發首都。1921 年起，它成為現代伊拉克的首都。
+  R: Under the Abbasids Baghdad was a leading centre of translation, astronomy, medicine and literature. Nasser Ayash explains how closely Arabic astronomy grew with the translation movement. Mongol forces took the city in 1258 and put the caliph to death. Mona Hassan studies poems and chronicles from many lands and shows how long Muslims mourned the lost capital. It has been the capital of modern Iraq since 1921.
+  v: 曼蘇爾的圓城沒有留下可發掘的完整遺跡，形狀與大小主要來自後世文字。雅古特在十三世紀寫作，引用前人材料，因此兩百多萬人口與大量澡堂等數字不能當成普查。常見的「智慧宮是大學」說法也有爭議，較可靠的描述是宮廷圖書館與部分翻譯、天文活動的場所。1258 年的死亡人數各書差異很大。城市受到重創，但沒有完全廢棄，之後仍是地方中心。
+  V: No full remains of al-Mansur's round city have been excavated, and its shape and size come mainly from later texts. Yaqut wrote in the thirteenth century from older material, so a population of over two million and huge numbers of baths are no census. The popular idea that the House of Wisdom was a university is disputed. A palace library with some translation and astronomical work is a safer description. Reports of the dead in 1258 differ widely. The city was badly hurt but never abandoned and remained a regional centre.
+
+- id: samarkand-city
+  src: [clavijo-embassy, marshak-1994, xu-jin-2026, kilic-schubel-2016]
+  b: 撒馬爾罕位於澤拉夫尚河谷的綠洲，今日屬於烏茲別克。古城阿夫拉西阿卜在現代市區東北方，希臘文獻稱馬拉坎達。河水灌溉農田，道路則通往伊朗、印度、草原與中國。
+  B: Samarkand lies in an oasis of the Zeravshan valley in modern Uzbekistan. The ancient city, Afrasiab, is on the north-eastern side of today's town, and Greek writers called it Maracanda. The river watered its fields, and roads led to Iran, India, the steppe and China.
+  h: |-
+    - **粟特商人的家鄉**：Jin Xu 指出，三到九世紀，粟特人在中亞至華北的城市建立聚落，並主導不少奢侈品貿易。
+    - **使節廳壁畫**：七世紀的房屋裡，繪有來見國王拂呼縵的各國使者。Boris Marshak 討論畫中的中國場面與新年遊行。
+    - **穿城的商店街**：1404 年來訪的克拉維霍說，帖木兒下令開闢一條有屋頂的購物街，工人日夜輪班，沿線房屋直接拆除。
+    - **強遷的工匠**：帖木兒從大馬士革帶來織工與弓匠，也從土耳其帶來銃砲工匠，讓各行各業都能在首都找到名師。
+    - **果園中的郊區**：克拉維霍認為城牆內比塞維亞略大，但城外果園與葡萄園間住著更多人，還有廣場、街道與市場。
+    - **各地貨物**：書中提到俄羅斯的皮革與亞麻、中國的絲綢與寶石、印度的香料在這裡交易。
+  H: |-
+    - **Home of Sogdian merchants**: Jin Xu notes that between the third and ninth centuries Sogdians settled in towns from Central Asia to northern China and led much of the luxury trade.
+    - **The painted hall**: A seventh-century house shows envoys coming before King Varkhuman. Boris Marshak discusses its Chinese scenes and New Year procession.
+    - **A street cut through town**: Clavijo, who came in 1404, says that Timur ordered a covered street of shops. Crews worked day and night, and the houses in its way were pulled down.
+    - **Craftsmen by force**: Timur brought weavers and bow-makers from Damascus and gunsmiths from Turkey, so that masters of every trade could be found in the capital.
+    - **Suburbs among orchards**: Clavijo thought the walled town a little larger than Seville, but more people lived outside among orchards and vineyards, with squares, streets and markets.
+    - **Goods from afar**: The account lists leather and linen from Russia, silk and gems from China, and spices from India.
+  r: 帖木兒的孫子兀魯伯在這裡建立經學院與天文台，編成重要星表。十六世紀政治中心逐漸移往布哈拉；1868 年俄國占領撒馬爾罕，之後鐵路又帶來新城區。列吉斯坦廣場與歷史城區在 2001 年列入世界遺產，稱為文化交會之地。
+  R: Timur's grandson Ulugh Beg built a madrasa and an observatory here and produced an important star catalogue. Political power shifted to Bukhara in the sixteenth century. Russia took Samarkand in 1868, and the railway brought a new town. The Registan and the historic city became World Heritage in 2001 under the title "Crossroad of Cultures".
+  v: 今日的藍色圓頂與廣場經過大規模修復，不能都當成帖木兒時代的原貌；列吉斯坦的三座建築完成於不同世紀。克拉維霍是受到款待的使者，也看到恐懼與強制勞動，記述中同時有讚美和批評。Nurten Kilic-Schubel 強調，帖木兒帝國結合突厥、蒙古與波斯伊斯蘭傳統，不能只說是某一民族的文化。「使節廳」壁畫損壞嚴重，各面牆的內容與節日名稱仍有不同解釋。
+  V: Today's blue domes and squares have been heavily restored and are not all as Timur saw them. The three buildings of the Registan come from different centuries. Clavijo was an honoured guest but also saw fear and forced labour, so the account holds both praise and criticism. Nurten Kilic-Schubel stresses that the Timurid empire joined Turkic, Mongol and Persian Islamic traditions and was not the culture of a single people. The paintings of the "Hall of Ambassadors" are badly damaged, and scholars still differ over what each wall and festival represents.
+
+- id: karakorum-city
+  src: [rubruck, bemmann-2020, bemmann-2021, reichert-2024]
+  b: 哈拉和林位於蒙古國鄂爾渾河谷，附近曾有突厥與回鶻的政治中心。窩闊台在 1235 年築城牆與宮殿，使它成為蒙古帝國的都城。河谷有草場和水，但大量糧食仍須由遠方運來。
+  B: Karakorum lies in Mongolia's Orkhon valley, near earlier centres of the Türks and Uyghurs. In 1235 Ögedei had walls and a palace built, and it became the capital of the Mongol empire. The valley offered pasture and water, but much of the grain came from far away.
+  h: |-
+    - **規模不大**：方濟會士魯布魯克在 1254 年到訪，認為除去大汗宮殿，城市還比不上巴黎附近的聖但尼村。
+    - **兩個主要街區**：一區住穆斯林商人，設有市場；另一區住漢地工匠。各官員還有自己的大型宅院。
+    - **多種信仰並存**：書中記下十二座不同民族的廟宇、兩座清真寺與一座基督教堂。
+    - **四個城門**：土牆有四門，東門賣糧食，西門賣羊，南門賣牛與車，北門賣馬。
+    - **銀樹噴泉**：巴黎工匠威廉為宮殿製作銀樹，頂上的天使吹號，管道流出葡萄酒、馬奶酒、蜂蜜酒與米酒。
+    - **地下的全貌**：Jan Bemmann 等人以磁力探測與地形測量製成新地圖，發現城市範圍與道路超出過去所知。
+  H: |-
+    - **A modest size**: The Franciscan William of Rubruck visited in 1254 and thought that, apart from the khan's palace, the city was not as good as the village of Saint-Denis near Paris.
+    - **Two main quarters**: Muslim merchants lived in one, with the markets, and Chinese artisans in the other. Court officials had large compounds of their own.
+    - **Many faiths**: The account counts twelve temples of different peoples, two mosques and one Christian church.
+    - **Four gates**: Grain was sold at the east gate of the mud wall, sheep at the west, oxen and carts at the south and horses at the north.
+    - **The silver tree**: William of Paris made a silver tree for the palace. An angel on top blew a trumpet, and pipes poured wine, fermented mare's milk, mead and rice wine.
+    - **The plan below ground**: With magnetic and topographic survey Jan Bemmann and colleagues drew a new map that takes the city and its roads beyond what was known.
+  r: 忽必烈把政治重心移往上都與大都後，哈拉和林失去首都地位。1368 年元廷退回草原，它再度重要，後來遭明軍破壞。1586 年興建的額爾德尼召寺使用了舊城石材。鄂爾渾河谷文化景觀在 2004 年列入世界遺產。
+  R: It lost its place as capital when Khubilai moved the centre of power to Shangdu and Dadu. After the Yuan court withdrew to the steppe in 1368 it regained importance, until Ming troops wrecked it. The monastery of Erdene Zuu, begun in 1586, reused its stone. The Orkhon Valley was listed as World Heritage in 2004.
+  v: 哈拉和林常被稱為國際都市的典型，但這個印象主要來自魯布魯克。Susanne Reichert 比較城市布局、飲食、宗教與墓葬，主張必須分開看不同人群：大汗與宮廷積極接受多種文化，一般居民則較常各自生活。Bemmann 與 Reichert 又指出，草原上的城市多由君主為政治需要建立，居民也多由外地遷來，周圍沒有形成密集城鎮網，因此不能用歐洲城市自然成長的方式理解。
+  V: Karakorum is often called the model of a cosmopolitan city, but this picture rests mainly on Rubruck. Comparing layout, food, religion and burials, Susanne Reichert argues for looking at each group separately. The khans and court embraced many cultures, while ordinary people lived more apart. Bemmann and Reichert add that rulers founded steppe cities for political ends and filled them with people from elsewhere. No dense network of towns grew around them, so the European model of organic growth does not fit.
+
+- id: changan-city
+  src: [jiutangshu-38, liangjing-chengfang-1, xiong-1993, xu-jin-2026]
+  b: 長安位於關中平原，南有秦嶺，渭河支流提供水源，東邊關隘有利防守。西周的豐鎬、秦咸陽與漢長安都在附近，但不是同一座城。唐代長安原為隋文帝在 582 年興建的大興城，即今日西安市區。
+  B: Chang'an stood in the Guanzhong plain, with the Qinling mountains to the south, branches of the Wei River for water and passes to guard the east. Zhou, Qin and Han capitals lay nearby but were separate cities. Tang Chang'an began as Daxing, built by Emperor Wen of Sui from 582, and lies under modern Xi'an.
+  h: |-
+    - **方正的規劃**：《舊唐書》說，城市東西十八里多、南北十五里多，十一條南北街與十四條東西街劃分出坊市。
+    - **坊與市**：一百零八坊由牆圍繞，另有東市與西市。朱雀街把城市分為萬年與長安兩縣。
+    - **承天門大典**：徐松整理舊史，說明元旦、冬至以及接見外國使節時，皇帝會登上太極宮的正門。
+    - **高處的新宮**：太極宮地勢低而潮濕。高宗擴建龍首原上的大明宮，後來成為主要政治中心。
+    - **夾城通道**：宮殿之間設有兩牆夾護的通道，皇帝可以前往興慶宮與曲江，不讓街上民眾看見。
+    - **粟特居民**：Jin Xu 研究在中國的粟特人，指出商人把語言、信仰與喪葬習俗帶入北方城市。
+  H: |-
+    - **A planned grid**: The Old Book of Tang gives more than eighteen li from east to west and fifteen from north to south. Eleven streets one way and fourteen the other marked out wards and markets.
+    - **Wards and markets**: The 108 wards had walls of their own, and there were an East and a West Market. Zhuque Street divided the city between Wannian and Chang'an counties.
+    - **Ceremonies at the gate**: The scholar Xu Song collected older records which say that the emperor appeared above the main gate of the Taiji Palace at New Year, at the winter solstice and to receive foreign envoys.
+    - **A palace on higher ground**: The Taiji Palace was low and damp. Emperor Gaozong enlarged the Daming Palace on Longshou ridge, which became the main seat of government.
+    - **Hidden passages**: Walled corridors joined the palaces. The emperor could travel to the Xingqing Palace or the Qujiang lake unseen by people in the streets.
+    - **Sogdian residents**: Jin Xu studies Sogdians in China and shows that merchants brought their languages, beliefs and burial customs to northern cities.
+  r: 長安的格局影響渤海上京、日本平城京與平安京。904 年朱溫強迫皇帝遷往洛陽，並拆走宮室木材，城市再也沒有成為全國性王朝的首都。明代修築的西安城牆只圍住唐城一小部分，大雁塔則是今日仍可見的唐代地標。
+  R: Its plan influenced the Upper Capital of Balhae and the Japanese capitals of Heijō and Heian. In 904 Zhu Wen forced the emperor to move to Luoyang and carried off palace timber, and Chang'an was never again the capital of a dynasty ruling all China. The Ming walls of Xi'an enclose only a small part of the Tang city, where the Great Wild Goose Pagoda still stands.
+  v: 「百萬人口」是常見估計，實際數字取決於是否計入軍人、僧侶、奴僕與城外居民。《舊唐書》完成於五代，徐松更是在十九世紀初根據舊書與碑刻重建坊里，兩者都偏重宮殿與官員住宅。整齊的坊牆也不代表生活完全照規定進行，晚唐已有更多臨街商業和夜間活動。Victor Cunrui Xiong 研究隋唐洛陽時，把兩座都城放在一起比較；本條尚未找到能閱讀的長安城市專論，人口與坊市細節仍待補充。
+  V: A million people is a common estimate, but the figure depends on whether soldiers, monks, servants and those outside the walls are counted. The Old Book of Tang was finished in the tenth century, and Xu Song rebuilt the map of the wards from old books and inscriptions in the early nineteenth. Both favour palaces and officials' houses. Neat ward walls do not mean that life followed the rules, and late Tang had more street trade and night business. Victor Cunrui Xiong's study of Sui-Tang Luoyang sets that city beside the western capital. No specialised study of Chang'an could be read for this entry, so details of population and markets need further work.
+
+- id: luoyang-city
+  src: [luoyang-jialan-1, luoyang-jialan-3, luoyang-jialan-4, sun-liu-2025, ling-2024, xiong-1993]
+  b: 洛陽位於黃河以南的伊洛盆地，北有邙山，南有伊闕，洛河與伊河提供水源。東周、東漢、曹魏、西晉、北魏與隋唐都曾在這一帶建都，但城址有所移動。本條以北魏與隋唐城市的生活為主。
+  B: Luoyang lies in a basin south of the Yellow River, with Mount Mang to the north, the Yique gorge to the south and the Luo and Yi rivers for water. Eastern Zhou, Eastern Han, Wei, Jin, Northern Wei, Sui and Tang rulers had capitals here, though the site shifted. This entry looks mainly at the Northern Wei and Sui-Tang cities.
+  h: |-
+    - **千寺之城**：楊衒之說，北魏洛陽內外有一千多座佛寺；戰亂後重訪，卻幾乎聽不到鐘聲。
+    - **永寧寺塔**：九層木塔由靈太后興建，據說百里外可見，夜裡風鈴聲傳十多里。因為能俯視宮中，後來禁止一般人登塔。
+    - **按身分居住**：Runfeng Sun 與 Wenjia Liu 用地理資訊系統分析《洛陽伽藍記》，發現離中心愈遠，居民地位大致愈低，城西則較高。
+    - **四方來客**：南朝、草原、東方與西域的人各有館舍，定居後再分到不同里坊。書中說，歸附的外國人有一萬多戶。
+    - **市場街區**：大市周圍八里，附近的商人、樂師、釀酒者與賣棺木的人各有聚居處。
+    - **隋唐新城**：Victor Cunrui Xiong 指出，隋煬帝在 605 至 606 年建成新都，使它成為僅次於長安的大城。
+  H: |-
+    - **A thousand temples**: Yang Xuanzhi says that Northern Wei Luoyang had more than a thousand Buddhist temples. Returning after the wars, Yang could scarcely hear a bell.
+    - **The Yongning pagoda**: Empress Dowager Ling built this wooden tower of nine storeys. It was said to be visible a hundred li away, and its bells carried over ten li at night. People were barred from it because they could look into the palace.
+    - **Living by rank**: Runfeng Sun and Wenjia Liu map Yang's book with GIS. Status generally fell with distance from the centre, and the west side ranked higher.
+    - **Visitors from all sides**: People from the south, the steppe, the east and the west had separate hostels and later separate wards. The book counts over ten thousand foreign households.
+    - **Market quarters**: Around the Great Market, eight li in circuit, traders, musicians, brewers and coffin sellers each had their own streets.
+    - **A new city**: Victor Cunrui Xiong explains that Emperor Yang of Sui had a new capital built in 605 to 606, second in size only to Chang'an.
+  r: 隋唐洛陽連接運河與糧倉，武則天更以此為主要都城。城外的龍門石窟保存北魏至唐代的造像與題記，在 2000 年列入世界遺產。安史之亂嚴重破壞城市；北宋仍以它為西京，許多官員與文人在此居住。
+  R: Sui-Tang Luoyang was joined to canals and granaries, and Wu Zetian made it the main capital. The nearby Longmen Grottoes keep statues and inscriptions from Northern Wei to Tang and became World Heritage in 2000. The An Lushan rebellion did great damage. Under the Northern Song it was still the Western Capital and home to many officials and writers.
+  v: 楊衒之在東魏時期回到廢墟，既懷念故都，也批評王公為佛寺耗費財富。永寧寺塔的高度有不同記載，千尺應視為誇飾；考古找到塔基，但不能證明全部尺寸。Chao Ling 認為，寺院不只是信仰場所，也幫助北魏皇室塑造身分與統治正當性。各朝洛陽相隔可達十多公里，常見的「十三朝古都」也取決於如何計算短期政權，不能想成同一座城一直延續。
+  V: Yang Xuanzhi came back to the ruins under the Eastern Wei, mourning the old capital but also blaming the nobles for spending so much on temples. Accounts of the pagoda's height differ, and a thousand feet should be read as exaggeration. Its base has been excavated but cannot confirm every measurement. Chao Ling argues that temples were more than places of faith and helped the Northern Wei house shape its identity and legitimacy. The capitals of different dynasties lay up to more than ten kilometres apart. The title "capital of thirteen dynasties" depends on how short regimes are counted and should not suggest one unbroken city.
+
+- id: kaifeng-city
+  src: [dongjing-menghua-lu, de-pee-2009, tsui-2018, storozum-2020]
+  b: 開封位於黃河以南的平原，沒有高山屏障，優勢在於汴河等水道能從江南運來糧食。後梁以後多個政權在此建都，北宋稱為東京開封府。黃河也帶來泥沙與洪水，使古城一層層埋在地下。
+  B: Kaifeng stands on the plain south of the Yellow River. It lacked mountains for defence, but the Bian and other waterways brought grain from the south. Several regimes from the Later Liang onwards ruled from here, and the Northern Song called it the Eastern Capital. The Yellow River also brought silt and floods that buried one city above another.
+  h: |-
+    - **四河入城**：《東京夢華錄》說，外城周長四十多里，有四條河穿過。汴河水門設鐵柵，晚上放下，防止船隻出入。
+    - **州橋夜市**：孟元老記下各種熟食、涼水與點心，一直賣到深夜。
+    - **街上的生意**：書中按路線列出酒樓、藥鋪、金銀店、書畫攤與娛樂場所，也提到相國寺的定期市集。
+    - **官方與商業空間**：Christian de Pee 指出，城市繁華依賴朝廷開支，但商業又與皇家儀式爭奪街道。
+    - **歐陽脩的抱怨**：Lik Hang Tsui 從書信與詩文看到大雨、酷寒、物價和看病困難，城市生活並不總是繁華。
+    - **埋在地下的災難**：Michael Storozum 等人發掘出 1642 年黃河洪水的沉積，內城牆困住洪水與泥沙，加重災情。
+  H: |-
+    - **Four rivers**: The Dongjing Meng Hua Lu gives the outer wall over forty li and describes four waterways. Iron grilles at the Bian water gates were lowered at night to stop boats.
+    - **The night market**: Meng Yuanlao lists cooked dishes, cold drinks and snacks sold near Zhou Bridge until late.
+    - **Business in the streets**: Following the roads one by one, the book names restaurants, medicine shops, gold and silver dealers, picture stalls and places of entertainment, and the regular fair at Xiangguo Temple.
+    - **Court and commerce**: Christian de Pee shows that the city's wealth depended on state spending while trade competed with imperial ceremony for the streets.
+    - **Ouyang Xiu complains**: In letters and poems Lik Hang Tsui finds heavy rain, bitter cold, high prices and trouble getting medical care. City life was not always splendid.
+    - **A buried disaster**: Michael Storozum and colleagues dug through sediments from the Yellow River flood of 1642. The inner walls trapped water and mud and made the disaster worse.
+  r: 1127 年金軍攻陷開封並俘走徽宗、欽宗，宋廷南遷後，開封仍一度作為金朝都城。《清明上河圖》與《東京夢華錄》使北宋城市生活成為後世想像繁華的典範。城中也曾有猶太社群，明代碑文記下他們的信仰與來歷。
+  R: Jin forces took Kaifeng in 1127 and carried off emperors Huizong and Qinzong. The Song court moved south, though Kaifeng later served for a time as a Jin capital. The scroll Along the River During the Qingming Festival and the Dongjing Meng Hua Lu made Northern Song city life a lasting image of prosperity. The city also had a Jewish community, whose faith and origins are recorded on Ming-period steles.
+  v: 孟元老在北宋滅亡後寫作，懷念年少時的京城，因此少談貧窮、疫病與犯罪。人口常說超過百萬，但戶籍的範圍與每戶人數不明。《清明上河圖》是否準確畫出開封某個地點也沒有定論。1642 年洪水發生在李自成軍圍城期間，明軍與起事軍都有決堤的指控，責任仍有爭論；史料說約三十萬人死亡，考古能證實災情嚴重，不能逐一確認人數。
+  V: Meng Yuanlao wrote after the fall of the Northern Song and remembered the capital with longing, so poverty, disease and crime seldom appear. The city is often said to have had over a million people, but the scope of the registers and the size of households are unclear. Whether the Qingming scroll shows a real spot in Kaifeng is unsettled. The flood of 1642 came during a siege by Li Zicheng's army, and both sides were accused of breaking the dykes. Written sources speak of some 300,000 dead. Excavation confirms the scale of the disaster but not the exact number.
+
+- id: beijing-city
+  src: [yuanshi-58, marco-polo-yule, hui-liu-2026, chen-huiying-2024, shi-1998]
+  b: 北京位於華北平原北端，靠近通往蒙古與東北的山口。遼、金都在這一帶設都，忽必烈則在 1267 年另建新城，稱大都。明成祖改建後遷都於此，清朝沿用宮城與主要街道。
+  B: Beijing stands at the northern end of the North China Plain, near passes to Mongolia and the north-east. Liao and Jin had capitals here, and Khubilai began a new city beside them in 1267, called Dadu. The Yongle emperor rebuilt it and moved the Ming capital here, and the Qing kept the palace and main streets.
+  h: |-
+    - **十一座城門**：《元史》記載，大都城周長六十里，開十一門。海子匯集西北山泉，居民可以在那裡捕魚。
+    - **棋盤街道**：馬可・波羅說，街道筆直寬闊，從一門可以看到另一門，住宅地塊整齊得像棋盤。
+    - **夜間鐘聲**：城中央的大鐘敲過第三次後，除了生產、疾病等緊急情況，不准外出。
+    - **城外更熱鬧**：書中說，各城門外都有大片郊區，各國商人分住不同旅舍，每天有上千車絲綢運到。
+    - **清代街道**：Huiying Chen 指出，朝廷原想劃分不同人群的空間，實際管理卻要不斷處理占道、排水、修路與通行。
+    - **二十世紀改造**：Mingzheng Shi 說明，新成立的市政機構鋪設並拓寬道路，也改建城牆與城門，使帝都變成現代城市。
+  H: |-
+    - **Eleven gates**: The Yuan History gives Dadu a wall of sixty li with eleven gates. Springs from the north-western hills gathered in a lake where people were allowed to fish.
+    - **Streets like a chessboard**: Marco Polo says that the streets were so straight and wide that one gate could be seen from another. House plots were laid out like the squares of a board.
+    - **The night bell**: After the great bell in the centre had struck for the third time, nobody could go out except in need, such as childbirth or illness.
+    - **Busier outside**: Large suburbs stood by every gate, with separate hostels for merchants of each nation. A thousand cartloads of silk were said to arrive each day.
+    - **Qing streets**: Huiying Chen shows that the state wished to keep groups apart, but daily management meant dealing with obstruction, drainage, repair and traffic.
+    - **Change in the twentieth century**: Mingzheng Shi explains how a new city government paved and widened streets and altered walls and gates, which turned an imperial capital into a modern city.
+  r: 今日的中軸線、什剎海與部分胡同，仍能看出元明清城市的痕跡。1949 年起北京為中華人民共和國首都，大部分城牆在二十世紀中葉拆除。紫禁城在 1987 年列入世界遺產，北京中軸線則在 2024 年列入。
+  R: The central axis, the Shichahai lakes and some hutong lanes still carry traces of the Yuan, Ming and Qing city. Beijing has been the capital of the People's Republic of China since 1949, and most of its walls were pulled down in the middle of the twentieth century. The Forbidden City became World Heritage in 1987 and the Central Axis in 2024.
+  v: 馬可・波羅說城有十二門，《元史》則列出十一門，後者有完整門名，較為可靠。書中的車數與人口也有誇大。常見的說法是蒙古人直接把金中都改建為大都，其實新城主要建在舊城東北。Zi Hui 與 Jiaping Liu 以模型比較元大都水系和現代北京，得出歷史水系略有較高的防洪韌性；結果取決於模型假設與指標，不代表古代城市沒有水災。
+  V: Marco Polo gives the city twelve gates, but the Yuan History names eleven and is more reliable. Polo's numbers of carts and people are inflated too. It is often said that the Mongols simply rebuilt the Jin capital, though the new city stood mainly to its north-east. In a model comparing Dadu's waterways with modern Beijing, Zi Hui and Jiaping Liu give the historical system a slightly higher score for resilience to floods. The result depends on assumptions and chosen indicators and does not mean that the old city had no floods.
+
+- id: nara-city
+  src: [shoku-nihongi-4, shoku-nihongi-5, baba-2023, sanches-2024]
+  b: 奈良位於大和盆地北部，古稱平城京。710 年元明天皇由藤原京遷到此地，除 740 至 745 年短期遷都外，直到 784 年都是日本都城。城市採用中國式街道規劃，北部是宮城。
+  B: Nara lies in the north of the Yamato basin and was called Heijō-kyō. Empress Genmei moved here from Fujiwara-kyō in 710, and apart from several moves between 740 and 745 it was the capital until 784. It followed a Chinese-style street plan with the palace in the north.
+  h: |-
+    - **不情願的遷都**：《續日本紀》收錄 708 年詔書。天皇說並不急於搬遷，但貴族堅持，地勢與占卜也都吉利。
+    - **先收成再動工**：詔書要求秋收以後才修道路與橋梁，不要讓人民過度勞累。710 年三月正式遷都。
+    - **木片上的日常**：平城宮遺址出土大量木簡，內容包括貨物標籤、官員記錄與練字。Hajime Baba 介紹如何把它們整理成公開數位資料。
+    - **瘟疫與大佛**：735 至 737 年天花流行，造成嚴重死亡。Manuel Sanches 討論這場災難與東大寺盧舍那大佛的關係。
+    - **東西兩市**：官方管理左京與右京的市場，各地稅物由道路和河川運入。
+    - **寺院林立**：興福寺、藥師寺、元興寺等隨都城遷來，寺院也成為擁有土地與人力的機構。
+  H: |-
+    - **A reluctant move**: The Shoku Nihongi preserves an edict of 708. The empress saw no need to hurry, but the nobles insisted, and the setting and divinations were favourable.
+    - **Harvest first**: Roads and bridges were to wait until the autumn harvest, and the people were not to be overburdened. The court moved in the third month of 710.
+    - **Daily life on wood**: The palace site has yielded huge numbers of wooden tablets called mokkan. They include labels for goods, officials' records and writing practice. Hajime Baba describes how they are being turned into open digital data.
+    - **Epidemic and Great Buddha**: Smallpox killed many between 735 and 737. Manuel Sanches discusses its connection with the statue of Vairocana at Tōdai-ji.
+    - **Two markets**: Officials ran a market in each half of the city, and taxes in kind came in by road and river.
+    - **City of temples**: Kōfuku-ji, Yakushi-ji, Gangō-ji and others moved with the capital. They became institutions with land and labour of their own.
+  r: 784 年遷都後，宮城逐漸變成農田，東大寺、興福寺與春日大社周圍則發展成宗教城市。正倉院保存大量八世紀器物，包括來自亞洲各地或受其影響的作品。古都奈良的文化財在 1998 年列入世界遺產。
+  R: After the court left in 784 the palace site turned into fields, while a religious town grew around Tōdai-ji, Kōfuku-ji and the Kasuga shrine. The Shōsō-in keeps many eighth-century objects made in or influenced by lands across Asia. The Historic Monuments of Ancient Nara were listed as World Heritage in 1998.
+  v: 平城京常被說成長安的縮小版，但它也承接藤原京的經驗，東側還有不對稱的外京。人口有五萬到十萬等不同估計，沒有可直接使用的全城戶籍。《續日本紀》由朝廷編成，詔書會把遷都寫成順應天意與民情，工人的逃亡與負擔則須從其他記載及木簡理解。大佛的建造也不能只用天花解釋，饑荒、藤原廣嗣之亂與王權需要都有關係。
+  V: Heijō-kyō is often called a small copy of Chang'an, but it also drew on Fujiwara-kyō and had an uneven extension on its eastern side. Population estimates range from about 50,000 to 100,000, and no full register survives. The court compiled the Shoku Nihongi, and its edicts present the move as the will of Heaven and the people. The burden on workers and their flight must be traced in other records and in mokkan. Smallpox alone does not explain the Great Buddha either. Famine, the revolt of Fujiwara no Hirotsugu and the needs of the throne also mattered.
+
+- id: kyoto-city
+  src: [hojoki, kaempfer-japan-3, teeuwen-2022, maurin-2008]
+  b: 京都位於三面環山的盆地，鴨川與桂川流經兩側。794 年桓武天皇遷到這裡，稱平安京。城市依棋盤式規劃，但潮濕的右京較早衰落，居民逐漸集中在東側與鴨川附近。
+  B: Kyoto lies in a basin with hills on three sides and the Kamo and Katsura rivers flowing by. Emperor Kanmu moved here in 794 and called it Heian-kyō. It had a grid plan, but the damp western half declined early, and people gathered in the east and near the Kamo.
+  h: |-
+    - **消失的宮殿**：Marie Maurin 指出，《源氏物語》很少直接描寫皇宮，今天必須配合文書與圖像，才能重建平安宮。
+    - **1177 年大火**：鴨長明說，火勢像展開的扇子，燒掉大極殿、朱雀門與約三分之一的城市。
+    - **旋風與遷都**：《方丈記》又記下 1180 年旋風，以及朝廷突然遷往福原。貴族房屋拆成木材，順著淀川運走。
+    - **養和饑荒**：糧食缺乏時，財寶也換不到食物，路旁都是死者。有人甚至偷取佛像和寺院木材當柴燒。
+    - **祇園祭**：Mark Teeuwen 指出，現存紀錄來自少數參與者，祭典起源的故事也隨時代改變，不能當成一直不變的傳統。
+    - **製造之都**：1691 年經過的肯普費說，京都是全國工藝品的大倉庫，幾乎每家都在製造或販賣物品，包括織物、銅、書籍、刀劍與人偶。
+  H: |-
+    - **The lost palace**: Marie Maurin notes that the Tale of Genji seldom describes the imperial palace directly. Documents and pictures are needed to reconstruct it.
+    - **The fire of 1177**: Kamo no Chōmei says that the flames spread like an open fan and burned the Great Hall of State, the Suzaku Gate and about a third of the city.
+    - **Whirlwind and sudden move**: The Hōjōki also records a whirlwind in 1180 and the court's unexpected move to Fukuhara. Nobles' houses were taken apart and floated down the Yodo River.
+    - **Famine**: In the Yōwa years treasures could not buy food, and the dead lay by the roads. Some people stole Buddhas and temple timber for firewood.
+    - **The Gion festival**: Mark Teeuwen points out that records come from a narrow group of participants and that stories of its origin changed over time. It should not be read as an unchanged tradition.
+    - **A city of makers**: Engelbert Kaempfer passed through in 1691 and called it the great storehouse of Japanese manufactures. Almost every house made or sold something, from cloth and copper to books, blades and dolls.
+  r: 應仁之亂在 1467 年開始，城中大部分地區受損，豐臣秀吉後來重新規劃街道、寺院與土牆。天皇在 1868 至 1869 年移往東京。京都在第二次世界大戰中只受到較少轟炸，許多寺社得以保存；古都京都的文化財在 1994 年列入世界遺產。
+  R: The Ōnin War began in 1467 and damaged much of the city. Toyotomi Hideyoshi later rearranged streets and temples and raised an earth wall. The emperor moved to Tokyo in 1868 to 1869. Kyoto saw relatively little bombing in the Second World War, and many temples and shrines survived. The Historic Monuments of Ancient Kyoto became World Heritage in 1994.
+  v: 今日看到的「千年古都」並不等於建築都有千年歷史，許多寺院與宮殿在火災後多次重建。鴨長明以災難說明世事無常，文字有宗教與文學目的；肯普費則受到護送人員限制，數字多由他人告知。過去談京都多看貴族與寺院，但商人、工匠、河邊居民與受歧視群體也塑造城市，相關紀錄卻較少或由他人書寫。
+  V: The "thousand-year capital" does not have thousand-year-old buildings throughout, for many temples and palaces were rebuilt after fires. Kamo no Chōmei used disasters to show that the world is impermanent, a religious and literary purpose. Kaempfer travelled under escort and got many figures from others. Older accounts of Kyoto looked mostly at nobles and temples. Merchants, craftspeople, riverside dwellers and groups that suffered discrimination shaped it too, but left fewer records or were described by others.
+
+- id: edo-city
+  src: [kaempfer-japan-3, matsukata-2013, hein-2010]
+  b: 江戶位於東京灣西北岸，原本是城堡與漁村周圍的地方聚落。1590 年德川家康入主，1603 年幕府成立後成為政治中心。填海、運河與沿著山丘開發，使城市快速擴大。
+  B: Edo stood on the north-western shore of Tokyo Bay, at first a local settlement around a castle and fishing villages. Tokugawa Ieyasu took it over in 1590, and it became the centre of government after the shogunate was founded in 1603. Land reclamation, canals and building on the hills made it grow fast.
+  h: |-
+    - **1691 年的遊客**：肯普費說，江戶因各地大名與家臣而特別擁擠。它沒有完整城牆，卻有壕溝與種樹的土堤，也能阻擋火勢。
+    - **大名的家人**：書中說，大名的妻女長期留在江戶，等於保證他們忠誠。沿路關卡因此特別檢查女性與武器。
+    - **木造房屋**：屋頂和門前放著水桶，救火隊則靠拆除房屋，切斷大火前進的路線。
+    - **明曆大火**：Fuyuko Matsukata 利用荷蘭人的紀錄研究 1657 年災情，指出冬季乾燥強風與密集木屋使江戶特別容易發生火災。
+    - **土地與身分**：Carola Hein 說明，江戶的土地所有與城市形態，影響了近代東京如何重劃地塊和規劃道路。
+    - **水路城市**：米、木材與酒由船運到河岸倉庫，日本橋附近是批發與零售中心，也是五條幹道的起點。
+  H: |-
+    - **A visitor in 1691**: Engelbert Kaempfer found Edo crowded with lords and their followers. It had no full city wall, but its canals and tree-planted banks could also stop fires.
+    - **The lords' families**: Wives and daughters stayed in Edo, which served as a pledge of loyalty. Checkpoints on the roads therefore looked closely for women and weapons.
+    - **Wooden houses**: Tubs of water stood on roofs and by doors. Fire crews pulled down houses to break the path of a blaze.
+    - **The Meireki fire**: Fuyuko Matsukata uses Dutch records of the disaster of 1657. Dry winter winds and dense wooden housing made Edo especially prone to fire.
+    - **Land and status**: Carola Hein explains how landownership and urban form in Edo shaped the way modern Tokyo rearranged plots and planned roads.
+    - **City of waterways**: Boats carried rice, timber and sake to riverside warehouses. Nihonbashi was a centre of wholesale and retail trade and the starting point of five highways.
+  r: 江戶在十八世紀可能已有百萬居民，歌舞伎、浮世繪、出版與餐飲都很發達。參勤交代使各地物產與消息不斷流入。1868 年改名東京，明治政府利用大名宅地設置官署、學校與軍事設施，今天皇居仍位於江戶城舊址。
+  R: By the eighteenth century Edo may have had a million residents and a lively world of kabuki, prints, publishing and eating houses. The lords' alternate attendance kept goods and news coming from every province. It was renamed Tokyo in 1868, and the Meiji government put offices, schools and barracks on former lords' estates. The Imperial Palace stands on the site of Edo Castle.
+  v: 「百萬城市」包括町人的統計與武士人口的推估，後者沒有完整公開戶籍，因此不能與現代普查相比。肯普費是隨荷蘭商館參見將軍的外國醫師，行動受到限制，城市長寬等數字也多由他人告知。明曆大火常說死亡十萬人，各種資料差別很大。後人喜歡把江戶形容成乾淨、環保的循環社會，但它同樣有貧民、奉公人、傳染病與周邊農村的負擔。
+  V: The figure of a million combines counts of townspeople with estimates for samurai, whose numbers were not fully published, so it cannot be compared with a modern census. Kaempfer was a foreign physician who came with the Dutch to an audience with the shogun, moved under restrictions and took measurements of the city from others. The Meireki fire is often said to have killed 100,000, but accounts vary greatly. Later writers like to picture Edo as a clean society that recycled everything. It also had poverty, bound servants, epidemics and heavy demands on nearby villages.
+
+- id: gyeongju-city
+  src: [samguk-yusa-2, lim-young-ae-2024, park-hongkook-2025, mohan-2016-silla, kwaak-2013]
+  b: 慶州位於韓國東南部的盆地，四周有山與河川保護，離東海岸不遠。它在新羅時期稱徐羅伐、金城等名，長期是王都。668 年以後，新羅控制半島大部分地區，城市也達到繁榮高峰。
+  B: Gyeongju lies in a basin of south-eastern Korea, sheltered by hills and rivers and close to the east coast. Known as Seorabeol, Geumseong and other names, it was long the royal seat of Silla. After 668 the kingdom controlled most of the peninsula, and the city reached its height.
+  h: |-
+    - **城中的古墳**：王族墓葬以木槨、積石與大型封土建造，不容易盜掘，因此保存了黃金冠、玻璃器與馬具。
+    - **金冠之外的銀**：皇南大塚南墳沒有發現金冠。Hong-kook Park 認為，當時銀更難取得，墓主使用的銀器反而更珍貴。
+    - **沒有草屋的京城**：《三國遺事》說，九世紀憲康大王時代，從王京到海邊房屋相連，看不到一間草屋，路上也常有音樂。
+    - **護國海龍**：同書記載文武王死後化為海龍，兒子為他建感恩寺，並得到能平息災難的笛子。
+    - **五座聖山**：Lim Young-ae 研究王京周圍山頂的岩刻大佛，認為石窟庵使吐含山成為佛教宇宙中心須彌山。
+    - **骨品與佛教**：Pankaj Mohan 說明新羅重大事務由和白會議決定；Seung-hoon Kwaak 則研究佛教如何支持王權與身分秩序。
+  H: |-
+    - **Tombs in the town**: Royal graves had wooden chambers under piled stones and great earth mounds. They were hard to rob and so preserved gold crowns, glass and horse gear.
+    - **Silver above gold**: No gold crown was found in the southern mound of Hwangnam Daechong. Hong-kook Park argues that silver was harder to obtain at the time and that the silver goods of the dead ruler were worth more.
+    - **No thatched roofs**: The Samguk Yusa says that under King Heongang in the ninth century houses stood wall to wall from the capital to the sea, with no thatched huts and with music on the roads.
+    - **The dragon that guards the land**: The same book tells how King Munmu became a sea dragon after death. The next king completed Gameun-sa temple and received a flute that calmed disasters.
+    - **Five sacred mountains**: Lim Young-ae studies the giant Buddhas carved on peaks around the capital and argues that Seokguram made Mount Toham into Sumeru, the centre of the Buddhist cosmos.
+    - **Rank and Buddhism**: Pankaj Mohan explains that great matters went to the Hwabaek council. Seung-hoon Kwaak examines how Buddhism supported royal power and the bone-rank order.
+  r: 935 年新羅末代國王歸順高麗，城市改稱慶州，仍是地方重鎮。1238 年蒙古入侵時，皇龍寺九層木塔被燒毀。佛國寺與石窟庵在 1995 年列入世界遺產，慶州歷史區在 2000 年列入。
+  R: The last Silla king submitted to Goryeo in 935. The city was renamed Gyeongju and stayed an important provincial centre. The nine-storey wooden pagoda of Hwangnyong-sa burned during the Mongol invasion of 1238. Bulguksa and Seokguram became World Heritage in 1995 and the Gyeongju Historic Areas in 2000.
+  v: 《三國遺事》由十三世紀僧人一然編寫，距離新羅滅亡已三百多年，內容結合史事、寺院傳說與神異故事。「沒有一間草屋」說明後人如何記憶盛世，不能直接推算財富。有關新羅早期國王與建城年份的傳統，也比考古證據早得多。Park 對銀的看法是一種新解釋，墓主身分與未出金冠的原因仍未確定。不少遺跡在二十世紀經過重建，參觀時須留意新舊部分。
+  V: The monk Iryeon compiled the Samguk Yusa in the thirteenth century, more than three hundred years after Silla fell, and mixed events with temple legends and wonders. The line about thatched roofs shows how a golden age was remembered and is no measure of wealth. Traditional dates for the first kings and the foundation are far earlier than the archaeology supports. Park's reading of silver is a new interpretation, and neither the identity of the dead nor the reason for the missing crown is settled. Many monuments were rebuilt in the twentieth century, so old and new parts need to be told apart.
