@@ -6071,3 +6071,509 @@
   R: Decades of rapid growth lifted hundreds of millions out of poverty and made China a leading manufacturer and trading nation. Gaps between rich and poor and between town and country, pollution, labour rights and political freedom also became major issues. In 1989 the government used force against the Tiananmen protests, and since then economic opening has gone together with strict political control.
   v: 1981 年的決議是黨對自己歷史的正式結論，承認錯誤，同時斷定毛的功績第一、錯誤第二；它說明官方立場，不是獨立的研究。大饑荒的死亡人數沒有定論，各家推估從一千多萬到四千多萬不等。Yixin Chen 著重環境與宗族如何影響村民的生死。Walder 與 Su 也說明，縣志往往少報，他們的估計因此經過調整。
   V: The resolution of 1981 is the party’s formal verdict on its own past. It admits errors but holds that Mao’s merits come first and mistakes second. It shows the official position and is not independent research. The death toll of the famine is unsettled, with estimates from over ten million to more than forty million. Yixin Chen stresses how environment and lineage affected who survived. Walder and Su explain that county annals tend to under-report and that their estimate was adjusted for this.
+
+- id: jomon-period
+  src: [ikeya-2021, kusaka-2018, jeong-jomon-2023, mizoguchi-2017, nakao-2016, cooke-2021]
+  b: 冰期末期，日本列島的人群開始製作陶器，之後在溫暖的全新世逐漸定居。森林的堅果、河海的魚貝與野獸支撐了他們的生活。「繩文」之名來自陶器表面以繩索壓出的紋樣，這個稱呼涵蓋了一萬多年與差異很大的各地社會。
+  B: Near the end of the Ice Age people in the Japanese islands began making pottery, and as the climate warmed they gradually settled down. Forest nuts, fish, shellfish and game supported them. The name Jōmon, cord-marked, comes from patterns pressed into pots with cord. It covers more than ten thousand years and very different regional societies.
+  h: |-
+    - **定居的採集狩獵者**：許多聚落長期使用，留下豎穴住居與貝塚。這說明定居不一定要先有農業。
+    - **飲食隨環境改變**：Kusaka 等人測定愛知縣稻荷山貝塚 29 具人骨的年代，發現早晚兩段多吃陸上食物，中段多吃海產；拔牙的樣式也同時改變，並與氣候轉冷相應。
+    - **土偶的變化**：Mizoguchi 認為，早期土偶表達女性身體的感受，後來擴大到動物與超自然的存在，成為人與萬物可以互相轉化的宇宙觀的一部分。
+    - **少見的暴力**：Nakao 等人統計人骨上的創傷，認為因暴力而死的比例低，而且只集中在少數時間與地點。
+    - **人群的更替**：Jeong 等人比較 23 名個體的古代基因組，發現約九千年前四國的個體與後來的繩文人有別，推測西日本曾發生人群更替。
+    - **海上的往來**：同一研究指出，琉球宮古島與韓國南岸欲知島都有基因上接近繩文人的個體，最接近四國的繩文後期人。
+  H: |-
+    - **Settled foragers**: Many settlements were used for long periods and left pit houses and shell mounds. They show that settled life did not have to wait for farming.
+    - **Diet and environment**: Kusaka and colleagues dated 29 skeletons from the Inariyama shell mound in Aichi. People ate more land food in the early and late phases and more seafood in the middle one. Styles of tooth removal changed too, in step with a cooling climate.
+    - **Changing figurines**: Mizoguchi argues that early clay figurines expressed how the female body was experienced. Later ones took in animals and supernatural beings, as part of a view of the world in which beings could change into one another.
+    - **Little violence**: Nakao and colleagues surveyed injuries on skeletons and found that deaths from violence were few and limited to certain times and places.
+    - **Population turnover**: Comparing ancient genomes from 23 individuals, Gichan Jeong and colleagues found that a person from Shikoku of about 9,000 years ago stood apart from later Jōmon people, which suggests a turnover in western Japan.
+    - **Contacts by sea**: The same study found people genetically close to the Jōmon on Miyako Island in the Ryukyus and on Yokjido off southern Korea. Their nearest match is a Late Jōmon person from Shikoku.
+  r: 繩文人的遺傳成分留在今日的日本人身上。Cooke 等人以古代基因組提出三重來源的模型，繩文是其中最早的一層。土器與土偶也成為現代藝術和大眾文化常用的形象。
+  R: Part of the ancestry of people in Japan today goes back to the Jōmon. Cooke and colleagues use ancient genomes to propose a model of three origins, with the Jōmon as the oldest layer. The pots and figurines have also become familiar images in modern art and popular culture.
+  v: 繩文如何結束，各地並不相同。Ikeya 借用世界各地的民族誌，指出採集者與農人可能共存、融合或同化，並以融合來理解轉變的過程；這是比較得來的解釋，不是直接證據。人骨與基因組的樣本仍少，偏向容易保存骨頭的貝塚與洞穴，不能代表整個列島。
+  V: The Jōmon ended in different ways in different places. Drawing on ethnography from around the world, Ikeya notes that foragers and farmers might coexist, fuse or be assimilated, and uses fusion to understand the change. This is an interpretation by comparison and not direct evidence. Samples of skeletons and genomes are still few and come mostly from shell mounds and caves where bone survives, so they cannot speak for the whole archipelago.
+
+- id: yayoi-period
+  src: [sanguozhi-30, crema-2022, shoda-2010, sakamoto-2023, west-yayoi-2024, pearson-1990]
+  b: 水田稻作與金屬器從朝鮮半島傳到九州北部，再向東擴散。新來的移民與當地的繩文後裔混合，形成新的生活方式。「彌生」取自東京的一處地名，十九世紀在那裡發現了這類陶器。
+  B: Wet-rice farming and metal tools reached northern Kyushu from the Korean peninsula and then spread east. Newcomers mixed with local descendants of the Jōmon and new ways of life took shape. The name comes from a district of Tokyo where this kind of pottery was found in the nineteenth century.
+  h: |-
+    - **稻作擴散有快有慢**：Crema 等人以炭化稻米的碳十四年代推算，各地擴散的速度差異很大，可能同時包含移民與文化傳播。
+    - **多少移民**：West 以電腦模擬九州北部的人口，認為最初五百年平均每年約 40 到 50 名移民，就能符合人口與粒線體 DNA 的估計。
+    - **貝環之路**：Pearson 指出，九州貴人墓中的熱帶貝殼手鐲產自約五百公里外的沖繩，用來交換彌生陶器等物品。
+    - **三世紀的列國**：《三國志．魏書》〈倭人傳〉記載，邪馬臺國約有七萬餘戶，各國設有市集，另有官員監督；一般人在路上遇到大人，要退入草叢行禮。
+    - **卑彌呼**：同書說倭國長年相攻，於是共立一名女子為王。女王「事鬼道」，很少露面，由弟弟協助治理，宮室有城柵與衛兵。
+    - **向魏朝貢**：女王派難升米到帶方郡求見，魏封為「親魏倭王」，賜金印紫綬。去世時築大冢，徑百餘步，並有百餘名奴婢殉葬。
+  H: |-
+    - **Rice spread unevenly**: Using radiocarbon dates on charred rice, Crema and colleagues find that farming spread at very different speeds from region to region, probably through both migration and the passing on of ideas.
+    - **How many migrants**: West simulated the population of northern Kyushu by computer. About 40 to 50 migrants a year over the first five centuries would fit estimates of population and mitochondrial DNA.
+    - **The shell road**: Pearson shows that tropical shell bracelets in elite graves in Kyushu came from Okinawa, some 500 kilometres away, and were exchanged for Yayoi pots and perhaps other goods.
+    - **Countries of the third century**: The account of the people of Wa in the Chinese Records of the Three Kingdoms gives Yamatai more than 70,000 households. Markets were held under supervision, and commoners who met great men on the road withdrew into the grass.
+    - **Himiko**: After years of fighting, it says, the countries together made a woman ruler. She practised “the way of spirits”, was rarely seen and governed with her brother’s help from a palace with palisades and guards.
+    - **Tribute to Wei**: Her envoy Nashime went to the Daifang commandery. Wei named her “Ruler of Wa, Friend of Wei” and gave her a gold seal with a purple ribbon. A great mound over a hundred paces across was raised at her death, and more than a hundred servants were buried with her.
+  r: 稻作帶來的村落、儲藏與儀式，成為後來列島國家的經濟基礎。〈倭人傳〉則是現存描寫列島社會最詳細的早期文字。
+  R: The villages, storage and rituals that came with rice became the economic base of later states in the islands. The Chinese account is the most detailed early description of society there.
+  v: 起點仍有爭論。Shoda 回顧 2003 年把開端提早約五百年的發表，說它迫使日韓考古重新檢查年代；許多測定缺乏清楚的出土脈絡。Sakamoto 等人測定日本樹輪，結果大致符合國際校正曲線，但提醒海洋季風可能造成偏差。邪馬臺國在九州還是近畿，至今沒有定論；〈倭人傳〉的里程與方向也難以直接對應地圖。
+  V: The starting date is still argued over. Shoda reviews the announcement of 2003 that moved it back by about 500 years and forced archaeologists in Japan and Korea to re-examine their dates, many of which lack clear contexts. Sakamoto and colleagues dated Japanese tree rings and found that they follow the international calibration curve, but warn that ocean monsoons may have an effect. Whether Yamatai lay in Kyushu or in the Kinai region is unresolved, and the distances and directions in the Chinese text do not fit a map directly.
+
+- id: kofun-period
+  src: [songshu-97, nakakubo-2018, baratta-2022, zancan-2026, cooke-2021]
+  b: 三世紀中葉起，奈良盆地出現巨大的前方後圓墳，同樣的形式隨後傳到各地。中國與朝鮮半島當時分裂，倭國的首長既需要半島的鐵，也派兵與使者介入當地的競爭。
+  B: From the middle of the third century huge keyhole-shaped tombs appeared in the Nara basin, and the form then spread to other regions. China and the Korean peninsula were divided. The chiefs of Wa needed iron from the peninsula and sent troops and envoys into its rivalries.
+  h: |-
+    - **十六萬座墳**：Nakakubo 說，三世紀中葉到七世紀約 350 年間修築的墳丘約有十六萬座，從東北南部到九州南部都有，形狀主要分四種，大小從十公尺到近五百公尺。
+    - **大仙陵**：最大的前方後圓墳在大阪，墳丘長 486 公尺。Nakakubo 引用營建公司的估算，用古代方法約需 680 萬個人工。
+    - **朝向太陽**：Baratta 等人以衛星影像量測，認為墓道都朝向日月經過的天空，前方後圓墳則朝向升起或照耀中的太陽，並與天皇家的太陽女神神話相連。
+    - **倭王遣使**：《宋書》記載讚、珍、濟、興、武五位倭王先後向南朝宋進貢，請求認可統領倭與朝鮮半島南部諸軍的官號。
+    - **倭王武的上表**：478 年的表文自稱祖先東征毛人五十五國、西服眾夷六十六國、渡海平定九十五國，並指責高句麗阻礙朝貢。
+    - **裝飾古墳**：Zancan 研究六、七世紀九州的彩繪墓，發現人像總是矮小而無名，認為他們代表群體，而非墓主的肖像。
+  H: |-
+    - **160,000 mounds**: Nakakubo counts some 160,000 tombs built over about 350 years from the mid-third to the seventh century, from southern Tōhoku to southern Kyushu. There were four main shapes, and lengths ran from ten metres to almost 500.
+    - **Daisen**: The largest keyhole tomb, in Osaka, has a mound 486 metres long. Nakakubo cites a construction company’s estimate that ancient methods would have needed about 6.8 million days of labour.
+    - **Facing the Sun**: Measuring satellite images, Baratta and colleagues argue that entrance corridors point to the part of the sky crossed by the Sun and Moon. Keyhole tombs point to the rising or shining Sun, which they link with the sun goddess of imperial myth.
+    - **Envoys of the kings of Wa**: The Book of Song records five kings, San, Chin, Sai, Kō and Bu, who sent tribute to the southern Chinese court and asked for titles commanding the armies of Wa and southern Korea.
+    - **King Bu’s memorial**: In 478 the king claimed that the royal ancestors had conquered 55 countries of hairy people in the east, 66 in the west and 95 across the sea, and complained that Goguryeo blocked the way to tribute.
+    - **Decorated tombs**: Zancan studied painted tombs in Kyushu of the sixth and seventh centuries. Human figures are always small and nameless, and so probably stand for a group and are not portraits of the dead.
+  r: 前方後圓墳的分布常被用來追索大和王權的擴張。百舌鳥與古市古墳群在 2019 年列入世界遺產。Cooke 等人的古代基因組研究則把列島人群的第三層來源放在國家興起的這段時期。
+  R: The spread of keyhole tombs is often used to trace the growth of Yamato power. The Mozu–Furuichi group became a World Heritage Site in 2019. The ancient genomes studied by Cooke and colleagues place a third layer of ancestry in this age of state formation.
+  v: 倭王武的戰功是外交文書的自誇，不能當成實際版圖；宋朝也沒有照單全收，授予的官號刪去了百濟。五王各對應哪位天皇，仍有不同說法。許多大墓由宮內廳管理，不能自由發掘，墓主多依後世指定；Baratta 等人因此只能以遙測研究，朝向與神話的關係也只是推論。
+  V: King Bu’s conquests are the boasts of a diplomatic letter, not a map. The Song court did not grant everything either, and left Baekje out of the titles it gave. Which emperors the five kings were is disputed. Many great tombs are under the Imperial Household Agency and closed to free excavation, and their occupants were mostly assigned in later times. Baratta and colleagues therefore worked by remote sensing, and their link between direction and myth is an inference.
+
+- id: asuka-period
+  src: [suishu-81, seventeen-articles, nihon-shoki-25, kasulis-2018, milestone-17-2024, best-2002, milestone-taika-2024]
+  b: 六世紀，百濟把佛像與經典送到大和朝廷。蘇我氏支持佛教，壓倒反對的物部氏，在飛鳥一帶建立寺院。隋、唐先後統一中國，高句麗、百濟與新羅競爭激烈，大和朝廷需要更集中的統治方式。
+  B: In the sixth century Baekje sent Buddhist images and scriptures to the Yamato court. The Soga clan backed the new religion, defeated the Mononobe who opposed it, and built temples around Asuka. Sui and then Tang reunited China while Goguryeo, Baekje and Silla fought one another, and the court needed tighter forms of rule.
+  h: |-
+    - **佛教與王權**：Best 研究六世紀初的百濟，認為武寧王與聖王以南朝梁為榜樣，用佛教協助集中王權。大和朝廷接觸的正是這種與政治相連的佛教。
+    - **遣隋使**：《隋書》記載，倭王在 600 年首次遣使；607 年的國書自稱「日出處天子」，致書「日沒處天子」，隋煬帝看了不高興，次年仍派裴清出使。
+    - **冠位十二階**：同書列出大德、小德到大信、小信等十二等官位，並說倭人從百濟求得佛經後才開始有文字。
+    - **十七條憲法**：條文以「以和為貴」開頭，要求尊敬佛、法、僧，服從君命，公正審理訴訟，並禁止地方官向百姓私自徵斂。它是官員守則，不是近代意義的憲法。
+    - **大化改新**：645 年中大兄皇子等人推翻蘇我氏。《日本書紀》記載次年的詔書廢除豪族的私地私民，規定戶籍、田制與稅制。
+    - **走向律令國家**：663 年白江口戰敗後，朝廷加強防務，並編纂法典，到 701 年完成大寶律令。
+  H: |-
+    - **Buddhism and kings**: Best argues that in early sixth-century Baekje, Kings Muryeong and Seong followed the example of Liang in southern China and used Buddhism to help centralise power. It was this politically connected Buddhism that the Yamato court met.
+    - **Envoys to Sui**: The Book of Sui records a first mission in 600. The letter of 607 spoke of the Son of Heaven where the sun rises writing to the Son of Heaven where the sun sets. Emperor Yang was displeased, yet sent Pei Qing the next year.
+    - **Twelve ranks**: The same book lists twelve grades of office, from greater and lesser virtue to greater and lesser trust, and says the people of Wa had writing only after obtaining Buddhist scriptures from Baekje.
+    - **The Seventeen Articles**: They open by praising harmony. Officials must revere the Buddha, the law and the monks, obey the ruler and judge lawsuits fairly, and local governors may not levy taxes of their own. It is a code of conduct, not a constitution in the modern sense.
+    - **The Taika reform**: In 645 Prince Naka no Ōe and others overthrew the Soga. The Nihon shoki records an edict of the next year that abolished the private lands and people of the clans and set rules for registers, fields and taxes.
+    - **Towards a state of codes**: After defeat at Baekgang in 663 the court strengthened its defences and compiled laws, leading to the Taihō code of 701.
+  r: Kasulis 把十七條憲法視為現存最早融合儒家、佛教與神話的日本哲學嘗試，後世常以它說明立國的理想。「日本」國號與「天皇」稱號一般認為也在這段時期的末期確立。
+  R: Kasulis sees the Seventeen Articles as arguably the first surviving Japanese attempt to combine Confucianism, Buddhism and myth, and later ages often used them to express the ideals of the country. The name Nihon and the title tennō are generally thought to have been settled near the end of this period.
+  v: 主要記載出自 720 年完成的《日本書紀》，編者站在勝利一方。《Milestone Documents in World History》的解說指出，十七條憲法可能由他人撰寫、後來才歸給聖德太子；同書也把 646 年的詔書看作一連串改革的起點，而非一次完成。詔書的文字是否經後來的法典修飾，學界討論已久。《隋書》所說的倭王是男性，與當時在位的推古天皇不符，原因不明。
+  V: Most of the story comes from the Nihon shoki, finished in 720 by compilers on the winning side. The commentary in Milestone Documents in World History notes evidence that others wrote the Seventeen Articles and that they were later credited to Prince Shōtoku. The same work treats the edict of 646 as the basis of decades of reform and not as a change made at once. Whether its wording was touched up from later codes has long been debated. The Book of Sui describes the ruler as a man, which does not fit Empress Suiko, and no one is sure why.
+
+- id: nara-period
+  src: [jiutangshu-199a, sanches-2024, tu-xie-2021, mostipan-2018, rhodes-nara-2017]
+  b: 701 年的大寶律令確立以天皇為中心的官制，710 年朝廷遷到仿照唐長安規劃的平城京。國家以戶籍分配田地，再徵收稻米、布匹與勞役，並在各地設置國、郡、里。
+  B: The Taihō code of 701 set out a government centred on the emperor, and in 710 the court moved to Heijō-kyō, planned on the model of Tang Chang’an. The state allotted fields by household register, collected rice, cloth and labour, and divided the country into provinces, districts and villages.
+  h: |-
+    - **向唐朝學習**：《舊唐書》記載，開元初年的日本使者請求儒士授經，並把所得賞賜全部買書，渡海帶回。
+    - **編寫國史**：712 年《古事記》、720 年《日本書紀》完成。Mostipan 認為後者推動了制度建設，並塑造了統治的架構。
+    - **神話的來源**：Tu 與 Xie 比較兩書與中國神話，指出主題與結構都有相近之處，有助於理解兩地神話的意義。
+    - **天花大流行**：735 到 737 年疫病蔓延，掌權的藤原四兄弟全部病死。Sanches 把這場災難與後來建造東大寺和大佛連在一起討論。
+    - **大佛開眼**：聖武天皇下令各國建立國分寺，743 年發願造盧舍那佛，752 年舉行開眼供養。
+    - **淨土信仰的開始**：Rhodes 說，主要的淨土經論在奈良時代已傳入，當時多用來為死去的親人與祖先祈福，尚未以自己往生為主。
+  H: |-
+    - **Learning from Tang**: The Old Book of Tang says that envoys in the early Kaiyuan years asked for a Confucian scholar to teach them the classics, spent all their gifts on books and carried them home across the sea.
+    - **Writing a national history**: The Kojiki was finished in 712 and the Nihon shoki in 720. Mostipan argues that the latter gave impetus to institution building and shaped structures of government.
+    - **Sources of the myths**: Comparing the two books with Chinese mythology, Tu and Xie find similar themes and structures that help explain the myths of both countries.
+    - **The great smallpox**: An epidemic spread from 735 to 737 and killed all four Fujiwara brothers who led the government. Sanches connects the disaster with the later building of Tōdaiji and its Great Buddha.
+    - **Opening the Buddha’s eyes**: Emperor Shōmu ordered a state temple in every province, vowed in 743 to cast an image of Vairocana, and the eye-opening ceremony was held in 752.
+    - **Early Pure Land belief**: Rhodes explains that all the main Pure Land texts had reached Japan by this time. They were used mostly to pray for dead relatives and ancestors, not yet for one’s own rebirth.
+  r: 律令官制的名稱沿用到明治初年。東大寺、正倉院與平城宮遺跡保存了大量文物與文書，使八世紀成為日本古代史中資料特別豐富的一段。
+  R: The titles of the law codes stayed in use until the early Meiji years. Tōdaiji, the Shōsōin and the remains of the Heijō palace preserve many objects and documents, so the eighth century is unusually well recorded for ancient Japan.
+  v: 兩部史書都為朝廷而作，早期天皇的世系與年代不能直接當成史實。Tu 與 Xie 延續顧頡剛與津田左右吉的批判文本傳統，正是要把神話與歷史分開。疫病與造佛的關係有時間上的連結，但聖武天皇也受政變、饑荒與佛教信念影響，不宜只歸於一個原因。平民的生活主要靠戶籍、木簡與《萬葉集》的少數詩歌推知。
+  V: Both histories were written for the court, and their early emperors and dates cannot be taken as fact. Tu and Xie work partly in the critical tradition of Gu Jiegang and Tsuda Sōkichi, which set out to separate myth from history. The epidemic and the statue are linked in time, but rebellion, famine and faith also moved Shōmu, so one cause is not enough. Ordinary lives are known mainly from registers, wooden tablets and a few poems in the Man’yōshū.
+
+- id: heian-period
+  src: [murasaki-diary, maurin-2008, herail-2014, rhodes-heian-2017, sorensen-2012, verschuer-2017]
+  b: 桓武天皇為擺脫奈良的寺院勢力與政爭，784 年遷到長岡京，794 年再遷平安京。朝廷仍用唐式官制，但九世紀末起不再派出遣唐使，班田與戶籍制度也逐漸無法維持。
+  B: To escape the temples and power struggles of Nara, Emperor Kanmu moved to Nagaoka in 784 and to Heian-kyō in 794. The court kept offices on the Tang model, but missions to Tang ceased from the late ninth century, and land allotment and household registers gradually broke down.
+  h: |-
+    - **外戚掌權**：藤原氏把女兒嫁給天皇，再以外祖父的身分攝政。Verschuer 說，藤原道長的婚姻策略讓家族連續三代掌握權力。
+    - **屏風上的政治**：Sorensen 分析 999 年道長之女彰子入宮的準備。道長請名人為屏風題詩，把財力與文化聲望化為政治地位，藤原實資在日記中批評這種做法沒有前例。
+    - **女性書寫**：紫式部在日記中記下宮廷的節日、同僚與自己的不安。清少納言的《枕草子》也出自后妃身邊的女官。
+    - **受領國司**：Hérail 指出，朝廷的行政與經濟完全仰賴中級貴族出身的地方長官，由他們維持秩序、徵稅並調運物資，也從中獲利。
+    - **淨土信仰**：Rhodes 說，圓仁把念佛傳入比叡山，十世紀的空也與慶滋保胤使它在僧侶之外流行起來。
+    - **武士抬頭**：地方上的武裝家族替朝廷與莊園效力。平清盛在十二世紀中葉掌權，1180 年起與源氏交戰，1185 年平氏滅亡。
+  H: |-
+    - **Rule by in-laws**: The Fujiwara married daughters to emperors and governed as regents for their grandsons. Von Verschuer notes that Fujiwara no Michinaga’s marriage policy secured power for the family for three generations.
+    - **Politics on a screen**: Sorensen studies preparations for the entry of Michinaga’s daughter Shōshi into the palace in 999. Eminent men were asked for poems to go on screens, turning wealth and taste into rank. In a diary Fujiwara no Sanesuke criticised this as unprecedented.
+    - **Women’s writing**: In her diary Murasaki Shikibu recorded court festivals, colleagues and her own unease. Sei Shōnagon’s Pillow Book also came from the circle of an empress.
+    - **Provincial governors**: Hérail shows that administration and the court’s economy depended wholly on governors from the middle nobility, who kept order, raised taxes, moved goods and profited from it.
+    - **Pure Land faith**: Rhodes traces how Ennin brought the practice to Mount Hiei, and how Kūya and Yoshishige no Yasutane helped it spread widely in the tenth century.
+    - **Rise of warriors**: Armed families in the provinces served court and estates. Taira no Kiyomori took power in the mid-twelfth century. War with the Minamoto began in 1180 and ended with the fall of the Taira in 1185.
+  r: 假名文學、和歌與宮廷儀式成為後世所說「日本古典」的核心。京都到 1868 年為止都是天皇居住的地方。
+  R: Literature in kana, court poetry and ceremony became the heart of what later ages called classical Japan. Kyoto remained the home of the emperors until 1868.
+  v: 宮廷文學只反映極少數人的生活。Hérail 提醒，《源氏物語》很少談到地方長官，出現時又常被醜化，不能據此認識行政。Maurin 也指出，紫式部對皇宮著墨不多，今天要靠其他文書與圖像才能重建樣貌。過去常說貴族荒廢政務，近年研究則重新重視他們的行政與儀式工作。
+  V: Court literature reflects the lives of very few. Hérail warns that the Tale of Genji says little about governors and often caricatures them, so it is no guide to administration. Maurin likewise notes that Murasaki gives few details of the palace, which has to be reconstructed from other texts and pictures. Older accounts said the nobles neglected government, while recent research takes their administrative and ceremonial work more seriously.
+
+- id: kamakura-period
+  src: [goseibai-shikimoku, yuanshi-208, choi-yi-2021, conlan-2011, kunitake-2025, kim-soyeon-2026]
+  b: 源平之戰中，源賴朝在鎌倉建立自己的機構，以土地權利換取東國武士效忠。1185 年朝廷允許設置守護與地頭，1192 年賴朝任征夷大將軍。京都的朝廷、寺社與莊園領主仍保有相當的力量。
+  B: During the war with the Taira, Minamoto no Yoritomo built up offices at Kamakura and won the loyalty of eastern warriors by confirming their land rights. In 1185 the court allowed the appointment of shugo and jitō, and in 1192 Yoritomo became shōgun. The court, temples and estate holders in Kyoto still had considerable power.
+  h: |-
+    - **北條氏執政**：源氏將軍三代而絕，北條氏以執權身分主導幕府。1221 年後鳥羽上皇起兵失敗，幕府的影響擴大到西國。
+    - **限制守護**：1232 年的《御成敗式目》規定，守護只管大番役的催促、謀叛與殺害等事，並批評他們派代官到郡鄉、向莊園徵課與妨害國務。
+    - **女性與土地**：式目也規定，父母可以收回已讓給女兒的領地。理由是若不能收回，父母反而會顧忌而不願讓給女兒。這說明女性確實能繼承土地。
+    - **蒙古來襲**：《元史》記載忽必烈多次遣使要求通好，之後兩度出兵。Choi 與 Yi 指出，幕府既不談判也不與大陸上的反蒙勢力結盟，選擇獨自防守。
+    - **海底的證據**：Kunitake 與 Voytishek 回顧長崎縣鷹島海域的發掘，已找到沉船、鐵盔、石彈與中國、高麗陶瓷。
+    - **新佛教**：法然、親鸞、日蓮與道元等人各自開展教法。Kim 研究薩摩塔，說明九州的僧俗選擇性地採用南宋石塔的樣式，並改作本地的用途。
+  H: |-
+    - **Hōjō rule**: The Minamoto line ended after three shōguns, and the Hōjō led the government as regents. After the retired emperor Go-Toba rose and failed in 1221, the shogunate’s influence spread west.
+    - **Limits on constables**: The Goseibai shikimoku of 1232 confined shugo to mustering guard duty and dealing with rebellion and murder. It criticised them for sending deputies into districts, taxing estates and obstructing provincial government.
+    - **Women and land**: The code also said that parents could take back land given to a daughter. If they could not, it reasoned, they would hesitate to give daughters any. The clause shows that women did inherit land.
+    - **Mongol attacks**: The History of Yuan records that Kublai repeatedly sent envoys to ask for friendly relations and later sent two invasions. Choi and Yi note that the shogunate neither negotiated nor joined anti-Mongol forces on the continent, but defended itself alone.
+    - **Evidence under the sea**: Kunitake and Voytishek review excavations off Takashima in Nagasaki, which have found wrecks, iron helmets, stone balls and Chinese and Korean ceramics.
+    - **New Buddhism**: Hōnen, Shinran, Nichiren, Dōgen and others each taught new paths. Studying the Satsuma stupas, Kim shows that people in Kyushu chose elements of Southern Song stone towers and put them to local uses.
+  r: 武家政權與朝廷並存的形式延續到 1867 年。《御成敗式目》成為後來武家法的範本，新的佛教宗派至今仍是日本佛教的主要力量。
+  R: A warrior government beside the court lasted in various forms until 1867. The Goseibai shikimoku became a model for later warrior law, and the new schools remain among the main forces in Japanese Buddhism.
+  v: 起點有多種劃分，因為權力是逐步取得的。Conlan 認為「神風」拯救日本的說法是後來形成的神話。法令說的是應該如何，不等於守護真的守法；反覆的禁令反而顯示越權常見。過去把新佛教看成時代主流，近年研究則強調舊有的天台、真言與奈良各宗仍握有最多資源。
+  V: Several starting dates are possible because power was gained step by step. Conlan argues that the divine wind that saved Japan is a later myth. Laws say what ought to happen. They do not prove that constables obeyed, and repeated bans suggest that abuses were common. The new schools used to be seen as the main current of the age, but recent work stresses that Tendai, Shingon and the old Nara schools still held the most resources.
+
+- id: muromachi-period
+  src: [conlan-ashikaga-2011, conlan-2020, olah-2024, akamine-2016, pinnington-2019, ishida-brown-1963]
+  b: 1333 年鎌倉幕府滅亡，後醍醐天皇親政，但很快與足利尊氏決裂。尊氏在京都擁立另一位天皇，1338 年任將軍，後醍醐則逃到吉野，南北兩個朝廷並立到 1392 年。
+  B: After the fall of Kamakura in 1333 Emperor Go-Daigo tried to rule directly but soon broke with Ashikaga Takauji. Takauji set up another emperor in Kyoto and became shōgun in 1338, while Go-Daigo fled to Yoshino. The two courts existed side by side until 1392.
+  h: |-
+    - **以給予換取支持**：Conlan 說，足利氏不求累積土地，而以分送土地爭取支持。1351 年的半濟令准許把一國收入的一半充作軍用，成為後來分權的主因之一。
+    - **守護的力量**：幕府要靠各國守護才能統治，將軍必須駕馭或壓服他們。1441 年將軍義教遭守護赤松氏殺害。
+    - **與明朝貿易**：足利義滿接受明朝冊封，以勘合進行貿易。Oláh 整理個案，說明籌辦貢品與商品要靠國內的商業與寺院網絡，禪僧也參與外交。
+    - **琉球的角色**：Akamine 描寫琉球使團在福州貿易、再前往北京朝貢的過程，隨船貨物使這個王國連結東亞與東南亞。
+    - **能樂**：世阿彌得到義滿庇護，寫下劇本與理論。Pinnington 則認為，除劇目外，世阿彌對能樂後來的影響沒有一般所想的那麼大。
+    - **應仁之亂**：1467 到 1477 年的戰爭燒毀京都大部。Conlan 強調西國大內氏在戰爭起因中的分量。
+  H: |-
+    - **Support through gifts**: Conlan explains that the Ashikaga did not try to amass land but gave it away to win support. The hanzei decree of 1351 let half a province’s revenue go to military supplies and caused much of the later decentralisation.
+    - **Power of the constables**: The shogunate could govern only through provincial shugo, whom the shōgun had to manage or overawe. In 1441 the Akamatsu killed Shōgun Yoshinori.
+    - **Trade with Ming**: Ashikaga Yoshimitsu accepted investiture by the Ming, and trade was licensed by tallies. Oláh gathers cases showing that tribute and goods were procured through domestic merchants and temples, and that Zen monks took part in diplomacy.
+    - **Ryukyu’s part**: Akamine describes how Ryukyuan missions traded at Fuzhou and travelled on to Beijing with tribute. The cargo they carried tied the kingdom to East and Southeast Asia.
+    - **Noh**: Zeami, a protégé of Yoshimitsu, wrote plays and treatises. Pinnington argues that apart from the plays Zeami had less lasting influence on Noh than is generally thought.
+    - **The Ōnin War**: Fighting from 1467 to 1477 burned much of Kyoto. Conlan stresses the part of the Ōuchi of western Japan in its causes.
+  r: 書院造、茶道、插花、枯山水、水墨畫與能樂都在這段時期成形或發展，後來常被當作日本傳統文化的代表。
+  R: Shoin-style rooms, tea, flower arranging, dry gardens, ink painting and Noh took shape or developed in this period, and later came to stand for traditional Japanese culture.
+  v: 把這些藝術都歸功於禪宗是常見的說法。Ishida 與 Brown 在 1963 年就主張，應先有系統地檢查它們與禪的關係。義滿接受「日本國王」稱號，當時有人批評，後世也有不同解讀。這個時代常被寫成衰亂，但農村自治、市鎮與商業同時成長，京都的戰火不能代表全國。
+  V: Crediting Zen with all these arts is a commonplace. Already in 1963 Ishida and Brown urged a systematic study of how they were really related to Zen. Yoshimitsu’s acceptance of the title King of Japan was criticised at the time and has been read in different ways since. The age is often told as one of decline, but self-governing villages, towns and trade grew at the same time, and the fires of Kyoto do not stand for the whole country.
+
+- id: sengoku-period
+  src: [conlan-2020, shincho-koki, strathern-2020, goble-2022, satoh-2007, vaporis-2020, owada-2026]
+  b: 1467 年起的應仁之亂使幕府失去控制地方的能力。莊園收入難以送到京都，守護在領國的地位也被代官與地方武士取代。各地出現直接統治土地與人民的大名。
+  B: From the Ōnin War of 1467 the shogunate lost its hold on the provinces. Estate income no longer reached Kyoto, and constables were displaced by their own deputies and by local warriors. Lords arose who ruled land and people directly.
+  h: |-
+    - **戰國大名**：後北條、武田、毛利與今川等家族各自丈量土地、編組家臣，並制定領國的法律。農村也組織起來自衛，加賀的一向一揆統治當地近百年。
+    - **城下町**：大名把家臣與工商業者聚集在城的周圍。Satoh 回顧研究，指出城下町是日本都市的主要類型之一，至今影響許多城市的格局。
+    - **火槍與天主教**：1543 年前後葡萄牙人帶來火槍，1549 年方濟．沙勿略抵達鹿兒島傳教。
+    - **大名受洗**：Strathern 分析大村、有馬與大友三家的改信，認為大名看重新信仰能否帶來勝仗、治病與子嗣，試驗有效後才投入。
+    - **醫者與武家**：Goble 以書信研究毛利氏與曲直瀨家的醫生，說明醫生既照顧病人，也傳遞消息並參與政治。
+    - **走向統一**：《信長公記》記述織田信長在 1568 年擁足利義昭入京，1573 年再把義昭逐出。豐臣秀吉於 1590 年壓服各地大名。
+  H: |-
+    - **Warring lords**: The Later Hōjō, Takeda, Mōri, Imagawa and others surveyed land, organised retainers and issued laws for their domains. Villages also armed for self-defence, and leagues of the Ikkō sect held Kaga for almost a century.
+    - **Castle towns**: Lords gathered retainers, artisans and merchants around their castles. Reviewing the research, Satoh calls the castle town one of the main types of Japanese settlement, and many modern cities still follow its plan.
+    - **Guns and Christianity**: Portuguese traders brought firearms around 1543, and Francis Xavier landed at Kagoshima to preach in 1549.
+    - **Lords baptised**: Strathern studies the conversion of the Ōmura, Arima and Ōtomo lords, who valued victory, healing and fertility, tried out the new cult and committed themselves once it seemed to work.
+    - **Doctors and warriors**: From letters between the Mōri and the Manase physicians, Goble shows that doctors not only treated patients but also passed on news and took part in politics.
+    - **Towards unification**: The Shinchō kōki tells how Oda Nobunaga brought Ashikaga Yoshiaki to Kyoto in 1568 and drove him out in 1573. Toyotomi Hideyoshi had brought the lords to submission by 1590.
+  r: 大名的城下町、檢地與家臣組織，成為江戶時代藩政的基礎。戰國人物也長期是小說、戲劇與遊戲的題材。
+  R: Castle towns, land surveys and bands of retainers became the foundation of the domains of the Edo period. Figures of the age have long been subjects of novels, drama and games.
+  v: 起點與終點都是後人的劃分。Conlan 認為，記述應仁之亂的《應仁記》為了符合預言而安排情節，並淡化大內氏的角色。Owada 說明關原之戰的通說也正在改寫，許多著名場面來自江戶時代的軍記。Vaporis 指出，秀吉並非最早收繳武器的大名，可見所謂統一者的新政常有前例。傳教士的書信資料豐富，但帶有爭取支持的目的。
+  V: Both the start and the end are later conventions. Conlan argues that the Ōninki arranged the story of the Ōnin War to fit a prophecy and played down the Ōuchi. Owada describes how the accepted account of Sekigahara is being rewritten too, since many famous scenes come from Edo war tales. Vaporis points out that Hideyoshi was not the first lord to collect weapons, so the unifiers’ new policies often had precedents. Missionary letters are rich sources, but they were written to win support.
+
+- id: azuchi-momoyama-period
+  src: [sword-collection-edict, erdmann-2026, swope-nobunaga-2011, swope-hideyoshi-2011, lee-2016, liu-captives-2026, vuthanh-2018, mace-1996]
+  b: 織田信長從尾張崛起，1573 年趕走最後一位足利將軍。名稱取自信長的安土城，以及豐臣秀吉晚年居城伏見所在、後來種滿桃樹的「桃山」。
+  B: Oda Nobunaga rose from Owari and in 1573 expelled the last Ashikaga shōgun. The name comes from Nobunaga’s castle at Azuchi and from Momoyama, “peach hill”, the later name of the site of Toyotomi Hideyoshi’s castle at Fushimi.
+  h: |-
+    - **信長的戰法**：Swope 說，信長從分裂的家族中逐步清除對手，重視積極而機動的作戰與火槍的價值。1582 年信長在本能寺遭明智光秀襲擊而死。
+    - **安土城的屏風**：Erdmann 研究狩野永德約 1579 年繪製的安土城屏風。信長把它送給耶穌會士，1585 年呈給教宗格列哥里十三世，此後下落不明，只留下依速寫刻成的版畫。
+    - **刀狩令**：1588 年秀吉下令農民交出刀、弓、槍與火器，宣稱用來鑄造大佛，並要農民專心耕作。
+    - **出兵朝鮮**：Lee 認為，秀吉攻打朝鮮與明朝，除了軍力強大，也為了在統一後壓制國內對手、建立新秩序。
+    - **被擄的人**：Liu 追查被帶到日本的朝鮮學者、陶工、農民與工匠，歸納出賣給奴隸商人、由大名挑選帶走，以及戰時大批遷移三條路線。
+    - **耶穌會的適應**：Vu Thanh 說明，傳教士在日本等地嘗試順應當地習慣，各地做法不一，也引起會內外的爭議。1587 年秀吉下令驅逐傳教士。
+  H: |-
+    - **Nobunaga’s way of war**: Swope notes that Nobunaga cleared rivals from a divided clan and valued aggressive, mobile warfare and firearms. In 1582 Akechi Mitsuhide attacked him at Honnō-ji, where he died.
+    - **The Azuchi screens**: Erdmann studies the screens of Azuchi Castle painted by Kanō Eitoku around 1579. Nobunaga gave them to the Jesuits, who presented them to Pope Gregory XIII in 1585. They then vanished, leaving only woodcuts made from sketches.
+    - **The sword hunt**: In 1588 Hideyoshi ordered farmers to give up swords, bows, spears and guns, supposedly to make a Great Buddha, and to devote themselves to their fields.
+    - **War in Korea**: Ji-Young Lee argues that Hideyoshi attacked Korea and Ming not only because Japan was strong, but also to build a new order at home against rivals.
+    - **The captives**: Yang Liu follows Korean scholars, potters, farmers and artisans taken to Japan along three routes. Some were sold to slave merchants, some were picked out by lords, and others were moved in mass wartime relocations.
+    - **Jesuit accommodation**: Vu Thanh explains that missionaries in Japan and elsewhere tried to adapt to local customs, in differing ways that caused dispute within and outside the order. Hideyoshi ordered the missionaries out in 1587.
+  r: 檢地與兵農分離由德川幕府繼承。被擄的朝鮮陶工帶動九州的有田、薩摩等窯業。大城天守、金碧障壁畫與千利休的侘茶，構成這個時代華麗與簡素並存的印象。
+  R: Land surveys and the separation of warriors from farmers were carried on by the Tokugawa. Captive Korean potters helped to found the kilns of Arita and Satsuma in Kyushu. Castle keeps, gold-ground paintings and Sen no Rikyū’s austere tea give the age its mixed image of splendour and simplicity.
+  v: Swope 提醒，秀吉的早年所知甚少，出身與一夜築成墨俣城等故事多為傳聞。Macé 發現，江戶時代流傳的秀吉盛大出殯其實從未舉行，人們卻因祭祀遭禁而把它當成真事。從日本稱「統一」的事業，在朝鮮是死傷慘重的侵略；只用華麗文化描述這三十年並不完整。
+  V: Swope warns that little is known of Hideyoshi’s early life, and tales such as building Sunomata fort in one night are hearsay. Macé found that the splendid funeral procession described in the Edo period never took place. People came to believe in it after Hideyoshi’s cult was banned. What Japan calls unification was in Korea an invasion with terrible loss of life, and splendid art alone does not describe these thirty years.
+
+- id: edo-period
+  src: [buke-shohatto-1635, clements-2022, hellyer-2004, hang-2015-shogun, hanley-1972, wert-2021]
+  b: 德川家康在 1600 年關原之戰獲勝，1603 年任將軍，1615 年滅豐臣氏。幕府直轄重要城市與礦山，把兩百多個藩交給大名治理，並以法令、婚姻與領地調動防止反抗。
+  B: Tokugawa Ieyasu won at Sekigahara in 1600, became shōgun in 1603 and destroyed the Toyotomi in 1615. The shogunate held key cities and mines itself, left more than two hundred domains to daimyo, and used laws, marriages and transfers of land to prevent revolt.
+  h: |-
+    - **參勤交代**：1635 年的《武家諸法度》規定大名輪流到江戶，並要求減少隨從，以免耗損領國與人民。Clements 研究薩摩藩，發現大名也利用行列在領內展示權威。
+    - **和平中的武士**：Wert 描述一般武士從童年、教育、婚姻到退休的一生。戰爭減少後，許多人擔任文職，也為職位與閒暇煩惱。
+    - **管理對外往來**：1630 年代禁止日本人出國並驅逐葡萄牙人，但長崎、對馬、薩摩與松前仍有往來。Hang 指出，幕府曾與鄭氏集團合作管理長崎的華人社群。
+    - **貿易的目的**：Hellyer 認為，十九世紀輸往中國的海產貿易，重點在維持長崎的經濟與外交地位，不在累積資本；薩摩則有較大的彈性。
+    - **村莊的人口**：Hanley 分析岡山藤戶村的宗門改帳，1775 到 1863 年人口只從 596 增到 694。每名女性平均生育略多於三胎，第一胎約在 24.6 歲，並可能有墮胎與殺嬰。
+    - **開港與終結**：1853 年培里率艦來航，通商條約引起物價與政治動盪。1867 年德川慶喜交還政權。
+  H: |-
+    - **Alternate attendance**: The Laws for Military Houses of 1635 told lords to come to Edo in turn with fewer followers, to spare the provinces and people. Studying Satsuma, Clements finds that lords also used the parades to show authority at home.
+    - **Warriors at peace**: Wert follows ordinary samurai from childhood, education and marriage to retirement. With little war, many held desk jobs and worried about posts and free time.
+    - **Managing foreign contact**: In the 1630s Japanese were forbidden to go abroad and the Portuguese were expelled, but contacts continued through Nagasaki, Tsushima, Satsuma and Matsumae. Hang notes that the shogunate once ran Nagasaki’s Chinese community jointly with the Zheng organisation.
+    - **What trade was for**: Hellyer argues that exports of marine products to China in the nineteenth century were meant to support Nagasaki and its place in diplomacy, not to accumulate capital. Satsuma could be more flexible.
+    - **A village population**: From the religious registers of Fujito in Okayama, Hanley finds that numbers grew only from 596 to 694 between 1775 and 1863. Women had on average just over three children, the first at about 24.6, and abortion and infanticide were probably practised.
+    - **Opening and end**: Perry’s ships came in 1853, and trade treaties brought rising prices and political turmoil. Tokugawa Yoshinobu returned power to the court in 1867.
+  r: 江戶、大坂與京都形成全國市場，出版、歌舞伎與浮世繪走向大眾。道路、藩校與識字能力，為明治以後的改革提供了條件。
+  R: Edo, Osaka and Kyoto formed a national market, and publishing, kabuki and ukiyo-e reached a mass public. Roads, domain schools and literacy helped to make the reforms after 1868 possible.
+  v: 「鎖國」一詞在十九世紀初才由譯書出現，容易讓人誤以為完全隔絕。過去常把十八世紀以後的人口停滯解釋為貧困，Hanley 則認為農民有意控制人口，生活水準正在上升；這只是一個村的資料，不能直接推到全國，尤其是饑荒嚴重的東北。和平的另一面是固定的身分秩序，被歧視的人群與受松前藩支配的阿伊努人處境更差。
+  V: The word sakoku, closed country, appeared only in a translation at the start of the nineteenth century and wrongly suggests complete isolation. Stagnant population after the early eighteenth century used to be explained by poverty. Hanley argues instead that farmers limited their families while living standards rose. That is evidence from one village and cannot simply be extended to the whole country, least of all to the north-east with its severe famines. The peace also rested on fixed status, and was harder on outcast groups and on the Ainu under the Matsumae domain.
+
+- id: meiji-period
+  src: [charter-oath-1868, meiji-constitution, young-2024, saito-sato-2012, nakabayashi-2006, perelman-2019, huffman-2018]
+  b: 1868 年薩摩、長州等藩以天皇名義推翻幕府，在戊辰戰爭中獲勝。新政府面對不平等條約與列強壓力，以「富國強兵」為目標，在短時間內拆除藩與身分制度。
+  B: In 1868 Satsuma, Chōshū and their allies overthrew the shogunate in the emperor’s name and won the Boshin War. Facing unequal treaties and pressure from the powers, the new government aimed at a rich country and strong army, and quickly dismantled the domains and the status system.
+  h: |-
+    - **五條誓文**：1868 年的誓文承諾「廣興會議，萬機公論」，破除舊習，並向世界尋求知識。
+    - **登記人民與土地**：1871 年廢藩置縣，隨後建立戶籍、徵兵與地租制度。Saito 與 Sato 追溯 1600 年以來的登記，認為明治改革同時有延續與斷裂。
+    - **憲法與國會**：1889 年憲法宣布天皇神聖不可侵犯並統率軍隊，國會可以議決法律與預算。Young 說，行政與立法的權力不對等，但憲法也為議會民主打下基礎。
+    - **製絲工業**：Nakabayashi 說明，長野諏訪以有效率的工廠制度，供應美國機械絹織業需要的大量優質生絲，因而快速成長。
+    - **女工的代價**：Perelman 指出，紡織廠結核病盛行，患者多為年輕女性，法律保護很少，許多人病後被送回鄉下，又傳染給村人。
+    - **戰爭與帝國**：日本在 1895 年取得台灣，1905 年戰勝俄國，1910 年併吞韓國。1911 年恢復關稅自主。
+  H: |-
+    - **The Charter Oath**: The oath of 1868 promised wide assemblies and public discussion of all matters, an end to old customs, and a search for knowledge throughout the world.
+    - **Registering people and land**: Prefectures replaced domains in 1871, followed by household registers, conscription and a land tax. Tracing registration from 1600, Saito and Sato find both continuity and break in the Meiji reforms.
+    - **Constitution and parliament**: The constitution of 1889 called the emperor sacred and commander of the forces, while a parliament could vote on laws and budgets. Louise Young notes that executive and legislature were unequal, but that the constitution also laid a foundation for parliamentary democracy.
+    - **Silk reeling**: Nakabayashi explains that Suwa in Nagano grew fast because its efficient factories supplied the large amounts of good raw silk that American mechanised weaving needed.
+    - **The cost to women workers**: Perelman shows that tuberculosis was rife in textile mills. Most victims were young women with little legal protection, and many were sent home ill and infected their villages.
+    - **War and empire**: Japan gained Taiwan in 1895, defeated Russia in 1905 and annexed Korea in 1910. It recovered control of its tariffs in 1911.
+  r: 中央集權、義務教育、鐵路與重工業在這時成形，日本成為亞洲少數免於殖民的工業國家。它的經驗受到各地改革者注意，日本自己也成為殖民帝國。
+  R: Central government, compulsory schooling, railways and heavy industry took shape, and Japan became one of the few industrial countries in Asia to escape colonisation. Reformers elsewhere watched its example, while Japan itself became a colonial empire.
+  v: 「成功的現代化」只說了一部分。Huffman 描寫明治後期都市貧民的生活，包括拉車、織布、挑糞與性工作，以及飲食、疾病和子女教育的困難，並嘗試從他們自己的經驗理解貧窮。北海道的阿伊努人失去土地，沖繩在 1879 年被併入。對台灣與朝鮮的人來說，這段時期是殖民統治的開始。
+  V: Successful modernisation is only part of the story. Huffman describes the urban poor of late Meiji, who pulled rickshaws, wove cloth, carried night soil or sold sex, and their troubles with food, illness and schooling, trying to see poverty as they experienced it. The Ainu of Hokkaido lost their land and Okinawa was annexed in 1879. For people in Taiwan and Korea the era meant the start of colonial rule.
+
+- id: taisho-period
+  src: [young-2024, han-yoshino-2007, mccormick-2007, murao-2023, han-kanto-2025, mozgunova-2024, teranishi-2000]
+  b: 明治天皇去世後，元老的影響減弱，都市中產與工人人數增加。1912 到 1913 年的護憲運動推翻桂太郎內閣。第一次世界大戰帶來出口繁榮，也造成物價上漲與貧富差距。
+  B: After Emperor Meiji died the elder statesmen lost influence, while the urban middle class and workforce grew. In 1912–13 a movement to protect the constitution brought down the Katsura cabinet. The First World War brought an export boom along with rising prices and inequality.
+  h: |-
+    - **政黨內閣**：1918 年米騷動後，原敬組成以政黨為主的內閣。Young 說，1910 與 1920 年代的民主制度隨工業社會的壓力而擴大。
+    - **民本主義**：Han 研究吉野作造的國際評論，指出中日關係是大正民主思想的核心，吉野主張以和平方式擴張，並由此設想國家與社會的新關係。
+    - **另一種經濟**：Teranishi 認為，大正時期的經濟以自由競爭與較小的政府為特徵，有別於明治初年與戰後的政府主導。
+    - **廣告與新生活**：Mozgunova 說，廣告反映都市新中產的生活，也教人如何消費，推動大眾消費文化。
+    - **關東大地震**：1923 年 9 月 1 日的地震與火災造成十萬餘人死亡或失蹤。Murao 等人指出，它是日本唯一損失超過國家年度預算的自然災害。
+    - **屠殺朝鮮人**：地震後流言四起，許多朝鮮人遭殺害。Han Kwanghoon 說，民間團體從 1980 年代蒐集證詞，揭露軍隊與警察也直接參與。
+  H: |-
+    - **Party cabinets**: After the rice riots of 1918 Hara Takashi formed a cabinet based on a political party. Louise Young notes that democratic institutions widened in the 1910s and 1920s under the pressures of an industrial society.
+    - **Minponshugi**: Studying Yoshino Sakuzō’s writings on foreign affairs, Jung-Sun Han finds China–Japan relations at the centre of Taishō democratic thought. Yoshino favoured peaceful expansion and from it imagined a new relation of state and society.
+    - **A different economy**: Teranishi argues that the Taishō economy was marked by free competition and smaller government, unlike the state-led systems of early Meiji and the postwar years.
+    - **Advertising a new life**: Mozgunova shows that advertisements reflected the new urban middle class, taught people how to consume and helped to form mass consumer culture.
+    - **The Great Kantō earthquake**: The earthquake and fires of 1 September 1923 left more than 100,000 dead or missing. Murao and colleagues find it the only natural disaster in Japan whose damage exceeded the national budget.
+    - **Massacre of Koreans**: Rumours spread after the earthquake and many Koreans were killed. Kwanghoon Han describes how a citizens’ group collected testimony from the 1980s and revealed that soldiers and police took a direct part.
+  r: 1925 年通過 25 歲以上男子的普選，同年也制定壓制激進思想的《治安維持法》。女性仍沒有投票權，但婦女運動、工會、農民組合與水平社都在這時出現。
+  R: In 1925 all men aged 25 and over gained the vote, and the same year brought the Peace Preservation Law against radical thought. Women still could not vote, but women’s movements, unions, tenant leagues and the Suiheisha of the outcast communities all emerged.
+  v: 「大正民主」是戰後才普遍使用的名稱。McCormick 批評，吉野的理論以國家為中心，把民眾納入政治的儀式，反而可能有利於後來的戰時動員；Han 則更看重其中國際主義的一面。地震的死難人數、尤其是朝鮮人的人數仍無定論，民間團體尋求政府承認的努力也尚未得到回應。
+  V: The term Taishō democracy became common only after the war. McCormick argues that Yoshino’s state-centred theory drew people into the rituals of politics and may have eased later mobilisation for war, while Jung-Sun Han gives more weight to its international side. The number of dead, above all of Koreans, is still not settled, and the citizens’ group failed to win the cooperation of national and local governments.
+
+- id: showa-period
+  src: [young-2024, orbach-2017, hasegawa-2023, rescript-1945, japan-constitution-1946, pulvers-2013, de-matos-2005, thomas-2014, yago-2020]
+  b: 昭和開始時，金融恐慌與世界經濟大蕭條打擊農村與中小企業。政黨被指責無能腐敗，軍方則以「滿蒙生命線」為由在中國擴張，1931 年關東軍發動九一八事變。
+  B: The era opened with a banking crisis and then the Great Depression, which hit villages and small firms. Parties were accused of incompetence and corruption, while the army expanded in China in the name of a Manchurian lifeline. The Kwantung Army started the Mukden Incident in 1931.
+  h: |-
+    - **民主的瓦解**：Young 說，議會政府無法回應危機，民眾對政黨失去信心，軍方逐步接管國家。
+    - **二二六事件**：1936 年激進軍官動員約 1,400 名士兵占領東京中心並襲擊重臣。Orbach 說，昭和天皇的介入使政變失敗，也顯示暴力抗命有其限度。
+    - **戰爭與投降**：1937 年全面侵華，1941 年攻擊英美。1945 年 8 月，詔書以敵方使用新炸彈與戰局不利為由宣布接受公告。Hasegawa 則主張蘇聯參戰對投降更關鍵。
+    - **占領與新憲法**：1947 年施行的憲法稱天皇為象徵，放棄戰爭，並規定婚姻以兩性合意與平等為基礎。Pulvers 介紹 Beate Sirota Gordon 在起草第 24 條時的作用。
+    - **不只有美國**：De Matos 指出，占領是盟國的共同行動，澳洲常提出不同意見。
+    - **高度成長**：1960 年的所得倍增計畫廣為人知。Yago 發現，日本與 OECD 官員當時對這種規劃態度保留，實際成長卻超過計畫。
+  H: |-
+    - **Breakdown of democracy**: Louise Young argues that when parliamentary government failed to meet the crisis the public lost faith in parties, and the military slowly took over the state.
+    - **The February 26 Incident**: In 1936 radical officers led some 1,400 soldiers to seize central Tokyo and attack leading figures. Orbach examines how Emperor Hirohito intervened, and sees the coup as showing the limits of violent insubordination.
+    - **War and surrender**: Japan launched full-scale war on China in 1937 and attacked Britain and the United States in 1941. The rescript of August 1945 cited a new bomb and the course of the war. Hasegawa argues that Soviet entry counted for more.
+    - **Occupation and a new constitution**: The constitution in force from 1947 made the emperor a symbol, renounced war and based marriage on mutual consent and equality. Pulvers recalls Beate Sirota Gordon’s part in drafting Article 24.
+    - **Not only American**: De Matos points out that the occupation was an Allied one, in which Australia often dissented.
+    - **High growth**: The income-doubling plan of 1960 is famous. Yago finds that Japanese and OECD officials were cautious about such planning at the time, yet growth outran the plan.
+  r: 戰後的憲法、美日安保與出口工業形塑了今日的日本。1964 年東京奧運與新幹線成為復興的象徵，水俣病等公害則顯示成長的代價。
+  R: The postwar constitution, the alliance with the United States and export industry shaped Japan today. The Tokyo Olympics and the bullet train of 1964 became symbols of recovery, while Minamata disease and other pollution showed the cost of growth.
+  v: 一個年號涵蓋了侵略、戰敗與繁榮，容易使人把戰前與戰後切成兩個國家。昭和天皇的戰爭責任在占領期間沒有受審，至今仍有爭論。Thomas 指出，占領當局要在不侵犯信仰的前提下分離宗教與國家，結果常與原意相反。詔書沒有使用「投降」一詞，也沒有承認侵略；中國、朝鮮、東南亞與沖繩的經驗，不能用本土的回憶代替。
+  V: One era name covers aggression, defeat and prosperity, which invites people to split prewar and postwar into two countries. The emperor’s responsibility was never tried during the occupation and is still debated. Thomas shows that the occupiers had to separate religion from the state without infringing religious freedom, with unexpected and often ironic results. The rescript did not use the word surrender or admit aggression. Memories from the home islands cannot stand in for the experience of China, Korea, Southeast Asia and Okinawa.
+
+- id: heisei-period
+  src: [saxonhouse-2003, kisala-2019, ushiyama-2022, stimpson-2011, nishimura-2020, abdication-act-2017, kim-jung-2019]
+  b: 1980 年代後期股價與地價飛漲。平成在 1989 年開始時，日本被視為經濟強國，但資產泡沫在 1990 年代初破裂，同時冷戰結束，自民黨也在 1993 年失去長期政權。
+  B: Share and land prices soared in the late 1980s. When the era began in 1989 Japan was seen as an economic giant, but the bubble burst in the early 1990s, just as the Cold War ended. The Liberal Democratic Party lost its long hold on power in 1993.
+  h: |-
+    - **失落的十年**：Saxonhouse 與 Stern 認為，央行與大藏省在泡沫破裂後沒有及時採取有效措施，1991 到 1993 年的貨幣政策偏緊，後來又陷入流動性陷阱。
+    - **1995 年的兩次衝擊**：一月阪神大地震造成六千多人死亡；三月奧姆真理教在東京地鐵施放沙林。
+    - **如何解釋奧姆**：Kisala 批評，媒體與司法只用社會緊張與心靈控制兩種理論。Ushiyama 研究各方互相競爭的記憶，說明事件如何成為集體創傷。
+    - **東日本大震災**：2011 年 3 月 11 日的規模 9.0 地震引發海嘯。Stimpson 說，地震本身造成的損害相對不大，10 到 15 公尺高的海嘯才是主要災害，並造成福島第一核電廠事故。
+    - **少子化**：Nishimura 指出，總生育率自 1974 年起持續低於替代水準，歷年對策看不到扭轉的跡象。
+    - **天皇退位**：2017 年的特例法以高齡難以繼續公務為由，准許明仁天皇退位，2019 年 4 月 30 日平成結束。
+  H: |-
+    - **The lost decade**: Saxonhouse and Stern argue that neither the central bank nor the finance ministry acted in time after the bubble. Monetary policy was fairly tight in 1991–93, and a liquidity trap followed.
+    - **Two shocks in 1995**: The Kobe earthquake in January killed more than 6,000 people. In March Aum Shinrikyō released sarin on the Tokyo subway.
+    - **Explaining Aum**: Kisala criticises the media and courts for relying on two theories, social tension and mind control. Ushiyama studies competing memories and shows how the affair became a collective trauma.
+    - **The disaster of 2011**: A magnitude 9.0 earthquake on 11 March set off a tsunami. Stimpson notes that shaking did relatively little damage. Waves 10 to 15 metres high did the worst, and led to the Fukushima nuclear accident.
+    - **Fewer children**: Nishimura points out that fertility has been below replacement since 1974, and sees no sign that countermeasures have overcome the problem.
+    - **Abdication**: A special law of 2017 cited the difficulty of continuing public duties in old age and allowed Emperor Akihito to step down. The era ended on 30 April 2019.
+  r: 這是日本近代第一個沒有參加戰爭的年號。動畫、遊戲與飲食在海外大受歡迎，志工活動也因 1995 年的救災而普及；非正式雇用增加則改變了年輕世代的生活。
+  R: It was the first era in modern Japan without a war of its own. Animation, games and food won audiences abroad, and volunteering spread after the relief work of 1995, while the growth of irregular employment changed the lives of the young.
+  v: 「失落」一詞以成長率衡量社會，忽略醫療、治安與生活品質。Saxonhouse 與 Stern 寫於 2003 年，無法涵蓋後來的發展。Kim 與 Jung 以路徑依賴解釋，政府寧可制定一次性的特別法，也不修改《皇室典範》，因此繼承人過少等問題仍然存在。離現在太近，評價可能改變。
+  V: The word lost measures society by growth rates and overlooks health, safety and quality of life. Saxonhouse and Stern wrote in 2003 and could not cover later years. Kim and Jung use path dependency to explain why the government preferred a one-off law to changing the Imperial Household Law, so problems such as the shortage of heirs remain. The period is so recent that judgements may change.
+
+- id: reiwa-period
+  src: [abdication-act-2017, breen-2020, klein-2020, okamoto-2021, nishimura-2020]
+  b: 2016 年 8 月，明仁天皇在電視上說明高齡對公務的影響。《皇室典範》沒有退位的規定，國會因此在 2017 年通過只適用於這一次的特例法，讓皇太子德仁在天皇退位後立即即位。
+  B: In August 2016 Emperor Akihito spoke on television about how age was affecting official duties. The Imperial Household Law had no provision for abdication, so in 2017 parliament passed a special law for this one case, under which Crown Prince Naruhito succeeded at once.
+  h: |-
+    - **新年號**：政府在 2019 年 4 月 1 日公布「令和」，取自《萬葉集》梅花歌的序文，是第一個確認出自日本典籍的年號。5 月 1 日起使用。
+    - **退位的政治**：Breen 指出，明仁天皇的談話等於挑戰法律並爭取民意支持，超出憲法容許天皇的政治角色。
+    - **疫情**：2020 年起政府四度宣布緊急事態，主要靠請求而不是強制。Okamoto 以手機移動資料分析，發現宣布後外出立即減少，但第三、四次的效果最弱。
+    - **東京奧運**：原定 2020 年的奧運延到 2021 年，多數場館沒有觀眾。
+    - **新政黨**：Klein 分析以年號命名的「令和新選組」，認為它的民粹成分不多，並追問日本為何與其他成熟民主國家不同。
+    - **暗殺與地震**：2022 年 7 月前首相安倍晉三在奈良演說時遭槍擊身亡。2024 年 1 月 1 日能登半島發生規模 7.6 地震。
+  H: |-
+    - **A new name**: On 1 April 2019 the government announced Reiwa, taken from the preface to poems on plum blossom in the Man’yōshū. It is the first era name known to come from a Japanese classic, and came into use on 1 May.
+    - **Politics of abdication**: Breen notes that Akihito’s speech in effect challenged the law and sought popular support, a political move of a kind the constitution does not allow an emperor.
+    - **The pandemic**: From 2020 the government declared four states of emergency, relying mostly on requests and not on compulsion. Using mobility data, Okamoto finds that movement fell at once, but that the third and fourth declarations had the least effect.
+    - **The Tokyo Olympics**: The games planned for 2020 were held in 2021, mostly without spectators.
+    - **A new party**: Klein analyses Reiwa Shinsengumi, a party named after the era, finds little populism in it, and asks why Japan differs from other mature democracies.
+    - **Assassination and earthquake**: In July 2022 former prime minister Abe Shinzō was shot dead while giving a speech in Nara. A magnitude 7.6 earthquake struck the Noto peninsula on 1 January 2024.
+  r: 令和仍在進行，談不上最後的影響。人口減少與高齡化是延續自平成的課題，Nishimura 在這個年號初期即指出，既有對策沒有解決低生育的根本原因。
+  R: The era is still going on and its final effects cannot be judged. A shrinking and ageing population is a problem carried over from Heisei. Early in the era Nishimura was already asking why the countermeasures had failed to solve low fertility.
+  v: 年號把時間切成段落，但社會變化不會剛好在換年號時發生。Okamoto 的研究是預印本，只涵蓋到 2021 年 9 月，手機資料也不能直接代表感染風險。Klein 的分析寫於新政黨成立之初。本條只收可以查證的大事，近年的評價請以更新的研究為準。
+  V: Era names cut time into parts, but society does not change on the day the name does. Okamoto’s study is a preprint that ends in September 2021, and phone data do not directly measure the risk of infection. Klein wrote when the party was very new. This entry keeps to major events that can be checked, and newer research should be preferred for judgements on recent years.
+
+- id: gojoseon
+  src: [shiji-115, sanguozhi-30, yi-gojoseon-2025, wiman-2024, zhang-lelang-2021]
+  b: 遼寧與朝鮮半島北部在青銅時代有相近的琵琶形銅劍與陶器。檀君在西元前 2333 年建國的故事見於十三世紀的《三國遺事》，屬於神話。中國史書到戰國時代才提到朝鮮與燕國的往來和衝突。
+  B: In the Bronze Age Liaoning and the northern Korean peninsula shared similar mandolin-shaped bronze daggers and pottery. The story that Dangun founded the state in 2333 BC comes from the thirteenth-century Samguk yusa and is a myth. Chinese histories mention Joseon only from the Warring States period, in contact and conflict with Yan.
+  h: |-
+    - **箕子的傳說**：《三國志．魏書》說，商末的箕子到朝鮮，以八條法令教化人民，四十多代後的朝鮮侯才稱王。
+    - **銅劍文化**：Yi 認為，遼寧與半島北部的短莖式銅劍文化經過數次突破，古朝鮮約在西元前六到四世紀已是大型政體，首領兼有戰士與祭司的象徵。
+    - **衛滿奪權**：《史記》記載，燕人衛滿率千餘人渡過浿水，結椎髻、穿蠻夷服裝，逐漸控制當地人與燕、齊的流亡者，稱王並定都王險。
+    - **控制貿易**：同書說，衛滿之孫右渠不入朝，又阻擋鄰近小國直接與漢往來。
+    - **漢的遠征**：西元前 109 年漢使涉何殺死送行的朝鮮將領，朝鮮報復，漢武帝派水陸兩軍進攻。兩位將領不和，王險城久攻不下。
+    - **滅亡**：次年朝鮮大臣派人殺死右渠投降，漢設置四郡。Zhang 研究平壤出土的戶口木簡，證明樂浪郡確實以縣為單位統計人口。
+  H: |-
+    - **The legend of Jizi**: The Records of the Three Kingdoms say that Jizi came to Joseon at the end of the Shang and taught the people with eight laws. More than forty generations later its lord took the title of king.
+    - **Dagger cultures**: Hu-seok Yi argues that the short-tanged dagger culture of Liaoning and the northern peninsula advanced in several steps. In this view Gojoseon was a large polity by about the sixth to fourth centuries BC, whose chiefs combined symbols of warrior and priest.
+    - **Wiman takes power**: The Shiji says that Wiman of Yan crossed the Pae River with over a thousand followers, wearing a topknot and local dress. He won over local people and refugees from Yan and Qi, became king and made Wanggeom his capital.
+    - **Control of trade**: His grandson Ugeo, it adds, did not attend the Han court and stopped neighbouring peoples from dealing with Han directly.
+    - **The Han expedition**: In 109 BC the envoy She He killed a Joseon officer who was escorting him, and Joseon took revenge. Emperor Wu attacked by land and sea, but the two generals quarrelled and the city held out for months.
+    - **The fall**: The next year ministers had Ugeo killed and surrendered, and Han set up four commanderies. Defang Zhang studies population records found at Pyongyang, which show that Lelang counted its people county by county.
+  r: 「朝鮮」後來成為十四世紀王朝的國名，今日北韓仍使用。檀君在近代成為民族起源的象徵，韓國以 10 月 3 日為開天節。
+  R: Joseon became the name of the dynasty founded in the fourteenth century and is still used by North Korea. In modern times Dangun became a symbol of national origins, and South Korea keeps 3 October as National Foundation Day.
+  v: 文字都出自漢代以後的外人。Yi 提醒，長時間反覆發生的事常被壓縮成一次事件，必須由遺物的變化重建。衛滿是燕人還是朝鮮系也有爭論，2024 年《Society for the Study of Early Korean History》的一篇論文主張應視為朝鮮系，並支持漢初東來的記載。箕子東來缺乏考古證據，首都與疆域的位置也沒有共識，牽涉中韓兩地的歷史認同，不宜用單一地圖下定論。
+  V: All the texts were written by outsiders from Han times on. Hu-seok Yi warns that events repeated over a long time were often compressed into one, so the picture has to be rebuilt from changes in objects. Whether Wiman was from Yan or Joseon is debated. A paper of 2024 published by the Society for the Study of Early Korean History argues for Joseon, and supports the account that he came east in early Han. There is no archaeological proof of Jizi’s journey. The capital and borders are not agreed, the question touches national identity in both China and Korea, and no single map can settle it.
+
+- id: three-kingdoms-korea
+  src: [suishu-81, samguk-sagi-26, kim-minkoo-2023, kim-byungnam-2019, best-2002, yang-goguryeo-2025, kwaak-2013, howe-2024, shultz-2004]
+  b: 漢朝在半島設郡後，北方的高句麗、漢江流域的伯濟國與東南的斯盧國各自壯大。313 年高句麗攻占樂浪，中原勢力退出，百濟與新羅也在四世紀前後發展成王國。洛東江下游則有加耶諸國。
+  B: After Han set up commanderies, Goguryeo grew in the north, Baekje in the Han River basin and Saro, the later Silla, in the south-east. In 313 Goguryeo took Lelang and Chinese power withdrew. Baekje and Silla became kingdoms around the fourth century, while the Gaya states lay along the lower Nakdong River.
+  h: |-
+    - **敵對促成國家**：Minkoo Kim 研究西元 200 到 400 年的半島中西部，認為多個政體互相敵對，使領袖能以外交、戰爭與貿易的角色取得更高地位，百濟因此成形。
+    - **墓室中的王權**：Yang 分析高句麗壁畫，四世紀多畫角抵與宴會，五世紀轉為狩獵、行列與佛教儀式，反映集權官僚的興起。
+    - **高句麗的生活**：《隋書》記載，高句麗每人納布五匹、穀五石，以平壤、國內城與漢城為三京，年初國王到浿水觀看水石之戲。
+    - **聯盟的變化**：Byung-nam Kim 說，五世紀末百濟與新羅以王室婚姻共抗南下的高句麗；六世紀初武寧王改採獨立路線，晚年又尋求修好。
+    - **佛教與改革**：Best 認為，百濟在 475 年失去漢江流域後，武寧王與聖王加強與南朝梁的關係，以佛教協助集權。
+    - **加耶**：Howe 把加耶諸國的外交解釋為在強鄰之間避險。它們在 562 年以前陸續被新羅吞併。
+  H: |-
+    - **Hostility and states**: Studying central-western Korea from about AD 200 to 400, Minkoo Kim argues that hostile polities let leaders rise through roles in diplomacy, war and trade, and that Baekje took shape in this way.
+    - **Kingship in tombs**: Lu Yang traces Goguryeo murals from wrestling and banquets in the fourth century to hunting, processions and Buddhist rites in the fifth, as a centralised bureaucracy arose.
+    - **Life in Goguryeo**: The Book of Sui says that each person paid five bolts of cloth and five measures of grain, and that the state had three capitals. Each new year the king watched a game of throwing water and stones on the Pae River.
+    - **Shifting alliances**: Byung-nam Kim explains that in the late fifth century Baekje and Silla joined by royal marriage against Goguryeo. King Muryeong then acted alone, but sought better relations again near the end of the reign.
+    - **Buddhism and reform**: After Baekje lost the Han River basin in 475, Best argues, Kings Muryeong and Seong strengthened ties with Liang and used Buddhism to help centralise power.
+    - **Gaya**: Howe reads the diplomacy of the Gaya states as hedging between strong neighbours. Silla had absorbed them all by 562.
+  r: 660 年與 668 年，新羅與唐先後滅百濟、高句麗。漢字、佛教與律令在三國間傳播，也經由百濟等地傳到日本。慶州、公州、扶餘與高句麗墓葬都已列入世界遺產。
+  R: Silla and Tang destroyed Baekje in 660 and Goguryeo in 668. Chinese writing, Buddhism and law codes spread among the kingdoms and through Baekje and others to Japan. Gyeongju, Gongju, Buyeo and the Goguryeo tombs are World Heritage Sites.
+  v: 主要史書《三國史記》成於 1145 年。Shultz 說明，它由高麗官員編纂，長期被批評有錯誤與遺漏；傳統的西元前建國年代比考古所見早得多。Best 也指出，書中幾乎沒有提到佛教對百濟轉變的重要性。「三國」一詞忽略了加耶與馬韓。Kwaak 討論骨品制與佛教時，談的主要是新羅，不能代表另外兩國。
+  V: The main history, the Samguk sagi, dates from 1145. Shultz explains that Goryeo officials compiled it and that it has long been criticised for errors and gaps. Its founding dates in the first century BC are far earlier than archaeology suggests. Best adds that it hardly mentions how much Buddhism mattered in the transformation of Baekje. The very phrase Three Kingdoms leaves out Gaya and Mahan. Kwaak’s work on bone rank and Buddhism concerns Silla and cannot stand for the other two.
+
+- id: unified-silla
+  src: [samguk-sagi-7, samguk-sagi-33, choi-heejoon-2026, yun-2026, kwaak-2013, mohan-2016-silla]
+  b: 新羅與唐聯手滅百濟與高句麗後，唐在半島設置都督府與都護府，兩國隨即交戰。676 年唐軍退到遼東，新羅大致控制大同江以南。698 年渤海在北方建國。
+  B: Silla and Tang together destroyed Baekje and Goguryeo, but Tang then set up its own administrations on the peninsula and the allies went to war. In 676 Tang withdrew to Liaodong, leaving Silla in control roughly south of the Taedong River. Balhae was founded in the north in 698.
+  h: |-
+    - **文武王的遺詔**：《三國史記》記載，文武王自述西征北討、平定疆土，並把兵器鑄成農具，減輕賦稅與徭役。
+    - **戰後的外交**：Choi 指出，新羅戰勝後沒有公開慶祝，仍使用唐的年號，以降低再戰的風險；唐沒有為文武王舉哀，顯示敵意仍在。
+    - **地方制度**：神文王時設九州五小京，682 年建立國學，培養熟悉儒家典籍的官員。
+    - **佛教與王權**：Kwaak 認為，華嚴思想支持以國王為中心的統治。佛國寺與石窟庵在八世紀中葉興建。
+    - **身分的界線**：834 年的教令依骨品規定男女可用的布料、腰帶、梳子與髮釵，說明奢侈已使界線難以維持。
+    - **黃海的貿易**：Yun 把人參、牛黃、沉香、乳香與茶種稱為「有生命的商品」，它們隨船移動，進入新的醫藥、儀式與土地。
+  H: |-
+    - **King Munmu’s testament**: In the Samguk sagi the king recalls campaigns west and north that settled the borders, and claims to have cast weapons into farm tools and lightened taxes and labour service.
+    - **Diplomacy after victory**: Hee-joon Choi notes that Silla did not celebrate its victory publicly and went on using Tang era names to reduce the risk of war. Tang omitted mourning rites for Munmu, a sign that hostility remained.
+    - **Local government**: Under King Sinmun the country was organised into nine provinces and five secondary capitals, and a National Academy was founded in 682 to train officials in the Confucian classics.
+    - **Buddhism and kingship**: Kwaak argues that Hwaeom teaching supported rule centred on the king. Bulguksa and Seokguram were built in the mid-eighth century.
+    - **Marks of status**: A decree of 834 set out by bone rank which cloth, belts, combs and hairpins men and women could use, which suggests that luxury was blurring the lines.
+    - **Trade on the Yellow Sea**: Jae-woon Yun calls ginseng, bezoar, agarwood, frankincense and tea seeds “living commodities”, which entered new medicine, rituals and soils as they travelled.
+  r: 九世紀王位爭奪不斷，地方豪族建立後百濟與後高句麗，935 年新羅向高麗投降。慶州的寺院、王陵與石窟成為後人認識新羅的主要依據。
+  R: In the ninth century the throne was fought over and local strongmen founded Later Baekje and Later Goguryeo. Silla submitted to Goryeo in 935. The temples, royal tombs and grotto at Gyeongju are now the main witnesses to its culture.
+  v: 「統一」是否恰當有爭論，因為渤海據有高句麗的北部故地，韓國史學常並稱「南北國時代」。Choi 反對把神文王、孝昭王時期看成與唐斷絕，認為雙方一直在設法恢復正常。Mohan 說明骨品制決定人的官職與生活，但骨品的法令多由王京貴族留下，鄉村與被征服地區的人如何生活，資料很少。
+  V: Whether to call this unification is disputed, because Balhae held the northern lands of Goguryeo. Korean historians often speak of an age of northern and southern states. Hee-joon Choi rejects the view that the reigns of Sinmun and Hyoso were a time of rupture with Tang and sees continuing efforts to restore relations. Mohan explains how bone rank governed offices and daily life, but such rules come from the nobles of the capital, and little is known of villages and conquered regions.
+
+- id: korean-empire
+  src: [chandra-1986, kim-hyunsun-2026, denicola-2025, japan-korea-1905, finch-1996, kim-christine-2009, japan-korea-1910, lone-1991]
+  b: 甲午戰爭結束了清朝對朝鮮的宗主權。1895 年日本人參與殺害閔妃（明成皇后），高宗在次年避入俄國公使館。1897 年高宗回宮，10 月稱帝，改國號為大韓，以表明與中國、日本對等。
+  B: The Sino-Japanese War ended Qing suzerainty over Joseon. In 1895 Japanese took part in the murder of Queen Min, later Empress Myeongseong, and the next year King Gojong took refuge in the Russian legation. Gojong returned in 1897 and in October took the title of emperor and the name Daehan, to claim equality with China and Japan.
+  h: |-
+    - **獨立協會**：1896 到 1898 年的獨立協會出版報紙、舉辦集會並要求設立議會，後遭解散。Chandra 說，它喚起的愛國感情比思想體系影響更長久。
+    - **皇帝的改革**：1899 年的國制宣布皇帝擁有無限君權。政府丈量土地、開設學校與工廠，漢城也有了電車與電燈。
+    - **勳章外交**：Hyun-sun Kim 研究 1900 年制定的勳章制度。高宗把最高勳章送給日、俄、法、美、德、英等國元首，爭取國際承認。
+    - **1905 年協約**：條文把韓國的外交交給東京的外務省，不經日本政府不得締結條約，並在漢城設統監。
+    - **巡行的反效果**：1909 年統監府安排純宗巡視各地。Christine Kim 說，原本要促進合作，結果卻激起反日的民族情緒。
+    - **併合**：1910 年的條約寫明，韓國皇帝把統治權「完全且永久」讓與日本皇帝，8 月 29 日公布。
+  H: |-
+    - **The Independence Club**: From 1896 to 1898 the club published a newspaper, held rallies and called for a parliament until it was suppressed. Chandra finds that the patriotic feeling it stirred lasted longer than its ideology.
+    - **An emperor’s reforms**: A national constitution of 1899 declared the emperor’s power unlimited. The government surveyed land and opened schools and factories, and Seoul gained trams and electric light.
+    - **Diplomacy by medal**: Hyun-sun Kim studies the system of orders created in 1900. Gojong sent the highest order to the heads of Japan, Russia, France, the United States, Germany, Britain and others.
+    - **The agreement of 1905**: Its text put Korea’s foreign affairs under the ministry in Tokyo, barred treaties made without the Japanese government and placed a Resident-General in Seoul.
+    - **A tour that backfired**: In 1909 the residency sent Emperor Sunjong round the provinces. Christine Kim shows that a plan to promote cooperation instead sparked anti-Japanese nationalism.
+    - **Annexation**: The treaty of 1910 stated that the emperor of Korea ceded all rights of rule “completely and permanently” to the emperor of Japan. It was made public on 29 August.
+  r: 「大韓」的國名由 1919 年的臨時政府與今日的大韓民國沿用。1905 與 1910 年條約的效力，至今仍影響日韓關係。
+  R: The name Daehan was taken up by the provisional government of 1919 and by today’s Republic of Korea. Whether the treaties of 1905 and 1910 were valid still affects relations between Korea and Japan.
+  v: Finch 翻譯德國外交文件，認為它們從旁證實 1905 年協約根本違法；日本方面則長期主張條約在當時有效，1965 年的基本條約只寫「已經無效」，迴避了分歧。Lone 指出，日本以亞洲團結的說法爭取韓人支持，因敵意普遍而失敗。De Nicola 以義大利領事羅塞蒂的文字與照片為例，提醒西方人的見聞常把韓國描寫成「他者」。高宗是改革者還是無力的專制君主，評價仍然分歧。
+  V: Finch translated German diplomatic papers and holds that they confirm the fundamental illegality of the 1905 treaty. Japan long maintained that the treaties were valid when made, and the Basic Treaty of 1965 says only that they are “already null and void”, which left the difference open. Lone argues that Japan’s appeal to Asian unity failed because hostility was so widespread. De Nicola uses the writings and images of the Italian consul Carlo Rossetti to show how Westerners presented Korea as an Other. Whether Gojong was a reformer or a weak autocrat is still disputed.
+
+- id: japanese-korea
+  src: [japan-korea-1910, korean-declaration-1919, shin-2022, caprio-2011, caprio-2014, fedman-2012, han-zonghie-2025, lai-2024, kingston-2011]
+  b: 日俄戰爭後，日本取得韓國的外交與內政權，並鎮壓各地義兵。1910 年併合條約生效，朝鮮總督府由軍人出身的總督領導，憲兵同時負責警察工作。
+  B: After the Russo-Japanese War Japan took over Korea’s foreign and domestic affairs and suppressed the righteous armies. The annexation treaty took effect in 1910. A Government-General led by a military man was set up, with military police also doing ordinary police work.
+  h: |-
+    - **宣傳同化**：Caprio 比較當時的三語報紙，發現英文報強調日韓和睦，各報的訊息卻彼此矛盾。
+    - **科學的偏見**：Caprio 另研究醫學者久保武的著作，指出這位學者以生物決定論主張朝鮮人天生低劣，與「可以同化」的政策其實衝突。
+    - **土地調查**：1910 到 1918 年的調查確立所有權。Fedman 說，測繪既是控制的工具，也常使朝鮮農民失去土地，讓所有權集中到日本人手中。
+    - **三一運動**：1919 年的宣言宣布朝鮮獨立、人民自主。Shin 說，這是韓國第一次全國性的民族運動，受戰後民族自決的氣氛鼓舞。
+    - **文化政治**：總督府之後放寬報紙與集會，但仍有審查與警察監視。Lai 比較台灣與朝鮮，指出前者爭取帝國內的平等地位，後者要求獨立。
+    - **戰時動員**：1937 年後強推神社參拜與日語，1940 年推行創氏改名。許多人被徵為勞工與士兵，女性也被迫成為日軍的「慰安婦」。
+  H: |-
+    - **Selling assimilation**: Caprio compares newspapers in three languages. The English one spoke of friendly relations between Japanese and Koreans, while the messages varied and contradicted one another.
+    - **Prejudice as science**: Caprio also studies the medical researcher Kubo Takeshi, whose biological determinism treated Koreans as inferior by nature, an idea at odds with a policy that said they could be assimilated.
+    - **The land survey**: The survey of 1910–18 established ownership. Fedman argues that mapping was an instrument of control and often dispossessed Korean farmers and concentrated land in Japanese hands.
+    - **The March First Movement**: The declaration of 1919 proclaimed Korea independent and its people self-governing. Gi-Wook Shin calls it Korea’s first nationwide nationalist movement, encouraged by postwar talk of self-determination.
+    - **Cultural rule**: The Government-General then relaxed controls on newspapers and meetings but kept censorship and surveillance. Christina Lai finds that activists in Taiwan sought equal standing within the empire, while Koreans demanded independence.
+    - **War mobilisation**: After 1937 shrine worship and the Japanese language were forced on people, and from 1940 they were pressed to take Japanese-style names. Many were drafted as workers and soldiers, and women were forced to serve the Japanese army as “comfort women”.
+  r: 1945 年日本投降，統治結束，半島隨即分區占領。強制動員、慰安婦與財產賠償至今仍是日韓外交與訴訟的議題。Kingston 分析併合百年時日本首相菅直人的道歉，認為道歉雖不足以達成和解，卻仍不可缺少。
+  R: Rule ended with Japan’s surrender in 1945, and the peninsula was at once divided into zones. Forced mobilisation, the comfort women and compensation remain matters of diplomacy and lawsuits. Kingston examines Prime Minister Kan Naoto’s apology at the centenary of annexation and argues that apologies may not be enough for reconciliation but are still essential to it.
+  v: 經濟數字常引起爭論。Zonghie Han 以計量方法指出，土地登記完成後，抵押與銀行貸款增加，並帶動國內生產毛額成長；這不能回答土地歸誰、利益如何分配，也不能替殖民統治辯護。Fedman 看同一項調查，重點則是失去土地的人。本條關於戰時動員的敘述屬於一般史實，沒有逐項列出專門文獻，受害人數各方估計差距很大。
+  V: Economic figures cause much argument. Zonghie Han uses econometric tests to show that after land was registered mortgages and bank loans grew and drove output. That does not tell us who owned the land or shared the gains, and it does not justify colonial rule. Looking at the same survey, Fedman stresses those who lost their land. The lines here on wartime mobilisation are general history without specialised sources listed for each point, and estimates of the number of victims differ widely.
+
+- id: divided-korea
+  src: [mccune-1949, unsc-82, korea-armistice-1953, toroptseva-2026, seth-2020, park-primiano-2018, mobrand-2014, son-2025]
+  b: 1945 年 8 月日本即將投降，美國提議以北緯 38 度線分區受降，蘇聯同意。原本是暫時的軍事安排，但美蘇無法就統一政府達成協議，左右對立也日益激烈。
+  B: As Japan was about to surrender in August 1945, the United States proposed dividing the country at the 38th parallel to accept the surrender, and the Soviet Union agreed. It was meant as a temporary military arrangement, but the two could not agree on a united government, while left and right grew more hostile.
+  h: |-
+    - **地圖上的線**：McCune 在 1949 年寫道，38 度線只是測地的線，在地面上看不出來，卻切開了一個長期統一的國家。
+    - **占領與電影**：Park-Primiano 研究美軍政府放映的教育片，它們用來宣揚美國與反共；韓國電影工作者也參與製作，影響並不是單向的。
+    - **兩個政府**：1948 年南方成立大韓民國，北方成立朝鮮民主主義人民共和國，都宣稱代表全國。
+    - **戰爭與停戰**：1950 年 6 月北韓進攻，安理會第 82 號決議要求撤回 38 度線以北。1953 年的停戰協定設立非軍事區，但沒有簽訂和平條約。
+    - **不同的道路**：Seth 說，1980 年代以後南方由貧窮變富裕，並走向民主；北方經濟停滯，政治更加封閉。
+    - **爭取民主**：1980 年光州的抗爭遭軍隊鎮壓，1987 年大規模示威後恢復總統直選。Son 發現，曾參與光州抵抗的人後來更積極參與政治。
+  H: |-
+    - **A line on a map**: Writing in 1949, Shannon McCune noted that the 38th parallel was a purely geodetic line, invisible in the landscape, that split a long-united nation.
+    - **Occupation on film**: Park-Primiano studies educational films shown by the American military government to promote America and oppose communism. Korean filmmakers helped to make them, and influence did not run only one way.
+    - **Two governments**: In 1948 the Republic of Korea was founded in the south and the Democratic People’s Republic in the north. Each claimed the whole country.
+    - **War and armistice**: North Korea attacked in June 1950, and Security Council Resolution 82 called on it to withdraw to the 38th parallel. The armistice of 1953 created a demilitarised zone, but no peace treaty followed.
+    - **Different roads**: Seth describes how from the 1980s the south went from poverty to wealth and became democratic, while the north’s economy stagnated and its politics stayed closed.
+    - **The struggle for democracy**: Troops crushed the Gwangju uprising of 1980. After mass protests in 1987 the direct election of presidents was restored. Sangyong Son finds that people who had joined the resistance in Gwangju were later more active in politics.
+  r: 2000 年以後有過多次南北高峰會與離散家屬團聚，也有核試驗與邊界衝突。1991 年兩國同時加入聯合國。Seth 指出，多數韓國人仍視彼此為同一民族。
+  R: Since 2000 there have been several inter-Korean summits and reunions of divided families, as well as nuclear tests and clashes on the border. Both states joined the United Nations in 1991. Seth notes that most Koreans still see themselves as one nation.
+  v: 分裂的責任該歸於美蘇，還是半島內部的政治對立，學界看法不一。Toroptseva 認為，只用嚇阻無法解釋停戰為何維持七十多年，並提出「有限度的敵對」這個說法。Mobrand 比較台灣後指出，威權時期的選舉對韓國民主化作用不大。北韓資料封閉，許多說法來自外部估計或脫北者，需要保留。
+  V: Scholars differ on whether to blame the United States and the Soviet Union or political conflict within Korea. Toroptseva argues that deterrence alone cannot explain why the armistice has lasted over seventy years, and speaks of “bounded hostility”. Comparing Taiwan, Mobrand finds that elections under authoritarian rule mattered little for South Korea’s democratisation. North Korean records are closed, and many claims rest on outside estimates or on people who fled, so they call for caution.
