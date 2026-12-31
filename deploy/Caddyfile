@@ -1,3 +1,6 @@
+# 同一台主機上的其他網站（例如 price.jackytingtech.com）各自放一個設定檔，由各自的專案部署
+import /etc/caddy/sites/*.caddy
+
 # 網址由 /etc/caddy/campus.env 的 CAMPUS_HOST 決定，可以有多個（以「, 」分隔）；Caddy 會自動申請並更新 HTTPS 憑證
 {$CAMPUS_HOST} {
 	root * /srv/campus/current
